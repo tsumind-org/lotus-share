@@ -9,7 +9,7 @@
     "en": "Share files between nearby devices over the local network, no Internet needed - Vietnamese-first, security-hardened"
   },
   "release": {
-    "repo": "tsudev-org/lotus-share",
+    "repo": "tsumind-org/lotus-share",
     "tagRegex": "^v(?<version>\\d{2}\\.\\d{1,2}\\.\\d{4}|\\d+\\.\\d+\\.\\d+)(?:-lotus\\.(?<revision>\\d+))?$",
     "sums": "SHA256SUMS.txt"
   },

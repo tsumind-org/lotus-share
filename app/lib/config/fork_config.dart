@@ -14,10 +14,10 @@ const forkHomepageUrl = 'https://lotus.tsudev.com';
 const forkPrivacyUrl = 'https://tsudev.com/privacy';
 
 /// Kho mã nguồn.
-const forkRepositoryUrl = 'https://github.com/tsudev-org/lotus-share';
+const forkRepositoryUrl = 'https://github.com/tsumind-org/lotus-share';
 
 /// Trang phát hành, nơi người dùng tải bản cập nhật.
-const forkReleasesUrl = 'https://github.com/tsudev-org/lotus-share/releases/latest';
+const forkReleasesUrl = 'https://github.com/tsumind-org/lotus-share/releases/latest';
 
 /// Trang chủ hệ sinh thái.
 const forkEcosystemUrl = 'https://tsudev.com';
@@ -40,7 +40,7 @@ const forkDefaultStunServers = ['stun:stun.cloudflare.com:3478'];
 const forkSupportPageUrl = 'https://lotus.tsudev.com/ung-ho/';
 
 /// Kênh ủng hộ hiển thị ở trang "Ủng hộ" - nguồn DUY NHẤT. Chỉ chứa địa chỉ thuộc hệ tsudev
-/// (`tsudev.com`, `*.tsudev.com`, `github.com/tsudev-org`); kiểm thử chặn địa chỉ ngoài hệ.
+/// (`tsudev.com`, `*.tsudev.com`, `github.com/tsumind-org`); kiểm thử chặn địa chỉ ngoài hệ.
 /// Danh sách trống thì trang Ủng hộ bị ẩn khỏi Cài đặt.
 const forkSupportLinks = <({String label, String url})>[
   (label: 'lotus.tsudev.com/ung-ho', url: forkSupportPageUrl),

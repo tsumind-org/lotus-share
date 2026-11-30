@@ -4,7 +4,7 @@
 #   ./tools/day-khoa-ky-android.sh
 set -euo pipefail
 K="${LOTUS_SHARE_KEYS:-$HOME/.config/lotus-share/keys}"
-R="tsudev-org/lotus-share"
+R="tsumind-org/lotus-share"
 test -f "$K/android-release.jks" && test -f "$K/key.properties"
 base64 -w0 "$K/android-release.jks" | gh secret set ANDROID_KEYSTORE_BASE64 -R "$R"
 sed -n 's/^storePassword=//p' "$K/key.properties" | tr -d '\n' | gh secret set ANDROID_KEYSTORE_PASSWORD -R "$R"

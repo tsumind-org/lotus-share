@@ -34,7 +34,7 @@ VersionInfoVersion={#MyAppVersion}.0
 AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
-AppUpdatesURL=https://github.com/tsudev-org/lotus-share/releases/latest
+AppUpdatesURL=https://github.com/tsumind-org/lotus-share/releases/latest
 DefaultDirName={autopf}\{#MyAppName}
 DisableProgramGroupPage=yes
 ; Uncomment the following line to run in non administrative install mode (install for current user only.)

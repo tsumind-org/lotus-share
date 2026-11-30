@@ -8,7 +8,7 @@ tài khoản, không qua máy chủ trung gian. Giao diện tiếng Việt mặc
 Một sản phẩm của [tsudev](https://tsudev.com).
 
 - Trang sản phẩm: <https://lotus.tsudev.com>
-- Tải bản phát hành: <https://github.com/tsudev-org/lotus-share/releases/latest>
+- Tải bản phát hành: <https://github.com/tsumind-org/lotus-share/releases/latest>
 
 ## Đặc điểm
 

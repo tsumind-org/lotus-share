@@ -4,7 +4,7 @@
 #   ./tools/dat-bien-signpath.sh
 # Token API nhập ẩn (không hiện, không vào lịch sử shell). Không lưu token ra tệp.
 set -euo pipefail
-R="tsudev-org/lotus-share"
+R="tsumind-org/lotus-share"
 
 hoi() {  # hoi <tên biến> <mô tả> <mẫu regex>
   local v

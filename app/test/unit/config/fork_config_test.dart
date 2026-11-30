@@ -7,7 +7,11 @@ bool _isTsudev(Uri uri) {
   if (host == 'tsudev.com' || host.endsWith('.tsudev.com')) {
     return true;
   }
-  return host == 'github.com' && uri.pathSegments.isNotEmpty && uri.pathSegments.first == 'tsudev-org';
+  if (host == 'tsumind.com' || host.endsWith('.tsumind.com')) {
+    return true;
+  }
+  // D-18 (30/11/2026): org GitHub đổi tên tsudev-org -> tsumind-org.
+  return host == 'github.com' && uri.pathSegments.isNotEmpty && uri.pathSegments.first == 'tsumind-org';
 }
 
 void main() {

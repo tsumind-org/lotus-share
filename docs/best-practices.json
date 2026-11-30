@@ -6,23 +6,23 @@
   "criteria": {
     "description_good": [
       "Met",
-      "README.md describes what Lotus Share does: share files and messages between devices on the same local network, no Internet or account: https://github.com/tsudev-org/lotus-share/blob/main/README.md"
+      "README.md describes what Lotus Share does: share files and messages between devices on the same local network, no Internet or account: https://github.com/tsumind-org/lotus-share/blob/main/README.md"
     ],
     "interact": [
       "Met",
-      "README.md and CONTRIBUTING.md explain how to get the source and binaries, report bugs (issue forms), request features and contribute: https://github.com/tsudev-org/lotus-share/blob/main/CONTRIBUTING.md"
+      "README.md and CONTRIBUTING.md explain how to get the source and binaries, report bugs (issue forms), request features and contribute: https://github.com/tsumind-org/lotus-share/blob/main/CONTRIBUTING.md"
     ],
     "contribution": [
       "Met",
-      "CONTRIBUTING.md explains the pull request process (section 'Contributing in English'): https://github.com/tsudev-org/lotus-share/blob/main/CONTRIBUTING.md"
+      "CONTRIBUTING.md explains the pull request process (section 'Contributing in English'): https://github.com/tsumind-org/lotus-share/blob/main/CONTRIBUTING.md"
     ],
     "contribution_requirements": [
       "Met",
-      "CONTRIBUTING.md lists the requirements: required CI checks, tests for every change, Conventional Commits, Apache-2.0-compatible dependencies: https://github.com/tsudev-org/lotus-share/blob/main/CONTRIBUTING.md"
+      "CONTRIBUTING.md lists the requirements: required CI checks, tests for every change, Conventional Commits, Apache-2.0-compatible dependencies: https://github.com/tsumind-org/lotus-share/blob/main/CONTRIBUTING.md"
     ],
     "floss_license": [
       "Met",
-      "Apache-2.0: https://github.com/tsudev-org/lotus-share/blob/main/LICENSE"
+      "Apache-2.0: https://github.com/tsumind-org/lotus-share/blob/main/LICENSE"
     ],
     "floss_license_osi": [
       "Met",
@@ -30,15 +30,15 @@
     ],
     "license_location": [
       "Met",
-      "https://github.com/tsudev-org/lotus-share/blob/main/LICENSE"
+      "https://github.com/tsumind-org/lotus-share/blob/main/LICENSE"
     ],
     "documentation_basics": [
       "Met",
-      "README.md covers installation (Scoop, Homebrew, APT/RPM, installers), verification and development; docs/KIEN-TRUC-KY-THUAT.md covers the architecture: https://github.com/tsudev-org/lotus-share/blob/main/README.md"
+      "README.md covers installation (Scoop, Homebrew, APT/RPM, installers), verification and development; docs/KIEN-TRUC-KY-THUAT.md covers the architecture: https://github.com/tsumind-org/lotus-share/blob/main/README.md"
     ],
     "documentation_interface": [
       "Met",
-      "The app is a GUI; the network protocol it exposes (port 53420, multicast group, /api/lotus/v2/ endpoints) is documented in docs/vi/KHAM-PHA-THIET-BI.md, and the CLI documents its options with --help: https://github.com/tsudev-org/lotus-share/blob/main/docs/vi/KHAM-PHA-THIET-BI.md"
+      "The app is a GUI; the network protocol it exposes (port 53420, multicast group, /api/lotus/v2/ endpoints) is documented in docs/vi/KHAM-PHA-THIET-BI.md, and the CLI documents its options with --help: https://github.com/tsumind-org/lotus-share/blob/main/docs/vi/KHAM-PHA-THIET-BI.md"
     ],
     "sites_https": [
       "Met",
@@ -46,19 +46,19 @@
     ],
     "discussion": [
       "Met",
-      "GitHub Issues and Discussions are public and searchable: https://github.com/tsudev-org/lotus-share/issues"
+      "GitHub Issues and Discussions are public and searchable: https://github.com/tsumind-org/lotus-share/issues"
     ],
     "english": [
       "Met",
-      "English documentation and bug reports are accepted: https://github.com/tsudev-org/lotus-share/blob/main/README.md"
+      "English documentation and bug reports are accepted: https://github.com/tsumind-org/lotus-share/blob/main/README.md"
     ],
     "maintained": [
       "Met",
-      "Actively maintained: releases on 10-13/11/2026 and regular commits: https://github.com/tsudev-org/lotus-share/commits/main"
+      "Actively maintained: releases on 10-13/11/2026 and regular commits: https://github.com/tsumind-org/lotus-share/commits/main"
     ],
     "repo_public": [
       "Met",
-      "https://github.com/tsudev-org/lotus-share"
+      "https://github.com/tsumind-org/lotus-share"
     ],
     "repo_track": [
       "Met",
@@ -74,7 +74,7 @@
     ],
     "version_unique": [
       "Met",
-      "Each release has a unique version and git tag: https://github.com/tsudev-org/lotus-share/tags"
+      "Each release has a unique version and git tag: https://github.com/tsumind-org/lotus-share/tags"
     ],
     "version_semver": [
       "Met",
@@ -82,23 +82,23 @@
     ],
     "version_tags": [
       "Met",
-      "Every release is tagged (v1.18.2-lotus.2 ... v2.0.0-lotus.7): https://github.com/tsudev-org/lotus-share/tags"
+      "Every release is tagged (v1.18.2-lotus.2 ... v2.0.0-lotus.7): https://github.com/tsumind-org/lotus-share/tags"
     ],
     "release_notes": [
       "Met",
-      "CHANGELOG.md summarises every release in human-readable form (also shown in the app and on the website): https://github.com/tsudev-org/lotus-share/blob/main/CHANGELOG.md"
+      "CHANGELOG.md summarises every release in human-readable form (also shown in the app and on the website): https://github.com/tsumind-org/lotus-share/blob/main/CHANGELOG.md"
     ],
     "release_notes_vulns": [
       "Met",
-      "CHANGELOG.md lists the RUSTSEC identifiers fixed in each release (1.18.2-lotus.2, 1.18.2-lotus.3): https://github.com/tsudev-org/lotus-share/blob/main/CHANGELOG.md"
+      "CHANGELOG.md lists the RUSTSEC identifiers fixed in each release (1.18.2-lotus.2, 1.18.2-lotus.3): https://github.com/tsumind-org/lotus-share/blob/main/CHANGELOG.md"
     ],
     "report_process": [
       "Met",
-      "Bug reports use GitHub Issues with issue forms: https://github.com/tsudev-org/lotus-share/issues/new/choose"
+      "Bug reports use GitHub Issues with issue forms: https://github.com/tsumind-org/lotus-share/issues/new/choose"
     ],
     "report_tracker": [
       "Met",
-      "GitHub Issues: https://github.com/tsudev-org/lotus-share/issues"
+      "GitHub Issues: https://github.com/tsumind-org/lotus-share/issues"
     ],
     "report_responses": [
       "Met",
@@ -110,15 +110,15 @@
     ],
     "report_archive": [
       "Met",
-      "GitHub Issues are public and searchable: https://github.com/tsudev-org/lotus-share/issues?q=is%3Aissue"
+      "GitHub Issues are public and searchable: https://github.com/tsumind-org/lotus-share/issues?q=is%3Aissue"
     ],
     "vulnerability_report_process": [
       "Met",
-      "SECURITY.md (Vietnamese + English summary) explains how to report vulnerabilities: https://github.com/tsudev-org/lotus-share/blob/main/SECURITY.md"
+      "SECURITY.md (Vietnamese + English summary) explains how to report vulnerabilities: https://github.com/tsumind-org/lotus-share/blob/main/SECURITY.md"
     ],
     "vulnerability_report_private": [
       "Met",
-      "GitHub private vulnerability reporting is enabled: https://github.com/tsudev-org/lotus-share/security/advisories/new"
+      "GitHub private vulnerability reporting is enabled: https://github.com/tsumind-org/lotus-share/security/advisories/new"
     ],
     "vulnerability_report_response": [
       "Met",
@@ -126,7 +126,7 @@
     ],
     "build": [
       "Met",
-      "The release workflow builds every platform from source on GitHub Actions (flutter build + cargo): https://github.com/tsudev-org/lotus-share/blob/main/.github/workflows/release-lotus.yml"
+      "The release workflow builds every platform from source on GitHub Actions (flutter build + cargo): https://github.com/tsumind-org/lotus-share/blob/main/.github/workflows/release-lotus.yml"
     ],
     "build_common_tools": [
       "Met",
@@ -138,7 +138,7 @@
     ],
     "test": [
       "Met",
-      "Automated tests: Dart tests in app/test and Rust unit + integration tests in packages/core (TLS pinning, PIN brute-force limits, protocol constants, discovery): https://github.com/tsudev-org/lotus-share/tree/main/packages/core/tests"
+      "Automated tests: Dart tests in app/test and Rust unit + integration tests in packages/core (TLS pinning, PIN brute-force limits, protocol constants, discovery): https://github.com/tsumind-org/lotus-share/tree/main/packages/core/tests"
     ],
     "test_invocation": [
       "Met",
@@ -150,23 +150,23 @@
     ],
     "test_continuous_integration": [
       "Met",
-      "GitHub Actions runs format, analyze, clippy and all tests on every push and pull request; they are required checks for main: https://github.com/tsudev-org/lotus-share/blob/main/.github/workflows/ci.yml"
+      "GitHub Actions runs format, analyze, clippy and all tests on every push and pull request; they are required checks for main: https://github.com/tsumind-org/lotus-share/blob/main/.github/workflows/ci.yml"
     ],
     "test_policy": [
       "Met",
-      "CONTRIBUTING.md requires automated tests for every new feature or bug fix: https://github.com/tsudev-org/lotus-share/blob/main/CONTRIBUTING.md"
+      "CONTRIBUTING.md requires automated tests for every new feature or bug fix: https://github.com/tsumind-org/lotus-share/blob/main/CONTRIBUTING.md"
     ],
     "tests_are_added": [
       "Met",
-      "Recent changes added tests with the code, e.g. packages/core/tests/protocol_constants.rs with the multicast fix (PR #42) and the PIN hardening tests: https://github.com/tsudev-org/lotus-share/pull/42"
+      "Recent changes added tests with the code, e.g. packages/core/tests/protocol_constants.rs with the multicast fix (PR #42) and the PIN hardening tests: https://github.com/tsumind-org/lotus-share/pull/42"
     ],
     "tests_documented_added": [
       "Met",
-      "The test policy is written in CONTRIBUTING.md: https://github.com/tsudev-org/lotus-share/blob/main/CONTRIBUTING.md"
+      "The test policy is written in CONTRIBUTING.md: https://github.com/tsumind-org/lotus-share/blob/main/CONTRIBUTING.md"
     ],
     "warnings": [
       "Met",
-      "flutter analyze (Dart analyzer with lints) and cargo clippy run in CI: https://github.com/tsudev-org/lotus-share/blob/main/.github/workflows/ci.yml"
+      "flutter analyze (Dart analyzer with lints) and cargo clippy run in CI: https://github.com/tsumind-org/lotus-share/blob/main/.github/workflows/ci.yml"
     ],
     "warnings_fixed": [
       "Met",
@@ -178,11 +178,11 @@
     ],
     "know_secure_design": [
       "Met",
-      "docs/vi/KIEN-TRUC-BAO-MAT.md documents the threat model and defences (per-device TLS certificates identified by SHA-256 fingerprint, mutual TLS, PIN brute-force limits, no proxy/redirects): https://github.com/tsudev-org/lotus-share/blob/main/docs/vi/KIEN-TRUC-BAO-MAT.md"
+      "docs/vi/KIEN-TRUC-BAO-MAT.md documents the threat model and defences (per-device TLS certificates identified by SHA-256 fingerprint, mutual TLS, PIN brute-force limits, no proxy/redirects): https://github.com/tsumind-org/lotus-share/blob/main/docs/vi/KIEN-TRUC-BAO-MAT.md"
     ],
     "know_common_errors": [
       "Met",
-      "The security architecture lists the common errors for a LAN transfer tool (device impersonation via spoofed discovery packets, PIN guessing including IPv6 address rotation, connection floods, proxy/redirect abuse, quick-save from strangers) and the mitigation for each: https://github.com/tsudev-org/lotus-share/blob/main/docs/vi/KIEN-TRUC-BAO-MAT.md"
+      "The security architecture lists the common errors for a LAN transfer tool (device impersonation via spoofed discovery packets, PIN guessing including IPv6 address rotation, connection floods, proxy/redirect abuse, quick-save from strangers) and the mitigation for each: https://github.com/tsumind-org/lotus-share/blob/main/docs/vi/KIEN-TRUC-BAO-MAT.md"
     ],
     "crypto_published": [
       "Met",
@@ -230,7 +230,7 @@
     ],
     "vulnerabilities_fixed_60_days": [
       "Met",
-      "No unpatched vulnerability of medium or higher severity affects the software: 0 open Dependabot alerts; the OSV scan runs on every change and only accepts documented, time-limited exceptions. RUSTSEC-2023-0071 (rsa, Marvin timing attack, no fixed release) does not apply: rsa is only used to generate keys and verify RSA-PSS signatures with public keys; TLS private-key operations use ring. RUSTSEC-2026-0387 (crypto-bigint) is only reachable through the WebRTC transport, which is disabled in the app: https://github.com/tsudev-org/lotus-share/blob/main/tools/osv_scan.py"
+      "No unpatched vulnerability of medium or higher severity affects the software: 0 open Dependabot alerts; the OSV scan runs on every change and only accepts documented, time-limited exceptions. RUSTSEC-2023-0071 (rsa, Marvin timing attack, no fixed release) does not apply: rsa is only used to generate keys and verify RSA-PSS signatures with public keys; TLS private-key operations use ring. RUSTSEC-2026-0387 (crypto-bigint) is only reachable through the WebRTC transport, which is disabled in the app: https://github.com/tsumind-org/lotus-share/blob/main/tools/osv_scan.py"
     ],
     "vulnerabilities_critical_fixed": [
       "Met",
@@ -238,11 +238,11 @@
     ],
     "no_leaked_credentials": [
       "Met",
-      "gitleaks scans the full history on every push and pull request; signing keys live outside the repository: https://github.com/tsudev-org/lotus-share/blob/main/.github/workflows/security.yml"
+      "gitleaks scans the full history on every push and pull request; signing keys live outside the repository: https://github.com/tsumind-org/lotus-share/blob/main/.github/workflows/security.yml"
     ],
     "static_analysis": [
       "Met",
-      "CodeQL (Rust, Actions), cargo clippy and the Dart analyzer analyse every change: https://github.com/tsudev-org/lotus-share/blob/main/.github/workflows/security.yml"
+      "CodeQL (Rust, Actions), cargo clippy and the Dart analyzer analyse every change: https://github.com/tsumind-org/lotus-share/blob/main/.github/workflows/security.yml"
     ],
     "static_analysis_common_vulnerabilities": [
       "Met",

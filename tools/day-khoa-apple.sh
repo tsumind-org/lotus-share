@@ -7,7 +7,7 @@
 #   ./tools/day-khoa-apple.sh
 set -euo pipefail
 K="${LOTUS_SHARE_KEYS:-$HOME/.config/lotus-share/keys}/apple"
-R="tsudev-org/lotus-share"
+R="tsumind-org/lotus-share"
 
 for f in developer-id.p12 distribution.p12; do
   test -f "$K/$f" || { echo "Thiếu $K/$f"; exit 1; }

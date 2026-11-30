@@ -3,8 +3,8 @@
 **English** · [Tiếng Việt](README.vi.md)
 
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16860/badge)](https://www.bestpractices.dev/projects/16860)
-[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/tsudev-org/lotus-share/badge)](https://scorecard.dev/viewer/?uri=github.com/tsudev-org/lotus-share)
-[![Latest release](https://img.shields.io/github/v/release/tsudev-org/lotus-share?include_prereleases)](https://github.com/tsudev-org/lotus-share/releases/latest)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/tsumind-org/lotus-share/badge)](https://scorecard.dev/viewer/?uri=github.com/tsumind-org/lotus-share)
+[![Latest release](https://img.shields.io/github/v/release/tsumind-org/lotus-share?include_prereleases)](https://github.com/tsumind-org/lotus-share/releases/latest)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 Share files and messages between phones and computers on the same local network (Wi-Fi, LAN) - no Internet, no
@@ -15,7 +15,7 @@ A product of [TsuDEV](https://tsudev.com), independent since 2.0 (own protocol, 
 built on Apache-2.0 open-source code; the original copyright notices are kept in [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 - Website: <https://lotus.tsudev.com>
-- Downloads: <https://lotus.tsudev.com/tai-ve/> or [GitHub Releases](https://github.com/tsudev-org/lotus-share/releases/latest)
+- Downloads: <https://lotus.tsudev.com/tai-ve/> or [GitHub Releases](https://github.com/tsumind-org/lotus-share/releases/latest)
 - Platforms: Windows (x64, ARM64), Linux (x64, ARM64: AppImage, tar.gz, APT/RPM at `pkg.tsudev.com`), Android, macOS,
   plus the command-line tool `lotus-share-cli`
 
@@ -23,8 +23,8 @@ built on Apache-2.0 open-source code; the original copyright notices are kept in
 
 | Channel | Command |
 | --- | --- |
-| Scoop (Windows) | `scoop bucket add tsudev https://github.com/tsudev-org/scoop-bucket` then `scoop install tsudev/lotus-share` |
-| Homebrew (macOS) | `brew install --cask tsudev-org/tap/lotus-share` |
+| Scoop (Windows) | `scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket` then `scoop install tsudev/lotus-share` |
+| Homebrew (macOS) | `brew install --cask tsumind-org/tap/lotus-share` |
 | APT / RPM (Linux) | see <https://lotus.tsudev.com/tai-ve/> (signed repository `pkg.tsudev.com`) |
 
 ## Features
@@ -42,9 +42,11 @@ Security model: [docs/vi/KIEN-TRUC-BAO-MAT.md](docs/vi/KIEN-TRUC-BAO-MAT.md) (Vi
 ## Verify a download
 
 ```bash
-gh attestation verify lotus-share-<version>-windows-x86-64-setup.exe --repo tsudev-org/lotus-share
+gh attestation verify lotus-share-<version>-windows-x86-64-setup.exe --repo tsumind-org/lotus-share
 sha256sum -c SHA256SUMS.txt --ignore-missing
 ```
+
+Bản phát hành trước 30/11/2026 (khi org GitHub còn tên `tsudev-org`) mang danh tính ký cũ / Releases built before 30/11/2026 carry the old signing identity: dùng / use `tsudev-org/lotus-share` thay cho / instead of `tsumind-org/lotus-share` (TMNC-EXCEPTION).
 
 Windows builds are not Authenticode-signed yet; see [CODE_SIGNING.md](CODE_SIGNING.md) for the current status.
 
@@ -61,7 +63,7 @@ python3 -I tools/osv_scan.py           # dependency vulnerability scan
 ```
 
 Architecture: [docs/KIEN-TRUC-KY-THUAT.md](docs/KIEN-TRUC-KY-THUAT.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
-Issues labelled [good first issue](https://github.com/tsudev-org/lotus-share/labels/good%20first%20issue) are a good
+Issues labelled [good first issue](https://github.com/tsumind-org/lotus-share/labels/good%20first%20issue) are a good
 place to start.
 
 ## Reporting security issues
