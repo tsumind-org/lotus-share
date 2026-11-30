@@ -60,6 +60,7 @@ Danh sách chính thức nằm trong `tools/osv_scan.py` (biến `ACCEPTED`); CI
 | --- | --- | --- | --- |
 | RUSTSEC-2023-0071 | `rsa` 0.9 (Marvin) | Chỉ dùng để sinh khóa và xác minh chữ ký PSS bằng khóa công khai; không giải mã/ký bằng khóa riêng qua crate này. Bản vá chỉ có ở 0.10 (đổi API) | 31/03/2027 |
 | RUSTSEC-2026-0387 | `crypto-bigint` 0.5 | Chỉ nằm trong nhánh WebRTC đang tắt | 31/03/2027 |
+| RUSTSEC-2026-0620 | `curve25519-dalek` 4.1.3 | Bản 4.x không có bản vá; chỉ nằm trong nhánh WebRTC đang tắt, lỗi ở backend AVX-512 chỉ bật khi dựng nightly. Lõi đã lên 5.1.0 | 31/03/2027 |
 | RUSTSEC-2025-0141, 2026-0441 | `bincode`, `pin-utils` | Cảnh báo "ngừng bảo trì", không phải lỗ hổng | 31/03/2027 |
 
 ## 6. Khuyến nghị cho người dùng
