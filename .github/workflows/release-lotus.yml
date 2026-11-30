@@ -629,7 +629,7 @@ jobs:
 
           English summary: Lotus Share $V - Vietnamese-first, security-hardened local network file sharing
           (Apache-2.0; copyright notices in LICENSE and NOTICE). Verify downloads with SHA256SUMS.txt (Sigstore-signed) and
-          \`gh attestation verify <file> -R tsudev-org/lotus-share\`. See CHANGELOG.md for changes.
+          \`gh attestation verify <file> -R tsumind-org/lotus-share\`. See CHANGELOG.md for changes.
 
           - Dấu vân tay chứng thư ký APK (SHA-256): \`$ANDROID_CERT_SHA256\`
           - SHA256SUMS.txt ký bằng Sigstore (SHA256SUMS.txt.sigstore.json); mọi tệp có chứng thực nguồn gốc SLSA.
@@ -646,7 +646,7 @@ jobs:
     if: ${{ always() && needs.publish.result == 'success' && needs.prepare.outputs.tag != '' }}
     permissions:
       contents: write
-    uses: tsudev-org/.github/.github/workflows/virustotal.yml@8a393ebd89349300637c8c57e89c12492b174e4d # main 18/11/2026
+    uses: tsumind-org/.github/.github/workflows/virustotal.yml@8a393ebd89349300637c8c57e89c12492b174e4d # main 18/11/2026
     with:
       tag: ${{ needs.prepare.outputs.tag }}
     secrets:

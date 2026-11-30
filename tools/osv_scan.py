@@ -34,6 +34,10 @@ ACCEPTED: dict[str, tuple[str, str]] = {
         "crypto-bigint 0.5 chỉ nằm trong nhánh webrtc -> dtls -> p256; WebRTC đang TẮT (webRTCEnabled = false).",
         "31/03/2027",
     ),
+    "RUSTSEC-2026-0620": (
+        "curve25519-dalek 4.x không có bản vá (chỉ 5.1.0); bản 4.1.3 chỉ nằm trong nhánh webrtc -> dtls -> x25519-dalek, WebRTC đang TẮT (webRTCEnabled = false); lỗi ở backend AVX-512 vốn chỉ bật khi dựng nightly. Lõi dùng 5.1.0.",
+        "31/03/2027",
+    ),
     "RUSTSEC-2025-0141": ("bincode 1.x ngừng bảo trì (cảnh báo thông tin, không phải lỗ hổng); đến qua webrtc.", "31/03/2027"),
     "RUSTSEC-2026-0441": ("pin-utils ngừng bảo trì (cảnh báo thông tin, không phải lỗ hổng).", "31/03/2027"),
     "RUSTSEC-2026-0543": (

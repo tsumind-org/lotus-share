@@ -1,7 +1,7 @@
 # Mở Lotus Share kèm tệp - hợp đồng cho ứng dụng khác trong hệ
 
 > Lập 19/11/2026 theo phiếu `logs/handover/20261119-TC2_*`. Người dùng hiện tại: **TsuFiles** (nút "Gửi bằng Lotus
-> Share" ở thẻ kết quả, `tsudev-org/tsufiles` `src/TsuFiles.Core/Share/LotusShare.cs`). Đây là cách ứng dụng khác gửi
+> Share" ở thẻ kết quả, `tsumind-org/tsufiles` `src/TsuFiles.Core/Share/LotusShare.cs`). Đây là cách ứng dụng khác gửi
 > tệp qua Lotus Share **mà không phải cài giao thức** [`GIAO-THUC-LOTUS-V2.md`](GIAO-THUC-LOTUS-V2.md): chạy ứng dụng
 > Lotus Share đã cài, truyền đường dẫn tệp; người dùng chọn thiết bị nhận trong Lotus Share như bình thường.
 
@@ -35,7 +35,7 @@ bằng `open -b com.tsudev.lotusshare <tệp…>` bền hơn đường dẫn.
 | Nền tảng | Vị trí | Ghi chú |
 | --- | --- | --- |
 | Windows | Giá trị `InstallLocation` của khóa gỡ cài đặt `{21D09887-EE8E-478B-B43F-BD492DE6EFE3}_is1` (HKLM 64-bit, HKLM 32-bit, HKCU), tệp `lotus_share.exe` | AppId + tên tệp: `support/scripts/compile_windows_exe-inno.iss`. Dự phòng `%ProgramFiles%\Lotus Share\`, `%LOCALAPPDATA%\Programs\Lotus Share\` (cài cho một người dùng). Bản ZIP di động/Scoop: không có khóa cố định |
-| Linux | `/usr/bin/lotus-share` (lệnh), `/opt/lotus-share/lotus_share` | Gói APT/RPM ở `pkg.tsudev.com` (dựng ở `tsudev-org/linux-packages`). AppImage/tar.gz không có vị trí cố định |
+| Linux | `/usr/bin/lotus-share` (lệnh), `/opt/lotus-share/lotus_share` | Gói APT/RPM ở `pkg.tsudev.com` (dựng ở `tsumind-org/linux-packages`). AppImage/tar.gz không có vị trí cố định |
 | macOS | `/Applications/Lotus Share.app`, bundle id `com.tsudev.lotusshare` | DMG + Homebrew cask |
 | Android, iOS | Không áp dụng (dùng trình chia sẻ của hệ điều hành) | |
 

@@ -12,7 +12,7 @@ của hệ tsudev.com, cấu hình ở `wrangler.jsonc`). Cùng khung với `fil
   Tải về hiện thông báo "đang chuẩn bị" thay vì danh sách gói. Quy tắc nhận diện tên tệp: `NEN_TANG` trong
   `src/lib/noi-dung.ts`.
 * Tài sản thương hiệu (`public/favicon*`, `android-chrome-*`, `og-image.png`, `brand/`) sinh bằng
-  `scripts/brand_assets.py` từ dây chuyền thương hiệu của repo `tsudev-org/tsudev`; không sửa tay. Minh họa trang chủ:
+  `scripts/brand_assets.py` từ dây chuyền thương hiệu của repo `tsumind-org/tsumind`; không sửa tay. Minh họa trang chủ:
   `public/anh/minh-hoa.svg`.
 * Font Be Vietnam Pro tự host (SIL OFL 1.1), token màu sao nguyên văn từ `.standards/tokens/tokens.css`.
 * Header bảo mật (HSTS, CSP chặt `default-src 'none'`, `X-Frame-Options: DENY`...) ở `public/_headers`;
@@ -35,5 +35,5 @@ npm run deploy       # build rồi `wrangler deploy` (cần `npx wrangler login`
 chứng chỉ). Rồi đổi trang chủ của repo:
 
 ```bash
-gh repo edit tsudev-org/lotus-share --homepage https://lotus.tsudev.com
+gh repo edit tsumind-org/lotus-share --homepage https://lotus.tsudev.com
 ```

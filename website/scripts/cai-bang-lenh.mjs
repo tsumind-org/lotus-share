@@ -19,8 +19,8 @@ const SITE = 'https://lotus.tsudev.com';
 const VAN_TAY_PKG = '388310F47FA8224D76C0A9C79745B6AF3EA33C74';
 const NGUON = {
   pkg: 'https://pkg.tsudev.com/catalog.json',
-  scoop: 'https://raw.githubusercontent.com/tsudev-org/scoop-bucket/main/catalog.json',
-  brew: 'https://raw.githubusercontent.com/tsudev-org/homebrew-tap/main/catalog.json',
+  scoop: 'https://raw.githubusercontent.com/tsumind-org/scoop-bucket/main/catalog.json',
+  brew: 'https://raw.githubusercontent.com/tsumind-org/homebrew-tap/main/catalog.json',
 };
 
 function loi(msg) {
@@ -83,7 +83,7 @@ for (const p of scoop.goi) {
     ghiChu: 'không cần quyền quản trị để cài',
     lenh: [...(scoop.cat.setup || []), p.install],
     lenhTao: p.commands || [],
-    nguon: scoop.cat.bucket?.url || 'https://github.com/tsudev-org/scoop-bucket',
+    nguon: scoop.cat.bucket?.url || 'https://github.com/tsumind-org/scoop-bucket',
   });
 }
 if (windows.length) nhom.push({ heDieuHanh: 'Windows', kenh: windows });

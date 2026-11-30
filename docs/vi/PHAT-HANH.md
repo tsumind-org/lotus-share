@@ -9,7 +9,7 @@
 | Android | `applicationId` `com.tsudev.lotusshare` | `namespace` Kotlin giữ `org.localsend.localsend_app` (nội bộ, gộp upstream dễ) |
 | iOS / macOS | bundle `com.tsudev.lotusshare`, nhóm ứng dụng `group.com.tsudev.lotusshare` | `DEVELOPMENT_TEAM` để trống tới khi có tài khoản Apple Developer |
 | Windows | `lotus_share.exe`, bộ cài Inno `AppId` `{21D09887-EE8E-478B-B43F-BD492DE6EFE3}` | Không bao giờ dùng lại AppId của LocalSend: bộ cài sẽ ghi đè/gỡ LocalSend |
-| Linux | ứng dụng GTK `com.tsudev.lotusshare`, tệp chạy `lotus_share`, gói `lotus-share` | AppImage tự cập nhật từ `gh-releases-zsync|tsudev-org|lotus-share` |
+| Linux | ứng dụng GTK `com.tsudev.lotusshare`, tệp chạy `lotus_share`, gói `lotus-share` | AppImage tự cập nhật từ `gh-releases-zsync|tsumind-org|lotus-share` |
 | CLI | `lotus-share-cli`, cấu hình `~/.config/lotus-share-cli` | Danh tính riêng, không dùng chung với LocalSend CLI |
 
 Định danh đổi từ bản `tsudev-lotus` (`com.tsudev.lotus`, `tsudev_lotus.exe`, AppId `E6A866CD-...`) sang Lotus Share
@@ -83,14 +83,16 @@ sha256sum -c --ignore-missing SHA256SUMS.txt
 # 2) Danh sách băm do đúng workflow phát hành của repo này ký (Sigstore)
 cosign verify-blob SHA256SUMS.txt --bundle SHA256SUMS.txt.sigstore.json \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity-regexp '^https://github.com/tsudev-org/lotus-share/\.github/workflows/release-lotus\.yml@refs/tags/v[0-9.]+(-lotus\.[0-9]+)?$'
+  --certificate-identity-regexp '^https://github.com/tsumind-org/lotus-share/\.github/workflows/release-lotus\.yml@refs/tags/v[0-9.]+(-lotus\.[0-9]+)?$'
 
 # 3) Tệp được build trên GitHub Actions từ mã nguồn của repo này (chứng thực SLSA)
-gh attestation verify lotus-share_<phiên bản>_windows-x64-setup.exe -R tsudev-org/lotus-share
+gh attestation verify lotus-share_<phiên bản>_windows-x64-setup.exe -R tsumind-org/lotus-share
 
 # 4) APK ký bằng khóa tsudev (Android SDK build-tools)
 apksigner verify --print-certs lotus-share_<phiên bản>_android-universal.apk   # SHA-256 phải khớp mục 3
 ```
+
+Bản phát hành trước 30/11/2026 (khi org GitHub còn tên `tsudev-org`) mang danh tính ký cũ / Releases built before 30/11/2026 carry the old signing identity: dùng / use `tsudev-org/lotus-share` thay cho / instead of `tsumind-org/lotus-share` (TMNC-EXCEPTION).
 
 ## 5. Giới hạn hiện tại (nói thẳng với người dùng)
 
