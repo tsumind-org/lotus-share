@@ -1,4 +1,4 @@
-# NHẬN DIỆN HỆ SINH THÁI TSUDEV (v4.2.0)
+# NHẬN DIỆN HỆ SINH THÁI TSUDEV (v4.0.0)
 
 > `https://tsudev.com` là nhà chung của mọi dịch vụ, sản phẩm và công cụ trong hệ
 > sinh thái. Tài liệu này quy định mọi project **tự khai mình thuộc về đâu** như
@@ -35,17 +35,14 @@ mọi trang giới thiệu, mọi bản mô tả repo:
 | **Nhà cung cấp danh tính** | Một tài khoản dùng chung cho mọi sản phẩm, theo [`AUTH_AND_ACCOUNT.md`](AUTH_AND_ACCOUNT.md) mục 2 |
 | **Nguồn nhận diện** | Nơi công bố logo, bảng màu, và bản mô tả chính thức của thương hiệu |
 
-Từ v4.1.0 (bộ quy ước v7.2.0) ba vai này chia thành ba vùng tên miền theo [`CONTROL_PLANE.md`](CONTROL_PLANE.md):
-`tsudev.com` (công khai, chỉ đọc), `id.tsudev.com` (cổng xác thực - issuer OIDC vẫn là `https://tsudev.com/oidc`),
-`console.tsudev.com` (trạm điều hành sau Cloudflare Access). Website sản phẩm `MUST NOT` có trang quản trị riêng.
-
 Mô tả chuẩn, dùng nguyên văn khi cần một câu giới thiệu:
 
-> **TsuDEV** là hệ sinh thái ứng dụng, tiện ích và công cụ số đa nền tảng.
+> **TsuDEV** là hệ sinh thái sản phẩm và công cụ phần mềm tại
+> [tsudev.com](https://tsudev.com).
 
 Bản dài, dùng cho trang giới thiệu và mô tả kho mã:
 
-> **TsuDEV** là hệ sinh thái ứng dụng, tiện ích và công cụ số đa nền tảng tại
+> **TsuDEV** là hệ sinh thái sản phẩm và công cụ phần mềm tại
 > [tsudev.com](https://tsudev.com). Mọi sản phẩm trong hệ sinh thái dùng chung một
 > tài khoản, một bộ quy ước kỹ thuật, và một bộ nhận diện.
 
@@ -123,7 +120,7 @@ Hộp thoại **Giới thiệu** `MUST` có dấu hiệu, tên sản phẩm, chu
 | Ngữ cảnh | Đúng | Sai |
 | --- | --- | --- |
 | Tên thương hiệu cho người đọc | `TsuDEV` | `tsudev`, `TsuDev`, `TSUDEV`, `Tsudev`, `Tsu Dev` |
-| Tên sản phẩm cho người đọc | `TsuSwico`, `TsuContact`, `TsuFiles` (theo tên đã chốt của sản phẩm) | `TSUDEV SWICO`, `tsudev swico` |
+| Tên sản phẩm cho người đọc | `Tsu Swico`, `Tsu Contact`, `TsuFiles` (theo tên đã chốt của sản phẩm) | `TSUDEV SWICO`, `tsudev swico` |
 | Định danh máy đọc | `tsudev`, `tsudev-org`, `tsudev-<san-pham>` hoặc tên thương hiệu đã duyệt (`tsuswico`, `tsucwico`, `tsucontact`, `tsufiles`), `com.tsudev.<ten>`, `tsudev.cwico` | đổi sang chữ hoa |
 | Tên miền | `tsudev.com` | `www.tsudev.com`, `TsuDEV.com`, `Tsudev.com` |
 
@@ -182,7 +179,7 @@ sẻ localStorage, nhưng cùng khóa và cùng hành vi giữ trải nghiệm n
   không đọc được ⇒ `system` (từ v3.8.0 - mặc định theo hệ thống, `PRODUCT_POLICY.md` mục 1; trước đó là `dark`).
 - Áp **trước khi vẽ** bằng script đồng bộ trong `<head>`, đặt **sau** `<meta name="theme-color">` và **trước**
   stylesheet; script đặt `data-theme="light|dark"` lên `<html>` và đổi `content` của meta theme-color (Tối
-  `#0a0a0a`, Sáng `#eef1f5`). `system` hỏi `matchMedia('(prefers-color-scheme: dark)')` và nghe sự kiện `change`.
+  `#0a0a0a`, Sáng `#fafafa`). `system` hỏi `matchMedia('(prefers-color-scheme: dark)')` và nghe sự kiện `change`.
 - CSS `MUST NOT` treo bảng màu vào `@media (prefers-color-scheme)` - chỉ JavaScript được hỏi hệ điều hành. Không
   có JavaScript thì trang ở Tối (giá trị mặc định trong HTML) và bộ chọn ẩn.
 - Giao diện: nhóm 3 nút biểu tượng (mặt trời / mặt trăng / màn hình) bo tròn, `role="radiogroup"`
@@ -215,14 +212,14 @@ sửa `.standards/`. Mọi cặp chữ/nền đạt WCAG AA. Nguồn đang chạ
 
 | Vai trò (token) | Tối (mặc định) | Sáng |
 | --- | --- | --- |
-| `bg-base` / `bg-surface` / `bg-subtle` / `bg-hover` | `#0A0A0A` / `#0F1114` / `#15181D` / `#1C2027` | `#EEF1F5` / `#F8FAFC` / `#E9EDF2` / `#E6EAF0` |
-| `border` / `border-strong` / `border-control` | `#22272F` / `#2C323C` / `#6E6E6E` | `#D5DBE3` / `#C3CBD6` / `#64748B` |
-| `text-primary` / `text-secondary` / `text-muted` | `#EDEDED` / `#B4B4B4` / `#8F8F8F` | `#0A0A0A` / `#334155` / `#475569` |
+| `bg-base` / `bg-surface` / `bg-subtle` / `bg-hover` | `#0A0A0A` / `#0F1114` / `#15181D` / `#1C2027` | `#FAFAFA` / `#FFFFFF` / `#F4F4F5` / `#EBEBED` |
+| `border` / `border-strong` / `border-control` | `#22272F` / `#2C323C` / `#6E6E6E` | `#E4E4E7` / `#D4D4D8` / `#71717A` |
+| `text-primary` / `text-secondary` / `text-muted` | `#EDEDED` / `#B4B4B4` / `#8F8F8F` | `#0A0A0A` / `#3F3F46` / `#52525B` |
 | `text-link` | `#7DD3FC` | `#0757A3` |
 | `primary` / `primary-hover` / `primary-active` | `#38BDF8` / `#7DD3FC` / `#0EA5E9` | `#0868C4` / `#0757A3` / `#064785` |
 | `on-primary` | `#0A0A0A` (mực đen) | `#FFFFFF` |
 | `focus-ring` | `#38BDF8` | `#0868C4` |
-| nhấn phụ `accent` / quầng `glow` | `#3B9EFF` / `rgba(56,189,248,0.14)` | `#0D6E89` / `rgba(8,104,196,0.10)` |
+| nhấn phụ `accent` / quầng `glow` | `#3B9EFF` / `rgba(56,189,248,0.14)` | `#0E7490` / `rgba(8,104,196,0.10)` |
 | icon nhóm "thông tin" `icon-info` (gồm biểu tượng nền tảng) / điều hướng `icon-nav` | `#60A5FA` / `#7DD3FC` | `#0369A1` / `#0757A3` |
 
 Ở chế độ Tối chữ trên nút xanh là **mực đen**: xanh lơ không đạt 4.5:1 dưới chữ trắng. Viền nút phụ và ô nhập là `border-control` (3:1), không phải `border-strong`.
@@ -273,19 +270,6 @@ Site có đăng nhập:
   chữ cái (mục 6.4) - đoán sai gây nháy và xô lệch bố cục.
 - Kiểm tự động: E2E nhận diện trạng thái đăng nhập bằng `header button[aria-controls]` trỏ tới khối tài khoản. Mẫu tham
   chiếu: `tsudev` `packages/ui/src/components/SiteHeader.tsx` (PR #251, id `tsu-user-menu`).
-
-### 4.4. Khối "Thuộc hệ sinh thái TsuMIND" (từ v10.1.0)
-
-Thay dần khối "nhà làm" TsuDEV theo lộ trình [`TSUMIND_MIGRATION.md`](TSUMIND_MIGRATION.md) (website gốc ở Phase TM6,
-repo sản phẩm ở Phase TM7 - **chưa repo nào tự đổi trước phiếu `TM7`**):
-
-- Vị trí: chân trang, trên hàng bản quyền. Nội dung: logo ngang TsuMIND (`horizontal/tsumind-logo-horizontal-240w` nền tối,
-  `-light-240w` nền sáng, cao 28-32px, `<picture>` AVIF/WebP/PNG) + dòng "Thuộc hệ sinh thái TsuMIND", liên kết về trang chủ hệ sinh thái.
-- Giai đoạn chuyển tiếp ghi "TsuMIND (trước đây là TsuDEV)"; liên kết vẫn trỏ `https://tsudev.com` tới khi Phase TM10
-  bật chuyển hướng.
-- Bản quyền: `© {năm} TsuMIND` sau khi sản phẩm nhận phiếu `TM7`; trước đó giữ `© {năm} TsuDEV`.
-- App desktop/di động: cùng khối ở màn Giới thiệu (About), không ở màn chính.
-- Cách viết tên, màu, cỡ tối thiểu: [`BRAND_GUIDELINES.md`](BRAND_GUIDELINES.md).
 
 ---
 

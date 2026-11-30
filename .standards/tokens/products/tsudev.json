@@ -14,10 +14,9 @@
   "layout": "cong",
   "shape": "chuan",
   "motif": "quang-sang",
-  "fontDisplay": "Be Vietnam Pro",
+  "fontDisplay": "Inter",
   "locked": true,
   "lockedNote": "Bảng xanh logo của ECOSYSTEM_IDENTITY.md mục 4.2 (chủ dự án chốt 19/11/2026)",
-  "supersededBy": "tsumind",
   "colors": {
     "light": {
       "text-link": "#0757A3",
@@ -26,7 +25,7 @@
       "primary-active": "#064785",
       "on-primary": "#FFFFFF",
       "focus-ring": "#0868C4",
-      "accent": "#0D6E89",
+      "accent": "#0E7490",
       "glow": "rgba(8, 104, 196, 0.1)",
       "icon-info": "#0369A1",
       "icon-nav": "#0757A3"
