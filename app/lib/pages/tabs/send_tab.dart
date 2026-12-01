@@ -9,6 +9,7 @@ import 'package:localsend_app/pages/tabs/send_tab_vm.dart';
 import 'package:localsend_app/pages/troubleshoot_page.dart';
 import 'package:localsend_app/provider/animation_provider.dart';
 import 'package:localsend_app/provider/file_transfer_provider.dart';
+import 'package:localsend_app/provider/local_ip_provider.dart';
 import 'package:localsend_app/provider/network/nearby_devices_provider.dart';
 import 'package:localsend_app/provider/network/scan_facade.dart';
 import 'package:localsend_app/provider/network/send_provider.dart';
@@ -337,8 +338,17 @@ class _ScanButton extends StatelessWidget {
           reverse: true,
           child: CustomIconButton(
             onPressed: () async {
-              context.redux(nearbyDevicesProvider).dispatch(ClearFoundDevicesAction());
-              await context.global.dispatchAsync(StartSmartScan());
+              // lotus-share (LS1-B): đọc lại IP trước - mạng đã đổi thì luồng NetworkChangedAction (bind lại multicast
+              // + quét mạng mới) tự chạy qua onNetworkChanged; không thì quét lại như cũ.
+              final before = context.ref.read(localIpProvider);
+              final redux = context.redux(nearbyDevicesProvider);
+              final global = context.global;
+              final after = await context.ref.redux(localIpProvider).dispatchAsync(FetchLocalIpAction());
+              if (hasNetworkChanged(before, after)) {
+                return;
+              }
+              redux.dispatch(ClearFoundDevicesAction());
+              await global.dispatchAsync(StartSmartScan());
             },
             child: Icon(Icons.sync, color: iconColor),
           ),

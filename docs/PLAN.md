@@ -50,7 +50,16 @@ Nghiệm thu: `flutter analyze` + `flutter test`, website build + a11y + theme 0
 
 ## Phase LS1 - Nút Dán văn bản, khám phá thiết bị sau khi đổi mạng, kết nối QR (phiếu `20261126-LS1`, kèm `LG4`)
 
-- [ ] Theo phiếu `logs/handover/20261126-LS1_*.md` (nghiệm thu ghi trong phiếu)
+- [x] A. Nút Dán + Xoá + đếm ký tự trong hộp thoại gửi văn bản (đọc bộ nhớ tạm chỉ khi bấm; test widget)
+- [x] B. Đổi mạng khi app đang mở: `NetworkChangeDetector` mọi nền tảng (kể cả Windows) => bind lại multicast, bỏ thiết
+      bị mạng con cũ, quét lại; nút Làm mới cùng luồng; test Dart + Rust (bind lại 5 lần); nguyên nhân 10 trong
+      `docs/vi/KHAM-PHA-THIET-BI.md`; `chan-doan-mang.sh/.ps1` kiểm nhóm multicast trên card hiện tại
+- [x] LG4: gỡ "Có gì mới" tự bật (PRODUCT_POLICY 3.8); không có nhắc đăng nhập/Pro/Ủng hộ/đánh giá tự hiện; chưa dùng
+      `tsudev_ui` nên chưa có `TsuAccountTile`/`removeLegacyLocalKeys` (làm khi nâng gói)
+- [ ] C1. QR kết nối nhanh (`lotus://connect`, mã một lần 5 phút, ghim vân tay) - **thay đổi giao thức: 👤 chủ dự án
+      duyệt thiết kế `docs/adr/0002-ls1-ket-noi-qr-cuc-bo.md` trước khi viết mã** (AGENTS.md B.3); PR riêng
+- [ ] C2. QR điểm phát cục bộ (Android `startLocalOnlyHotspot`, Windows Mobile Hotspot) + ADR Wi-Fi Direct/BLE; PR riêng
+- [ ] 👤 Thử thật đổi Wi-Fi (Windows + Android, cả hai chiều), ghi `logs/thu-thiet-bi/`
 
 ## Phase SEC3 - Rà soát bảo mật + làm sạch mã (phiếu `20261126-SEC3`, `20261201-MH1`, `20261125-INT1`)
 

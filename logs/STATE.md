@@ -13,9 +13,11 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] **Phase kế: TM7b** (`docs/PLAN.md`, phiếu `20261201-DL1`), rồi LS1 (phiên lotus-share-d8 đang làm, PR #129), SEC3.
+- [ ] **Phase kế: TM7b** (`docs/PLAN.md`, phiếu `20261201-DL1`), rồi LS1 phần C (chờ 👤 duyệt ADR-0002 repo), SEC3.
 - [ ] Token deploy `lotus-share-cloudflare.env` hết hạn ~02/03/2027: chủ dự án tạo lại bằng `scripts/nhap-token-cloudflare.sh`.
-- [ ] **Phiếu `20261126-LS1` (chủ dự án 26/11, ưu tiên)** - `logs/handover/20261126-LS1_*.md`; kèm `20261126-LG4` (chuẩn v8.0.0, bỏ nhắc đăng nhập tự động) và `20261126-SEC3`.
+- [ ] **Phiếu `20261126-LS1`** - A (nút Dán), B (đổi mạng), LG4 (gỡ "Có gì mới" tự bật) XONG 02/12 (PR #129 tự merge theo
+      ADR-0002, 15/15 check xanh), xem `docs/PLAN.md` Phase LS1). Còn: C1 QR kết nối nhanh (👤 duyệt thiết kế
+      `docs/adr/0002-ls1-ket-noi-qr-cuc-bo.md` trước), C2 điểm phát cục bộ, 👤 thử thật đổi Wi-Fi Windows + Android.
 
 - [ ] 👤 **Thử thật trước phát hành kế tiếp** (đã gộp 20/11, build thử trên main run ghi ở Đã hoàn thành): khay
       Windows (icon, chuột trái mở cửa sổ, chuột phải menu - #100), Khởi động cùng Windows bật/tắt (#104), Android nhận
