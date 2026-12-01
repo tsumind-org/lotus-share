@@ -22,8 +22,8 @@ Nghiệm thu: `flutter analyze` + `flutter test`, website build + a11y + theme 0
 
 ## Phase TMD1 - `lotus.tsumind.com` + B9 (phiếu `20261201-TMD1`)
 
-> **02/12:** mã + tài liệu xong (PR TMD1, nguồn tên miền `ten-mien.json`). Còn 👤 token -> deploy -> đo `check-hosts.sh`
-> (STATE); PR riêng đổi tên check chờ phiên điều phối sửa ruleset.
+> **02/12:** mã + tài liệu xong (PR #130, nguồn tên miền `ten-mien.json`); check bắt buộc đổi tên `Quy ước` + `Website`
+> (PR #131, ruleset đã đổi). **Chỉ còn** 👤 token dự án -> deploy -> đo `check-hosts.sh` (STATE).
 
 - [ ] 👤/token: tệp `~/.config/tsumind/lotus-share-cloudflare.env` (`CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`, quyền
       `Workers Scripts:Edit` tài khoản + `Workers Routes:Edit` + `DNS:Edit` trên zone `tsudev.com` VÀ `tsumind.com`) - chưa có
@@ -33,7 +33,7 @@ Nghiệm thu: `flutter analyze` + `flutter test`, website build + a11y + theme 0
 - [x] B9: gom URL site về một chỗ (`noi-dung.ts`/`astro.config.mjs`/`fork_config.dart`/`update_check.dart`/CLI), bật canonical,
       og:url, sitemap, robots, og-image sang `lotus.tsumind.com`; app/CLI đọc `phien-ban.json` host mới, dự phòng host cũ
 - [x] Danh sách miễn trừ 301 gửi phiên điều phối: `/phien-ban.json`, `/tai/*`, `/tai-ve/`, `/.well-known/security.txt`
-- [ ] Đổi tên check bắt buộc `Website lotus.tsudev.com (build + kiểm tra)` theo `TSUMIND_MIGRATION.md` 0.6.3 (PR riêng +
+- [x] Đổi tên check bắt buộc `Website lotus.tsudev.com (build + kiểm tra)` theo `TSUMIND_MIGRATION.md` 0.6.3 (PR riêng +
       phiếu cho phiên điều phối sửa ruleset), gộp cùng `Cổng kiểm quy ước tsudev` → tên trung tính (`Quy ước`)
 - [x] Gỡ mẫu nhóm 3 khỏi `allowlist-legacy.txt` (trừ dòng song song có `TMNC-EXCEPTION`)
 

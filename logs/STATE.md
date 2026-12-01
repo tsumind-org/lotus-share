@@ -19,10 +19,6 @@
       `scripts/deploy-website.sh` -> `~/projects/tsumind-infra/scripts/check-hosts.sh lotus` -> điền bảng đo vào mục 5 phiếu
       `20261201-TMD1` + nhắn phiên tsudev-standards. TRƯỚC khi deploy, KHÔNG phát hành bản app/CLI mới (canonical/app đã trỏ
       host mới; app vẫn dự phòng host cũ). Sau đó Phase TM7b, LS1, SEC3 theo `docs/PLAN.md`.
-- [ ] **TMD1 đổi tên check bắt buộc** (0.6.3): PR riêng đổi `Cổng kiểm quy ước tsudev` -> `Quy ước`, `Website lotus.tsudev.com
-      (build + kiểm tra)` -> `Website` = **PR #131**; chờ phiên điều phối sửa ruleset (phiếu
-      `~/projects/tsudev-standards/tsudev-standards/logs/handover/20261202-TM7XR-CK3_*`) rồi merge NGAY, sau đó
-      `gh pr update-branch` các PR đang mở (#129 LS1, Dependabot).
 - [ ] **Phiếu `20261126-LS1` (chủ dự án 26/11, ưu tiên)** - `logs/handover/20261126-LS1_*.md`; kèm `20261126-LG4` (chuẩn v8.0.0, bỏ nhắc đăng nhập tự động) và `20261126-SEC3`.
 
 - [ ] 👤 **Thử thật trước phát hành kế tiếp** (đã gộp 20/11, build thử trên main run ghi ở Đã hoàn thành): khay
@@ -93,6 +89,11 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 02/12/2026 **TMD1 đổi tên check bắt buộc** (0.6.3, chủ dự án uỷ quyền trong phiên): ruleset "Bảo vệ main" đổi
+  `Cổng kiểm quy ước tsudev` -> `Quy ước`, `Website lotus.tsudev.com (build + kiểm tra)` -> `Website` (script điều phối
+  `ruleset-check-rename.sh --ap`, đọc lại khớp), PR #131 merge; Dependabot được yêu cầu rebase, #119 update-branch (chưa
+  merge - CODEOWNERS để chủ dự án). PR #133: `Website` thử lại khi API winget-pkgs trả 429. Không tạo được token Cloudflare
+  dự án qua API (token điều phối không có quyền API Tokens) => deploy vẫn chờ 👤.
 - 02/12/2026 **Phase TMD1 (phần mã)** - PR #130 tự merge theo ADR-0002 (mọi check xanh): `ten-mien.json` nguồn tên miền duy nhất,
   `wrangler.jsonc` khai 2 host + ghim `account_id`, `scripts/deploy-website.sh --kiem`, app/CLI đọc `phien-ban.json` host mới
   rồi dự phòng host cũ, đổi `tsudev.com` -> `tsumind.com` toàn repo (trừ `pkg.tsudev.com`). Danh sách miễn 301 ở phiếu TMD1 mục 5
