@@ -20,7 +20,7 @@ Bản quy ước repo này đang dùng: xem [`.standards-version`](.standards-ve
 | Giao diện và token | `.standards/docs/DESIGN_SYSTEM.md` |
 | Bảng bản ghi, bộ chọn số bản ghi | `.standards/docs/DATA_TABLE.md` |
 | Logo, favicon, icon ứng dụng | `.standards/docs/BRAND_ASSETS.md` |
-| tsudev.com, ảnh đại diện, trang hồ sơ | `.standards/docs/ECOSYSTEM_IDENTITY.md` |
+| tsumind.com, ảnh đại diện, trang hồ sơ | `.standards/docs/ECOSYSTEM_IDENTITY.md` |
 | Cấu trúc thư mục | `.standards/docs/PROJECT_STRUCTURE.md` |
 | Chọn ngôn ngữ, framework | `.standards/docs/LANGUAGE_SELECTION.md` |
 | Hạ tầng 0 đồng | `.standards/docs/FREE_TIER_STACK.md` |
@@ -32,7 +32,7 @@ Bản quy ước repo này đang dùng: xem [`.standards-version`](.standards-ve
 | Nộp kho ứng dụng (Microsoft Store, Google Play, App Store) | `.standards/docs/STORE_SUBMISSION.md` |
 
 `MUST NOT` sửa bất kỳ file nào trong `.standards/`. Cần đổi quy ước thì mở đề
-xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
+xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 
 ## Phần B - Riêng của repo này
 
@@ -43,8 +43,8 @@ xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
   (giao thức, cấu hình, định danh riêng). Kiến trúc: [`docs/KIEN-TRUC-KY-THUAT.md`](docs/KIEN-TRUC-KY-THUAT.md); bảo mật:
   [`docs/vi/KIEN-TRUC-BAO-MAT.md`](docs/vi/KIEN-TRUC-BAO-MAT.md)
 - **Mức phân loại dữ liệu cao nhất**: D3 (tệp người dùng truyền giữa các thiết bị; khóa TLS riêng của thiết bị)
-- **Người liên hệ khi có sự cố**: tsudev-tsudev
-- **Trang sản phẩm**: `https://lotus.tsudev.com` (mã nguồn ở `website/`)
+- **Người liên hệ khi có sự cố**: team `@tsumind-org/chu-so-huu` (tài khoản chủ dự án `tsumind-tsudev`)
+- **Trang sản phẩm**: `https://lotus.tsumind.com` (mã nguồn ở `website/`)
 
 ### B.2. Chạy trong 5 phút
 
@@ -66,7 +66,7 @@ Sau `dart run slang`, chạy `python3 -I tools/fix_slang_format.py` (dấu `;` c
 | Vùng | Chủ sở hữu |
 | --- | --- |
 | `app/lib/config/fork_config.dart` (tên, URL, ngôn ngữ mặc định, máy chủ) | Chủ dự án - mọi thay đổi cần duyệt |
-| `app/assets/i18n/vi.json`, nhóm khóa `tsudev` trong `en.json` | Agent/người dịch; giữ đồng bộ khóa với `en.json` |
+| `app/assets/i18n/vi.json`, nhóm khóa `lotus` trong `en.json` | Agent/người dịch; giữ đồng bộ khóa với `en.json` |
 | `website/` | Agent website |
 | Giao thức mạng (cổng, nhóm multicast, `/api/lotus/`, định dạng gói tin) | Chủ dự án - đổi là thay đổi phá vỡ, phải nâng `toiThieu` ở `website/public/phien-ban.json` |
 | `website/public/phien-ban.json` (bắt buộc cập nhật) | Chủ dự án duyệt khi nâng `toiThieu` |
@@ -78,10 +78,10 @@ Sau `dart run slang`, chạy `python3 -I tools/fix_slang_format.py` (dấu `;` c
 | Lệch ở đâu | Vì sao | Kế hoạch |
 | --- | --- | --- |
 | Tên nội bộ `localsend_app`, `localsend_isolates`, crate `localsend`, package Kotlin `org.localsend.localsend_app`, tên kênh nền tảng | Người dùng không thấy; đổi cần build thử mọi nền tảng (cầu nối Rust-Flutter sinh mã) | Đổi trong task riêng (logs/STATE.md); định danh cài đặt đã riêng: `docs/vi/PHAT-HANH.md` mục 1 |
-| Tên gói `lotus-share` (Scoop, Homebrew, APT, RPM; winget `tsudev.LotusShare`) thay khuôn `tsudev-<ten>` (PACKAGING.md mục 2) | Đổi tên sản phẩm 12/11/2026 (chủ dự án). Tên cũ `tsudev-lotus` vẫn nhận bản mới: APT gói chuyển tiếp, RPM Provides+Obsoletes, cask/manifest tên cũ deprecate (CI kiểm nâng cấp thật) | Đề xuất ở `tsudev-standards` phiếu `logs/handover/20261112-02_de-xuat-ten-goi-thuong-hieu-rieng.md`; ngoại lệ ghi đích danh `tenRieng` ở `linux-packages/products.json` |
+| Tên gói `lotus-share` (Scoop, Homebrew, APT, RPM; winget `tsudev.LotusShare`) thay khuôn `tsudev-<ten>` (PACKAGING.md mục 2) | Đổi tên sản phẩm 12/11/2026 (chủ dự án). Tên cũ `tsudev-lotus` vẫn nhận bản mới: APT gói chuyển tiếp, RPM Provides+Obsoletes, cask/manifest tên cũ deprecate (CI kiểm nâng cấp thật) | Đề xuất ở `tsumind-standards` phiếu `logs/handover/20261112-02_de-xuat-ten-goi-thuong-hieu-rieng.md`; ngoại lệ ghi đích danh `tenRieng` ở `linux-packages/products.json` |
 | AppImage + `.zsync` giữ tên `lotus-share-<ver>-linux-<x86-64\|arm-64>.AppImage` thay khuôn `{tên-gói}_{ver}_{os}-{arch}` (VERSIONING v3) | AppImage đã cài nhúng thông tin cập nhật zsync dò theo mẫu tên cũ; đổi tên là AppImageUpdate im lặng không thấy bản mới (phiếu `logs/handover/20261117-V1_*` mục 6) | Giữ vĩnh viễn hoặc đến khi mọi AppImage đã cài mang thông tin cập nhật mới (cần phát hành song song tên cũ >= 1 năm) |
-| Không ghi "Dựa trên LocalSend x.y.z" ở Release notes / Giới thiệu (VERSIONING v3, mục bản fork) | Quyết định chủ dự án 12/11/2026 (B.5): sản phẩm độc lập, không tham chiếu thương hiệu LocalSend; ghi công gốc giữ ở LICENSE + NOTICE (Giới thiệu > Giấy phép) theo Apache-2.0 mục 4 | Giữ; nếu chuẩn bắt buộc thì đề xuất ngoại lệ ở `tsudev-standards` |
-| Logo riêng Lotus Share làm icon/favicon thay dấu hiệu chung tsudev (BRAND_ASSETS mục 12.3) | Quyết định chủ dự án 11/11/2026: mỗi sản phẩm có điểm nhấn riêng | Đề xuất ở `tsudev-standards` phiếu `logs/handover/20261112-01_de-xuat-logo-rieng-tung-san-pham.md` (đã bổ sung Lotus Share); chân trang website vẫn ghi `© tsudev` |
+| Không ghi "Dựa trên LocalSend x.y.z" ở Release notes / Giới thiệu (VERSIONING v3, mục bản fork) | Quyết định chủ dự án 12/11/2026 (B.5): sản phẩm độc lập, không tham chiếu thương hiệu LocalSend; ghi công gốc giữ ở LICENSE + NOTICE (Giới thiệu > Giấy phép) theo Apache-2.0 mục 4 | Giữ; nếu chuẩn bắt buộc thì đề xuất ngoại lệ ở `tsumind-standards` |
+| Logo riêng Lotus Share làm icon/favicon thay dấu hiệu chung TsuMIND (BRAND_ASSETS mục 12.3) | Quyết định chủ dự án 11/11/2026: mỗi sản phẩm có điểm nhấn riêng | Đề xuất ở `tsumind-standards` phiếu `logs/handover/20261112-01_de-xuat-logo-rieng-tung-san-pham.md` (đã bổ sung Lotus Share); chân trang website vẫn ghi `© TsuMIND` |
 
 ### B.5. Việc riêng của repo cần biết trước khi sửa
 
@@ -93,7 +93,7 @@ Sau `dart run slang`, chạy `python3 -I tools/fix_slang_format.py` (dấu `;` c
   (test `packages/core/tests/protocol_samples.rs`). Đổi DTO/đường dẫn/cổng/vân tay => sửa đặc tả + mẫu CÙNG PR; đổi phá
   vỡ => `/api/lotus/v3/` và phiếu cho tsufiles TRƯỚC khi phát hành. UDP 53420 dùng chung được (`SO_REUSEADDR`), TCP 53420
   là của riêng Lotus Share.
-- **Bắt buộc cập nhật**: ứng dụng đọc `https://lotus.tsudev.com/phien-ban.json` (nguồn `website/public/phien-ban.json`),
+- **Bắt buộc cập nhật**: ứng dụng đọc `https://lotus.tsumind.com/phien-ban.json` (nguồn `website/public/phien-ban.json`),
   so số build; xem `docs/vi/CAP-NHAT-BAT-BUOC.md`.
 - Mã sinh tự động `app/lib/gen/` ĐƯỢC commit. Sửa JSON dịch xong phải `dart run slang`; CI
   `fork-ci.yml` chặn nếu mã sinh lệch nguồn.

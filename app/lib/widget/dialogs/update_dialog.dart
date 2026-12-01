@@ -93,7 +93,7 @@ class UpdateRequiredDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final strings = t.tsudev.updateRequired;
+    final strings = t.lotus.updateRequired;
     return PopScope(
       canPop: false,
       child: AlertDialog(
@@ -131,7 +131,7 @@ class _UpdateAvailableDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final strings = t.tsudev.updateAvailable;
+    final strings = t.lotus.updateAvailable;
     return AlertDialog(
       icon: const Icon(Icons.system_update),
       title: Text(strings.title(latest: latest)),

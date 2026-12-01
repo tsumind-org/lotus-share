@@ -78,4 +78,4 @@ AppDir:
 AppImage:
   arch: x86_64
   file_name: !ENV 'lotus-share-${APP_VERSION}-linux-x86-64.AppImage'
-  update-information: gh-releases-zsync|tsudev-org|lotus-share|latest|lotus-share-*-linux-x86-64.AppImage.zsync
+  update-information: gh-releases-zsync|tsumind-org|lotus-share|latest|lotus-share-*-linux-x86-64.AppImage.zsync

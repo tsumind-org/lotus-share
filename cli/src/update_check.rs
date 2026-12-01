@@ -7,8 +7,25 @@
 use serde::Deserialize;
 use std::time::Duration;
 
-pub const MANIFEST_URL: &str = "https://lotus.tsudev.com/phien-ban.json";
-pub const DOWNLOAD_URL: &str = "https://lotus.tsudev.com/tai-ve/";
+// Tên miền: nguồn DUY NHẤT là `ten-mien.json` ở gốc repo (phiếu 20261201-TMD1); test `ten_mien_khop_nguon` chặn lệch.
+macro_rules! trang_san_pham {
+    () => {
+        "https://lotus.tsumind.com"
+    };
+}
+/// Host cũ: dự phòng đọc `phien-ban.json` tới TM11 (đường này miễn trừ 301 khi tên miền cũ chuyển hướng).
+macro_rules! trang_san_pham_cu {
+    () => {
+        "https://lotus.tsudev.com" // TMNC-EXCEPTION: dự phòng tới TM11
+    };
+}
+
+/// Thử lần lượt: host mới trước, lỗi thì host cũ.
+pub const MANIFEST_URLS: [&str; 2] = [
+    concat!(trang_san_pham!(), "/phien-ban.json"),
+    concat!(trang_san_pham_cu!(), "/phien-ban.json"),
+];
+pub const DOWNLOAD_URL: &str = concat!(trang_san_pham!(), "/tai-ve/");
 const TIMEOUT: Duration = Duration::from_secs(3);
 /// Tệp phiên bản chỉ vài chục byte; đọc tối đa ngần này để máy chủ lạ không làm đầy bộ nhớ.
 const MAX_BODY: usize = 16 * 1024;
@@ -75,6 +92,15 @@ pub fn decide(current: Option<u64>, manifest: Option<&Manifest>) -> Decision {
 }
 
 async fn fetch() -> Option<Manifest> {
+    for url in MANIFEST_URLS {
+        if let Some(m) = fetch_from(url).await {
+            return Some(m);
+        }
+    }
+    None
+}
+
+async fn fetch_from(url: &str) -> Option<Manifest> {
     let _ = rustls::crypto::ring::default_provider().install_default();
     let client = reqwest::Client::builder()
         .timeout(TIMEOUT)
@@ -83,7 +109,7 @@ async fn fetch() -> Option<Manifest> {
         .user_agent(concat!("lotus-share-cli/", env!("LOTUS_SHARE_VERSION")))
         .build()
         .ok()?;
-    let response = client.get(MANIFEST_URL).send().await.ok()?;
+    let response = client.get(url).send().await.ok()?;
     if !response.status().is_success() {
         return None;
     }
@@ -171,6 +197,15 @@ mod tests {
         // Không có thông tin (mất mạng) hoặc bản tự build: không chặn.
         assert_eq!(decide(Some(1), None), Decision::UpToDate);
         assert_eq!(decide(None, Some(&m)), Decision::UpToDate);
+    }
+
+    #[test]
+    fn ten_mien_khop_nguon() {
+        let v: serde_json::Value =
+            serde_json::from_str(include_str!("../../ten-mien.json")).unwrap();
+        assert_eq!(trang_san_pham!(), v["trangSanPham"].as_str().unwrap());
+        assert_eq!(trang_san_pham_cu!(), v["trangSanPhamCu"].as_str().unwrap());
+        assert!(MANIFEST_URLS[0].starts_with(trang_san_pham!()));
     }
 
     #[test]

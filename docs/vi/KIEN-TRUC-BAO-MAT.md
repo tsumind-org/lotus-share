@@ -47,10 +47,10 @@
 | 10/11/2026 | Máy chủ tín hiệu WebRTC lấy từ cấu hình thay vì địa chỉ viết cứng; bỏ lệnh in khóa riêng ra nhật ký | Chuẩn bị tự dựng máy chủ tín hiệu; không để khóa riêng xuất hiện trong log |
 | 10/11/2026 | CI: CodeQL (Rust, Actions), gitleaks toàn lịch sử, `tools/osv_scan.py` (Rust + Dart), Dependabot hằng tháng | Phát hiện sớm lỗ hổng mã và phụ thuộc |
 | 10/11/2026 | Gỡ `winget.yml` của upstream | Workflow tự phát hành lên định danh winget của LocalSend - không thuộc bản fork |
-| 10/11/2026 | Định danh cài đặt riêng (`com.tsudev.lotusshare`, AppId Inno mới, thư mục cấu hình CLI riêng); AppImage tự cập nhật từ repo tsudev | Không ghi đè/dùng chung dữ liệu, khóa TLS hay luồng cập nhật với LocalSend |
+| 10/11/2026 | Định danh cài đặt riêng (`com.tsudev.lotusshare`, AppId Inno mới, thư mục cấu hình CLI riêng); AppImage tự cập nhật từ repo tsumind | Không ghi đè/dùng chung dữ liệu, khóa TLS hay luồng cập nhật với LocalSend |
 | 11/11/2026 | Nâng `rustix` 1.1.4 -> 1.1.6 | Vá RUSTSEC-2026-0486 (công bố 11/11/2026, CI `osv_scan` chặn) |
 | 11/11/2026 | Thiết bị yêu thích chỉ được nhận diện bằng dấu vân tay lấy từ chứng thư mTLS; ở chế độ HTTP không còn "Lưu nhanh" hay tên yêu thích cho máy gửi | Ở HTTP, dấu vân tay trong JSON do máy gửi tự khai: máy lạ trong LAN mạo danh thiết bị yêu thích để tệp được lưu không cần bấm Chấp nhận (`app/lib/util/favorites.dart`) |
-| 10/11/2026 | Phát hành: SHA256SUMS ký Sigstore keyless, chứng thực SLSA từng tệp, SBOM SPDX, APK ký khóa tsudev có ghim dấu vân tay | Người dùng kiểm được tệp tải về đến từ đúng workflow, đúng mã nguồn (`docs/vi/PHAT-HANH.md`) |
+| 10/11/2026 | Phát hành: SHA256SUMS ký Sigstore keyless, chứng thực SLSA từng tệp, SBOM SPDX, APK ký khóa TsuMIND có ghim dấu vân tay | Người dùng kiểm được tệp tải về đến từ đúng workflow, đúng mã nguồn (`docs/vi/PHAT-HANH.md`) |
 
 ## 5. Rủi ro đã chấp nhận (có hạn xem lại)
 
@@ -60,6 +60,7 @@ Danh sách chính thức nằm trong `tools/osv_scan.py` (biến `ACCEPTED`); CI
 | --- | --- | --- | --- |
 | RUSTSEC-2023-0071 | `rsa` 0.9 (Marvin) | Chỉ dùng để sinh khóa và xác minh chữ ký PSS bằng khóa công khai; không giải mã/ký bằng khóa riêng qua crate này. Bản vá chỉ có ở 0.10 (đổi API) | 31/03/2027 |
 | RUSTSEC-2026-0387 | `crypto-bigint` 0.5 | Chỉ nằm trong nhánh WebRTC đang tắt | 31/03/2027 |
+| RUSTSEC-2026-0620 | `curve25519-dalek` 4.1.3 | Bản 4.x không có bản vá; chỉ nằm trong nhánh WebRTC đang tắt, lỗi ở backend AVX-512 chỉ bật khi dựng nightly. Lõi đã lên 5.1.0 | 31/03/2027 |
 | RUSTSEC-2025-0141, 2026-0441 | `bincode`, `pin-utils` | Cảnh báo "ngừng bảo trì", không phải lỗ hổng | 31/03/2027 |
 
 ## 6. Khuyến nghị cho người dùng

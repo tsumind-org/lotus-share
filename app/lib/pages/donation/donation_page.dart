@@ -1,4 +1,4 @@
-// Trang "Ủng hộ" chỉ dẫn tới kênh của hệ sinh thái tsudev (fork_config.dart).
+// Trang "Ủng hộ" chỉ dẫn tới kênh của hệ sinh thái TsuMIND (fork_config.dart).
 import 'package:flutter/material.dart';
 import 'package:localsend_app/config/fork_config.dart';
 import 'package:localsend_app/gen/strings.g.dart';
@@ -28,7 +28,7 @@ class DonationPage extends StatelessWidget {
           // lotus-share: điều kiện ủng hộ ngang hàng của Google Play (phiếu ~/projects/logs/handover/20261112-02).
           Center(
             child: Text(
-              t.tsudev.donationVoluntary,
+              t.lotus.donationVoluntary,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodySmall,
             ),

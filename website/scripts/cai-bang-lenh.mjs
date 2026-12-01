@@ -4,7 +4,7 @@
 //
 // Vì sao sinh lúc build: trang là tệp tĩnh, không gọi mạng lúc chạy; tên gói không chép tay - kho đổi tên gói thì lần
 // build sau trang tự đúng. Tải hoặc kiểm catalog lỗi ⇒ build THẤT BẠI có thông báo, KHÔNG lặng lẽ ra khối rỗng.
-// Lọc theo `homepage` = SITE (cách ghép giống `scripts/pkg-catalog-sync.js` của repo tsudev). Gói chuyển tiếp
+// Lọc theo `homepage` = SITE (cách ghép giống `scripts/pkg-catalog-sync.js` của repo tsumind). Gói chuyển tiếp
 // (`replacedBy`) bị bỏ: trang chỉ giới thiệu tên gói hiện hành.
 // Mã winget không có catalog (manifest nằm ở microsoft/winget-pkgs) nên đọc từ packaging/package.json của repo.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -14,13 +14,16 @@ import { fileURLToPath } from 'node:url';
 const WEB = join(dirname(fileURLToPath(import.meta.url)), '..');
 const GOC = join(WEB, '..');
 const OUT = join(WEB, 'src', 'data', 'cai-bang-lenh.json');
-const SITE = 'https://lotus.tsudev.com';
-// Khớp FINGERPRINT trong tsudev/scripts/pkg-catalog-sync.js - không tin vân tay tải về.
+// Tên miền: một nguồn ../ten-mien.json. Catalog các kho có thể còn ghi homepage host cũ tới khi kho đồng bộ lại.
+const TEN_MIEN = JSON.parse(readFileSync(join(GOC, 'ten-mien.json'), 'utf8'));
+const SITE = TEN_MIEN.trangSanPham;
+const CUA_SP = new Set([TEN_MIEN.trangSanPham, TEN_MIEN.trangSanPhamCu]);
+// Khớp FINGERPRINT trong tsumind/scripts/pkg-catalog-sync.js - không tin vân tay tải về.
 const VAN_TAY_PKG = '388310F47FA8224D76C0A9C79745B6AF3EA33C74';
 const NGUON = {
   pkg: 'https://pkg.tsudev.com/catalog.json',
-  scoop: 'https://raw.githubusercontent.com/tsudev-org/scoop-bucket/main/catalog.json',
-  brew: 'https://raw.githubusercontent.com/tsudev-org/homebrew-tap/main/catalog.json',
+  scoop: 'https://raw.githubusercontent.com/tsumind-org/scoop-bucket/main/catalog.json',
+  brew: 'https://raw.githubusercontent.com/tsumind-org/homebrew-tap/main/catalog.json',
 };
 
 function loi(msg) {
@@ -45,7 +48,7 @@ async function tai(kho, url) {
   for (const p of cat.packages) {
     if (!/^[a-z][a-z0-9-]+$/.test(p.name || '')) loi(`catalog ${kho}: tên gói không hợp lệ "${p.name}"`);
   }
-  return { cat, goi: cat.packages.filter((p) => chuan(p.homepage) === SITE && !p.replacedBy) };
+  return { cat, goi: cat.packages.filter((p) => CUA_SP.has(chuan(p.homepage)) && !p.replacedBy) };
 }
 
 const goiCauHinh = JSON.parse(readFileSync(join(GOC, 'packaging', 'package.json'), 'utf8'));
@@ -83,7 +86,7 @@ for (const p of scoop.goi) {
     ghiChu: 'không cần quyền quản trị để cài',
     lenh: [...(scoop.cat.setup || []), p.install],
     lenhTao: p.commands || [],
-    nguon: scoop.cat.bucket?.url || 'https://github.com/tsudev-org/scoop-bucket',
+    nguon: scoop.cat.bucket?.url || 'https://github.com/tsumind-org/scoop-bucket',
   });
 }
 if (windows.length) nhom.push({ heDieuHanh: 'Windows', kenh: windows });

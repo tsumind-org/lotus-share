@@ -20,7 +20,7 @@
 
 | # | Việc | Ai | Thời gian chờ |
 | --- | --- | --- | --- |
-| A1-A2 | Bật 2FA tài khoản GitHub + bắt buộc 2FA ở org `tsudev-org` | Chủ dự án | 10 phút |
+| A1-A2 | Bật 2FA tài khoản GitHub + bắt buộc 2FA ở org `tsumind-org` (tên cũ `tsudev-org`) | Chủ dự án | 10 phút |
 | A3-A4 | Nộp đơn SignPath Foundation | Chủ dự án (nội dung soạn sẵn ở A4) | Vài ngày đến vài tuần |
 | B1-B2 | Đăng ký Apple Developer Program | Chủ dự án | 1-2 ngày (có khi lâu hơn) |
 | B3-B8 | Định danh, chứng thư, khóa API, hồ sơ App Store Connect | Chủ dự án | 1 giờ + chờ Apple duyệt quyền multicast |
@@ -40,31 +40,31 @@ Nên làm A1-A4 và B1-B2 **ngay** vì phần chờ duyệt nằm ở phía Sign
 | Giấy phép OSI, không cấp phép kép thương mại | Apache-2.0 | Đạt |
 | Không mã độc, không thành phần độc quyền | Đã gỡ `in_app_purchase`, StoreKit (PR #18) | Đạt |
 | Đang bảo trì, đã phát hành đúng dạng cần ký | `v1.18.2-lotus.3` (exe, zip, CLI) | Đạt |
-| Chức năng mô tả trên trang tải | `lotus.tsudev.com/tai-ve/` | Đạt |
+| Chức năng mô tả trên trang tải | `lotus.tsumind.com/tai-ve/` | Đạt |
 | Build từ mã nguồn kiểm chứng được, mỗi lần ký được duyệt tay | GitHub Actions + nhãn bất biến; SignPath bắt duyệt | Đạt |
-| **MFA cho mọi thành viên** (GitHub và SignPath) | Org `tsudev-org` đã bắt buộc 2FA (đo 12/11/2026) | Đạt (A1, A2 xong) |
-| Trang "Code signing policy": câu ghi công có 2 liên kết, vai trò "Committers and reviewers" / "Approvers", tuyên bố quyền riêng tư; liên kết từ trang chủ và trang tải | `lotus.tsudev.com/chinh-sach-ky-ma/` - đủ (bổ sung phần tiếng Anh 12/11/2026) | Đạt |
+| **MFA cho mọi thành viên** (GitHub và SignPath) | Org `tsumind-org` (tên cũ `tsudev-org`) đã bắt buộc 2FA (đo 12/11/2026) | Đạt (A1, A2 xong) |
+| Trang "Code signing policy": câu ghi công có 2 liên kết, vai trò "Committers and reviewers" / "Approvers", tuyên bố quyền riêng tư; liên kết từ trang chủ và trang tải | `lotus.tsumind.com/chinh-sach-ky-ma/` - đủ (bổ sung phần tiếng Anh 12/11/2026) | Đạt |
 | Metadata: tên sản phẩm = tên dự án, phiên bản như nhau | `Runner.rc`: ProductName "Lotus Share"; Inno AppName "Lotus Share" | Đạt (đặt tên dự án SignPath là "Lotus Share") |
-| **Bản fork phải "dùng fork hiển nhiên, ví dụ tính năng fork của GitHub"** | `tsudev-org/lotus-share` **không** phải GitHub fork (`fork=false`) | Rủi ro - trả lời theo A5 |
+| **Bản fork phải "dùng fork hiển nhiên, ví dụ tính năng fork của GitHub"** | `tsumind-org/lotus-share` **không** phải GitHub fork (`fork=false`) | Rủi ro - trả lời theo A5 |
 
 ### A1. Bật 2FA cho tài khoản GitHub `tsudev-tsudev`
 
 1. <https://github.com/settings/security> > **Two-factor authentication** > **Enable**.
 2. Chọn ứng dụng TOTP (Google Authenticator, Microsoft Authenticator, 1Password...) hoặc passkey/khóa bảo mật.
 3. Tải **recovery codes**, cất ngoại tuyến (giấy hoặc trình quản lý mật khẩu). Mất cả điện thoại lẫn mã này = mất tài
-   khoản quản trị mọi repo tsudev.
+   khoản quản trị mọi repo TsuMIND.
 
-### A2. Bắt buộc 2FA ở org `tsudev-org`
+### A2. Bắt buộc 2FA ở org `tsumind-org` (tên cũ `tsudev-org`)
 
-1. <https://github.com/organizations/tsudev-org/settings/security> > tích **Require two-factor authentication for
-   everyone in the tsudev-org organization** > Save.
+1. <https://github.com/organizations/tsumind-org/settings/security> > tích **Require two-factor authentication for
+   everyone in the tsumind-org organization** > Save.
 2. Cảnh báo của GitHub: thành viên/cộng tác viên ngoài **chưa** bật 2FA sẽ bị gỡ khỏi org. Xem danh sách trước ở
-   <https://github.com/orgs/tsudev-org/people> (lọc "2FA disabled").
-3. Kiểm (agent làm được): `gh api orgs/tsudev-org -q .two_factor_requirement_enabled` phải ra `true`.
+   <https://github.com/orgs/tsumind-org/people> (lọc "2FA disabled").
+3. Kiểm (agent làm được): `gh api orgs/tsumind-org -q .two_factor_requirement_enabled` phải ra `true`.
 
 ### A3. Kiểm trang chính sách ký mã (1 phút)
 
-Mở <https://lotus.tsudev.com/chinh-sach-ky-ma/>: có câu "Free code signing provided by SignPath.io, certificate by
+Mở <https://lotus.tsumind.com/chinh-sach-ky-ma/>: có câu "Free code signing provided by SignPath.io, certificate by
 SignPath Foundation" (2 liên kết), mục "Committers and reviewers" / "Approvers", câu "This program will not transfer any
 information...". Chân trang chủ và trang Tải về có liên kết "Code signing policy".
 
@@ -77,17 +77,17 @@ information...". Chân trang chủ và trang Tải về có liên kết "Code si
 | Ô (ý nghĩa) | Nội dung dán vào |
 | --- | --- |
 | Project name | Lotus Share |
-| Repository URL | https://github.com/tsudev-org/lotus-share |
-| Project homepage | https://lotus.tsudev.com |
-| Download page | https://lotus.tsudev.com/tai-ve/ |
-| Code signing policy URL | https://lotus.tsudev.com/chinh-sach-ky-ma/ |
+| Repository URL | https://github.com/tsumind-org/lotus-share |
+| Project homepage | https://lotus.tsumind.com |
+| Download page | https://lotus.tsumind.com/tai-ve/ |
+| Code signing policy URL | https://lotus.tsumind.com/chinh-sach-ky-ma/ |
 | License | Apache-2.0 |
 | Short description | Cross-platform app to share files and messages between nearby devices on the local network, without Internet or accounts. |
 | Long description / notes | Lotus Share is a Vietnamese-first, security-hardened fork of LocalSend (Apache-2.0, whose Windows releases are signed via SignPath). It stays protocol-compatible with LocalSend v2. Release binaries are built only on GitHub-hosted runners by `.github/workflows/release-lotus.yml` from immutable, admin-only tags `v*-lotus.*`; every change to `main`, including upstream merges, requires a reviewed pull request and all required checks. Releases already ship SHA256SUMS signed with Sigstore and SLSA build provenance. |
 | Build system | GitHub Actions (GitHub-hosted runners, github.com) |
 | Files to sign | `lotus_share.exe` and the app DLLs built from this repository; Inno Setup installer `lotus-share-<version>-windows-x86-64-setup.exe` and `-windows-arm-64-setup.exe` (up to 1.18.2-lotus.4 without the `-setup` suffix); CLI `lotus-share-cli-<version>-windows-x86-64.exe` and `-windows-arm-64.exe` |
 | Number of maintainers / team | 1 - @tsudev-tsudev (author, reviewer, approver), MFA enabled on GitHub and SignPath |
-| Existing releases | https://github.com/tsudev-org/lotus-share/releases (latest v1.18.2-lotus.3) |
+| Existing releases | https://github.com/tsumind-org/lotus-share/releases (latest v1.18.2-lotus.3) |
 | Upstream / fork | Fork of https://github.com/localsend/localsend - see A5 |
 
 3. Nộp xong: ghi **ngày nộp** vào `logs/STATE.md` mục "Quyết định quan trọng" (hoặc nhắn agent ghi).
@@ -100,7 +100,7 @@ xem quy tắc tên repo trong CLAUDE.md toàn cục):
 
 > The repository is a fork of localsend/localsend that contains the full upstream git history, but it was created as a
 > standalone repository rather than with GitHub's fork button, so GitHub does not show the "forked from" label. The fork relationship is stated in the README,
-> NOTICE, the in-app About screen and https://lotus.tsudev.com/ban-quyen/. Upstream is configured as the `upstream`
+> NOTICE, the in-app About screen and https://lotus.tsumind.com/ban-quyen/. Upstream is configured as the `upstream`
 > remote; upstream changes are merged only through reviewed pull requests (for example PR #29, merging upstream
 > 2e7ef197). Our release branch `main` is based on upstream `main`, which is the branch LocalSend signs. If the GitHub
 > fork label is required, we can ask GitHub Support to attach the repository to the localsend/localsend fork network.
@@ -115,7 +115,7 @@ Nếu SignPath vẫn yêu cầu nhãn fork: mở yêu cầu tại <https://suppo
 
 1. Đăng nhập <https://app.signpath.io>, bật **MFA** cho tài khoản SignPath ngay.
 2. Organization > **Trusted Build Systems**: thêm hệ thống có sẵn **GitHub.com** vào tổ chức, rồi liên kết với Project.
-3. (Nên làm) Cài **SignPath GitHub App** cho repo `tsudev-org/lotus-share` (SignPath dùng để đối chiếu nhật ký build).
+3. (Nên làm) Cài **SignPath GitHub App** cho repo `tsumind-org/lotus-share` (SignPath dùng để đối chiếu nhật ký build).
 4. Users: tạo **người dùng CI** (CI user), cấp vai trò **Submitter** trong Project; tạo **API token** cho người dùng đó.
 5. Ghi lại: Organization ID (UUID), Project slug, Signing policy slug (thường `release-signing`; nếu được cấp
    `test-signing` cũng ghi lại để agent build thử).
@@ -143,7 +143,7 @@ Dùng một Apple Account (Apple ID) dành cho phát hành, bật **xác thực 
    ứng dụng). Hoặc web: <https://developer.apple.com/programs/enroll/>.
 2. Chọn **Individual / Sole Proprietor** (cá nhân) - không cần số D-U-N-S, duyệt thường 1-2 ngày (có trường hợp lâu
    hơn). Lưu ý: với tài khoản cá nhân, tên người bán hiển thị trên App Store là **họ tên pháp lý** của chủ tài khoản. Muốn
-   hiển thị "tsudev" phải đăng ký **Organization** (cần pháp nhân + D-U-N-S, lâu hơn) - quyết định của chủ dự án.
+   hiển thị "TsuMIND" phải đăng ký **Organization** (cần pháp nhân + D-U-N-S, lâu hơn) - quyết định của chủ dự án.
 3. Phí 99 USD/năm (hiển thị theo nội tệ lúc thanh toán; quên gia hạn = ứng dụng bị gỡ khỏi App Store, chứng thư
    Developer ID đã ký vẫn hợp lệ cho bản đã công chứng).
 4. Khi xong: <https://developer.apple.com/account> > Membership details > ghi **Team ID** (10 ký tự).
@@ -220,7 +220,7 @@ unset P; chmod 600 ./*
 
 3. Sao lưu `*.p12` (và mật khẩu) ngoại tuyến. Có thể xóa `*.key`, `*.csr` sau khi đã có `.p12` và bản sao lưu.
    Mất khóa Developer ID: thu hồi và tạo lại được, nhưng bản đã phát hành vẫn hợp lệ; KHÔNG để lộ - kẻ có khóa ký được
-   phần mềm mạo danh tsudev (khi đó thu hồi ngay tại trang Certificates).
+   phần mềm mạo danh TsuMIND (khi đó thu hồi ngay tại trang Certificates).
 
 ### B6. Khóa API App Store Connect (cho công chứng và tải bản iOS)
 
@@ -237,9 +237,9 @@ unset P; chmod 600 ./*
    người dùng, chọn "Lotus Share - Gửi tệp"); Primary Language **Vietnamese**; Bundle ID `com.tsudev.lotusshare`;
    SKU `lotus-share-ios`; User Access: Full Access.
 2. App Privacy > **Data Not Collected** (ứng dụng không thu dữ liệu; trao đổi trực tiếp giữa thiết bị). Privacy Policy
-   URL: `https://tsudev.com/privacy`.
+   URL: `https://tsumind.com/privacy`.
 3. Mô tả cửa hàng: KHÔNG ghi số tài khoản, QR hay lời kêu gọi ủng hộ (quyết định ủng hộ theo nền tảng - iOS ẩn hoàn
-   toàn); được ghi website `https://lotus.tsudev.com`. Nội dung soạn sẵn: `docs/store/app-store.md` (không nhắc tên
+   toàn); được ghi website `https://lotus.tsumind.com`. Nội dung soạn sẵn: `docs/store/app-store.md` (không nhắc tên
    sản phẩm khác - AGENTS.md B.5; ghi công gốc chỉ ở Giới thiệu > Giấy phép).
 4. Mã hóa xuất khẩu: `Info.plist` đang đặt `ITSAppUsesNonExemptEncryption = false` - không có căn cứ (lõi tự mang
    TLS `rustls`/`ring`, không phải của hệ điều hành). Kết luận + khuyến nghị: `docs/store/app-store.md` mục 4 (👤 quyết).

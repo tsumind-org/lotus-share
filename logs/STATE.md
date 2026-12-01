@@ -13,6 +13,18 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] 👤 **TMD1 chờ token để deploy** (mã đã gộp - PR #130): tạo `~/.config/tsumind/lotus-share-cloudflare.env` (600,
+      `KEY=VALUE`: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`; quyền Account Workers Scripts:Edit + Zone `tsumind.com` VÀ
+      `tsudev.com` Workers Routes:Edit + DNS:Edit, hạn 30-90 ngày). Rồi agent: `scripts/deploy-website.sh --kiem` ->
+      `scripts/deploy-website.sh` -> `~/projects/tsumind-infra/scripts/check-hosts.sh lotus` -> điền bảng đo vào mục 5 phiếu
+      `20261201-TMD1` + nhắn phiên tsudev-standards. TRƯỚC khi deploy, KHÔNG phát hành bản app/CLI mới (canonical/app đã trỏ
+      host mới; app vẫn dự phòng host cũ). Sau đó Phase TM7b, LS1, SEC3 theo `docs/PLAN.md`.
+- [ ] **TMD1 đổi tên check bắt buộc** (0.6.3): PR riêng đổi `Cổng kiểm quy ước tsudev` -> `Quy ước`, `Website lotus.tsudev.com
+      (build + kiểm tra)` -> `Website` = **PR #131**; chờ phiên điều phối sửa ruleset (phiếu
+      `~/projects/tsudev-standards/tsudev-standards/logs/handover/20261202-TM7XR-CK3_*`) rồi merge NGAY, sau đó
+      `gh pr update-branch` các PR đang mở (#129 LS1, Dependabot).
+- [ ] **Phiếu `20261126-LS1` (chủ dự án 26/11, ưu tiên)** - `logs/handover/20261126-LS1_*.md`; kèm `20261126-LG4` (chuẩn v8.0.0, bỏ nhắc đăng nhập tự động) và `20261126-SEC3`.
+
 - [ ] 👤 **Thử thật trước phát hành kế tiếp** (đã gộp 20/11, build thử trên main run ghi ở Đã hoàn thành): khay
       Windows (icon, chuột trái mở cửa sổ, chuột phải menu - #100), Khởi động cùng Windows bật/tắt (#104), Android nhận
       tệp lớn khi tắt màn hình (#106), xuất/nhập Sao lưu ra tệp trên Android (#107).
@@ -81,6 +93,17 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 02/12/2026 **Phase TMD1 (phần mã)** - PR #130 tự merge theo ADR-0002 (mọi check xanh): `ten-mien.json` nguồn tên miền duy nhất,
+  `wrangler.jsonc` khai 2 host + ghim `account_id`, `scripts/deploy-website.sh --kiem`, app/CLI đọc `phien-ban.json` host mới
+  rồi dự phòng host cũ, đổi `tsudev.com` -> `tsumind.com` toàn repo (trừ `pkg.tsudev.com`). Danh sách miễn 301 ở phiếu TMD1 mục 5
+  + phiếu điều phối CK3. Bài học: phiên khác đang dùng thư mục chung => làm trong worktree riêng (`~/projects/.wt-<việc>`).
+
+- 01/12/2026 - **Phase TM7a** (phiếu TM7 B0-B7, TM7XR, ACC1R mục 2): sync quy ước v10.10.0; TsuDEV → TsuMIND ở chữ hiển thị
+  app/website/tài liệu/gói; khoá i18n `lotus.*`; chân trang logo TsuMIND, og-image mới; cổng `check-naming` nghiêm trong CI
+  (952 → 0 dòng ngoài `allowlist-legacy.txt`); token v10 (nền Sáng `#EEF1F5`). Giữ `CompanyName` TsuDEV (DL1). Lập `docs/PLAN.md`.
+  **#126 tự merge theo ADR-0002** (15 check xanh); **đã deploy** lotus.tsudev.com Version `d475eb74` (kiểm production: title
+  `Lotus Share | TsuMIND`, og:site_name, logo chân trang). Deploy dùng `XDG_CONFIG_HOME=~/.config/wrangler-tsudev` + ghim
+  `CLOUDFLARE_ACCOUNT_ID` (chưa có token dự án). PR mở của tài khoản khác (dependabot #120-#125) + #119 CODEOWNERS: chờ chủ dự án.
 - 21/11/2026 - **#114 + #115 gộp, đã deploy** lotus.tsudev.com (Version c00dff2e, kiểm production: `data-product`,
   hoạ tiết, bento, og-image khớp SHA-256). Phiếu `20261121-STD50` ĐÃ XỬ LÝ. **#115 bố cục** (phiếu `20261121-STD50` PR 2): trang chủ website
   `trinh-dien` (hero hai cột + ảnh chụp app thật Sáng/Tối, bento tính năng), hoạ tiết `canh-sen` một hình học cho web/

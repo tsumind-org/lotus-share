@@ -30,12 +30,12 @@ class SettingsBackupPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(t.tsudev.backup.title)),
+      appBar: AppBar(title: Text(t.lotus.backup.title)),
       body: ResponsiveListView(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         children: [
           const SizedBox(height: 30),
-          Text(t.tsudev.backup.description),
+          Text(t.lotus.backup.description),
           const SizedBox(height: 24),
           Wrap(
             spacing: 12,
@@ -45,12 +45,12 @@ class SettingsBackupPage extends StatelessWidget {
               FilledButton.icon(
                 onPressed: () async => _export(context),
                 icon: const Icon(Icons.file_download_outlined),
-                label: Text(t.tsudev.backup.export),
+                label: Text(t.lotus.backup.export),
               ),
               OutlinedButton.icon(
                 onPressed: () async => _import(context),
                 icon: const Icon(Icons.file_upload_outlined),
-                label: Text(t.tsudev.backup.import),
+                label: Text(t.lotus.backup.import),
               ),
             ],
           ),
@@ -94,10 +94,10 @@ Future<void> _export(BuildContext context) async {
       path = location.path;
     }
     await File(path).writeAsString(content, flush: true);
-    if (context.mounted) context.showSnackBar(t.tsudev.backup.exported(path: path));
+    if (context.mounted) context.showSnackBar(t.lotus.backup.exported(path: path));
   } catch (e) {
     _logger.warning('Export failed', e);
-    if (context.mounted) context.showSnackBar(t.tsudev.backup.errorWrite);
+    if (context.mounted) context.showSnackBar(t.lotus.backup.errorWrite);
   }
 }
 
@@ -111,11 +111,11 @@ Future<void> _import(BuildContext context) async {
     backup = decodeSettingsBackup(utf8.decode(await file.readAsBytes()));
   } on SettingsBackupException catch (e) {
     if (context.mounted) {
-      context.showSnackBar(e.message == 'newer version' ? t.tsudev.backup.errorNewer : t.tsudev.backup.errorInvalid);
+      context.showSnackBar(e.message == 'newer version' ? t.lotus.backup.errorNewer : t.lotus.backup.errorInvalid);
     }
     return;
   } on FormatException {
-    if (context.mounted) context.showSnackBar(t.tsudev.backup.errorInvalid);
+    if (context.mounted) context.showSnackBar(t.lotus.backup.errorInvalid);
     return;
   }
 
@@ -145,5 +145,5 @@ Future<void> _import(BuildContext context) async {
   if (s.createChecksums != null) await settings.setCreateChecksums(s.createChecksums!);
   if (s.verifyChecksums != null) await settings.setVerifyChecksums(s.verifyChecksums!);
 
-  if (context.mounted) context.showSnackBar(t.tsudev.backup.imported(n: toAdd.length));
+  if (context.mounted) context.showSnackBar(t.lotus.backup.imported(n: toAdd.length));
 }

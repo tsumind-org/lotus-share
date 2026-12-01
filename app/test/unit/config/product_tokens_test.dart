@@ -1,4 +1,4 @@
-// lotus-share: bản sắc `lotus` của tsudev-standards v5.0.0 (DESIGN_SYSTEM mục 1.2) - app đọc màu nhấn, bo góc, font
+// lotus-share: bản sắc `lotus` của tsumind-standards v5.0.0 (DESIGN_SYSTEM mục 1.2) - app đọc màu nhấn, bo góc, font
 // tiêu đề từ .standards qua product_tokens.g.dart, không tự khai bảng màu. Test chặn lệch nguồn và chặn quay lại tím
 // cũ dùng chung với TsuFiles (#A970FF / #7C3AED).
 import 'dart:convert';

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:localsend_app/config/fork_config.dart';
 import 'package:logging/logging.dart';
 import 'package:meta/meta.dart';
 
@@ -9,8 +10,11 @@ final _logger = Logger('UpdateCheck');
 /// Tệp phiên bản do website phát hành (nguồn `website/public/phien-ban.json`). Địa chỉ cố định trong ứng dụng; liên kết
 /// tải về cũng cố định ([updateDownloadUrl]) - không bao giờ lấy URL từ nội dung tệp, nên tệp bị sửa cũng không dẫn
 /// người dùng tới nơi khác.
-const updateManifestUrl = 'https://lotus.tsudev.com/phien-ban.json';
-const updateDownloadUrl = 'https://lotus.tsudev.com/tai-ve/';
+///
+/// Đọc host mới trước; lỗi (DNS, HTTP khác 200, sai định dạng) thì thử host cũ - đường `/phien-ban.json` của host cũ nằm
+/// trong danh sách miễn trừ 301 (phiếu 20261201-TMD1), nên bản đã cài và bản này cùng đọc được tới TM11.
+const updateManifestUrls = ['$forkHomepageUrl/phien-ban.json', '$forkLegacyHomepageUrl/phien-ban.json'];
+const updateDownloadUrl = '$forkHomepageUrl/tai-ve/';
 
 /// Nội dung tệp phiên bản đã kiểm.
 class UpdateManifest {
@@ -82,22 +86,32 @@ UpdateDecision decideUpdate({
   return UpdateDecision.upToDate;
 }
 
-/// Tải tệp phiên bản. Không có mạng/Internet, quá giờ, sai định dạng: trả `null` (ứng dụng chạy bình thường - đây là
-/// ứng dụng mạng nội bộ, thường dùng khi không có Internet).
+/// Tải tệp phiên bản, thử lần lượt [updateManifestUrls]. Không có mạng/Internet, quá giờ, sai định dạng ở mọi địa chỉ: trả
+/// `null` (ứng dụng chạy bình thường - đây là ứng dụng mạng nội bộ, thường dùng khi không có Internet).
 Future<UpdateManifest?> fetchUpdateManifest({
-  @visibleForTesting Uri? uri,
+  @visibleForTesting List<Uri>? uris,
   Duration timeout = const Duration(seconds: 8),
 }) async {
+  for (final uri in uris ?? updateManifestUrls.map(Uri.parse)) {
+    final manifest = await _fetchManifestFrom(uri, timeout);
+    if (manifest != null) {
+      return manifest;
+    }
+  }
+  return null;
+}
+
+Future<UpdateManifest?> _fetchManifestFrom(Uri uri, Duration timeout) async {
   final client = HttpClient()
     ..connectionTimeout = timeout
     ..findProxy = HttpClient.findProxyFromEnvironment;
   try {
-    final request = await client.getUrl(uri ?? Uri.parse(updateManifestUrl)).timeout(timeout);
+    final request = await client.getUrl(uri).timeout(timeout);
     request.followRedirects = false;
     request.headers.set(HttpHeaders.acceptHeader, 'application/json');
     final response = await request.close().timeout(timeout);
     if (response.statusCode != HttpStatus.ok) {
-      _logger.info('Update manifest: HTTP ${response.statusCode}');
+      _logger.info('Update manifest $uri: HTTP ${response.statusCode}');
       return null;
     }
     // Tệp chỉ vài trăm byte; giới hạn để không đọc nội dung lạ quá lớn.
@@ -110,7 +124,7 @@ Future<UpdateManifest?> fetchUpdateManifest({
     }
     return UpdateManifest.tryParse(utf8.decode(bytes, allowMalformed: true));
   } catch (e) {
-    _logger.info('Update manifest unavailable: $e');
+    _logger.info('Update manifest $uri unavailable: $e');
     return null;
   } finally {
     client.close(force: true);

@@ -90,11 +90,11 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "TsuDEV" "\0"
+            VALUE "CompanyName", "TsuDEV" "\0" // TMNC-EXCEPTION: path_provider_windows uses CompanyName as data dir %APPDATA%\TsuDEV\Lotus Share (settings, TLS key); changing needs data migration (DL1, Phase TM7b)
             VALUE "FileDescription", "Lotus Share" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "lotus_share" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 TsuDEV. Portions (C) 2022-2026 Tien Do Nam. Apache-2.0" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 TsuMIND. Portions (C) 2022-2026 Tien Do Nam. Apache-2.0" "\0"
             VALUE "OriginalFilename", "lotus_share.exe" "\0"
             VALUE "ProductName", "Lotus Share" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"

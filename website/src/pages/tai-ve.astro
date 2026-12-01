@@ -1,6 +1,6 @@
 ---
 import Trang from '../layouts/Trang.astro';
-import { banMoiNhat, goiNhanh, NEN_TANG, RELEASES_URL, REPO, REPO_URL } from '../lib/noi-dung';
+import { banMoiNhat, goiNhanh, NEN_TANG, RELEASES_URL, REPO, REPO_URL, SITE } from '../lib/noi-dung';
 // Sinh lúc build bởi scripts/cai-bang-lenh.mjs từ catalog chính thức của các kho gói (phiếu 20261114-02).
 import caiBangLenh from '../data/cai-bang-lenh.json';
 
@@ -10,6 +10,7 @@ const theoNenTang = NEN_TANG.map((nt) => ({ ...nt, goi: ban?.goi.filter((g) => g
 const laBoCaiWin = (ten: string) => /^lotus-share(-\d[^-]*-windows-x86-64|_\d[^_]*_windows-x64)(-setup)?\.exe$/.test(ten);
 const vd = ban?.goi.find((g) => laBoCaiWin(g.ten))?.ten ?? 'lotus-share_<phiên bản>_windows-x64-setup.exe';
 const nhanh = goiNhanh(ban);
+const host = new URL(SITE).host;
 const nhanhChinh = nhanh.slice(0, 4);
 const nhanhPhu = nhanh.slice(4);
 ---
@@ -55,7 +56,7 @@ const nhanhPhu = nhanh.slice(4);
               <div class="goi__muc">
                 <div>
                   <p class="goi__loai">{n.nhan}</p>
-                  <p class="goi__ten">{n.moTa} · {mb(n.goi.kichThuoc)} · <code>lotus.tsudev.com/tai/{n.ma}</code></p>
+                  <p class="goi__ten">{n.moTa} · {mb(n.goi.kichThuoc)} · <code>{host}/tai/{n.ma}</code></p>
                 </div>
                 <a class="nut nut--chinh" href={n.goi.url}>Tải về<span class="an-di"> cho {n.nhan}</span></a>
               </div>
@@ -82,8 +83,8 @@ const nhanhPhu = nhanh.slice(4);
           ))}
         </section>
       ))}
-      <p>Kho APT/RPM ký GPG, vân tay khóa <code>3883 10F4 7FA8 224D 76C0  A9C7 9745 B6AF 3EA3 3C74</code> (đối chiếu tại <a href="https://tsudev.com/apps" target="_blank" rel="noopener noreferrer">tsudev.com/apps</a>); apt và dnf tự từ chối gói không khớp chữ ký. Gói cài vào <code>/opt/lotus-share</code>, lệnh <code>lotus-share</code>, gỡ sạch bằng <code>sudo apt remove lotus-share</code> / <code>sudo dnf remove lotus-share</code>.</p>
-      <p>Mã nguồn gói: <a href="https://github.com/tsudev-org/scoop-bucket" target="_blank" rel="noopener noreferrer">tsudev-org/scoop-bucket</a>, <a href="https://github.com/tsudev-org/homebrew-tap" target="_blank" rel="noopener noreferrer">tsudev-org/homebrew-tap</a>, <a href="https://github.com/tsudev-org/linux-packages" target="_blank" rel="noopener noreferrer">tsudev-org/linux-packages</a>.{!caiBangLenh.nhom.some((n) => n.kenh.some((k) => k.kenh === 'winget')) && ' Gói winget đang chờ Microsoft duyệt.'}</p>
+      <p>Kho APT/RPM ký GPG, vân tay khóa <code>3883 10F4 7FA8 224D 76C0  A9C7 9745 B6AF 3EA3 3C74</code> (đối chiếu tại <a href="https://tsumind.com/apps" target="_blank" rel="noopener noreferrer">tsumind.com/apps</a>); apt và dnf tự từ chối gói không khớp chữ ký. Gói cài vào <code>/opt/lotus-share</code>, lệnh <code>lotus-share</code>, gỡ sạch bằng <code>sudo apt remove lotus-share</code> / <code>sudo dnf remove lotus-share</code>.</p>
+      <p>Mã nguồn gói: <a href="https://github.com/tsumind-org/scoop-bucket" target="_blank" rel="noopener noreferrer">tsumind-org/scoop-bucket</a>, <a href="https://github.com/tsumind-org/homebrew-tap" target="_blank" rel="noopener noreferrer">tsumind-org/homebrew-tap</a>, <a href="https://github.com/tsumind-org/linux-packages" target="_blank" rel="noopener noreferrer">tsumind-org/linux-packages</a>.{!caiBangLenh.nhom.some((n) => n.kenh.some((k) => k.kenh === 'winget')) && ' Gói winget đang chờ Microsoft duyệt.'}</p>
 
       <h2 id="chon-goi">Chọn gói</h2>
       {theoNenTang.length > 0 ? (
@@ -128,7 +129,7 @@ const nhanhPhu = nhanh.slice(4);
       <p>macOS, Linux:</p>
       <pre tabindex="0"><code>sha256sum lotus-share-*.AppImage     # macOS: shasum -a 256 lotus-share-*.dmg</code></pre>
       <div class="chu-y">
-        <p><strong>Chỉ tải từ trang này hoặc từ <a href={`${REPO_URL}/releases`} target="_blank" rel="noopener noreferrer">github.com/{REPO}</a>.</strong> Mọi trang khác tự xưng "bản chính thức" đều không liên quan tới tsudev.</p>
+        <p><strong>Chỉ tải từ trang này hoặc từ <a href={`${REPO_URL}/releases`} target="_blank" rel="noopener noreferrer">github.com/{REPO}</a>.</strong> Mọi trang khác tự xưng "bản chính thức" đều không liên quan tới TsuMIND.</p>
         <p>Bản Windows hiện chưa có chứng thư ký mã nên SmartScreen có thể cảnh báo ở lần chạy đầu: chọn <em>Thông tin thêm</em>, rồi <em>Vẫn chạy</em> sau khi đã kiểm SHA-256.</p>
       </div>
 
@@ -157,7 +158,7 @@ const nhanhPhu = nhanh.slice(4);
         <li>Tải tệp <code>.apk</code> trên điện thoại, mở tệp và cho phép <em>Cài ứng dụng không rõ nguồn gốc</em> cho trình duyệt.</li>
         <li>Cấp quyền truy cập ảnh/tệp khi được hỏi để gửi và lưu tệp.</li>
       </ol>
-      <p>Mọi APK ký bằng khóa của TsuDEV. Dấu vân tay SHA-256 của chứng thư ký (đối chiếu bằng <code>apksigner verify --print-certs</code>):</p>
+      <p>Mọi APK ký bằng khóa của TsuMIND. Dấu vân tay SHA-256 của chứng thư ký (đối chiếu bằng <code>apksigner verify --print-certs</code>):</p>
       <pre tabindex="0"><code>ad1be603b39b0c211c3ac4c4f890e1c85509209807a029380738089399be1f45</code></pre>
       <p>Mã định danh ứng dụng là <code>com.tsudev.lotusshare</code>.</p>
 

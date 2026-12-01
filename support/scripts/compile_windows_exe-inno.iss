@@ -14,8 +14,8 @@
 
 #define MyAppName "Lotus Share"
 #define MyAppVersion "26.11.1901"
-#define MyAppPublisher "TsuDEV"
-#define MyAppURL "https://lotus.tsudev.com"
+#define MyAppPublisher "TsuMIND"
+#define MyAppURL "https://lotus.tsumind.com"
 #define MyAppExeName "lotus_share.exe"
 ; lotus-share: tên quy tắc Tường lửa Windows (bộ cài tạo, gỡ cài đặt xóa) và công cụ chẩn đoán mạng đi kèm.
 #define MyFirewallRule "Lotus Share"
@@ -34,7 +34,7 @@ VersionInfoVersion={#MyAppVersion}.0
 AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
-AppUpdatesURL=https://github.com/tsudev-org/lotus-share/releases/latest
+AppUpdatesURL=https://github.com/tsumind-org/lotus-share/releases/latest
 DefaultDirName={autopf}\{#MyAppName}
 DisableProgramGroupPage=yes
 ; Uncomment the following line to run in non administrative install mode (install for current user only.)

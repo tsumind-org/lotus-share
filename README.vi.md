@@ -5,10 +5,10 @@
 Chia sẻ tệp và tin nhắn giữa các thiết bị trong cùng mạng nội bộ (Wi-Fi, LAN) - không cần Internet, không cần
 tài khoản, không qua máy chủ trung gian. Giao diện tiếng Việt mặc định, cấu hình bảo mật chặt.
 
-Một sản phẩm của [tsudev](https://tsudev.com).
+Một sản phẩm của [TsuMIND](https://tsumind.com).
 
-- Trang sản phẩm: <https://lotus.tsudev.com>
-- Tải bản phát hành: <https://github.com/tsudev-org/lotus-share/releases/latest>
+- Trang sản phẩm: <https://lotus.tsumind.com>
+- Tải bản phát hành: <https://github.com/tsumind-org/lotus-share/releases/latest>
 
 ## Đặc điểm
 
@@ -18,7 +18,7 @@ Một sản phẩm của [tsudev](https://tsudev.com).
 | Giao thức | Giao thức riêng của Lotus Share (cổng 53420, nhóm multicast 224.0.0.168); mọi thiết bị cần cùng chạy Lotus Share 2.0 trở lên. Bản quá cũ bị yêu cầu cập nhật khi mở |
 | Phụ thuộc | Đã vá 7 thư viện Rust có lỗ hổng công bố (rustls, rustls-webpki, webpki-roots, tokio, h2, lru...) |
 | Cổng kiểm CI | CodeQL (Rust, Actions), gitleaks toàn lịch sử, soát lỗ hổng OSV cho Rust + Dart, kiểm bản dịch, đối chiếu mã sinh |
-| Liên kết | Trang chủ, chính sách quyền riêng tư, mã nguồn thuộc hệ sinh thái TsuDEV |
+| Liên kết | Trang chủ, chính sách quyền riêng tư, mã nguồn thuộc hệ sinh thái TsuMIND |
 
 Chi tiết mô hình bảo mật: [docs/vi/KIEN-TRUC-BAO-MAT.md](docs/vi/KIEN-TRUC-BAO-MAT.md).
 
@@ -46,4 +46,4 @@ Không mở Issue công khai. Xem [SECURITY.md](SECURITY.md).
 
 ## Giấy phép
 
-Apache License 2.0 - xem [LICENSE](LICENSE) và [NOTICE](NOTICE). (c) 2026 TsuDEV.
+Apache License 2.0 - xem [LICENSE](LICENSE) và [NOTICE](NOTICE). (c) 2026 TsuMIND.

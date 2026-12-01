@@ -120,7 +120,7 @@ class _ApkPickerPageState extends State<ApkPickerPage> with Refena {
                 children: [
                   const Icon(Icons.add),
                   const SizedBox(width: 5),
-                  Text(t.tsudev.addApps(n: _selectedApps.length)),
+                  Text(t.lotus.addApps(n: _selectedApps.length)),
                 ],
               ),
             ),
@@ -170,7 +170,7 @@ class _ApkPickerPageState extends State<ApkPickerPage> with Refena {
                   const Spacer(),
                   Row(
                     children: [
-                      Text(t.tsudev.selectMultipleApps),
+                      Text(t.lotus.selectMultipleApps),
                       const SizedBox(width: 5),
                       Switch(
                         value: apkParams.selectMultipleApps,
@@ -265,7 +265,7 @@ class _ApkPickerPageState extends State<ApkPickerPage> with Refena {
                 );
               },
               error: (e, st) {
-                return SliverToBoxAdapter(child: Text(t.tsudev.error(message: '$e\n$st')));
+                return SliverToBoxAdapter(child: Text(t.lotus.error(message: '$e\n$st')));
               },
               loading: () {
                 return const SliverToBoxAdapter(

@@ -1,13 +1,13 @@
 blank_issues_enabled: false
 contact_links:
   - name: Báo lỗ hổng bảo mật (riêng tư)
-    url: https://github.com/tsudev-org/lotus-share/security/advisories/new
+    url: https://github.com/tsumind-org/lotus-share/security/advisories/new
     about: KHÔNG báo lỗ hổng bảo mật bằng issue công khai - xem SECURITY.md
 
   - name: Tải bản mới nhất
-    url: https://lotus.tsudev.com/tai-ve/
+    url: https://lotus.tsumind.com/tai-ve/
     about: Lỗi có thể đã được sửa ở bản mới - hãy cập nhật trước khi báo
 
   - name: Hướng dẫn đóng góp
-    url: https://github.com/tsudev-org/lotus-share/blob/main/CONTRIBUTING.md
+    url: https://github.com/tsumind-org/lotus-share/blob/main/CONTRIBUTING.md
     about: Quy trình báo lỗi, đề xuất tính năng và gửi mã

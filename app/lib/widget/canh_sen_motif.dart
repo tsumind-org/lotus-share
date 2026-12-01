@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:localsend_app/config/product_tokens.g.dart';
 
-/// Hoạ tiết chữ ký `canh-sen` (tsudev-standards v5.0.0, DESIGN_SYSTEM mục 1.2.4): bảy cánh sen tạo bởi các điểm nối
+/// Hoạ tiết chữ ký `canh-sen` (tsumind-standards v5.0.0, DESIGN_SYSTEM mục 1.2.4): bảy cánh sen tạo bởi các điểm nối
 /// nhau, TĨNH, vẽ bằng `accent` của bản sắc, độ phủ <= 15%.
 ///
 /// Hình học giống hệt `website/src/lib/canh-sen.ts` và `website/scripts/brand_assets.py` (og-image): gốc ở đáy giữa,

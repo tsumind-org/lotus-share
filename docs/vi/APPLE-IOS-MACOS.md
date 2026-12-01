@@ -29,7 +29,7 @@ sớm lỗi do Xcode của máy chạy đổi); chạy tay `gh workflow run appl
 Lỗi thường gặp: máy chạy chưa có Xcode 26 (connectivity_plus cần SDK 26) => đọc nhật ký bước "Chọn Xcode 26";
 ứng dụng sập trên Simulator => bước in 80 dòng log cuối của tiến trình `Runner`.
 
-Tải `.ipa`: `gh run download <run-id> -R tsudev-org/lotus-share -n ios-unsigned-ipa`.
+Tải `.ipa`: `gh run download <run-id> -R tsumind-org/lotus-share -n ios-unsigned-ipa`.
 `MUST NOT` đăng `.ipa` không ký lên Release hay gửi cho người khác (PRODUCT_POLICY 2.1).
 
 ## 2. Thử trên iPhone thật bây giờ (Apple ID miễn phí, máy Windows)

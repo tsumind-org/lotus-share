@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sinh tài sản thương hiệu cho lotus.tsudev.com từ logo Lotus Share (chạy tay khi logo đổi; kết quả được commit).
+"""Sinh tài sản thương hiệu cho lotus.tsumind.com từ logo Lotus Share (chạy tay khi logo đổi; kết quả được commit).
 
 Nguồn DUY NHẤT: support/brand/lotus-share/logo-1024.png (nền trong suốt, sinh bởi tools/prepare_brand.py).
 Chỉ thu nhỏ (LANCZOS trên ảnh nhân sẵn alpha), không phóng to.
@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "website" / "public"
 SRC = ROOT / "support" / "brand" / "lotus-share" / "logo-1024.png"
-# Bản sắc tsudev-standards v5.0.0 (DESIGN_SYSTEM mục 1.2): màu nhấn chế độ Tối + font tiêu đề, đọc từ bản sao chỉ-đọc
+# Bản sắc tsumind-standards v5.0.0 (DESIGN_SYSTEM mục 1.2): màu nhấn chế độ Tối + font tiêu đề, đọc từ bản sao chỉ-đọc
 PRODUCT = json.loads((ROOT / ".standards" / "tokens" / "products" / "lotus.json").read_text(encoding="utf-8"))
 DISPLAY_FONT = ROOT / "app" / "assets" / "fonts" / "Quicksand-VariableFont_wght.ttf"
 WHITE = (255, 255, 255, 255)
@@ -135,9 +135,9 @@ def main() -> None:
     d.text((x, 276), "Gửi tệp giữa các thiết bị, không cần Internet", font=reg, fill=TEXT2)
     d.text((x, 320), "Cùng mạng Wi-Fi - mã hóa - tiếng Việt", font=reg, fill=TEXT2)
     d.rounded_rectangle((x, 400, x + 250, 456), radius=28, fill=dark["primary"])
-    d.text((x + 125, 428), "lotus.tsudev.com", font=ImageFont.truetype(str(a.fonts / "BeVietnamPro-SemiBold.ttf"), 20),
+    d.text((x + 125, 428), "lotus.tsumind.com", font=ImageFont.truetype(str(a.fonts / "BeVietnamPro-SemiBold.ttf"), 20),
            fill=dark["on-primary"], anchor="mm")
-    d.text((W - 110, H - 100), "tsudev", font=semi, fill=TEXT, anchor="rs")
+    d.text((W - 110, H - 100), "TsuMIND", font=semi, fill=TEXT, anchor="rs")
     og.convert("RGB").save(OUT / "og-image.png", optimize=True)
     for f in sorted(OUT.glob("*.png")) + sorted(OUT.glob("favicon.ico")) + sorted((OUT / "brand").iterdir()):
         print(f"  {f.relative_to(ROOT)}  {f.stat().st_size // 1024} KiB")

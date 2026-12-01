@@ -1,4 +1,4 @@
-// Hình học hoạ tiết chữ ký `canh-sen` (tsudev-standards v5.0.0, DESIGN_SYSTEM mục 1.2.4): bảy cánh sen tạo bởi các
+// Hình học hoạ tiết chữ ký `canh-sen` (tsumind-standards v5.0.0, DESIGN_SYSTEM mục 1.2.4): bảy cánh sen tạo bởi các
 // điểm nối nhau. GIỐNG HỆT `app/lib/widget/canh_sen_motif.dart` và `scripts/brand_assets.py` (og-image) - đổi một nơi
 // thì đổi cả ba. Gốc (0, 0) ở đáy giữa, đơn vị = chiều dài cánh giữa, ngọn cánh giữa ở (0, -1).
 

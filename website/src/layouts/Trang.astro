@@ -1,14 +1,14 @@
 ---
-// Khung chung: <head> theo ECOSYSTEM_IDENTITY mục 2.2, đầu trang, chân trang nối về tsudev.com (mục 4).
+// Khung chung: <head> theo ECOSYSTEM_IDENTITY mục 2.2, đầu trang, chân trang nối về tsumind.com (mục 4).
 import '../styles/fonts.css';
 import '../styles/fonts-mono.css';
 import '../styles/fonts-display.css';
-// Token tsudev-standards v5.0.0: lớp nền chung rồi lớp bản sắc (DESIGN_SYSTEM mục 1.2.1), đọc thẳng bản sao chỉ-đọc
+// Token tsumind-standards v5.0.0: lớp nền chung rồi lớp bản sắc (DESIGN_SYSTEM mục 1.2.1), đọc thẳng bản sao chỉ-đọc
 // .standards/ - KHÔNG chép mã màu vào CSS riêng. Bản sắc chọn bằng data-product="lotus" trên <html>.
 import '../../../.standards/tokens/tokens.css';
 import '../../../.standards/tokens/products.css';
 import '../styles/site.css';
-import { REPO_URL, SAN_PHAM, SITE } from '../lib/noi-dung';
+import { REPO_URL, SAN_PHAM, SITE, TRANG_HE_SINH_THAI } from '../lib/noi-dung';
 
 interface Props {
   tieuDe?: string;     // Tên trang; bỏ trống ở trang chủ
@@ -16,7 +16,7 @@ interface Props {
   duongDan: string;    // ví dụ "/tai-ve/"
 }
 const { tieuDe, moTa, duongDan } = Astro.props;
-const title = tieuDe ? `${tieuDe} - ${SAN_PHAM} | TsuDEV` : `${SAN_PHAM} | TsuDEV`;
+const title = tieuDe ? `${tieuDe} - ${SAN_PHAM} | TsuMIND` : `${SAN_PHAM} | TsuMIND`;
 const ogTitle = tieuDe ? `${tieuDe} - ${SAN_PHAM}` : SAN_PHAM;
 const url = `${SITE}${duongDan}`;
 const nam = new Date().getFullYear();
@@ -24,8 +24,8 @@ const menu = [
   { href: '/huong-dan/', ten: 'Hướng dẫn' },
   { href: '/bao-mat/', ten: 'Bảo mật' },
 ];
-// Ba lựa chọn như tsudev.com (phiếu 20261110-05 mục 3); public/theme.js đọc data-chon-giao-dien.
-// Icon 16px nét 1.5, cùng hình với ThemeToggle của tsudev.com; màu theo currentColor.
+// Ba lựa chọn như tsumind.com (phiếu 20261110-05 mục 3); public/theme.js đọc data-chon-giao-dien.
+// Icon 16px nét 1.5, cùng hình với ThemeToggle của tsumind.com; màu theo currentColor.
 const cheDo = [
   { ma: 'light', ten: 'Sáng', icon: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>' },
   { ma: 'dark', ten: 'Tối', icon: '<path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z"/>' },
@@ -45,7 +45,7 @@ const dangO = (href: string) => duongDan.startsWith(href);
     <!-- Giao diện: chạy chặn, SAU meta theme-color và TRƯỚC stylesheet, để không nháy màu (public/theme.js; CSP script-src 'self') -->
     <script is:inline src="/theme.js"></script>
     <link rel="canonical" href={url}>
-    <meta property="og:site_name" content="TsuDEV">
+    <meta property="og:site_name" content="TsuMIND">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="vi_VN">
     <meta property="og:title" content={ogTitle}>
@@ -88,19 +88,20 @@ const dangO = (href: string) => duongDan.startsWith(href);
       <div class="khung">
         <div class="chan-trang__trong">
           <div class="chan-trang__cot">
-            <a class="thuong-hieu thuong-hieu--nho" href="https://tsudev.com" target="_blank" rel="noopener noreferrer">
-              <!-- Logo CHUNG của hệ tsudev (bản chính thức từ tsudev/apps/frontend-main/public/brand), không phải logo Lotus -->
-              <picture><source srcset="/brand/logo-tsudev-48.avif 1x, /brand/logo-tsudev-96.avif 2x" type="image/avif"><source srcset="/brand/logo-tsudev-48.webp 1x, /brand/logo-tsudev-96.webp 2x" type="image/webp"><img src="/brand/logo-tsudev-256.png" alt="" width="28" height="28" loading="lazy" decoding="async"></picture>
-              <span>TsuDEV</span>
+            <a class="he-sinh-thai" href={TRANG_HE_SINH_THAI} target="_blank" rel="noopener noreferrer" aria-label="TsuMIND - trang chủ hệ sinh thái">
+              <!-- Logo ngang TsuMIND (BRAND_ASSETS mục 16, ECOSYSTEM_IDENTITY mục 4.4): bản nền tối / nền sáng theo data-theme -->
+              <picture class="he-sinh-thai__toi"><source type="image/avif" srcset="/brand/tsumind-logo-horizontal-240w.avif 1x, /brand/tsumind-logo-horizontal-480w.avif 2x"><source type="image/webp" srcset="/brand/tsumind-logo-horizontal-240w.webp 1x, /brand/tsumind-logo-horizontal-480w.webp 2x"><img src="/brand/tsumind-logo-horizontal-240w.png" srcset="/brand/tsumind-logo-horizontal-480w.png 2x" alt="TsuMIND" width="240" height="108" loading="lazy" decoding="async"></picture>
+              <picture class="he-sinh-thai__sang"><source type="image/avif" srcset="/brand/tsumind-logo-horizontal-light-240w.avif 1x, /brand/tsumind-logo-horizontal-light-480w.avif 2x"><source type="image/webp" srcset="/brand/tsumind-logo-horizontal-light-240w.webp 1x, /brand/tsumind-logo-horizontal-light-480w.webp 2x"><img src="/brand/tsumind-logo-horizontal-light-240w.png" srcset="/brand/tsumind-logo-horizontal-light-480w.png 2x" alt="TsuMIND" width="240" height="108" loading="lazy" decoding="async"></picture>
             </a>
-            <p>Lotus Share là ứng dụng chia sẻ tệp trong mạng nội bộ của TsuDEV, mã nguồn mở theo
+            <p class="he-sinh-thai__dong">Thuộc hệ sinh thái TsuMIND (trước đây là TsuDEV)</p><!-- TMNC-EXCEPTION: câu chuyển tiếp bắt buộc, ECOSYSTEM_IDENTITY mục 4.4 -->
+            <p>Lotus Share là ứng dụng chia sẻ tệp trong mạng nội bộ của TsuMIND, mã nguồn mở theo
               <a href="/ban-quyen/">giấy phép Apache 2.0</a>.</p>
           </div>
-          <nav aria-label="Hệ sinh thái TsuDEV">
+          <nav aria-label="Hệ sinh thái TsuMIND">
             <ul class="chan-trang__lien-ket">
-              <li><a href="https://tsudev.com/terms" target="_blank" rel="noopener noreferrer">Điều khoản sử dụng</a></li>
-              <li><a href="https://tsudev.com/privacy" target="_blank" rel="noopener noreferrer">Chính sách riêng tư</a></li>
-              <li><a href="https://tsudev.com/projects" target="_blank" rel="noopener noreferrer">Sản phẩm khác</a></li>
+              <li><a href={`${TRANG_HE_SINH_THAI}/terms`} target="_blank" rel="noopener noreferrer">Điều khoản sử dụng</a></li>
+              <li><a href={`${TRANG_HE_SINH_THAI}/privacy`} target="_blank" rel="noopener noreferrer">Chính sách riêng tư</a></li>
+              <li><a href={`${TRANG_HE_SINH_THAI}/projects`} target="_blank" rel="noopener noreferrer">Sản phẩm khác</a></li>
             </ul>
           </nav>
           <nav aria-label="Dự án">
@@ -115,7 +116,7 @@ const dangO = (href: string) => duongDan.startsWith(href);
           </nav>
         </div>
         <div class="chan-trang__cuoi">
-          <p>© {nam} TsuDEV</p>
+          <p>© {nam} TsuMIND</p>
           <div class="giao-dien" id="giao-dien" role="radiogroup" aria-label="Giao diện" hidden>
             {cheDo.map((c) => (
               <button type="button" role="radio" aria-checked={c.ma === 'dark' ? 'true' : 'false'} tabindex={c.ma === 'dark' ? '0' : '-1'}

@@ -1,0 +1,42 @@
+# allowlist-legacy.txt - dòng được giữ tên cũ TsuDEV/tsudev có chủ đích (phiếu TM7 mục B2; cổng .standards/scripts/check-naming.sh).
+# Mỗi dòng là mẫu GNU grep BRE, khớp đầu chuỗi "<tệp>:<số dòng>:<nội dung>". Xoá mẫu ngay khi điều kiện mở khoá đạt.
+
+# 1. Lịch sử giữ nguyên văn
+^logs/
+^CHANGELOG\.md:
+^app/assets/CHANGELOG\.md:
+
+# 2. Tệp do bộ quy ước trung tâm ghi đè khi đồng bộ - đổi chữ ở tsumind-standards, không sửa tại đây
+^scripts/check-standards\.sh:
+^scripts/sync-standards\.sh:
+
+# 3. Tên miền tsudev.com còn giữ có chủ đích (phiếu 20261201-TMD1): kho gói APT/RPM chưa có pkg.tsumind.com (đổi theo
+#    repo linux-packages - lệnh cài/khoá trỏ host đang phục vụ); host cũ trong ten-mien.json (dự phòng tới TM11).
+.*pkg\.tsudev\.com
+^ten-mien\.json:[0-9]*:  "trangSanPhamCu":
+
+# 4. Chờ Phase TM7b (B8, phiếu DL1): định danh cài đặt com.tsudev.* - đổi = mất cài đặt/khóa TLS nếu thiếu bước chuyển dữ liệu
+.*com\.tsudev\.
+
+# 5. Chờ Phase TM7b (B10, kênh gói mới): winget tsudev.LotusShare, tên bucket Scoop "tsudev"
+.*tsudev\.LotusShare
+.*scoop bucket add tsudev
+.*scoop install tsudev/
+
+# 6. Tên cũ bất khả xâm phạm / tên sản phẩm cũ (bộ cài gỡ bản cũ, gói chuyển tiếp, alias keystore)
+.*tsudev-tsudev
+.*tsudev-lotus
+.*tsudev_lotus
+.*tên cũ `tsudev-org`
+.*tsudev-org -> tsumind-org
+
+# 7. Hợp đồng của bộ quy ước chưa đổi tên (đổi khi tsumind-standards đổi): khoá localStorage giao diện, mã Pro
+.*tsudev-theme
+.*tsudev_pro
+.*tsudev\.entitlements
+
+# 8. Tên tài khoản GitHub thật của chủ dự án (D-19, do GitHub định danh): tsumind-tsudev
+.*tsumind-tsudev
+
+# 9. Kế hoạch mô tả chính việc đổi tên (trích tên cũ để chỉ chỗ cần đổi)
+^docs/PLAN\.md:

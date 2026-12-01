@@ -1,4 +1,4 @@
-// Giao diện của lotus.tsudev.com, cùng hợp đồng với tsudev.com (phiếu logs/handover/20261110-05 mục 3):
+// Giao diện của lotus.tsumind.com, cùng hợp đồng với tsumind.com (phiếu logs/handover/20261110-05 mục 3):
 // localStorage "tsudev-theme" = light|dark|system; giá trị cũ "warm" đọc thành "light"; không có/không đọc được -> "system" (PRODUCT_POLICY mục 1.2).
 // Nạp CHẶN trong <head>, sau <meta name="theme-color"> và trước stylesheet (không defer/async/module): đặt data-theme
 // và màu thanh địa chỉ trước khung hình đầu, không nháy màu. Tệp tĩnh cùng nguồn nên CSP chỉ cần script-src 'self'.
@@ -7,7 +7,7 @@
   var KHOA = 'tsudev-theme';
   var LUA_CHON = ['light', 'dark', 'system'];
   var MAC_DINH = 'system';
-  var NEN = { light: '#fafafa', dark: '#0a0a0a' };   // --bg-base của .standards/tokens/tokens.css (lớp nền chung)
+  var NEN = { light: '#eef1f5', dark: '#0a0a0a' };   // --bg-base của .standards/tokens/tokens.css (lớp nền chung)
   var goc = document.documentElement;
   var heThong = null;
   try { heThong = window.matchMedia('(prefers-color-scheme: dark)'); } catch (e) { heThong = null; }
@@ -70,7 +70,7 @@
     nut.forEach(function (n, i) {
       n.addEventListener('click', function () { chon(n.getAttribute('data-chon-giao-dien')); });
       n.addEventListener('keydown', function (e) {
-        // radiogroup: mũi tên chọn luôn nút kế bên (vòng quanh), như tsudev.com
+        // radiogroup: mũi tên chọn luôn nút kế bên (vòng quanh), như tsumind.com
         var buoc = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
         if (!buoc) return;
         e.preventDefault();

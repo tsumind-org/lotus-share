@@ -1,8 +1,8 @@
 {
   "nguon": {
     "pkg": "https://pkg.tsudev.com/catalog.json",
-    "scoop": "https://raw.githubusercontent.com/tsudev-org/scoop-bucket/main/catalog.json",
-    "brew": "https://raw.githubusercontent.com/tsudev-org/homebrew-tap/main/catalog.json"
+    "scoop": "https://raw.githubusercontent.com/tsumind-org/scoop-bucket/main/catalog.json",
+    "brew": "https://raw.githubusercontent.com/tsumind-org/homebrew-tap/main/catalog.json"
   },
   "nhom": [
     {
@@ -12,11 +12,11 @@
           "kenh": "Scoop",
           "ghiChu": "không cần quyền quản trị để cài",
           "lenh": [
-            "scoop bucket add tsudev https://github.com/tsudev-org/scoop-bucket",
+            "scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket",
             "scoop install tsudev/lotus-share"
           ],
           "lenhTao": [],
-          "nguon": "https://github.com/tsudev-org/scoop-bucket"
+          "nguon": "https://github.com/tsumind-org/scoop-bucket"
         }
       ]
     },
@@ -27,9 +27,9 @@
           "kenh": "Homebrew",
           "ghiChu": "macOS",
           "lenh": [
-            "brew install --cask tsudev-org/tap/lotus-share"
+            "brew install --cask tsumind-org/tap/lotus-share"
           ],
-          "nguon": "https://github.com/tsudev-org/homebrew-tap"
+          "nguon": "https://github.com/tsumind-org/homebrew-tap"
         }
       ]
     },

@@ -97,7 +97,7 @@ class TranslationsVi extends Translations with BaseTranslations<AppLocale, Trans
   @override
   late final _Translations$assetPicker$vi assetPicker = _Translations$assetPicker$vi._(_root);
   @override
-  late final _Translations$tsudev$vi tsudev = _Translations$tsudev$vi._(_root);
+  late final _Translations$lotus$vi lotus = _Translations$lotus$vi._(_root);
 }
 
 // Path: general
@@ -549,7 +549,7 @@ class _Translations$donationPage$vi extends Translations$donationPage$en {
   String get title => 'Ủng hộ';
   @override
   String get info =>
-      'Lotus Share miễn phí, mã nguồn mở, không quảng cáo. Nếu thấy hữu ích, hãy theo dõi và ủng hộ dự án qua các trang của TsuDEV dưới đây.';
+      'Lotus Share miễn phí, mã nguồn mở, không quảng cáo. Nếu thấy hữu ích, hãy theo dõi và ủng hộ dự án qua các trang của TsuMIND dưới đây.';
   @override
   String donate({required Object amount}) => 'Ủng hộ ${amount}';
   @override
@@ -853,9 +853,9 @@ class _Translations$assetPicker$vi extends Translations$assetPicker$en {
   String get sUnitAssetCountLabel => 'số lượng';
 }
 
-// Path: tsudev
-class _Translations$tsudev$vi extends Translations$tsudev$en {
-  _Translations$tsudev$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+// Path: lotus
+class _Translations$lotus$vi extends Translations$lotus$en {
+  _Translations$lotus$vi._(TranslationsVi root) : this._root = root, super.internal(root);
 
   final TranslationsVi _root; // ignore: unused_field
 
@@ -863,7 +863,7 @@ class _Translations$tsudev$vi extends Translations$tsudev$en {
   @override
   String version({required Object version}) => 'Phiên bản: ${version}';
   @override
-  String copyright({required Object year}) => '© ${year} TsuDEV';
+  String copyright({required Object year}) => '© ${year} TsuMIND';
   @override
   String get homepage => 'Trang chủ';
   @override
@@ -886,11 +886,11 @@ class _Translations$tsudev$vi extends Translations$tsudev$en {
     other: 'Thêm ${n} ứng dụng',
   );
   @override
-  late final _Translations$tsudev$updateRequired$vi updateRequired = _Translations$tsudev$updateRequired$vi._(_root);
+  late final _Translations$lotus$updateRequired$vi updateRequired = _Translations$lotus$updateRequired$vi._(_root);
   @override
-  late final _Translations$tsudev$updateAvailable$vi updateAvailable = _Translations$tsudev$updateAvailable$vi._(_root);
+  late final _Translations$lotus$updateAvailable$vi updateAvailable = _Translations$lotus$updateAvailable$vi._(_root);
   @override
-  late final _Translations$tsudev$backup$vi backup = _Translations$tsudev$backup$vi._(_root);
+  late final _Translations$lotus$backup$vi backup = _Translations$lotus$backup$vi._(_root);
 }
 
 // Path: receiveTab.infoBox
@@ -1628,9 +1628,9 @@ class _Translations$dialogs$zoom$vi extends Translations$dialogs$zoom$en {
   String get title => 'Đường dẫn';
 }
 
-// Path: tsudev.updateRequired
-class _Translations$tsudev$updateRequired$vi extends Translations$tsudev$updateRequired$en {
-  _Translations$tsudev$updateRequired$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+// Path: lotus.updateRequired
+class _Translations$lotus$updateRequired$vi extends Translations$lotus$updateRequired$en {
+  _Translations$lotus$updateRequired$vi._(TranslationsVi root) : this._root = root, super.internal(root);
 
   final TranslationsVi _root; // ignore: unused_field
 
@@ -1649,9 +1649,9 @@ class _Translations$tsudev$updateRequired$vi extends Translations$tsudev$updateR
   String get exit => 'Thoát';
 }
 
-// Path: tsudev.updateAvailable
-class _Translations$tsudev$updateAvailable$vi extends Translations$tsudev$updateAvailable$en {
-  _Translations$tsudev$updateAvailable$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+// Path: lotus.updateAvailable
+class _Translations$lotus$updateAvailable$vi extends Translations$lotus$updateAvailable$en {
+  _Translations$lotus$updateAvailable$vi._(TranslationsVi root) : this._root = root, super.internal(root);
 
   final TranslationsVi _root; // ignore: unused_field
 
@@ -1666,9 +1666,9 @@ class _Translations$tsudev$updateAvailable$vi extends Translations$tsudev$update
   String get later => 'Để sau';
 }
 
-// Path: tsudev.backup
-class _Translations$tsudev$backup$vi extends Translations$tsudev$backup$en {
-  _Translations$tsudev$backup$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+// Path: lotus.backup
+class _Translations$lotus$backup$vi extends Translations$lotus$backup$en {
+  _Translations$lotus$backup$vi._(TranslationsVi root) : this._root = root, super.internal(root);
 
   final TranslationsVi _root; // ignore: unused_field
 
