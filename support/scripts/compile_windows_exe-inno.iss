@@ -14,7 +14,7 @@
 
 #define MyAppName "Lotus Share"
 #define MyAppVersion "26.11.1901"
-#define MyAppPublisher "TsuDEV"
+#define MyAppPublisher "TsuMIND"
 #define MyAppURL "https://lotus.tsudev.com"
 #define MyAppExeName "lotus_share.exe"
 ; lotus-share: tên quy tắc Tường lửa Windows (bộ cài tạo, gỡ cài đặt xóa) và công cụ chẩn đoán mạng đi kèm.

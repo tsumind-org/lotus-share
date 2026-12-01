@@ -1,4 +1,4 @@
-/* Giao diện lotus.tsudev.com - token tsudev-standards v5.0.0 (.standards/tokens/tokens.css + products.css, bản sắc
+/* Giao diện lotus.tsudev.com - token tsumind-standards v5.0.0 (.standards/tokens/tokens.css + products.css, bản sắc
    data-product="lotus": tím cánh sen, bo góc `tron`, tiêu đề Quicksand). Không khai mã màu/bo góc ở đây. Ngôn ngữ thiết kế kiểu Supabase theo phiếu logs/handover/20261110-05 mục 4: MỘT nền liền mạch từ
    header tới footer (không dải nền khác màu, không viền ngang cắt trang), tím chỉ ở điểm nhấn, không chuyển động nền.
    Chế độ màu do public/theme.js đặt vào data-theme; CSS không hỏi hệ điều hành. */
@@ -195,7 +195,7 @@ kbd { border: 1px solid var(--border-strong); border-bottom-width: 2px; border-r
 .bang tr:last-child td { border-bottom: 0; }
 .giay-phep { white-space: pre-wrap; font-size: 0.85rem; }
 
-/* Chân trang: cùng nền trang; hàng cuối "© tsudev" + bộ chọn giao diện */
+/* Chân trang: cùng nền trang; hàng cuối "© TsuMIND" + bộ chọn giao diện */
 .chan-trang { padding: 3rem 0 2rem; margin-top: 2rem; }
 .chan-trang__trong { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
 .chan-trang__cot { max-width: 34rem; }
@@ -241,7 +241,7 @@ kbd { border: 1px solid var(--border-strong); border-bottom-width: 2px; border-r
   .the--lon, .the--rong { grid-column: auto; }
 }
 
-/* Trang Ủng hộ (chép từ tsudev-files): thẻ kênh, ảnh QR luôn trên nền trắng để máy quét đọc được ở chế độ Tối */
+/* Trang Ủng hộ (chép từ tsufiles): thẻ kênh, ảnh QR luôn trên nền trắng để máy quét đọc được ở chế độ Tối */
 .kenh-ung-ho { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
 .kenh-ung-ho > li { display: flex; flex-direction: column; gap: 0.4rem; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-surface); }
 .kenh-ung-ho__chi-tiet { display: flex; flex-direction: column; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
@@ -254,3 +254,9 @@ kbd { border: 1px solid var(--border-strong); border-bottom-width: 2px; border-r
 .cai-lenh__khoi { display: flex; gap: 0.5rem; align-items: flex-start; }
 .cai-lenh__khoi pre { margin: 0; flex: 1 1 auto; min-width: 0; }
 .cai-lenh__chep { flex: none; margin-top: 0.5rem; }
+
+/* Khối "Thuộc hệ sinh thái TsuMIND" (ECOSYSTEM_IDENTITY mục 4.4): logo ngang cao 32px, bản nền tối/sáng theo data-theme */
+.he-sinh-thai { display: inline-flex; border-radius: var(--radius-sm, 6px); }
+.he-sinh-thai img { height: 2rem; width: auto; display: block; }
+[data-theme="dark"] .he-sinh-thai__sang, [data-theme="light"] .he-sinh-thai__toi { display: none; }
+.he-sinh-thai__dong { margin-top: 0.25rem; }

@@ -24,5 +24,5 @@ Cần Pillow >= 11 (có WebP + AVIF). Bản một màu (khay, đơn sắc) bỏ 
 
 ## Quy ước
 
-Logo riêng thay dấu hiệu chung tsudev là ngoại lệ có chủ đích (quyết định chủ dự án 11/11/2026), ghi ở `AGENTS.md`
-mục B.4 và đề xuất sửa `BRAND_ASSETS.md` ở `tsudev-standards` (phiếu `20261112-01_de-xuat-logo-rieng-tung-san-pham.md`).
+Logo riêng thay dấu hiệu chung TsuMIND là ngoại lệ có chủ đích (quyết định chủ dự án 11/11/2026), ghi ở `AGENTS.md`
+mục B.4 và đề xuất sửa `BRAND_ASSETS.md` ở `tsumind-standards` (phiếu `20261112-01_de-xuat-logo-rieng-tung-san-pham.md`).

@@ -5,7 +5,7 @@
 const forkProductName = 'Lotus Share';
 
 /// Chủ sở hữu sản phẩm, dùng ở dòng bản quyền.
-const forkOwner = 'TsuDEV';
+const forkOwner = 'TsuMIND';
 
 /// Trang sản phẩm (tên miền con 1 cấp của tsudev.com, cùng kiểu trafficmonitor.tsudev.com).
 const forkHomepageUrl = 'https://lotus.tsudev.com';
@@ -26,7 +26,7 @@ const forkEcosystemUrl = 'https://tsudev.com';
 /// Người dùng mới nhận ngôn ngữ hệ thống (PRODUCT_POLICY mục 1, yêu cầu chủ dự án 19/11/2026).
 const legacyDefaultLocaleTag = 'vi';
 
-/// Máy chủ tín hiệu WebRTC mặc định - hạ tầng của tsudev.
+/// Máy chủ tín hiệu WebRTC mặc định - hạ tầng của TsuMIND.
 /// Tính năng WebRTC hiện TẮT ở thời điểm biên dịch (`webRTCEnabled = false`), nên ứng dụng
 /// không kết nối tới các địa chỉ này. Trước khi bật: dựng máy chủ từ thư mục `server/` tại
 /// `signal.lotus.tsudev.com` (task trong logs/STATE.md).
@@ -39,7 +39,7 @@ const forkDefaultStunServers = ['stun:stun.cloudflare.com:3478'];
 /// không tự hiển thị số tài khoản/QR (phiếu ~/projects/logs/handover/20261112-01 mục 3).
 const forkSupportPageUrl = 'https://lotus.tsudev.com/ung-ho/';
 
-/// Kênh ủng hộ hiển thị ở trang "Ủng hộ" - nguồn DUY NHẤT. Chỉ chứa địa chỉ thuộc hệ tsudev
+/// Kênh ủng hộ hiển thị ở trang "Ủng hộ" - nguồn DUY NHẤT. Chỉ chứa địa chỉ thuộc hệ TsuMIND
 /// (`tsudev.com`, `*.tsudev.com`, `github.com/tsumind-org`); kiểm thử chặn địa chỉ ngoài hệ.
 /// Danh sách trống thì trang Ủng hộ bị ẩn khỏi Cài đặt.
 const forkSupportLinks = <({String label, String url})>[

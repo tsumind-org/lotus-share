@@ -1,5 +1,5 @@
 # lotus-share: kiểm tra riêng của bản fork - bản dịch tiếng Việt, mã dịch sinh tự động khớp nguồn,
-# và cổng kiểm quy ước tsudev. (Phân tích/test Dart + Rust của upstream nằm ở ci.yml.)
+# và cổng kiểm quy ước. (Phân tích/test Dart + Rust của upstream nằm ở ci.yml.)
 name: Kiểm tra bản fork
 
 on:
@@ -33,7 +33,7 @@ jobs:
           python-version: '3.12'
       - name: Kiểm bản dịch tiếng Việt
         run: python3 -I tools/check_i18n_vi.py
-      - name: Token bản sắc của app khớp .standards (tsudev-standards v5.0.0)
+      - name: Token bản sắc của app khớp .standards (tsumind-standards v5.0.0)
         run: python3 -I tools/gen_product_tokens.py --check
       - name: Cài Flutter (ghim tag + đối chiếu commit, không dùng action bên thứ ba)
         run: |
@@ -52,7 +52,7 @@ jobs:
           git diff --exit-code -- lib/gen || { echo "::error::app/lib/gen lệch nguồn JSON - chạy 'dart run slang' rồi commit"; exit 1; }
 
   standards:
-    name: Cổng kiểm quy ước tsudev
+    name: Cổng kiểm quy ước tsudev # TMNC-EXCEPTION: tên check bắt buộc của ruleset - đổi theo TSUMIND_MIGRATION 0.6.3 (PR riêng + phiên điều phối sửa ruleset)
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -64,6 +64,8 @@ jobs:
         run: ./scripts/sync-standards.sh --check
       - name: Cổng kiểm quy ước
         run: ./scripts/check-standards.sh
+      - name: Cổng đặt tên TsuMIND (chế độ nghiêm, quét mọi dạng tên cũ - phiếu TM7 B7)
+        run: NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh
 
   website:
     name: Website lotus.tsudev.com (build + kiểm tra)

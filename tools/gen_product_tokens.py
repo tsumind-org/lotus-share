@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Sinh app/lib/config/product_tokens.g.dart từ lớp bản sắc tsudev-standards v5.0.0 (DESIGN_SYSTEM mục 1.2.1, mục 7).
+"""Sinh app/lib/config/product_tokens.g.dart từ lớp bản sắc tsumind-standards v5.0.0 (DESIGN_SYSTEM mục 1.2.1, mục 7).
 
 Nguồn (bản sao chỉ-đọc, KHÔNG sửa):
   .standards/tokens/products/lotus.json   - 10 vai trò nhấn Sáng/Tối, font tiêu đề
   .standards/tokens/products.css          - bộ bo góc đã sinh cho data-product="lotus" (sm/md/lg/control)
 
-Ứng dụng KHÔNG tự khai màu nhấn: đổi màu là PR vào tsudev-standards rồi sync xuống và chạy lại script này.
+Ứng dụng KHÔNG tự khai màu nhấn: đổi màu là PR vào tsumind-standards rồi sync xuống và chạy lại script này.
 
   python3 -I tools/gen_product_tokens.py           # ghi tệp
   python3 -I tools/gen_product_tokens.py --check   # CI: lệch nguồn thì thoát 1
@@ -61,7 +61,7 @@ def render() -> str:
     version = (ROOT / ".standards/VERSION").read_text(encoding="utf-8").strip()
     lines = [
         "// SINH TỰ ĐỘNG bởi tools/gen_product_tokens.py - KHÔNG SỬA TAY.",
-        f"// Nguồn: .standards/tokens/products/{PRODUCT}.json + products.css (tsudev-standards {version}).",
+        f"// Nguồn: .standards/tokens/products/{PRODUCT}.json + products.css (tsumind-standards {version}).",
         f"// Bản sắc: bố cục {data['layout']} | bo góc {data['shape']} | hoạ tiết {data['motif']} | tiêu đề {data['fontDisplay']}.",
         "// ignore_for_file: constant_identifier_names",
         "",

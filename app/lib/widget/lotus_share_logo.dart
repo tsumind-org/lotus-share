@@ -10,7 +10,7 @@ class LotusShareLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // lotus-share: dấu hiệu tsudev giữ nguyên màu (BRAND_ASSETS mục 8 cấm đổi màu), không tô màu chủ đạo như logo gốc.
+    // lotus-share: dấu hiệu TsuMIND giữ nguyên màu (BRAND_ASSETS mục 8 cấm đổi màu), không tô màu chủ đạo như logo gốc.
     final logo = Assets.img.logo512.image(
       width: 200,
       height: 200,

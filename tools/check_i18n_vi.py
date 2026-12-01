@@ -32,7 +32,7 @@ SAME_AS_EN_ALLOWED = {
     "progressPage.remainingTime.minutes",
     "assetPicker.gifIndicator",
     "assetPicker.sTypeVideoLabel",
-    "tsudev.copyright",
+    "lotus.copyright",
 }
 # Giá trị tham chiếu "@:..." của slang trỏ sang khóa khác, không phải văn bản hiển thị.
 LINK_PREFIX = "@:"

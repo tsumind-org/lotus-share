@@ -1,5 +1,5 @@
 // SINH TỰ ĐỘNG bởi tools/gen_product_tokens.py - KHÔNG SỬA TAY.
-// Nguồn: .standards/tokens/products/lotus.json + products.css (tsudev-standards 5.0.0).
+// Nguồn: .standards/tokens/products/lotus.json + products.css (tsumind-standards 10.10.0).
 // Bản sắc: bố cục trinh-dien | bo góc tron | hoạ tiết canh-sen | tiêu đề Quicksand.
 // ignore_for_file: constant_identifier_names
 
@@ -36,16 +36,16 @@ abstract final class ProductTokens {
   static const id = 'lotus';
   static const fontDisplay = 'Quicksand';
   static const light = ProductAccent(
-    textLink: Color(0xFF8F27A4),
-    primary: Color(0xFFA23DB8),
-    primaryHover: Color(0xFF8F27A4),
-    primaryActive: Color(0xFF7C0A91),
+    textLink: Color(0xFF8D25A3),
+    primary: Color(0xFFA03BB6),
+    primaryHover: Color(0xFF8D25A3),
+    primaryActive: Color(0xFF7A0690),
     onPrimary: Color(0xFFFFFFFF),
-    focusRing: Color(0xFFA23DB8),
-    accent: Color(0xFF821698),
-    glow: Color(0x1AA23DB8),
-    iconInfo: Color(0xFFA23DB8),
-    iconNav: Color(0xFF8F27A4),
+    focusRing: Color(0xFFA03BB6),
+    accent: Color(0xFF811396),
+    glow: Color(0x1AA03BB6),
+    iconInfo: Color(0xFFA03BB6),
+    iconNav: Color(0xFF8D25A3),
   );
   static const dark = ProductAccent(
     textLink: Color(0xFFEC98FF),

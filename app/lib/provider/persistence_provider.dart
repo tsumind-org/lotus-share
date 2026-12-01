@@ -221,7 +221,7 @@ class PersistenceService {
   static Future<void> _initColorSetting(SharedPreferences prefs, bool supportsDynamicColors) async {
     await prefs.setString(
       _colorKey,
-      ColorMode.lotus.name, // tsudev: tím của hệ tsudev ở mọi nền tảng; màu động Android vẫn chọn được trong Cài đặt
+      ColorMode.lotus.name, // lotus-share: tím của hệ TsuMIND ở mọi nền tảng; màu động Android vẫn chọn được trong Cài đặt
     );
   }
 
@@ -337,7 +337,7 @@ class PersistenceService {
     final value = _prefs.getString(_customColorKey);
     final rgb = value == null ? null : int.tryParse(value, radix: 16);
     if (rgb == null) {
-      return ProductTokens.dark.primary; // lotus-share: màu nhấn của bản sắc lotus (tsudev-standards v5.0.0)
+      return ProductTokens.dark.primary; // lotus-share: màu nhấn của bản sắc lotus (tsumind-standards v5.0.0)
     }
     return Color(0xff000000 | rgb);
   }

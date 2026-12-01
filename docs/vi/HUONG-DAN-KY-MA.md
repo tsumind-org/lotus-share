@@ -52,7 +52,7 @@ Nên làm A1-A4 và B1-B2 **ngay** vì phần chờ duyệt nằm ở phía Sign
 1. <https://github.com/settings/security> > **Two-factor authentication** > **Enable**.
 2. Chọn ứng dụng TOTP (Google Authenticator, Microsoft Authenticator, 1Password...) hoặc passkey/khóa bảo mật.
 3. Tải **recovery codes**, cất ngoại tuyến (giấy hoặc trình quản lý mật khẩu). Mất cả điện thoại lẫn mã này = mất tài
-   khoản quản trị mọi repo tsudev.
+   khoản quản trị mọi repo TsuMIND.
 
 ### A2. Bắt buộc 2FA ở org `tsumind-org` (tên cũ `tsudev-org`)
 
@@ -143,7 +143,7 @@ Dùng một Apple Account (Apple ID) dành cho phát hành, bật **xác thực 
    ứng dụng). Hoặc web: <https://developer.apple.com/programs/enroll/>.
 2. Chọn **Individual / Sole Proprietor** (cá nhân) - không cần số D-U-N-S, duyệt thường 1-2 ngày (có trường hợp lâu
    hơn). Lưu ý: với tài khoản cá nhân, tên người bán hiển thị trên App Store là **họ tên pháp lý** của chủ tài khoản. Muốn
-   hiển thị "tsudev" phải đăng ký **Organization** (cần pháp nhân + D-U-N-S, lâu hơn) - quyết định của chủ dự án.
+   hiển thị "TsuMIND" phải đăng ký **Organization** (cần pháp nhân + D-U-N-S, lâu hơn) - quyết định của chủ dự án.
 3. Phí 99 USD/năm (hiển thị theo nội tệ lúc thanh toán; quên gia hạn = ứng dụng bị gỡ khỏi App Store, chứng thư
    Developer ID đã ký vẫn hợp lệ cho bản đã công chứng).
 4. Khi xong: <https://developer.apple.com/account> > Membership details > ghi **Team ID** (10 ký tự).
@@ -220,7 +220,7 @@ unset P; chmod 600 ./*
 
 3. Sao lưu `*.p12` (và mật khẩu) ngoại tuyến. Có thể xóa `*.key`, `*.csr` sau khi đã có `.p12` và bản sao lưu.
    Mất khóa Developer ID: thu hồi và tạo lại được, nhưng bản đã phát hành vẫn hợp lệ; KHÔNG để lộ - kẻ có khóa ký được
-   phần mềm mạo danh tsudev (khi đó thu hồi ngay tại trang Certificates).
+   phần mềm mạo danh TsuMIND (khi đó thu hồi ngay tại trang Certificates).
 
 ### B6. Khóa API App Store Connect (cho công chứng và tải bản iOS)
 

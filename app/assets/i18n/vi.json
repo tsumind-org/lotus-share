@@ -314,7 +314,7 @@
   },
   "donationPage": {
     "title": "Ủng hộ",
-    "info": "Lotus Share miễn phí, mã nguồn mở, không quảng cáo. Nếu thấy hữu ích, hãy theo dõi và ủng hộ dự án qua các trang của TsuDEV dưới đây.",
+    "info": "Lotus Share miễn phí, mã nguồn mở, không quảng cáo. Nếu thấy hữu ích, hãy theo dõi và ủng hộ dự án qua các trang của TsuMIND dưới đây.",
     "donate": "Ủng hộ {amount}",
     "thanks": "Xin chân thành cảm ơn!",
     "restore": "Khôi phục giao dịch"
@@ -586,9 +586,9 @@
     "sNameDurationLabel": "thời lượng",
     "sUnitAssetCountLabel": "số lượng"
   },
-  "tsudev": {
+  "lotus": {
     "version": "Phiên bản: {version}",
-    "copyright": "© {year} TsuDEV",
+    "copyright": "© {year} TsuMIND",
     "homepage": "Trang chủ",
     "sourceCode": "Mã nguồn (GitHub)",
     "licenseNotices": "Giấy phép và bản quyền",

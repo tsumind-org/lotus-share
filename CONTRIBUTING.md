@@ -1,6 +1,6 @@
 # Đóng góp cho Lotus Share
 
-Lotus Share là ứng dụng truyền tệp trong mạng nội bộ của hệ sinh thái [tsudev](https://tsudev.com), mã nguồn mở
+Lotus Share là ứng dụng truyền tệp trong mạng nội bộ của hệ sinh thái [TsuMIND](https://tsudev.com), mã nguồn mở
 theo giấy phép Apache-2.0. Trang sản phẩm: <https://lotus.tsudev.com>.
 
 ## Báo lỗi, đề xuất tính năng
@@ -11,7 +11,7 @@ theo giấy phép Apache-2.0. Trang sản phẩm: <https://lotus.tsudev.com>.
 
 ## Gửi mã
 
-1. Đọc [AGENTS.md](AGENTS.md) (quy ước tsudev + riêng repo) và mục "Chạy trong 5 phút".
+1. Đọc [AGENTS.md](AGENTS.md) (quy ước TsuMIND + riêng repo) và mục "Chạy trong 5 phút".
 2. Tạo nhánh từ `main`, commit theo `.standards/docs/GIT_WORKFLOW.md`, mở PR. Mọi PR phải qua đủ kiểm tra bắt buộc
    (flutter analyze/test, cargo test, CodeQL, gitleaks, quét phụ thuộc, i18n, website).
 3. Sửa chuỗi giao diện: `app/assets/i18n/vi.json` + `en.json`, rồi `dart run slang` và

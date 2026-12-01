@@ -542,7 +542,7 @@ class SettingsTab extends StatelessWidget {
                   },
                 ),
                 _ButtonEntry(
-                  label: t.tsudev.backup.title,
+                  label: t.lotus.backup.title,
                   buttonLabel: t.general.open,
                   onTap: () async {
                     await context.push(() => const SettingsBackupPage());
@@ -602,13 +602,13 @@ class SettingsTab extends StatelessWidget {
                 .watch(versionProvider)
                 .maybeWhen(
                   data: (version) => Text(
-                    t.tsudev.version(version: version.combinedString),
+                    t.lotus.version(version: version.combinedString),
                     textAlign: TextAlign.center,
                   ),
                   orElse: () => Container(),
                 ),
             Text(
-              t.tsudev.copyright(year: DateTime.now().year),
+              t.lotus.copyright(year: DateTime.now().year),
               textAlign: TextAlign.center,
             ),
             Center(

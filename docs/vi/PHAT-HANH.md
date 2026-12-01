@@ -88,7 +88,7 @@ cosign verify-blob SHA256SUMS.txt --bundle SHA256SUMS.txt.sigstore.json \
 # 3) Tệp được build trên GitHub Actions từ mã nguồn của repo này (chứng thực SLSA)
 gh attestation verify lotus-share_<phiên bản>_windows-x64-setup.exe -R tsumind-org/lotus-share
 
-# 4) APK ký bằng khóa tsudev (Android SDK build-tools)
+# 4) APK ký bằng khóa TsuMIND (Android SDK build-tools)
 apksigner verify --print-certs lotus-share_<phiên bản>_android-universal.apk   # SHA-256 phải khớp mục 3
 ```
 

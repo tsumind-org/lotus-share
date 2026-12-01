@@ -16,7 +16,7 @@
 | SKU | `lotus-share-ios` |
 | Ngôn ngữ chính | Vietnamese; thêm bản địa hóa English (U.S.) cùng nội dung |
 | Danh mục | Chính: Utilities (Tiện ích); phụ: Productivity (Năng suất) |
-| Bản quyền | `2026 TsuDEV` |
+| Bản quyền | `2026 TsuMIND` |
 | URL hỗ trợ | `https://lotus.tsudev.com/huong-dan/` |
 | URL tiếp thị | `https://lotus.tsudev.com` |
 | URL chính sách quyền riêng tư | `https://tsudev.com/privacy` |
@@ -37,7 +37,7 @@ Lotus Share gửi tệp và tin nhắn giữa các thiết bị trong cùng mạ
 - Giao diện theo ngôn ngữ và chế độ sáng/tối của máy; hơn 60 ngôn ngữ, tiếng Việt đầy đủ.
 - Không quảng cáo, không theo dõi, không thu thập dữ liệu.
 
-Lotus Share là phần mềm mã nguồn mở (Apache 2.0) của TsuDEV.
+Lotus Share là phần mềm mã nguồn mở (Apache 2.0) của TsuMIND.
 ```
 
 **en - Promotional:** Send photos, videos and documents between iPhone, computers and Android phones on the same Wi-Fi -
@@ -54,7 +54,7 @@ Lotus Share sends files and messages between devices on the same Wi-Fi or LAN. F
 - Follows your system language and light/dark mode; 60+ languages.
 - No ads, no tracking, no data collection.
 
-Lotus Share is open-source software (Apache 2.0) by TsuDEV.
+Lotus Share is open-source software (Apache 2.0) by TsuMIND.
 ```
 
 **Từ khóa vi (tối đa 100, phẩy không cách):** `gửi tệp,chia sẻ tệp,wifi,lan,airdrop,truyền ảnh,không internet,máy tính,android`
@@ -67,8 +67,8 @@ Không nhắc tên sản phẩm/dự án khác (AGENTS.md B.5); thông báo bả
 
 ## 3. Quyền riêng tư (App Privacy)
 
-- Nhãn: **Data Not Collected** - ứng dụng không gửi dữ liệu về TsuDEV; mọi trao đổi đi thẳng giữa thiết bị trong mạng
-  nội bộ. Kiểm lại khi T7 thêm đăng nhập tài khoản TsuDEV / Pro (khi đó khai "Contact Info/User ID - App Functionality").
+- Nhãn: **Data Not Collected** - ứng dụng không gửi dữ liệu về TsuMIND; mọi trao đổi đi thẳng giữa thiết bị trong mạng
+  nội bộ. Kiểm lại khi T7 thêm đăng nhập tài khoản TsuMIND / Pro (khi đó khai "Contact Info/User ID - App Functionality").
 - Theo dõi (Tracking): Không. `PrivacyInfo.xcprivacy` khớp: `NSPrivacyTracking=false`, không loại dữ liệu thu thập.
 - Quyền xin (đều có chuỗi tiếng Việt trong `Info.plist`): Mạng cục bộ (tìm + kết nối thiết bị), Thư viện ảnh (chọn để
   gửi / lưu tệp nhận), Vị trí khi dùng (iOS chỉ cho đọc tên Wi-Fi khi có quyền vị trí - ứng dụng không lấy tọa độ).
