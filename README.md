@@ -11,11 +11,11 @@ Share files and messages between phones and computers on the same local network 
 account, no relay server. On first launch it follows the system language and light/dark mode; full Vietnamese and 60+ other
 languages are included.
 
-A product of [TsuMIND](https://tsudev.com), independent since 2.0 (own protocol, configuration and identifiers). It is
+A product of [TsuMIND](https://tsumind.com), independent since 2.0 (own protocol, configuration and identifiers). It is
 built on Apache-2.0 open-source code; the original copyright notices are kept in [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-- Website: <https://lotus.tsudev.com>
-- Downloads: <https://lotus.tsudev.com/tai-ve/> or [GitHub Releases](https://github.com/tsumind-org/lotus-share/releases/latest)
+- Website: <https://lotus.tsumind.com>
+- Downloads: <https://lotus.tsumind.com/tai-ve/> or [GitHub Releases](https://github.com/tsumind-org/lotus-share/releases/latest)
 - Platforms: Windows (x64, ARM64), Linux (x64, ARM64: AppImage, tar.gz, APT/RPM at `pkg.tsudev.com`), Android, macOS,
   plus the command-line tool `lotus-share-cli`
 
@@ -25,7 +25,7 @@ built on Apache-2.0 open-source code; the original copyright notices are kept in
 | --- | --- |
 | Scoop (Windows) | `scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket` then `scoop install tsudev/lotus-share` |
 | Homebrew (macOS) | `brew install --cask tsumind-org/tap/lotus-share` |
-| APT / RPM (Linux) | see <https://lotus.tsudev.com/tai-ve/> (signed repository `pkg.tsudev.com`) |
+| APT / RPM (Linux) | see <https://lotus.tsumind.com/tai-ve/> (signed repository `pkg.tsudev.com`) |
 
 ## Features
 

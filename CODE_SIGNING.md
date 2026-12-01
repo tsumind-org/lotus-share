@@ -29,16 +29,16 @@ Free code signing provided by [SignPath.io](https://about.signpath.io), certific
 
 ## Quyền riêng tư
 
-Chính sách quyền riêng tư chung của hệ sinh thái: <https://tsudev.com/privacy>. Ứng dụng chỉ trao đổi dữ liệu trực
+Chính sách quyền riêng tư chung của hệ sinh thái: <https://tsumind.com/privacy>. Ứng dụng chỉ trao đổi dữ liệu trực
 tiếp giữa các thiết bị trong mạng nội bộ; tệp và tin nhắn không đi ra Internet, không có telemetry. Ngoại lệ duy nhất:
-khi mở, ứng dụng tải tệp công khai `https://lotus.tsudev.com/phien-ban.json` (chỉ chứa số phiên bản) để biết có bản mới
+khi mở, ứng dụng tải tệp công khai `https://lotus.tsumind.com/phien-ban.json` (chỉ chứa số phiên bản) để biết có bản mới
 hoặc bản đang dùng đã quá cũ - yêu cầu không kèm dữ liệu nào của thiết bị hay người dùng; không có Internet thì ứng
 dụng vẫn chạy bình thường.
 
 This program will not transfer any information to other networked systems unless specifically requested by the user
 or the person installing or operating it. (Thiết bị chỉ phát tên máy trong mạng nội bộ để tìm nhau khi người dùng mở
 ứng dụng; tính năng WebRTC qua Internet đang tắt.) The only Internet request is a plain HTTPS GET of the public version
-file `https://lotus.tsudev.com/phien-ban.json` at startup, carrying no device or user data, used to tell the user that
+file `https://lotus.tsumind.com/phien-ban.json` at startup, carrying no device or user data, used to tell the user that
 an update is available or required.
 
 ## Summary in English (for SignPath Foundation reviewers)
@@ -54,4 +54,4 @@ request with all required checks.
 - Privacy: this program will not transfer any information to other networked systems unless specifically requested by
   the user or the person installing or operating it. Devices only announce their name on the local network for
   discovery while the app is open; Internet (WebRTC) transfer is disabled at build time. The only Internet request is
-  an HTTPS GET of the public version file `https://lotus.tsudev.com/phien-ban.json` at startup (no device or user data).
+  an HTTPS GET of the public version file `https://lotus.tsumind.com/phien-ban.json` at startup (no device or user data).

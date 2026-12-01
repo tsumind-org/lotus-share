@@ -68,7 +68,7 @@ jobs:
         run: NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh
 
   website:
-    name: Website lotus.tsudev.com (build + kiểm tra)
+    name: Website lotus.tsudev.com (build + kiểm tra) # TMNC-EXCEPTION: tên check bắt buộc của ruleset - đổi theo TSUMIND_MIGRATION 0.6.3 (PR riêng)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:

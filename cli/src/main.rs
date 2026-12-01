@@ -70,7 +70,7 @@ pub struct Args {
     #[arg(long, env = "LOTUS_SHARE_DESTINATION")]
     pub destination: Option<PathBuf>,
 
-    /// Không kiểm bản mới ở lotus.tsudev.com khi khởi động
+    /// Không kiểm bản mới ở trang sản phẩm (lotus.tsumind.com) khi khởi động
     #[arg(long, env = "LOTUS_SHARE_KHONG_KIEM_CAP_NHAT", value_parser = clap::builder::BoolishValueParser::new())]
     pub khong_kiem_cap_nhat: bool,
 

@@ -1,0 +1,6 @@
+{
+  "_ghiChu": "Nguồn DUY NHẤT cho tên miền của Lotus Share (phiếu 20261201-TMD1, B9). Website đọc tệp này lúc build (astro.config.mjs, src/lib/noi-dung.ts, scripts/*.mjs); hằng số trong app/lib/config/fork_config.dart và cli/src/update_check.rs phải khớp - test app/test/unit/config/ten_mien_test.dart + cargo test chặn lệch; website/wrangler.jsonc routes phải khai đủ trangSanPham + trangSanPhamCu (check-dist.mjs + scripts/deploy-website.sh chặn). trangSanPhamCu: host cũ giữ tới TM11, chỉ dùng làm dự phòng đọc phien-ban.json và để deploy không gỡ custom domain cũ.",
+  "trangSanPham": "https://lotus.tsumind.com",
+  "trangSanPhamCu": "https://lotus.tsudev.com",
+  "heSinhThai": "https://tsumind.com"
+}

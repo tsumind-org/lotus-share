@@ -7,6 +7,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '../dist');
+// Tên miền: một nguồn ../ten-mien.json (phiếu 20261201-TMD1).
+const TEN_MIEN = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../ten-mien.json'), 'utf8'));
+const SITE = TEN_MIEN.trangSanPham;
 const loi = [];
 const lienKet = [];
 function duyet(thuMuc) {
@@ -21,7 +24,8 @@ function kiemTra(tep, html) {
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
   if (!/^(.+ - )?Lotus Share \| TsuMIND$/.test(title)) loi.push(`${ten}: title sai khuôn: ${title}`);
   if (!html.includes('<meta property="og:site_name" content="TsuMIND">')) loi.push(`${ten}: thiếu og:site_name TsuMIND`);
-  if (!/<link rel="canonical" href="https:\/\/lotus\.tsudev\.com\//.test(html)) loi.push(`${ten}: thiếu canonical`);
+  if (!html.includes(`<link rel="canonical" href="${SITE}/`)) loi.push(`${ten}: thiếu canonical ${SITE}`);
+  if (!html.includes(`<meta property="og:url" content="${SITE}/`)) loi.push(`${ten}: og:url không trỏ ${SITE}`);
   const mota = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
   const dai = [...mota.replace(/&[a-z#0-9]+;/g, 'x')].length;
   if (dai < 120 || dai > 160) loi.push(`${ten}: description ${dai} ký tự (cần 120-160)`);
@@ -90,6 +94,18 @@ for (const [ten, duong] of lienKet) {
     if (tuKhai) loi.push(`${f.slice(nguon.length)}: tự khai token ${tuKhai[0]} (dùng .standards/tokens/)`);
     if (/#a970ff|#7c3aed/i.test(s)) loi.push(`${f.slice(nguon.length)}: còn mã tím cũ dùng chung với TsuFiles`);
   }
+}
+// Tệp tĩnh không đọc được ten-mien.json: đối chiếu ở đây. wrangler.jsonc routes phải khai ĐỦ host mới + host cũ - deploy
+// đồng bộ ĐÈ custom domain, host không khai bị GỠ (AKB tsumind-infra#LES-20261201-0910-9f92).
+{
+  if (!readFileSync(join(dist, 'robots.txt'), 'utf8').includes(`Sitemap: ${SITE}/sitemap.xml`)) loi.push(`robots.txt: Sitemap không trỏ ${SITE}`);
+  const sec = readFileSync(join(dist, '.well-known/security.txt'), 'utf8');
+  if (!sec.includes(`Canonical: ${SITE}/.well-known/security.txt`) || !sec.includes(`Policy: ${SITE}/`)) loi.push(`security.txt: Canonical/Policy không trỏ ${SITE}`);
+  if (!readFileSync(join(dist, 'sitemap.xml'), 'utf8').includes(`<loc>${SITE}/</loc>`)) loi.push(`sitemap.xml: không trỏ ${SITE}`);
+  const wr = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../wrangler.jsonc'), 'utf8');
+  const routes = [...wr.matchAll(/"pattern":\s*"([^"]+)",\s*"custom_domain":\s*true/g)].map((m) => m[1]).sort();
+  const can = [TEN_MIEN.trangSanPham, TEN_MIEN.trangSanPhamCu].map((u) => new URL(u).host).sort();
+  if (JSON.stringify(routes) !== JSON.stringify(can)) loi.push(`wrangler.jsonc routes ${routes.join(', ')} khác ten-mien.json ${can.join(', ')}`);
 }
 for (const l of loi) console.error('[check-dist] LỖI', l);
 console.log(`[check-dist] ${loi.length} lỗi`);

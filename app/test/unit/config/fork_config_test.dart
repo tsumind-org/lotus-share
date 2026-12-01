@@ -4,9 +4,6 @@ import 'package:test/test.dart';
 
 bool _isTsuMind(Uri uri) {
   final host = uri.host;
-  if (host == 'tsudev.com' || host.endsWith('.tsudev.com')) {
-    return true;
-  }
   if (host == 'tsumind.com' || host.endsWith('.tsumind.com')) {
     return true;
   }

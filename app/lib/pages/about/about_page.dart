@@ -56,7 +56,7 @@ class AboutPage extends StatelessWidget {
                 onPressed: () async {
                   await launchUrl(Uri.parse(forkEcosystemUrl), mode: LaunchMode.externalApplication);
                 },
-                child: const Text('tsudev.com'),
+                child: const Text(forkEcosystemHost),
               ),
               // Giấy phép Apache 2.0 + thông báo NOTICE (nghĩa vụ giấy phép, đăng ký ở config/init.dart).
               TextButton(

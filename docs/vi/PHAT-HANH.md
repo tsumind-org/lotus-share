@@ -26,7 +26,7 @@ Tệp `lotus-share_<ver>_<os>-<arch>[-setup].<đuôi>`: `windows-<x64|arm64>-set
 CLI `lotus-share-cli_<ver>_<os>-<arch>`, `SHA256SUMS.txt`. **Ngoại lệ**: AppImage + `.zsync` GIỮ tên cũ
 `lotus-share-<ver>-linux-<x86-64|arm-64>.AppImage` vì AppImage đã cài dò bản mới theo mẫu tên đó (thông tin cập nhật
 zsync nhúng trong tệp, đổi là AppImageUpdate im lặng không thấy bản mới). Bản đến `2.0.0-lotus.7` theo khuôn cũ
-`lotus-share-<ver>-<os>-<x86-64|arm-64>`, nhãn `v<x.y.z>-lotus.<n>` (bất biến, giữ nguyên). Đường dẫn ngắn luôn trỏ bản mới nhất: `lotus.tsudev.com/tai/<windows|android|macos|linux|
+`lotus-share-<ver>-<os>-<x86-64|arm-64>`, nhãn `v<x.y.z>-lotus.<n>` (bất biến, giữ nguyên). Đường dẫn ngắn luôn trỏ bản mới nhất: `lotus.tsumind.com/tai/<windows|android|macos|linux|
 windows-arm|android-universal|linux-arm>` (sinh lúc build website vào `_redirects`, xem `docs/vi/KHAM-PHA-THIET-BI.md`
 cho phần tường lửa của bộ cài).
 

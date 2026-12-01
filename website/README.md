@@ -1,10 +1,10 @@
-# Website lotus.tsudev.com
+# Website lotus.tsumind.com
 
 Trang sản phẩm của Lotus Share: [Astro](https://astro.build) dựng trang tĩnh; JavaScript phía trình duyệt chỉ có
-`public/theme.js` (bộ chọn giao diện Sáng/Tối/Hệ thống ở chân trang, mặc định Tối, khóa `tsudev-theme` như tsudev.com;
+`public/theme.js` (bộ chọn giao diện Sáng/Tối/Hệ thống ở chân trang, mặc định Tối, khóa `tsudev-theme` như tsumind.com;
 nạp chặn trong `<head>`, CSP `script-src 'self'`, không script nội tuyến),
-host trên Cloudflare Workers Static Assets (Worker `lotus-share`, không có mã chạy; tên miền con `lotus.tsudev.com`
-của hệ tsudev.com, cấu hình ở `wrangler.jsonc`). Cùng khung với `files.tsudev.com` (repo tsufiles).
+host trên Cloudflare Workers Static Assets (Worker `lotus-share`, không có mã chạy; tên miền con `lotus.tsumind.com`
+của hệ tsumind.com, cấu hình ở `wrangler.jsonc`). Cùng khung với `files.tsumind.com` (repo tsufiles).
 
 * Tài liệu lấy trực tiếp từ tệp của repo (`SECURITY.md`, `docs/vi/KIEN-TRUC-BAO-MAT.md`, `CHANGELOG.md`, `LICENSE`,
   `NOTICE`) - sửa ở đó, không sửa trong `website/`. Trang Trang chủ, Tải về, Hướng dẫn viết tay trong `src/pages/`.
@@ -31,9 +31,9 @@ npm run deploy       # build rồi `wrangler deploy` (cần `npx wrangler login`
 
 ## Thiết lập một lần
 
-`npm run deploy`: khối `routes` trong `wrangler.jsonc` tự gắn `lotus.tsudev.com` (Cloudflare tạo bản ghi DNS và
+`npm run deploy`: khối `routes` trong `wrangler.jsonc` tự gắn `lotus.tsumind.com` (Cloudflare tạo bản ghi DNS và
 chứng chỉ). Rồi đổi trang chủ của repo:
 
 ```bash
-gh repo edit tsumind-org/lotus-share --homepage https://lotus.tsudev.com
+gh repo edit tsumind-org/lotus-share --homepage https://lotus.tsumind.com
 ```
