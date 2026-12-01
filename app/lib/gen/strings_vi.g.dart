@@ -891,6 +891,8 @@ class _Translations$lotus$vi extends Translations$lotus$en {
   late final _Translations$lotus$updateAvailable$vi updateAvailable = _Translations$lotus$updateAvailable$vi._(_root);
   @override
   late final _Translations$lotus$backup$vi backup = _Translations$lotus$backup$vi._(_root);
+  @override
+  late final _Translations$lotus$messageInput$vi messageInput = _Translations$lotus$messageInput$vi._(_root);
 }
 
 // Path: receiveTab.infoBox
@@ -1692,6 +1694,26 @@ class _Translations$lotus$backup$vi extends Translations$lotus$backup$en {
   String get errorNewer => 'Tệp này do bản Lotus Share mới hơn tạo. Hãy cập nhật ứng dụng trước.';
   @override
   String get errorWrite => 'Không lưu được tệp';
+}
+
+// Path: lotus.messageInput
+class _Translations$lotus$messageInput$vi extends Translations$lotus$messageInput$en {
+  _Translations$lotus$messageInput$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+  final TranslationsVi _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get paste => 'Dán';
+  @override
+  String get clear => 'Xoá';
+  @override
+  String get clipboardEmpty => 'Bộ nhớ tạm không có văn bản';
+  @override
+  String characters({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(
+    n,
+    other: '${n} ký tự',
+  );
 }
 
 // Path: settingsTab.general.brightnessOptions

@@ -616,6 +616,15 @@
       "errorInvalid": "This is not a Lotus Share backup file",
       "errorNewer": "This file was made by a newer version of Lotus Share. Please update first.",
       "errorWrite": "Could not save the file"
+    },
+    "messageInput": {
+      "paste": "Paste",
+      "clear": "Clear",
+      "clipboardEmpty": "The clipboard has no text",
+      "characters(param=n)": {
+        "one": "{n} character",
+        "other": "{n} characters"
+      }
     }
   }
 }
