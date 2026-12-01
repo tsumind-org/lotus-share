@@ -52,7 +52,7 @@ jobs:
           git diff --exit-code -- lib/gen || { echo "::error::app/lib/gen lệch nguồn JSON - chạy 'dart run slang' rồi commit"; exit 1; }
 
   standards:
-    name: Cổng kiểm quy ước tsudev # TMNC-EXCEPTION: tên check bắt buộc của ruleset - đổi theo TSUMIND_MIGRATION 0.6.3 (PR riêng + phiên điều phối sửa ruleset)
+    name: Quy ước # tên check bắt buộc của ruleset (trung tính, TSUMIND_MIGRATION 0.6.3) - đổi tên = sửa ruleset cùng lúc
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -68,7 +68,7 @@ jobs:
         run: NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh
 
   website:
-    name: Website lotus.tsudev.com (build + kiểm tra) # TMNC-EXCEPTION: tên check bắt buộc của ruleset - đổi theo TSUMIND_MIGRATION 0.6.3 (PR riêng)
+    name: Website # tên check bắt buộc của ruleset (trung tính, TSUMIND_MIGRATION 0.6.3) - đổi tên = sửa ruleset cùng lúc
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:
