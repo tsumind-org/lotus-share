@@ -64,7 +64,7 @@ class _PinDialogState extends State<PinDialog> {
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
-                t.tsudev.pinTooShort(n: widget.minLength),
+                t.lotus.pinTooShort(n: widget.minLength),
                 style: TextStyle(color: Theme.of(context).colorScheme.warning),
               ),
             ),

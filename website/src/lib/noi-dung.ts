@@ -8,6 +8,8 @@ export const REPO = 'tsumind-org/lotus-share';
 export const REPO_URL = `https://github.com/${REPO}`;
 export const RELEASES_URL = `${REPO_URL}/releases/latest`;
 export const SITE = 'https://lotus.tsudev.com';
+/** Trang chủ hệ sinh thái TsuMIND (chân trang: logo, điều khoản, quyền riêng tư). Đổi sang tsumind.com khi TM10 bật 301 - một chỗ. */
+export const TRANG_HE_SINH_THAI = 'https://tsudev.com';
 
 // Gốc repo: build chạy trong thư mục website/ (npm run build), nên gốc là thư mục cha.
 const GOC = normalize(join(process.cwd(), '..'));

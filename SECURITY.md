@@ -17,7 +17,7 @@ Chỉ bản phát hành mới nhất tại <https://github.com/tsumind-org/lotus
 ## Tham khảo
 
 - Mô hình bảo mật: [docs/vi/KIEN-TRUC-BAO-MAT.md](docs/vi/KIEN-TRUC-BAO-MAT.md)
-- Chuẩn bảo mật chung của hệ tsudev: [.standards/docs/SECURITY_BASELINE.md](.standards/docs/SECURITY_BASELINE.md)
+- Chuẩn bảo mật chung của hệ TsuMIND: [.standards/docs/SECURITY_BASELINE.md](.standards/docs/SECURITY_BASELINE.md)
 
 ## English summary
 

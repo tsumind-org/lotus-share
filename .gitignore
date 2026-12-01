@@ -22,11 +22,11 @@
 
 
 # ================================================================
-# lotus-share: bộ .gitignore chuẩn của hệ tsudev (.standards/templates/gitignore)
+# lotus-share: bộ .gitignore chuẩn của hệ TsuMIND (.standards/templates/gitignore)
 # ================================================================
 # ============================================================
-# .GITIGNORE CHUẨN TOÀN HỆ SINH THÁI tsudev - base v2.0.0
-# Nguồn: tsudev-standards/templates/gitignore/base.gitignore
+# .GITIGNORE CHUẨN TOÀN HỆ SINH THÁI TsuMIND - base v2.0.0
+# Nguồn: tsumind-standards/templates/gitignore/base.gitignore
 # Đây là chuẩn TỐI THIỂU. Được phép THÊM, KHÔNG được phép XÓA BỚT.
 # Quy tắc: hễ tạo ra file/thư mục chứa secret, cache, build output, dữ liệu
 # cá nhân -> BỔ SUNG vào đây TRƯỚC KHI commit. Chi tiết: docs/GITIGNORE_POLICY.md

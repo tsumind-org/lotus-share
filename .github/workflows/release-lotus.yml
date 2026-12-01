@@ -1,12 +1,12 @@
 # lotus-share: quy trình phát hành và ký mã.
 #
 # Kích hoạt: đẩy nhãn `v<phiên bản pubspec>` theo VERSIONING (`vYY.M.DDNN`, vd v26.11.1801; nhãn cũ `v*-lotus.*` giữ nguyên), hoặc chạy tay (build thử, không phát hành).
-# Sản phẩm: Windows x64 + ARM64 (bộ cài + ZIP), Linux (x64 + ARM64: AppImage + tar.gz), Android (APK ký bằng khóa tsudev), macOS (DMG ký ad-hoc),
+# Sản phẩm: Windows x64 + ARM64 (bộ cài + ZIP), Linux (x64 + ARM64: AppImage + tar.gz), Android (APK ký bằng khóa TsuMIND), macOS (DMG ký ad-hoc),
 # CLI (Linux, Windows; x64 + ARM64). Chuỗi tin cậy:
 #   1. SHA256SUMS.txt cho mọi tệp, ký không khóa (keyless) bằng Sigstore cosign - danh tính = workflow này ở repo này.
 #   2. Chứng thực nguồn gốc bản build (SLSA build provenance) cho từng tệp: `gh attestation verify`.
 #   3. SBOM (SPDX) của mã nguồn.
-#   4. APK ký bằng khóa tsudev; dấu vân tay chứng thư được GHIM bên dưới - secret bị tráo thì phát hành dừng.
+#   4. APK ký bằng khóa TsuMIND; dấu vân tay chứng thư được GHIM bên dưới - secret bị tráo thì phát hành dừng.
 # Kiểm chứng phía người dùng: docs/vi/PHAT-HANH.md.
 name: Phát hành
 

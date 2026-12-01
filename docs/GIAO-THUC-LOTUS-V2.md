@@ -1,4 +1,4 @@
-# Giao thức Lotus v2 - hợp đồng cho client trong hệ tsudev
+# Giao thức Lotus v2 - hợp đồng cho client trong hệ TsuMIND
 
 > Đặc tả này viết từ mã thật của lõi Rust (`packages/core/src/`), nơi chạy cả khám phá thiết bị lẫn máy chủ HTTP của
 > ứng dụng Lotus Share và CLI `lotus-share-cli`. Mẫu thông điệp: [`giao-thuc-mau/`](giao-thuc-mau/) - test

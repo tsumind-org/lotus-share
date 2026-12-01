@@ -9,7 +9,7 @@ import 'package:localsend_app/util/ui/dynamic_colors.dart';
 import 'package:refena_flutter/refena_flutter.dart';
 import 'package:yaru/yaru.dart' as yaru;
 
-// lotus-share: bo góc theo bộ `tron` của bản sắc (tsudev-standards v5.0.0, DESIGN_SYSTEM mục 1.2.3) - ô nhập dùng md,
+// lotus-share: bo góc theo bộ `tron` của bản sắc (tsumind-standards v5.0.0, DESIGN_SYSTEM mục 1.2.3) - ô nhập dùng md,
 // nút dùng radius-control (999 = viên thuốc). Giá trị sinh từ .standards (tools/gen_product_tokens.py), không ghi số tay.
 final _borderRadius = BorderRadius.circular(ProductTokens.radiusMd);
 final _buttonShape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(ProductTokens.radiusControl));
@@ -176,7 +176,7 @@ extension InputDecorationThemeExt on InputDecorationThemeData {
 }
 
 ColorScheme _determineColorScheme(ColorMode mode, Color customColor, Brightness brightness, DynamicColors? dynamicColors) {
-  // lotus-share: màu nhấn của bản sắc `lotus` (tsudev-standards v5.0.0, tím cánh sen hue 320) - Tối #E47DFB, Sáng #A23DB8;
+  // lotus-share: màu nhấn của bản sắc `lotus` (tsumind-standards v10.10.0, tím cánh sen hue 320) - Tối #E47DFB, Sáng #A03BB6;
   // đọc từ .standards/tokens/products/lotus.json qua product_tokens.g.dart, không tự khai bảng màu.
   // fidelity giữ sắc độ của màu gốc thay vì làm nhạt như tonalSpot mặc định.
   final accent = brightness == Brightness.dark ? ProductTokens.dark : ProductTokens.light;

@@ -20,7 +20,7 @@
 | Windows | Không ký Authenticode, SmartScreen cảnh báo | Ký bởi chứng thư của **SignPath Foundation** (miễn phí cho mã nguồn mở) |
 | macOS | Ký ad-hoc (`CODE_SIGN_IDENTITY = "-"`), Gatekeeper chặn lần đầu | Ký **Developer ID Application** + công chứng (notarize) + staple |
 | iOS | Chưa phát hành | TestFlight, sau đó App Store |
-| Android | Ký khóa tsudev, ghim dấu vân tay | Giữ nguyên |
+| Android | Ký khóa TsuMIND, ghim dấu vân tay | Giữ nguyên |
 | Mọi gói | SHA256SUMS ký Sigstore + chứng thực SLSA | Giữ nguyên (ký Authenticode/Apple là lớp THÊM, không thay) |
 
 ---

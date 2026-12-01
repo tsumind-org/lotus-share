@@ -22,7 +22,7 @@ class AboutPage extends StatelessWidget {
           const SizedBox(height: 20),
           const LotusShareLogo(withText: true),
           Text(
-            t.tsudev.copyright(year: DateTime.now().year),
+            t.lotus.copyright(year: DateTime.now().year),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 10),
@@ -44,13 +44,13 @@ class AboutPage extends StatelessWidget {
                 onPressed: () async {
                   await launchUrl(Uri.parse(forkHomepageUrl));
                 },
-                child: Text(t.tsudev.homepage),
+                child: Text(t.lotus.homepage),
               ),
               TextButton(
                 onPressed: () async {
                   await launchUrl(Uri.parse(forkRepositoryUrl), mode: LaunchMode.externalApplication);
                 },
-                child: Text(t.tsudev.sourceCode),
+                child: Text(t.lotus.sourceCode),
               ),
               TextButton(
                 onPressed: () async {
@@ -63,13 +63,13 @@ class AboutPage extends StatelessWidget {
                 onPressed: () async {
                   await context.push(() => const LicensePage());
                 },
-                child: Text(t.tsudev.licenseNotices),
+                child: Text(t.lotus.licenseNotices),
               ),
               TextButton(
                 onPressed: () async {
                   await context.push(() => const DebugPage());
                 },
-                child: Text(t.tsudev.debugging),
+                child: Text(t.lotus.debugging),
               ),
             ],
           ),

@@ -74,7 +74,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   late final Translations$tray$en tray = Translations$tray$en.internal(_root);
   late final Translations$web$en web = Translations$web$en.internal(_root);
   late final Translations$assetPicker$en assetPicker = Translations$assetPicker$en.internal(_root);
-  late final Translations$tsudev$en tsudev = Translations$tsudev$en.internal(_root);
+  late final Translations$lotus$en lotus = Translations$lotus$en.internal(_root);
 }
 
 // Path: general
@@ -629,9 +629,9 @@ class Translations$donationPage$en {
   /// en: 'Donate'
   String get title => 'Donate';
 
-  /// en: 'Lotus Share is free, open-source and without any ads. If you like the app, follow and support the project on the TsuDEV pages below.'
+  /// en: 'Lotus Share is free, open-source and without any ads. If you like the app, follow and support the project on the TsuMIND pages below.'
   String get info =>
-      'Lotus Share is free, open-source and without any ads. If you like the app, follow and support the project on the TsuDEV pages below.';
+      'Lotus Share is free, open-source and without any ads. If you like the app, follow and support the project on the TsuMIND pages below.';
 
   /// en: 'Donate {amount}'
   String donate({required Object amount}) => 'Donate ${amount}';
@@ -950,9 +950,9 @@ class Translations$assetPicker$en {
   String get sUnitAssetCountLabel => 'count';
 }
 
-// Path: tsudev
-class Translations$tsudev$en {
-  Translations$tsudev$en.internal(this._root);
+// Path: lotus
+class Translations$lotus$en {
+  Translations$lotus$en.internal(this._root);
 
   final Translations _root; // ignore: unused_field
 
@@ -961,8 +961,8 @@ class Translations$tsudev$en {
   /// en: 'Version: {version}'
   String version({required Object version}) => 'Version: ${version}';
 
-  /// en: '© {year} TsuDEV'
-  String copyright({required Object year}) => '© ${year} TsuDEV';
+  /// en: '© {year} TsuMIND'
+  String copyright({required Object year}) => '© ${year} TsuMIND';
 
   /// en: 'Homepage'
   String get homepage => 'Homepage';
@@ -995,9 +995,9 @@ class Translations$tsudev$en {
     other: 'Add ${n} apps',
   );
 
-  late final Translations$tsudev$updateRequired$en updateRequired = Translations$tsudev$updateRequired$en.internal(_root);
-  late final Translations$tsudev$updateAvailable$en updateAvailable = Translations$tsudev$updateAvailable$en.internal(_root);
-  late final Translations$tsudev$backup$en backup = Translations$tsudev$backup$en.internal(_root);
+  late final Translations$lotus$updateRequired$en updateRequired = Translations$lotus$updateRequired$en.internal(_root);
+  late final Translations$lotus$updateAvailable$en updateAvailable = Translations$lotus$updateAvailable$en.internal(_root);
+  late final Translations$lotus$backup$en backup = Translations$lotus$backup$en.internal(_root);
 }
 
 // Path: receiveTab.infoBox
@@ -1889,9 +1889,9 @@ class Translations$dialogs$zoom$en {
   String get title => 'URL';
 }
 
-// Path: tsudev.updateRequired
-class Translations$tsudev$updateRequired$en {
-  Translations$tsudev$updateRequired$en.internal(this._root);
+// Path: lotus.updateRequired
+class Translations$lotus$updateRequired$en {
+  Translations$lotus$updateRequired$en.internal(this._root);
 
   final Translations _root; // ignore: unused_field
 
@@ -1915,9 +1915,9 @@ class Translations$tsudev$updateRequired$en {
   String get exit => 'Quit';
 }
 
-// Path: tsudev.updateAvailable
-class Translations$tsudev$updateAvailable$en {
-  Translations$tsudev$updateAvailable$en.internal(this._root);
+// Path: lotus.updateAvailable
+class Translations$lotus$updateAvailable$en {
+  Translations$lotus$updateAvailable$en.internal(this._root);
 
   final Translations _root; // ignore: unused_field
 
@@ -1936,9 +1936,9 @@ class Translations$tsudev$updateAvailable$en {
   String get later => 'Later';
 }
 
-// Path: tsudev.backup
-class Translations$tsudev$backup$en {
-  Translations$tsudev$backup$en.internal(this._root);
+// Path: lotus.backup
+class Translations$lotus$backup$en {
+  Translations$lotus$backup$en.internal(this._root);
 
   final Translations _root; // ignore: unused_field
 

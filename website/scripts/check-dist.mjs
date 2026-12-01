@@ -1,4 +1,4 @@
-// Kiểm tra bản build (ECOSYSTEM_IDENTITY mục 2.2 và 4): mọi trang có title đúng khuôn, og:site_name = TsuDEV, canonical
+// Kiểm tra bản build (ECOSYSTEM_IDENTITY mục 2.2 và 4): mọi trang có title đúng khuôn, og:site_name = TsuMIND, canonical
 // không www, description 120-160 ký tự, không CSS nội tuyến (CSP), script duy nhất là /theme.js nạp chặn trong <head>
 // trước stylesheet và được CSP cho phép, liên kết mở tab mới có rel đủ,
 // chỉ dùng gạch ngang ngắn trong chữ hiển thị (AGENTS.md mục 7), liên kết nội bộ không gãy.
@@ -19,8 +19,8 @@ function duyet(thuMuc) {
 function kiemTra(tep, html) {
   const ten = tep.slice(dist.length);
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
-  if (!/^(.+ - )?Lotus Share \| TsuDEV$/.test(title)) loi.push(`${ten}: title sai khuôn: ${title}`);
-  if (!html.includes('<meta property="og:site_name" content="TsuDEV">')) loi.push(`${ten}: thiếu og:site_name TsuDEV`);
+  if (!/^(.+ - )?Lotus Share \| TsuMIND$/.test(title)) loi.push(`${ten}: title sai khuôn: ${title}`);
+  if (!html.includes('<meta property="og:site_name" content="TsuMIND">')) loi.push(`${ten}: thiếu og:site_name TsuMIND`);
   if (!/<link rel="canonical" href="https:\/\/lotus\.tsudev\.com\//.test(html)) loi.push(`${ten}: thiếu canonical`);
   const mota = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
   const dai = [...mota.replace(/&[a-z#0-9]+;/g, 'x')].length;
@@ -37,7 +37,7 @@ function kiemTra(tep, html) {
   if (luaChon !== 'light,dark,system') loi.push(`${ten}: bộ chọn giao diện cần đúng light,dark,system: ${luaChon}`);
   const viTriChon = html.indexOf('id="giao-dien"');
   if (viTriChon < html.indexOf('<footer') || !/id="giao-dien" role="radiogroup" aria-label="Giao diện"/.test(html)) loi.push(`${ten}: bộ chọn giao diện phải là radiogroup trong <footer>`);
-  if (!/<html lang="vi" data-theme="dark" data-product="lotus">/.test(html)) loi.push(`${ten}: <html> phải có data-theme="dark" (mặc định trước theme.js) + data-product="lotus" (bản sắc tsudev-standards v5.0.0)`);
+  if (!/<html lang="vi" data-theme="dark" data-product="lotus">/.test(html)) loi.push(`${ten}: <html> phải có data-theme="dark" (mặc định trước theme.js) + data-product="lotus" (bản sắc tsumind-standards v5.0.0)`);
   if (/<style[\s>]/.test(html) || / style="/.test(html)) loi.push(`${ten}: có CSS nội tuyến (CSP chặn)`);
   for (const a of html.matchAll(/<a [^>]*target="_blank"[^>]*>/g)) {
     if (!a[0].includes('rel="noopener noreferrer"')) loi.push(`${ten}: thiếu rel noopener noreferrer: ${a[0]}`);
@@ -76,7 +76,7 @@ for (const [ten, duong] of lienKet) {
     if (pb.moiNhat === Number(build) && pb.phienBan !== ver) loi.push(`phien-ban.json: phienBan ${pb.phienBan} khác pubspec ${ver}`);
   }
 }
-// Bản sắc tsudev-standards v5.0.0 (DESIGN_SYSTEM mục 1.2.1): CSS build phải mang khối data-product=lotus từ
+// Bản sắc tsumind-standards v5.0.0 (DESIGN_SYSTEM mục 1.2.1): CSS build phải mang khối data-product=lotus từ
 // .standards/tokens/products.css; CSS riêng không được tự khai vai trò nhấn (--primary, --accent...) hay mã màu cũ.
 {
   const thuMucCss = join(dist, '_astro');

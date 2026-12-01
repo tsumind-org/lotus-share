@@ -1,4 +1,4 @@
-// Kiểm tra khả năng truy cập (ACCESSIBILITY.md của tsudev) bằng axe-core: mọi trang trong dist/ ở cả 2 chế độ màu
+// Kiểm tra khả năng truy cập (ACCESSIBILITY.md của TsuMIND) bằng axe-core: mọi trang trong dist/ ở cả 2 chế độ màu
 // (Sáng, Tối - chọn qua localStorage "tsudev-theme" như người dùng bấm nút);
 // quy tắc WCAG 2.0/2.1/2.2 mức A và AA. Trang được phục vụ kèm CSP của production; lỗi CSP/console cũng tính là lỗi.
 // Chạy sau `npm run build`: `npm run check:a11y` (CI: website.yml). Cần Chromium của Playwright:
