@@ -36,6 +36,21 @@ Nghiệm thu: `flutter analyze` + `flutter test`, website build + a11y + theme 0
       phiếu cho phiên điều phối sửa ruleset), gộp cùng `Cổng kiểm quy ước tsudev` → tên trung tính (`Quy ước`)
 - [x] Gỡ mẫu nhóm 3 khỏi `allowlist-legacy.txt` (trừ dòng song song có `TMNC-EXCEPTION`)
 
+## Phase TK1 - Token nền tảng theo ADR-0003 (phiếu `20261202-TK1-ADR3`)
+
+> **XONG 02/12/2026** (phần agent). Còn 👤: tạo token tầng 1 `cloudflare-tsumind-workers.env` + secret tầng 0, rồi thu hồi
+> `lotus-share-cloudflare.env` (xem `logs/STATE.md`).
+
+- [x] Đồng bộ `.standards/` v10.10.0 → **v10.11.0** (ADR-0003)
+- [x] Kiểm kê chỗ đọc token: chỉ `scripts/deploy-website.sh` + `scripts/nhap-token-cloudflare.sh` (Cloudflare); không workflow nào
+- [x] Xếp tầng (ghi ở `AGENTS.md` B.1): tầng 0 CI, tầng 1 `cloudflare-tsumind-workers.env`, tầng 2 KHÔNG (Workers + zone dùng chung);
+      đo 02/12: `cloudflare-tsumind-pages.env` không có quyền Workers/zone => cần nhóm `workers` riêng
+- [x] Script deploy đọc tầng 0 → tầng 1 → chuyển tiếp tệp cũ (cảnh báo); ghim `account_id`; `--kiem` ĐẠT
+- [x] Tầng 0: `.github/workflows/website-deploy.yml` (sau "Kiểm tra bản fork" xanh trên main, environment `production` chỉ `main`,
+      action ghim SHA; chưa có secret => bỏ qua có ghi chú); environment `production` đã tạo
+- [x] HT1: báo phiên điều phối dòng sổ hạn thiếu (`lotus-share-cloudflare.env`) + tầng 1 cần tạo
+- [ ] 👤 Token tầng 1 + secret tầng 0; deploy CI đầu tiên kiểm chứng; thu hồi tệp chuyển tiếp
+
 ## Phase TM7b - Định danh cài đặt và kênh gói (B8, B10, phiếu `20261201-DL1`)
 
 Điều kiện: Phase TMD1 xong (kênh cập nhật trên `*.tsumind.com`).
