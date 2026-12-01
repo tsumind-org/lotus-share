@@ -3,6 +3,9 @@ analyzer:
     - "lib/**/translations.dart"
     - "**/*.g.dart"
     - "**/*.freezed.dart"
+    - build/**
+    - android/**
+    - ios/**
   errors:
     always_specify_types: error
     always_declare_return_types: error

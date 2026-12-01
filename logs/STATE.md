@@ -89,6 +89,9 @@
 - 01/12/2026 - **Phase TM7a** (phiếu TM7 B0-B7, TM7XR, ACC1R mục 2): sync quy ước v10.10.0; TsuDEV → TsuMIND ở chữ hiển thị
   app/website/tài liệu/gói; khoá i18n `lotus.*`; chân trang logo TsuMIND, og-image mới; cổng `check-naming` nghiêm trong CI
   (952 → 0 dòng ngoài `allowlist-legacy.txt`); token v10 (nền Sáng `#EEF1F5`). Giữ `CompanyName` TsuDEV (DL1). Lập `docs/PLAN.md`.
+  **#126 tự merge theo ADR-0002** (15 check xanh); **đã deploy** lotus.tsudev.com Version `d475eb74` (kiểm production: title
+  `Lotus Share | TsuMIND`, og:site_name, logo chân trang). Deploy dùng `XDG_CONFIG_HOME=~/.config/wrangler-tsudev` + ghim
+  `CLOUDFLARE_ACCOUNT_ID` (chưa có token dự án). PR mở của tài khoản khác (dependabot #120-#125) + #119 CODEOWNERS: chờ chủ dự án.
 - 21/11/2026 - **#114 + #115 gộp, đã deploy** lotus.tsudev.com (Version c00dff2e, kiểm production: `data-product`,
   hoạ tiết, bento, og-image khớp SHA-256). Phiếu `20261121-STD50` ĐÃ XỬ LÝ. **#115 bố cục** (phiếu `20261121-STD50` PR 2): trang chủ website
   `trinh-dien` (hero hai cột + ảnh chụp app thật Sáng/Tối, bento tính năng), hoạ tiết `canh-sen` một hình học cho web/
