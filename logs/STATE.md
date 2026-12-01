@@ -13,14 +13,16 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] 👤 **TMD1 chờ token để deploy** (mã đã gộp - PR TMD1): tạo `~/.config/tsumind/lotus-share-cloudflare.env` (600,
+- [ ] 👤 **TMD1 chờ token để deploy** (mã đã gộp - PR #130): tạo `~/.config/tsumind/lotus-share-cloudflare.env` (600,
       `KEY=VALUE`: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`; quyền Account Workers Scripts:Edit + Zone `tsumind.com` VÀ
       `tsudev.com` Workers Routes:Edit + DNS:Edit, hạn 30-90 ngày). Rồi agent: `scripts/deploy-website.sh --kiem` ->
       `scripts/deploy-website.sh` -> `~/projects/tsumind-infra/scripts/check-hosts.sh lotus` -> điền bảng đo vào mục 5 phiếu
       `20261201-TMD1` + nhắn phiên tsudev-standards. TRƯỚC khi deploy, KHÔNG phát hành bản app/CLI mới (canonical/app đã trỏ
       host mới; app vẫn dự phòng host cũ). Sau đó Phase TM7b, LS1, SEC3 theo `docs/PLAN.md`.
 - [ ] **TMD1 đổi tên check bắt buộc** (0.6.3): PR riêng đổi `Cổng kiểm quy ước tsudev` -> `Quy ước`, `Website lotus.tsudev.com
-      (build + kiểm tra)` -> `Website`; chờ phiên điều phối sửa ruleset (phiếu gửi tsudev-standards) rồi mới merge.
+      (build + kiểm tra)` -> `Website` = **PR #131**; chờ phiên điều phối sửa ruleset (phiếu
+      `~/projects/tsudev-standards/tsudev-standards/logs/handover/20261202-TM7XR-CK3_*`) rồi merge NGAY, sau đó
+      `gh pr update-branch` các PR đang mở (#129 LS1, Dependabot).
 - [ ] **Phiếu `20261126-LS1`** - A (nút Dán), B (đổi mạng), LG4 (gỡ "Có gì mới" tự bật) XONG 02/12 (nhánh
       `feat/ls1-dan-van-ban-kham-pha-qr`, xem `docs/PLAN.md` Phase LS1). Còn: C1 QR kết nối nhanh (👤 duyệt thiết kế
       `docs/adr/0002-ls1-ket-noi-qr-cuc-bo.md` trước), C2 điểm phát cục bộ, 👤 thử thật đổi Wi-Fi Windows + Android.
@@ -92,6 +94,11 @@
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 02/12/2026 **Phase TMD1 (phần mã)** - PR #130 tự merge theo ADR-0002 (mọi check xanh): `ten-mien.json` nguồn tên miền duy nhất,
+  `wrangler.jsonc` khai 2 host + ghim `account_id`, `scripts/deploy-website.sh --kiem`, app/CLI đọc `phien-ban.json` host mới
+  rồi dự phòng host cũ, đổi `tsudev.com` -> `tsumind.com` toàn repo (trừ `pkg.tsudev.com`). Danh sách miễn 301 ở phiếu TMD1 mục 5
+  + phiếu điều phối CK3. Bài học: phiên khác đang dùng thư mục chung => làm trong worktree riêng (`~/projects/.wt-<việc>`).
 
 - 01/12/2026 - **Phase TM7a** (phiếu TM7 B0-B7, TM7XR, ACC1R mục 2): sync quy ước v10.10.0; TsuDEV → TsuMIND ở chữ hiển thị
   app/website/tài liệu/gói; khoá i18n `lotus.*`; chân trang logo TsuMIND, og-image mới; cổng `check-naming` nghiêm trong CI
