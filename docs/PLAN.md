@@ -18,7 +18,7 @@
 - [x] ACC1R mục 2: vai trò ký mã `@tsumind-tsudev`; bộ lọc Sponsors chỉ nhận tài khoản chủ dự án
 
 Nghiệm thu: `flutter analyze` + `flutter test`, website build + a11y + theme 0 lỗi, `check-standards.sh` đạt,
-`check-naming.sh` chế độ nghiêm thoát 0; PR gộp.
+`check-naming.sh` chế độ nghiêm thoát 0; PR gộp. **ĐẠT 01/12/2026** - #126, deploy Version `d475eb74`.
 
 ## Phase TMD1 - `lotus.tsumind.com` + B9 (phiếu `20261201-TMD1`)
 
