@@ -328,13 +328,7 @@ Future<void> postInit(BuildContext context, Ref ref, bool appStart) async {
     ref.global.dispatchAsync(ClearCacheAction()); // ignore: unawaited_futures
   }
 
-  if (!ref.read(persistenceProvider).isFirstAppStart) {
-    WhatsNewPage? whatsNew = WhatsNewPage.fromLastVersion(lastVersion: ref.read(persistenceProvider).getWhatsNew());
-    if (whatsNew != null) {
-      // ignore: unawaited_futures
-      ref.global.dispatchAsync(NavigateAction.push(whatsNew));
-    }
-  }
+  // lotus-share (LG4, PRODUCT_POLICY 3.8): không tự bật "Có gì mới" - chỉ ở ghi chú phát hành và mục Giới thiệu.
 
   await ref.future(versionProvider).then((version) async {
     await ref.read(persistenceProvider).setWhatsNew(version.version);
