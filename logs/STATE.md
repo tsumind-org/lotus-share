@@ -16,7 +16,9 @@
 - [ ] **Phase kế: TMD1** (`docs/PLAN.md`) - gắn `lotus.tsumind.com` + B9. 👤 cần tệp `~/.config/tsumind/lotus-share-cloudflare.env`
       (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`; quyền Workers Scripts:Edit + Workers Routes:Edit + DNS:Edit trên zone
       `tsudev.com` và `tsumind.com`, hạn 30-90 ngày). Sau đó Phase TM7b, LS1, SEC3 theo `docs/PLAN.md`.
-- [ ] **Phiếu `20261126-LS1` (chủ dự án 26/11, ưu tiên)** - `logs/handover/20261126-LS1_*.md`; kèm `20261126-LG4` (chuẩn v8.0.0, bỏ nhắc đăng nhập tự động) và `20261126-SEC3`.
+- [ ] **Phiếu `20261126-LS1`** - A (nút Dán), B (đổi mạng), LG4 (gỡ "Có gì mới" tự bật) XONG 02/12 (nhánh
+      `feat/ls1-dan-van-ban-kham-pha-qr`, xem `docs/PLAN.md` Phase LS1). Còn: C1 QR kết nối nhanh (👤 duyệt thiết kế
+      `docs/adr/0002-ls1-ket-noi-qr-cuc-bo.md` trước), C2 điểm phát cục bộ, 👤 thử thật đổi Wi-Fi Windows + Android.
 
 - [ ] 👤 **Thử thật trước phát hành kế tiếp** (đã gộp 20/11, build thử trên main run ghi ở Đã hoàn thành): khay
       Windows (icon, chuột trái mở cửa sổ, chuột phải menu - #100), Khởi động cùng Windows bật/tắt (#104), Android nhận
