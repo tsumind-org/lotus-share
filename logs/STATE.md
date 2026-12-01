@@ -13,7 +13,8 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] **Phase kế: TM7b** (TK1 xong phần agent 02/12) (`docs/PLAN.md`, phiếu `20261201-DL1`), rồi LS1 phần C (chờ 👤 duyệt ADR-0002 repo), SEC3.
+- [ ] **Phase kế: TM7b** (TK1 xong phần agent 02/12, #135). Lần đồng bộ quy ước kế: **v11.0.0 MAJOR** (phiếu NN1 -
+      LANGUAGE_SELECTION 5.2-5.3, PRODUCT_POLICY 5.1) - làm theo "Hướng dẫn nâng cấp" trong CHANGELOG, chờ phiếu con NN1. (`docs/PLAN.md`, phiếu `20261201-DL1`), rồi LS1 phần C (chờ 👤 duyệt ADR-0002 repo), SEC3.
 - [ ] 👤 **TK1 (ADR-0003)**: (1) tạo token TẦNG 1 `~/.config/tsumind/cloudflare-tsumind-workers.env` bằng
       `scripts/nhap-token-cloudflare.sh` (Account API token: Account Workers Scripts Edit; zone `tsumind.com` + `tsudev.com`
       Workers Routes Edit + Zone Read; hạn 30 ngày) + ghi sổ hạn; (2) token CI KHÁC vào Settings > Environments > `production` >
