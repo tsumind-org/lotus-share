@@ -10,11 +10,12 @@ import 'package:localsend_app/config/refena.dart';
 import 'package:localsend_app/config/theme.dart';
 import 'package:localsend_app/pages/home_page.dart';
 import 'package:localsend_app/pages/home_page_controller.dart';
-import 'package:localsend_app/pages/whats_new_page.dart';
 import 'package:localsend_app/provider/animation_provider.dart';
 import 'package:localsend_app/provider/app_arguments_provider.dart';
 import 'package:localsend_app/provider/device_info_provider.dart';
+import 'package:localsend_app/provider/local_ip_provider.dart';
 import 'package:localsend_app/provider/network/nearby_devices_provider.dart';
+import 'package:localsend_app/provider/network/scan_facade.dart';
 import 'package:localsend_app/provider/network/server/server_provider.dart';
 import 'package:localsend_app/provider/network/webrtc/signaling_provider.dart';
 import 'package:localsend_app/provider/persistence_provider.dart';
@@ -241,6 +242,11 @@ Future<void> postInit(BuildContext context, Ref ref, bool appStart) async {
   } catch (e) {
     _logger.warning('Starting discovery listener failed', e);
   }
+
+  // lotus-share (LS1-B): đổi mạng => bind lại multicast, bỏ thiết bị mạng cũ, quét mạng mới (không cần mở lại app).
+  ref.notifier(localIpProvider).onNetworkChanged = (_, next) {
+    unawaited(ref.global.dispatchAsync(NetworkChangedAction(localIps: next)));
+  };
 
   // ignore: dead_code
   if (webRTCEnabled) {

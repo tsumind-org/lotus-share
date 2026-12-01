@@ -70,6 +70,43 @@ class ClearFoundDevicesAction extends ReduxAction<NearbyDevicesService, NearbyDe
   }
 }
 
+/// lotus-share (LS1-B): sau khi đổi mạng, bỏ thiết bị tìm thấy qua IPv4 ở mạng con (/24) không còn là của máy này -
+/// chúng không với tới được nữa và chỉ làm người dùng bấm nhầm. IPv6 và thiết bị không có IP được giữ.
+class RemoveDevicesOutsideSubnetsAction extends ReduxAction<NearbyDevicesService, NearbyDevicesState> {
+  final List<String> localIps;
+
+  RemoveDevicesOutsideSubnetsAction(this.localIps);
+
+  @override
+  NearbyDevicesState reduce() {
+    final kept = {
+      for (final entry in state.devices.entries)
+        if (isReachableSubnet(entry.value.ip, localIps)) entry.key: entry.value,
+    };
+    if (kept.length == state.devices.length) {
+      return state;
+    }
+    return state.copyWith(devices: kept);
+  }
+}
+
+/// lotus-share (LS1-B): `false` chỉ khi [ip] là IPv4 và không cùng /24 với địa chỉ IPv4 nào trong [localIps].
+bool isReachableSubnet(String? ip, List<String> localIps) {
+  if (ip == null || ip.contains(':')) {
+    return true;
+  }
+  String? prefix(String v) {
+    final parts = v.split('.');
+    return parts.length == 4 ? parts.take(3).join('.') : null;
+  }
+
+  final p = prefix(ip);
+  if (p == null) {
+    return true;
+  }
+  return localIps.any((local) => prefix(local) == p);
+}
+
 /// Registers a device in the state.
 /// It will override any existing device with the same fingerprint: the
 /// incoming device is the merged store state, so it already carries every

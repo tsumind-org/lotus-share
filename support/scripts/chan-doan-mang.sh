@@ -86,6 +86,16 @@ case "$MAC_DINH" in
   *) ok "Mạng chính: $MAC_DINH" ;;
 esac
 
+# LS1-B (nguyên nhân 10): app phải tham gia nhóm multicast trên card mạng HIỆN TẠI. Còn ở card cũ / không có ở card
+# chính => app chưa bind lại sau khi đổi mạng (bản cũ) - mở lại ứng dụng. /proc/net/igmp ghi nhóm dạng hex đảo byte.
+if [ -n "$MAC_DINH" ] && [ -r /proc/net/igmp ] && pgrep -x lotus_share >/dev/null 2>&1; then
+  if awk -v dev="$MAC_DINH" '$2 ~ /^[a-z]/ {cur=$2} cur==dev && $1=="A80000E0" {f=1} END {exit !f}' /proc/net/igmp; then
+    ok "Lotus Share đã tham gia nhóm multicast 224.0.0.168 trên $MAC_DINH"
+  else
+    canh "Nhóm multicast 224.0.0.168 chưa có trên $MAC_DINH - ứng dụng có thể còn gắn với mạng cũ (vừa đổi Wi-Fi?). Mở lại Lotus Share hoặc cập nhật bản mới (tự bind lại khi đổi mạng)"
+  fi
+fi
+
 muc "4. Thiết bị Lotus Share trong mạng chính"
 if command -v curl >/dev/null 2>&1 && [ -n "$MAC_DINH" ]; then
   MANG=$(ip -4 -o addr show dev "$MAC_DINH" scope global | awk '{print $4}' | head -n1)
