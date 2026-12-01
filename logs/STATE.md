@@ -13,7 +13,8 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] 👤 **TMD1 chờ token để deploy** (mã đã gộp - PR #130): tạo `~/.config/tsumind/lotus-share-cloudflare.env` (600,
+- [ ] 👤 **TMD1 chờ token để deploy** (mã đã gộp - PR #130): chạy `scripts/nhap-token-cloudflare.sh` trong cửa sổ WSL
+      riêng, script tạo `~/.config/tsumind/lotus-share-cloudflare.env` (600,
       `KEY=VALUE`: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`; quyền Account Workers Scripts:Edit + Zone `tsumind.com` VÀ
       `tsudev.com` Workers Routes:Edit + DNS:Edit, hạn 30-90 ngày). Rồi agent: `scripts/deploy-website.sh --kiem` ->
       `scripts/deploy-website.sh` -> `~/projects/tsumind-infra/scripts/check-hosts.sh lotus` -> điền bảng đo vào mục 5 phiếu
