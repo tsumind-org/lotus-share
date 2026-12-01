@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# nhap-token-cloudflare.sh - CHỦ DỰ ÁN chạy để tạo ~/.config/tsumind/lotus-share-cloudflare.env (token RIÊNG của dự án,
-# dùng bởi scripts/deploy-website.sh). Mẫu: tsumind-infra scripts/nhap-cloudflare-token.sh.
+# nhap-token-cloudflare.sh - CHỦ DỰ ÁN chạy để tạo ~/.config/tsumind/cloudflare-tsumind-workers.env: token TẦNG 1 nhóm
+# `workers` của tài khoản TsuMIND (SECURITY_BASELINE 12.6, ADR-0003) - dùng chung cho mọi repo deploy Cloudflare Workers,
+# đọc bởi scripts/deploy-website.sh. Thay tệp cũ lotus-share-cloudflare.env (thu hồi sau khi deploy kiểm chứng xong).
+# Token CI (tầng 0, environment `production`) là token KHÁC, nhập ở Settings > Environments của repo.
 #
 #   Mở cửa sổ WSL riêng (cần nhập ẩn - lệnh "!" trong Claude Code không có stdin) rồi chạy:
 #   ~/projects/lotus-share/scripts/nhap-token-cloudflare.sh
@@ -11,7 +13,7 @@
 set -euo pipefail
 umask 077
 cd "$(dirname "$0")/.."
-d="$HOME/.config/tsumind"; f="$d/lotus-share-cloudflare.env"
+d="$HOME/.config/tsumind"; f="$d/cloudflare-tsumind-workers.env"
 API="https://api.cloudflare.com/client/v4"
 GHIM=$(sed -n 's/^[[:space:]]*"account_id":[[:space:]]*"\([0-9a-f]*\)".*/\1/p' website/wrangler.jsonc | head -1)
 mkdir -p "$d"; chmod 700 "$d"
@@ -21,24 +23,25 @@ if [[ ! -t 0 ]]; then
 fi
 
 cat <<'EOF'
-Tạo token: Cloudflare › My Profile › API Tokens › Create Token › Custom token (trang sẽ tự mở).
-  Tên: lotus-share-deploy      Hạn (TTL): 90 ngày
+Tạo token (Account API token - sở hữu bởi tài khoản, ADR-0003): Cloudflare › Manage Account › Account API Tokens ›
+Create Token › Custom token (trang sẽ tự mở).
+  Tên: tsumind-workers-deploy-<YYYYMMDD>     Hạn (TTL): 30 ngày (ghi production, 12.6)
   Permissions:
     Account › Workers Scripts › Edit
     Zone    › Workers Routes  › Edit
-    Zone    › DNS             › Edit
-  Account Resources: Include › tài khoản của anh/chị
+    Zone    › Zone            › Read
   Zone Resources:    Include › Specific zone › tsumind.com   VÀ   Include › Specific zone › tsudev.com
-  (zone cũ vẫn cần tới TM11: wrangler deploy giữ custom domain lotus.tsudev.com)
-  Continue › Create Token › Copy.
+  (KHÔNG cấp DNS Edit: custom domain đã có; thêm host mới là việc phiên điều phối. Zone cũ cần tới TM11 vì
+   wrangler deploy đồng bộ custom domain lotus.tsudev.com)  # TMNC-EXCEPTION
+  Client IP Address Filtering: IP máy này nếu cố định.   Continue › Create Token › Copy.
 EOF
-url="https://dash.cloudflare.com/profile/api-tokens"
+url="https://dash.cloudflare.com/$GHIM/api-tokens"
 if command -v cmd.exe >/dev/null 2>&1; then cmd.exe /c start "" "$url" >/dev/null 2>&1 || true; else echo "Mở: $url"; fi
 
 read -rsp "Dán API token (không hiện): " tok; echo
 [[ "$tok" =~ ^[A-Za-z0-9_-]{30,}$ ]] || { echo "Token không đúng dạng - không ghi gì. Chạy lại."; exit 1; }
 call() { curl -sS --max-time 20 -K - "$API$1" <<<"header = \"Authorization: Bearer ${tok}\""; }
-call /user/tokens/verify | python3 -c 'import json,sys; d=json.load(sys.stdin); sys.exit(0 if d.get("success") and d["result"]["status"]=="active" else 1)' \
+{ call "/accounts/$GHIM/tokens/verify"; } | python3 -c 'import json,sys; d=json.load(sys.stdin); sys.exit(0 if d.get("success") and d["result"]["status"]=="active" else 1)' \
   || { echo "Cloudflare từ chối token (sai, hết hạn hoặc chưa active) - không ghi gì."; exit 1; }
 echo "Token hợp lệ (active)."
 for z in tsumind.com tsudev.com; do # TMNC-EXCEPTION: zone host cũ (tới TM11)
@@ -48,8 +51,9 @@ for z in tsumind.com tsudev.com; do # TMNC-EXCEPTION: zone host cũ (tới TM11)
   echo "  thấy zone $z (đúng tài khoản)"
 done
 
-tmp=$(mktemp "$d/.lotus-share-cloudflare.env.XXXXXX")
+tmp=$(mktemp "$d/.cloudflare-tsumind-workers.env.XXXXXX")
 printf 'CLOUDFLARE_API_TOKEN=%s\nCLOUDFLARE_ACCOUNT_ID=%s\n' "$tok" "$GHIM" > "$tmp"
 chmod 600 "$tmp"; mv -f "$tmp" "$f"
 unset tok
 echo "Đã ghi $f (600). Kiểm: scripts/deploy-website.sh --kiem"
+echo "Ghi sổ hạn (12.6 ý 4): python3 ~/.claude/hooks/so-han.py them ... (tên tệp, biến CLOUDFLARE_API_TOKEN, hạn, tên trên dashboard)"
