@@ -14,7 +14,10 @@ import { fileURLToPath } from 'node:url';
 const WEB = join(dirname(fileURLToPath(import.meta.url)), '..');
 const GOC = join(WEB, '..');
 const OUT = join(WEB, 'src', 'data', 'cai-bang-lenh.json');
-const SITE = 'https://lotus.tsudev.com';
+// Tên miền: một nguồn ../ten-mien.json. Catalog các kho có thể còn ghi homepage host cũ tới khi kho đồng bộ lại.
+const TEN_MIEN = JSON.parse(readFileSync(join(GOC, 'ten-mien.json'), 'utf8'));
+const SITE = TEN_MIEN.trangSanPham;
+const CUA_SP = new Set([TEN_MIEN.trangSanPham, TEN_MIEN.trangSanPhamCu]);
 // Khớp FINGERPRINT trong tsumind/scripts/pkg-catalog-sync.js - không tin vân tay tải về.
 const VAN_TAY_PKG = '388310F47FA8224D76C0A9C79745B6AF3EA33C74';
 const NGUON = {
@@ -45,7 +48,7 @@ async function tai(kho, url) {
   for (const p of cat.packages) {
     if (!/^[a-z][a-z0-9-]+$/.test(p.name || '')) loi(`catalog ${kho}: tên gói không hợp lệ "${p.name}"`);
   }
-  return { cat, goi: cat.packages.filter((p) => chuan(p.homepage) === SITE && !p.replacedBy) };
+  return { cat, goi: cat.packages.filter((p) => CUA_SP.has(chuan(p.homepage)) && !p.replacedBy) };
 }
 
 const goiCauHinh = JSON.parse(readFileSync(join(GOC, 'packaging', 'package.json'), 'utf8'));

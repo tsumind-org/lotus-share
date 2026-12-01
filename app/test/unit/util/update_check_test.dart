@@ -66,22 +66,48 @@ void main() {
     Uri uri() => Uri.parse('http://127.0.0.1:${server.port}/phien-ban.json');
 
     test('tải được tệp', () async {
-      final m = await fetchUpdateManifest(uri: uri());
+      final m = await fetchUpdateManifest(uris: [uri()]);
       expect(m?.minimumBuild, 65);
     });
 
     test('lỗi HTTP hoặc nội dung lạ trả null', () async {
       status = 404;
-      expect(await fetchUpdateManifest(uri: uri()), isNull);
+      expect(await fetchUpdateManifest(uris: [uri()]), isNull);
       status = 200;
       body = 'x' * 20000;
-      expect(await fetchUpdateManifest(uri: uri()), isNull);
+      expect(await fetchUpdateManifest(uris: [uri()]), isNull);
+    });
+
+    test('host mới lỗi thì đọc host cũ (dự phòng tới TM11)', () async {
+      final dead = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      final deadUri = Uri.parse('http://127.0.0.1:${dead.port}/phien-ban.json');
+      await dead.close(force: true);
+      final m = await fetchUpdateManifest(uris: [deadUri, uri()], timeout: const Duration(seconds: 2));
+      expect(m?.minimumBuild, 65);
+    });
+
+    test('đọc host mới trước, đọc được thì không gọi host cũ', () async {
+      var fallbackHits = 0;
+      final fallback = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      fallback.listen((request) async {
+        fallbackHits++;
+        await request.response.close();
+      });
+      addTearDown(() => fallback.close(force: true));
+      final m = await fetchUpdateManifest(uris: [uri(), Uri.parse('http://127.0.0.1:${fallback.port}/phien-ban.json')]);
+      expect(m?.minimumBuild, 65);
+      expect(fallbackHits, 0);
+    });
+
+    test('địa chỉ mặc định: host mới trước, host cũ sau, cùng đường /phien-ban.json', () {
+      expect(updateManifestUrls, ['https://lotus.tsumind.com/phien-ban.json', 'https://lotus.tsudev.com/phien-ban.json']); // TMNC-EXCEPTION
+      expect(updateDownloadUrl, 'https://lotus.tsumind.com/tai-ve/');
     });
 
     test('không kết nối được trả null', () async {
       final closed = uri();
       await server.close(force: true);
-      expect(await fetchUpdateManifest(uri: closed, timeout: const Duration(seconds: 2)), isNull);
+      expect(await fetchUpdateManifest(uris: [closed], timeout: const Duration(seconds: 2)), isNull);
     });
   });
 }

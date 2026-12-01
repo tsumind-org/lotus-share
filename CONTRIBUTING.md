@@ -1,7 +1,7 @@
 # Đóng góp cho Lotus Share
 
-Lotus Share là ứng dụng truyền tệp trong mạng nội bộ của hệ sinh thái [TsuMIND](https://tsudev.com), mã nguồn mở
-theo giấy phép Apache-2.0. Trang sản phẩm: <https://lotus.tsudev.com>.
+Lotus Share là ứng dụng truyền tệp trong mạng nội bộ của hệ sinh thái [TsuMIND](https://tsumind.com), mã nguồn mở
+theo giấy phép Apache-2.0. Trang sản phẩm: <https://lotus.tsumind.com>.
 
 ## Báo lỗi, đề xuất tính năng
 

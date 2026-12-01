@@ -5,7 +5,7 @@
 **Không** mở Issue công khai cho lỗ hổng bảo mật. Dùng một trong hai kênh riêng tư:
 
 1. GitHub: tab **Security** của repo `tsumind-org/lotus-share` > **Report a vulnerability** (Private vulnerability reporting).
-2. Trang liên hệ của hệ sinh thái: <https://tsudev.com>.
+2. Trang liên hệ của hệ sinh thái: <https://tsumind.com>.
 
 Vui lòng gửi: phiên bản, hệ điều hành, các bước tái hiện, mức ảnh hưởng. Chúng tôi phản hồi trong 72 giờ và
 công bố bản vá kèm ghi công (nếu bạn muốn).

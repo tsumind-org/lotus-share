@@ -2,7 +2,7 @@
   "name": "lotus-share-website",
   "private": true,
   "type": "module",
-  "description": "Trang sản phẩm lotus.tsudev.com (Astro, trang tĩnh, không JavaScript phía trình duyệt)",
+  "description": "Trang sản phẩm lotus.tsumind.com (Astro, trang tĩnh, không JavaScript phía trình duyệt)",
   "scripts": {
     "dev": "astro dev",
     "build": "node scripts/cai-bang-lenh.mjs && astro build && node scripts/tao-chuyen-huong.mjs && node scripts/check-dist.mjs",

@@ -14,9 +14,9 @@ Firebase, Crashlytics, PostHog, analytics, telemetry): **không có**.
 | --- | --- | --- | --- | --- | --- |
 | 1 | Khám phá thiết bị (UDP multicast `224.0.0.168` / `ff12::1075:5ea0`, cổng 53420) + đăng ký HTTPS `/api/lotus/v2/register` | Bí danh, kiểu máy, loại thiết bị, vân tay chứng thư TLS, cổng | Máy khác **trong mạng LAN**, không qua máy chủ | Tự động khi mở app | Giữ miễn phí - không rời mạng cục bộ (N2 nói về internet/đám mây) |
 | 2 | Truyền tệp/chữ (`/api/lotus/v2/prepare-upload`, `upload`, chia sẻ qua liên kết `web_link`) | Tệp người dùng (D3) | Máy nhận trong LAN, HTTPS đầu-cuối bằng chứng thư tự ký của thiết bị | Người dùng | Giữ miễn phí (phiếu PRO1 mục 1). Tệp D3 KHÔNG BAO GIỜ đi qua máy chủ |
-| 3 | Kiểm tra cập nhật bắt buộc: `GET https://lotus.tsudev.com/phien-ban.json` (app `app/lib/util/update_check.dart`, CLI `cli/src/update_check.rs`) | Không có dữ liệu người dùng; máy chủ thấy IP + User-Agent (`lotus-share-cli/<phiên bản>` ở CLI, mặc định Dart ở app) | Cloudflare Pages (tĩnh) | Tự động khi mở | Giữ - không phải dữ liệu người dùng; bắt buộc theo `docs/vi/CAP-NHAT-BAT-BUOC.md` |
-| 4 | Mở liên kết (trang chủ, Ủng hộ, quyền riêng tư, GitHub) | Không (trình duyệt hệ thống mở URL) | tsudev.com, lotus.tsudev.com, github.com | Người dùng bấm | Giữ |
-| 5 | WebRTC: tín hiệu `wss://signal.lotus.tsudev.com/v1/ws` + STUN Cloudflare | (Nếu bật) mô tả phiên, địa chỉ IP | Internet | - | **TẮT lúc biên dịch** (`webRTCEnabled = false`), không có kết nối. Bật lại = relay/ghép nối qua internet ⇒ cần 👤 duyệt (N7) - ngoài phạm vi ADR này |
+| 3 | Kiểm tra cập nhật bắt buộc: `GET https://lotus.tsumind.com/phien-ban.json` (app `app/lib/util/update_check.dart`, CLI `cli/src/update_check.rs`) | Không có dữ liệu người dùng; máy chủ thấy IP + User-Agent (`lotus-share-cli/<phiên bản>` ở CLI, mặc định Dart ở app) | Cloudflare Pages (tĩnh) | Tự động khi mở | Giữ - không phải dữ liệu người dùng; bắt buộc theo `docs/vi/CAP-NHAT-BAT-BUOC.md` |
+| 4 | Mở liên kết (trang chủ, Ủng hộ, quyền riêng tư, GitHub) | Không (trình duyệt hệ thống mở URL) | tsumind.com, lotus.tsumind.com, github.com | Người dùng bấm | Giữ |
+| 5 | WebRTC: tín hiệu `wss://signal.lotus.tsumind.com/v1/ws` + STUN Cloudflare | (Nếu bật) mô tả phiên, địa chỉ IP | Internet | - | **TẮT lúc biên dịch** (`webRTCEnabled = false`), không có kết nối. Bật lại = relay/ghép nối qua internet ⇒ cần 👤 duyệt (N7) - ngoài phạm vi ADR này |
 
 Dữ liệu chỉ nằm trên thiết bị (SharedPreferences, `app/lib/provider/persistence_provider.dart`): cài đặt (`ls_alias`,
 `ls_theme`, `ls_color`, `ls_locale`, `ls_port`, `ls_destination`, `ls_quick_save`, danh sách mạng cho phép/chặn...),
@@ -48,14 +48,14 @@ Không có tính năng Pro nào khác: Lotus Share không khóa bớt tính năn
 - Pro hết hạn: theo PRODUCT_POLICY 7.2 (TsuMIND Sync chặn đẩy `402 pro_required`, kéo 90 ngày, báo trước 30/7 ngày).
   Danh sách yêu thích + cài đặt trên thiết bị không bao giờ bị xóa; app chỉ ngừng đẩy/kéo.
 - Kênh (PRODUCT_POLICY 3.3, 4.3, 7.4): bản Google Play ⇒ IAP `tsudev_pro` gói trả trước `nam` (490.000 ₫ / 1 năm, không tự gia hạn - PRO2; bỏ `thang`), `ung_ho_*`; bản ngoài cửa
-  hàng (Windows/Linux/macOS/APK GitHub, Scoop, Homebrew, APT/RPM, winget) ⇒ mở `https://tsudev.com/pro?app=<client_id>`
-  và `https://tsudev.com/ung-ho?app=<client_id>`. Bản Play `MUST NOT` dẫn ra thanh toán web. Trang Ủng hộ hiện có
-  (`forkSupportPageUrl`) chuyển sang tsudev.com/ung-ho khi B3 của TsuMIND xong (đổi `fork_config.dart` ⇒ 👤 duyệt).
+  hàng (Windows/Linux/macOS/APK GitHub, Scoop, Homebrew, APT/RPM, winget) ⇒ mở `https://tsumind.com/pro?app=<client_id>`
+  và `https://tsumind.com/ung-ho?app=<client_id>`. Bản Play `MUST NOT` dẫn ra thanh toán web. Trang Ủng hộ hiện có
+  (`forkSupportPageUrl`) chuyển sang tsumind.com/ung-ho khi B3 của TsuMIND xong (đổi `fork_config.dart` ⇒ 👤 duyệt).
 - iOS/App Store (2027): theo `docs/store/app-store.md` khi có tài khoản Apple Developer.
 
 ## 4. Thiết kế kỹ thuật (để đợt mã sau làm đúng)
 
-- **Đăng nhập tùy chọn**: OIDC PKCE tới `https://tsudev.com/oidc` (app công khai, loopback trên desktop, app link trên
+- **Đăng nhập tùy chọn**: OIDC PKCE tới `https://tsumind.com/oidc` (app công khai, loopback trên desktop, app link trên
   Android), scope `openid tsudev.entitlements`; app có access token ⇒ `GET /api/me/entitlements` (thân `{"jws": ...}`).
   Không đăng nhập ⇒ app chạy y nguyên như hiện tại. Cần 👤/phiên tsumind đăng ký `client_id` cho Lotus Share.
 - **Mã cài đặt**: 128 bit ngẫu nhiên (`Random.secure`), sinh lần đầu, lưu cục bộ, gửi `X-Tsu-Installation`

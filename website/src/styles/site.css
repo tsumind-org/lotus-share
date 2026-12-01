@@ -1,4 +1,4 @@
-/* Giao diện lotus.tsudev.com - token tsumind-standards v5.0.0 (.standards/tokens/tokens.css + products.css, bản sắc
+/* Giao diện lotus.tsumind.com - token tsumind-standards v5.0.0 (.standards/tokens/tokens.css + products.css, bản sắc
    data-product="lotus": tím cánh sen, bo góc `tron`, tiêu đề Quicksand). Không khai mã màu/bo góc ở đây. Ngôn ngữ thiết kế kiểu Supabase theo phiếu logs/handover/20261110-05 mục 4: MỘT nền liền mạch từ
    header tới footer (không dải nền khác màu, không viền ngang cắt trang), tím chỉ ở điểm nhấn, không chuyển động nền.
    Chế độ màu do public/theme.js đặt vào data-theme; CSS không hỏi hệ điều hành. */

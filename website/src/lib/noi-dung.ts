@@ -7,12 +7,18 @@ export const SAN_PHAM = 'Lotus Share';
 export const REPO = 'tsumind-org/lotus-share';
 export const REPO_URL = `https://github.com/${REPO}`;
 export const RELEASES_URL = `${REPO_URL}/releases/latest`;
-export const SITE = 'https://lotus.tsudev.com';
-/** Trang chủ hệ sinh thái TsuMIND (chân trang: logo, điều khoản, quyền riêng tư). Đổi sang tsumind.com khi TM10 bật 301 - một chỗ. */
-export const TRANG_HE_SINH_THAI = 'https://tsudev.com';
 
 // Gốc repo: build chạy trong thư mục website/ (npm run build), nên gốc là thư mục cha.
 const GOC = normalize(join(process.cwd(), '..'));
+
+// Tên miền: một nguồn ten-mien.json ở gốc repo (phiếu 20261201-TMD1) - website, ứng dụng, CLI cùng đọc/đối chiếu.
+const TEN_MIEN = JSON.parse(readFileSync(join(GOC, 'ten-mien.json'), 'utf8'));
+/** Host chính của trang (canonical, og:url, sitemap). */
+export const SITE: string = TEN_MIEN.trangSanPham;
+/** Host cũ, vẫn phục vụ cùng nội dung tới TM11 (sau đó 301, trừ đường miễn trừ). Liên kết tới host này coi là nội bộ. */
+export const SITE_CU: string = TEN_MIEN.trangSanPhamCu;
+/** Trang chủ hệ sinh thái TsuMIND (chân trang: logo, điều khoản, quyền riêng tư). */
+export const TRANG_HE_SINH_THAI: string = TEN_MIEN.heSinhThai;
 
 /** Tệp .md của repo -> đường dẫn trên website. Tệp khác của repo trỏ về GitHub. */
 export const TRANG_MD: Record<string, string> = {
@@ -49,11 +55,12 @@ function viTriLienKet(href: string, tepMd: string): string {
   return `${REPO_URL}/${loai}/main/${encodeURI(tuyetDoi)}${neo ? '#' + neo : ''}`;
 }
 
-/** Liên kết ngoài = http(s) tới host khác trang này (so hostname, không so chuỗi đầu: "lotus.tsudev.com.evil.example" là ngoài). */
+/** Liên kết ngoài = http(s) tới host khác trang này (so hostname, không so chuỗi đầu: "lotus.tsumind.com.evil.example" là ngoài). */
 export function laNgoai(href: string): boolean {
   if (!/^https?:/i.test(href)) return false;
   try {
-    return new URL(href).hostname.toLowerCase() !== new URL(SITE).hostname;
+    const host = new URL(href).hostname.toLowerCase();
+    return host !== new URL(SITE).hostname && host !== new URL(SITE_CU).hostname;
   } catch {
     return true;   // URL hỏng: coi là ngoài (thêm rel="noopener noreferrer")
   }
@@ -186,7 +193,7 @@ export function banMoiNhat(): Promise<BanPhatHanh | null> {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Tải nhanh: một nút cho mỗi hệ điều hành + đường dẫn ngắn cố định lotus.tsudev.com/tai/<ma> (chuyển hướng 302 tới tệp
+// Tải nhanh: một nút cho mỗi hệ điều hành + đường dẫn ngắn cố định <SITE>/tai/<ma> (chuyển hướng 302 tới tệp
 // của bản mới nhất, sinh lúc build vào dist/_redirects - xem pages/tai/chuyen-huong.txt.ts và scripts/tao-chuyen-huong.mjs).
 
 export interface GoiNhanh { ma: string; nhan: string; moTa: string; goi: GoiTai }

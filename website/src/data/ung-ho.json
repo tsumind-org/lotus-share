@@ -1,5 +1,5 @@
 {
-  "ghiChu": "Nguồn DUY NHẤT của các kênh ủng hộ Lotus Share, hiển thị ở https://lotus.tsudev.com/ung-ho/ (ứng dụng, README, nút Sponsor GitHub chỉ trỏ tới trang đó). Mỗi kênh: ten + moTa (bắt buộc) và ít nhất một trong url (https), chiTiet, anhQr (kèm anhQrSha256). Mã VietQR sinh bằng tools/ung-ho/tao-vietqr.py; build kiểm CRC, BIN, số tài khoản và chuỗi băm ảnh. Nguồn chuẩn chung của hệ sinh thái: phiếu ~/projects/logs/handover/20261112-01.",
+  "ghiChu": "Nguồn DUY NHẤT của các kênh ủng hộ Lotus Share, hiển thị ở https://lotus.tsumind.com/ung-ho/ (ứng dụng, README, nút Sponsor GitHub chỉ trỏ tới trang đó). Mỗi kênh: ten + moTa (bắt buộc) và ít nhất một trong url (https), chiTiet, anhQr (kèm anhQrSha256). Mã VietQR sinh bằng tools/ung-ho/tao-vietqr.py; build kiểm CRC, BIN, số tài khoản và chuỗi băm ảnh. Nguồn chuẩn chung của hệ sinh thái: phiếu ~/projects/logs/handover/20261112-01.",
   "kenh": [
     {
       "ten": "Chuyển khoản ngân hàng (VietQR)",

@@ -2,7 +2,7 @@ display_name: Lotus Share
 package_name: lotus-share
 maintainer:
   name: TsuMIND
-  email: noreply@tsudev.com
+  email: noreply@tsumind.com
 priority: optional
 section: x11
 installed_size: 30600

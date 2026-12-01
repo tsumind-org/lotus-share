@@ -2,5 +2,5 @@
 Contact: https://github.com/tsumind-org/lotus-share/security/advisories/new
 Expires: 2027-11-01T00:00:00.000Z
 Preferred-Languages: vi, en
-Canonical: https://lotus.tsudev.com/.well-known/security.txt
-Policy: https://lotus.tsudev.com/bao-mat/
+Canonical: https://lotus.tsumind.com/.well-known/security.txt
+Policy: https://lotus.tsumind.com/bao-mat/
