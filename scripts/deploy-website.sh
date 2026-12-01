@@ -9,7 +9,8 @@
 #   $LOTUS_SHARE_CF_ENV, ~/.config/tsumind/lotus-share-cloudflare.env (KHÔNG dùng tệp chung cloudflare.env: token
 #   của phiên điều phối, quyền rộng hơn dự án cần)
 # Quyền tối thiểu: Account > Workers Scripts: Edit; Zone tsumind.com + zone tên miền cũ > Workers Routes: Edit (custom domain
-# tự tạo DNS + chứng chỉ). Chủ dự án tạo token; agent không tự tạo/xoay. Script KHÔNG in giá trị token.
+# tự tạo DNS + chứng chỉ). Chủ dự án tạo token (scripts/nhap-token-cloudflare.sh); agent không tự tạo/xoay.
+# Script KHÔNG in giá trị token.
 #
 # CHÚ Ý: `wrangler deploy` đồng bộ ĐÈ custom domain theo `routes` trong website/wrangler.jsonc - host không khai bị GỠ.
 set -euo pipefail
