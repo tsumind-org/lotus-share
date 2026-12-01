@@ -38,7 +38,8 @@ Nghiệm thu: `flutter analyze` + `flutter test`, website build + a11y + theme 0
 
 ## Phase TK1 - Token nền tảng theo ADR-0003 (phiếu `20261202-TK1-ADR3`)
 
-> **XONG 02/12/2026** (phần agent). Còn 👤: tạo token tầng 1 `cloudflare-tsumind-workers.env` + secret tầng 0, rồi thu hồi
+> **XONG 02/12/2026** (phần agent): PR #135; deploy kiểm chứng Version `30acc2ff` (2 host 200); `Website deploy` CI chạy xanh
+> (bỏ qua có ghi chú vì chưa có secret). Còn 👤: tạo token tầng 1 `cloudflare-tsumind-workers.env` + secret tầng 0, rồi thu hồi
 > `lotus-share-cloudflare.env` (xem `logs/STATE.md`).
 
 - [x] Đồng bộ `.standards/` v10.10.0 → **v10.11.0** (ADR-0003)
