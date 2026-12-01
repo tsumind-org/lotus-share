@@ -22,29 +22,20 @@ Nghiệm thu: `flutter analyze` + `flutter test`, website build + a11y + theme 0
 
 ## Phase TMD1 - `lotus.tsumind.com` + B9 (phiếu `20261201-TMD1`)
 
-> **Tiến độ 02/12 (WIP, nhánh `feat/tmd1-lotus-tsumind-com`, worktree `~/projects/.wt-tmd1/lotus-share` - KHÔNG làm trong
-> thư mục chung, phiên LS1 đang dùng):** đã viết xong mã (nguồn tên miền duy nhất `ten-mien.json`; website/app/CLI đọc
-> hoặc test đối chiếu; app/CLI đọc `phien-ban.json` host mới rồi dự phòng host cũ; `wrangler.jsonc` khai 2 host + ghim
-> `account_id`; `scripts/deploy-website.sh --kiem`; đổi `tsudev.com` -> `tsumind.com` toàn repo trừ `pkg.tsudev.com`;
-> allowlist nhóm 3 thu hẹp; `check-naming` full strict OK, `check-standards` đạt, website build + check-dist 0 lỗi (trước
-> khi dời worktree)). **CÒN:** chạy lại trong worktree `flutter analyze` + test `test/unit/config` +
-> `update_check_test.dart`, `cargo test` (cli) + `cargo fmt --check` (chỉ sửa tệp mình chạm),
-> `npm ci && npm run build` (429 winget-pkgs: build KHÔNG kèm GITHUB_TOKEN); ảnh `website/public/og-image.png` còn chữ host
-> cũ - chạy `website/scripts/brand_assets.py --fonts <dir BeVietnamPro>`; thêm câu dự phòng host cũ vào
-> `docs/vi/CAP-NHAT-BAT-BUOC.md`; PR + tự merge khi xanh; 👤 token; PR riêng đổi tên 2 check + phiếu điều phối; điền
-> mục 5 phiếu TMD1 + nhắn phiên tsudev-standards danh sách miễn 301.
+> **02/12:** mã + tài liệu xong (PR TMD1, nguồn tên miền `ten-mien.json`). Còn 👤 token -> deploy -> đo `check-hosts.sh`
+> (STATE); PR riêng đổi tên check chờ phiên điều phối sửa ruleset.
 
 - [ ] 👤/token: tệp `~/.config/tsumind/lotus-share-cloudflare.env` (`CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`, quyền
       `Workers Scripts:Edit` tài khoản + `Workers Routes:Edit` + `DNS:Edit` trên zone `tsudev.com` VÀ `tsumind.com`) - chưa có
 - [x] `scripts/deploy-website.sh` nạp token dự án, `--kiem` chỉ-đọc (whoami, account_id ghim) trước khi ghi
 - [x] `website/wrangler.jsonc` `routes`: khai ĐỦ `lotus.tsudev.com` + `lotus.tsumind.com` trong cùng lần deploy (deploy đồng bộ đè)
 - [ ] Kiểm `~/projects/tsumind-infra/scripts/check-hosts.sh lotus`: mã giống host cũ, chứng chỉ, 4 header
-- [ ] B9: gom URL site về một chỗ (`noi-dung.ts`/`astro.config.mjs`/`fork_config.dart`/`update_check.dart`/CLI), bật canonical,
+- [x] B9: gom URL site về một chỗ (`noi-dung.ts`/`astro.config.mjs`/`fork_config.dart`/`update_check.dart`/CLI), bật canonical,
       og:url, sitemap, robots, og-image sang `lotus.tsumind.com`; app/CLI đọc `phien-ban.json` host mới, dự phòng host cũ
-- [ ] Danh sách miễn trừ 301 gửi phiên điều phối: `/phien-ban.json`, `/tai/*`, `/tai-ve/`, `/.well-known/security.txt`
+- [x] Danh sách miễn trừ 301 gửi phiên điều phối: `/phien-ban.json`, `/tai/*`, `/tai-ve/`, `/.well-known/security.txt`
 - [ ] Đổi tên check bắt buộc `Website lotus.tsudev.com (build + kiểm tra)` theo `TSUMIND_MIGRATION.md` 0.6.3 (PR riêng +
       phiếu cho phiên điều phối sửa ruleset), gộp cùng `Cổng kiểm quy ước tsudev` → tên trung tính (`Quy ước`)
-- [ ] Gỡ mẫu nhóm 3 khỏi `allowlist-legacy.txt` (trừ dòng song song có `TMNC-EXCEPTION`)
+- [x] Gỡ mẫu nhóm 3 khỏi `allowlist-legacy.txt` (trừ dòng song song có `TMNC-EXCEPTION`)
 
 ## Phase TM7b - Định danh cài đặt và kênh gói (B8, B10, phiếu `20261201-DL1`)
 

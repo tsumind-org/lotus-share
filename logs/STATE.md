@@ -13,9 +13,14 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] **Phase kế: TMD1** (`docs/PLAN.md`) - gắn `lotus.tsumind.com` + B9. 👤 cần tệp `~/.config/tsumind/lotus-share-cloudflare.env`
-      (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`; quyền Workers Scripts:Edit + Workers Routes:Edit + DNS:Edit trên zone
-      `tsudev.com` và `tsumind.com`, hạn 30-90 ngày). Sau đó Phase TM7b, LS1, SEC3 theo `docs/PLAN.md`.
+- [ ] 👤 **TMD1 chờ token để deploy** (mã đã gộp - PR TMD1): tạo `~/.config/tsumind/lotus-share-cloudflare.env` (600,
+      `KEY=VALUE`: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`; quyền Account Workers Scripts:Edit + Zone `tsumind.com` VÀ
+      `tsudev.com` Workers Routes:Edit + DNS:Edit, hạn 30-90 ngày). Rồi agent: `scripts/deploy-website.sh --kiem` ->
+      `scripts/deploy-website.sh` -> `~/projects/tsumind-infra/scripts/check-hosts.sh lotus` -> điền bảng đo vào mục 5 phiếu
+      `20261201-TMD1` + nhắn phiên tsudev-standards. TRƯỚC khi deploy, KHÔNG phát hành bản app/CLI mới (canonical/app đã trỏ
+      host mới; app vẫn dự phòng host cũ). Sau đó Phase TM7b, LS1, SEC3 theo `docs/PLAN.md`.
+- [ ] **TMD1 đổi tên check bắt buộc** (0.6.3): PR riêng đổi `Cổng kiểm quy ước tsudev` -> `Quy ước`, `Website lotus.tsudev.com
+      (build + kiểm tra)` -> `Website`; chờ phiên điều phối sửa ruleset (phiếu gửi tsudev-standards) rồi mới merge.
 - [ ] **Phiếu `20261126-LS1` (chủ dự án 26/11, ưu tiên)** - `logs/handover/20261126-LS1_*.md`; kèm `20261126-LG4` (chuẩn v8.0.0, bỏ nhắc đăng nhập tự động) và `20261126-SEC3`.
 
 - [ ] 👤 **Thử thật trước phát hành kế tiếp** (đã gộp 20/11, build thử trên main run ghi ở Đã hoàn thành): khay

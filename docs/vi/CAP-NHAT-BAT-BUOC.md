@@ -12,6 +12,11 @@
    { "schema": 1, "phienBan": "2.0.0", "moiNhat": 65, "toiThieu": 65 }
    ```
 
+   Tên miền (phiếu `20261201-TMD1`, nguồn `ten-mien.json`): bản phát hành sau TMD1 đọc host mới trước, lỗi thì đọc
+   host cũ (`trangSanPhamCu`); **mọi bản đã cài trước đó chỉ biết host cũ** (CLI cũng vậy, `cli/src/update_check.rs`).
+   Vì thế `/phien-ban.json`, `/tai-ve/`, `/tai/*` của host cũ nằm trong danh sách miễn trừ 301 và
+   `website/wrangler.jsonc` luôn khai cả hai host - gỡ host cũ là bản đã cài mất cơ chế bắt buộc cập nhật.
+
 2. So **số build** của ứng dụng (phần sau `+` trong `app/pubspec.yaml`) với tệp:
    - nhỏ hơn `toiThieu`: dừng máy chủ nhận tệp, hiện hộp thoại **không đóng được** "Cần cập nhật Lotus Share" với nút
      *Tải bản mới* (mở `https://lotus.tsumind.com/tai-ve/`) và *Thoát* (iOS không có nút Thoát theo quy định Apple);
