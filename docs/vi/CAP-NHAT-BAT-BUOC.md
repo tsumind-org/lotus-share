@@ -5,16 +5,21 @@
 
 ## 1. Cơ chế
 
-1. Mở ứng dụng (sau khi máy chủ nhận tệp khởi động), ứng dụng tải `https://lotus.tsudev.com/phien-ban.json` ở nền
+1. Mở ứng dụng (sau khi máy chủ nhận tệp khởi động), ứng dụng tải `https://lotus.tsumind.com/phien-ban.json` ở nền
    (quá giờ 8 giây, không theo chuyển hướng, tối đa 16 KB):
 
    ```json
    { "schema": 1, "phienBan": "2.0.0", "moiNhat": 65, "toiThieu": 65 }
    ```
 
+   Tên miền (phiếu `20261201-TMD1`, nguồn `ten-mien.json`): bản phát hành sau TMD1 đọc host mới trước, lỗi thì đọc
+   host cũ (`trangSanPhamCu`); **mọi bản đã cài trước đó chỉ biết host cũ** (CLI cũng vậy, `cli/src/update_check.rs`).
+   Vì thế `/phien-ban.json`, `/tai-ve/`, `/tai/*` của host cũ nằm trong danh sách miễn trừ 301 và
+   `website/wrangler.jsonc` luôn khai cả hai host - gỡ host cũ là bản đã cài mất cơ chế bắt buộc cập nhật.
+
 2. So **số build** của ứng dụng (phần sau `+` trong `app/pubspec.yaml`) với tệp:
    - nhỏ hơn `toiThieu`: dừng máy chủ nhận tệp, hiện hộp thoại **không đóng được** "Cần cập nhật Lotus Share" với nút
-     *Tải bản mới* (mở `https://lotus.tsudev.com/tai-ve/`) và *Thoát* (iOS không có nút Thoát theo quy định Apple);
+     *Tải bản mới* (mở `https://lotus.tsumind.com/tai-ve/`) và *Thoát* (iOS không có nút Thoát theo quy định Apple);
    - nhỏ hơn `moiNhat`: hộp thoại "Đã có Lotus Share x.y.z" bỏ qua được; bấm *Để sau* thì không hỏi lại cho bản đó.
 3. `toiThieu` lớn nhất từng thấy được lưu (`ls_update_min_build`, chỉ tăng): lần mở sau **không có Internet** vẫn bị
    chặn. Không tải được tệp và chưa từng thấy mức tối thiểu: ứng dụng chạy bình thường (ứng dụng mạng nội bộ, thường

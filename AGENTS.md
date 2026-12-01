@@ -20,7 +20,7 @@ Bản quy ước repo này đang dùng: xem [`.standards-version`](.standards-ve
 | Giao diện và token | `.standards/docs/DESIGN_SYSTEM.md` |
 | Bảng bản ghi, bộ chọn số bản ghi | `.standards/docs/DATA_TABLE.md` |
 | Logo, favicon, icon ứng dụng | `.standards/docs/BRAND_ASSETS.md` |
-| tsudev.com, ảnh đại diện, trang hồ sơ | `.standards/docs/ECOSYSTEM_IDENTITY.md` |
+| tsumind.com, ảnh đại diện, trang hồ sơ | `.standards/docs/ECOSYSTEM_IDENTITY.md` |
 | Cấu trúc thư mục | `.standards/docs/PROJECT_STRUCTURE.md` |
 | Chọn ngôn ngữ, framework | `.standards/docs/LANGUAGE_SELECTION.md` |
 | Hạ tầng 0 đồng | `.standards/docs/FREE_TIER_STACK.md` |
@@ -44,7 +44,7 @@ xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
   [`docs/vi/KIEN-TRUC-BAO-MAT.md`](docs/vi/KIEN-TRUC-BAO-MAT.md)
 - **Mức phân loại dữ liệu cao nhất**: D3 (tệp người dùng truyền giữa các thiết bị; khóa TLS riêng của thiết bị)
 - **Người liên hệ khi có sự cố**: team `@tsumind-org/chu-so-huu` (tài khoản chủ dự án `tsumind-tsudev`)
-- **Trang sản phẩm**: `https://lotus.tsudev.com` (mã nguồn ở `website/`)
+- **Trang sản phẩm**: `https://lotus.tsumind.com` (mã nguồn ở `website/`)
 
 ### B.2. Chạy trong 5 phút
 
@@ -93,7 +93,7 @@ Sau `dart run slang`, chạy `python3 -I tools/fix_slang_format.py` (dấu `;` c
   (test `packages/core/tests/protocol_samples.rs`). Đổi DTO/đường dẫn/cổng/vân tay => sửa đặc tả + mẫu CÙNG PR; đổi phá
   vỡ => `/api/lotus/v3/` và phiếu cho tsufiles TRƯỚC khi phát hành. UDP 53420 dùng chung được (`SO_REUSEADDR`), TCP 53420
   là của riêng Lotus Share.
-- **Bắt buộc cập nhật**: ứng dụng đọc `https://lotus.tsudev.com/phien-ban.json` (nguồn `website/public/phien-ban.json`),
+- **Bắt buộc cập nhật**: ứng dụng đọc `https://lotus.tsumind.com/phien-ban.json` (nguồn `website/public/phien-ban.json`),
   so số build; xem `docs/vi/CAP-NHAT-BAT-BUOC.md`.
 - Mã sinh tự động `app/lib/gen/` ĐƯỢC commit. Sửa JSON dịch xong phải `dart run slang`; CI
   `fork-ci.yml` chặn nếu mã sinh lệch nguồn.

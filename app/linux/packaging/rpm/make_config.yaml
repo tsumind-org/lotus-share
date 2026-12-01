@@ -1,7 +1,7 @@
 display_name: Lotus Share
 packager: TsuMIND
-packagerEmail: noreply@tsudev.com
-url: https://lotus.tsudev.com
+packagerEmail: noreply@tsumind.com
+url: https://lotus.tsumind.com
 buildArch: x86_64
 license: Apache-2.0
 

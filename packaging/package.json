@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "lotus-share",
   "winget": "tsudev.LotusShare",
-  "homepage": "https://lotus.tsudev.com",
+  "homepage": "https://lotus.tsumind.com",
   "license": "Apache-2.0",
   "description": {
     "vi": "Gửi tệp giữa các thiết bị trong cùng mạng, không cần Internet - giao diện tiếng Việt, bảo mật nhiều lớp",

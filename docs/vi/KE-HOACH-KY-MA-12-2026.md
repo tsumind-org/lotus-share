@@ -42,7 +42,7 @@
 | Không chứa thành phần độc quyền/đóng | Bản Android đã bỏ `in_app_purchase`; bản Windows không có | Kiểm lại `app/pubspec.yaml` lúc nộp |
 | Build trên CI có xác minh nguồn gốc (GitHub-hosted runner) | `release-lotus.yml` chạy trên runner của GitHub | Tích hợp action của SignPath (1.5) |
 | Mọi thành viên có quyền commit/duyệt bật **MFA** (GitHub và SignPath) | Chủ dự án | Bật MFA cho tài khoản `tsudev-tsudev` nếu chưa; bật "Require 2FA" ở org `tsumind-org` (tên cũ `tsudev-org`) |
-| Trang **chính sách ký mã** công khai trên website dự án, nêu vai trò (tác giả, người duyệt, người phê duyệt) và câu ghi công SignPath | Chưa có | Làm trang `lotus.tsudev.com/chinh-sach-ky-ma/` (1.3) |
+| Trang **chính sách ký mã** công khai trên website dự án, nêu vai trò (tác giả, người duyệt, người phê duyệt) và câu ghi công SignPath | Chưa có | Làm trang `lotus.tsumind.com/chinh-sach-ky-ma/` (1.3) |
 | Tuyên bố quyền riêng tư: chương trình không gửi thông tin ra hệ thống mạng khác nếu người dùng không yêu cầu | Ứng dụng phát gói multicast trong LAN (tên thiết bị) để tìm máy - chức năng cốt lõi, người dùng chủ động mở ứng dụng | Ghi trung thực trên trang chính sách: dữ liệu chỉ đi trong mạng nội bộ, không ra Internet, WebRTC tắt |
 
 ### 1.3. Chuẩn bị trang chính sách ký mã (làm TRƯỚC khi nộp đơn)
@@ -54,7 +54,7 @@
      certificate by SignPath Foundation".
    - Vai trò: Tác giả (committer) = `tsudev-tsudev`; Người duyệt (reviewer) = `tsudev-tsudev`; Người phê duyệt ký
      (approver) = `tsudev-tsudev`. Ghi rõ mọi thay đổi vào `main` phải qua PR + 11 kiểm tra bắt buộc (ruleset).
-   - Quyền riêng tư: liên kết `https://tsudev.com/privacy` + mô tả mục 1.2 dòng cuối.
+   - Quyền riêng tư: liên kết `https://tsumind.com/privacy` + mô tả mục 1.2 dòng cuối.
    - Liên kết `docs/vi/PHAT-HANH.md` (cách kiểm chứng gói).
 2. `cd website && npm run build` (check-dist 0 lỗi) -> PR -> sau merge chủ dự án chạy `npm run deploy`.
 

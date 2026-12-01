@@ -1,7 +1,7 @@
 {
   "fields": {
     "name": "Lotus Share",
-    "homepage_url": "https://lotus.tsudev.com"
+    "homepage_url": "https://lotus.tsumind.com"
   },
   "criteria": {
     "description_good": [
@@ -42,7 +42,7 @@
     ],
     "sites_https": [
       "Met",
-      "Project site https://lotus.tsudev.com (HSTS) and the GitHub repository/releases are HTTPS only."
+      "Project site https://lotus.tsumind.com (HSTS) and the GitHub repository/releases are HTTPS only."
     ],
     "discussion": [
       "Met",

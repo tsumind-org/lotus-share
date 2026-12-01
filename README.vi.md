@@ -5,9 +5,9 @@
 Chia sẻ tệp và tin nhắn giữa các thiết bị trong cùng mạng nội bộ (Wi-Fi, LAN) - không cần Internet, không cần
 tài khoản, không qua máy chủ trung gian. Giao diện tiếng Việt mặc định, cấu hình bảo mật chặt.
 
-Một sản phẩm của [tsudev](https://tsudev.com).
+Một sản phẩm của [TsuMIND](https://tsumind.com).
 
-- Trang sản phẩm: <https://lotus.tsudev.com>
+- Trang sản phẩm: <https://lotus.tsumind.com>
 - Tải bản phát hành: <https://github.com/tsumind-org/lotus-share/releases/latest>
 
 ## Đặc điểm

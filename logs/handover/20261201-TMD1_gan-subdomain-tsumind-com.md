@@ -64,7 +64,20 @@ Lưu ý riêng:
 
 ## 5. Kết quả xử lý (agent repo `lotus-share` điền)
 
--
+- 02/12/2026, agent-lotus, PR TMD1 (nhánh `feat/tmd1-lotus-tsumind-com`):
+  - Gắn song song: `website/wrangler.jsonc` `routes` khai ĐỦ `lotus.tsumind.com` + `lotus.tsudev.com` (`TMNC-EXCEPTION`),
+    ghim `account_id`; `website/scripts/check-dist.mjs` + `scripts/deploy-website.sh` chặn routes lệch `ten-mien.json`.
+  - B9: nguồn tên miền DUY NHẤT `ten-mien.json` (website đọc lúc build; app `fork_config.dart` + CLI `update_check.rs` có
+    test đối chiếu). Canonical, `og:url`, sitemap, robots, `security.txt`, og-image, README/manifest/pubspec/Inno/RPM ->
+    `lotus.tsumind.com`; trang hệ sinh thái -> `tsumind.com`. App/CLI đọc `phien-ban.json` host mới, lỗi thì host cũ.
+  - Ứng dụng nhận cả hai tên: site tĩnh, CSP `'self'`, không CORS/OAuth/WebSocket/WebAuthn - không có gì phải khai thêm.
+  - **Chưa deploy**: chưa có token dự án `~/.config/tsumind/lotus-share-cloudflare.env` (việc 👤 ở `logs/STATE.md`).
+    `curl -sI https://lotus.tsumind.com` 02/12: không phân giải (chưa gắn). Bảng đo điền sau lần deploy đầu.
+  - **Danh sách miễn trừ 301 (host `lotus.tsudev.com`)**: `/phien-ban.json` (app + CLI mọi bản đã cài, không theo chuyển
+    hướng - 301 = mất bắt buộc cập nhật), `/tai-ve/` (nút "Tải bản mới" của bản đã cài), `/tai/*` (đường tải ngắn in
+    trong tài liệu/QR cũ, 302 tới GitHub Releases), `/.well-known/security.txt` (RFC 9116). Mọi đường khác 301 được.
+  - Còn giữ `pkg.tsudev.com` (kho APT/RPM, chờ `pkg.tsumind.com` của repo linux-packages) trong allowlist nhóm 3.
+  - Check bắt buộc đổi tên: PR riêng (0.6.3), cặp tên cũ/mới gửi kèm tin nhắn cho phiên điều phối.
 
 ## Ghi chú phiên điều phối (01/12/2026, TMD1)
 
