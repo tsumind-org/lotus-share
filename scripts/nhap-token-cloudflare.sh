@@ -32,7 +32,7 @@ Create Token › Custom token (trang sẽ tự mở).
     Zone    › Zone            › Read
   Zone Resources:    Include › Specific zone › tsumind.com   VÀ   Include › Specific zone › tsudev.com
   (KHÔNG cấp DNS Edit: custom domain đã có; thêm host mới là việc phiên điều phối. Zone cũ cần tới TM11 vì
-   wrangler deploy đồng bộ custom domain lotus.tsudev.com)  # TMNC-EXCEPTION
+   wrangler deploy đồng bộ cả custom domain host cũ)
   Client IP Address Filtering: IP máy này nếu cố định.   Continue › Create Token › Copy.
 EOF
 url="https://dash.cloudflare.com/$GHIM/api-tokens"

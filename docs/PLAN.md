@@ -38,7 +38,7 @@ Nghiệm thu: `flutter analyze` + `flutter test`, website build + a11y + theme 0
 
 ## Phase TK1 - Token nền tảng theo ADR-0003 (phiếu `20261202-TK1-ADR3`)
 
-> **XONG 02/12/2026** (phần agent): PR #135; deploy kiểm chứng Version `30acc2ff` (2 host 200); `Website deploy` CI chạy xanh
+> **XONG 02/12/2026**: PR #135 #136; tầng 1 + tầng 0 chạy thật; deploy kiểm chứng Version `30acc2ff` (2 host 200); `Website deploy` CI chạy xanh
 > (bỏ qua có ghi chú vì chưa có secret). Còn 👤: tạo token tầng 1 `cloudflare-tsumind-workers.env` + secret tầng 0, rồi thu hồi
 > `lotus-share-cloudflare.env` (xem `logs/STATE.md`).
 
@@ -50,7 +50,9 @@ Nghiệm thu: `flutter analyze` + `flutter test`, website build + a11y + theme 0
 - [x] Tầng 0: `.github/workflows/website-deploy.yml` (sau "Kiểm tra bản fork" xanh trên main, environment `production` chỉ `main`,
       action ghim SHA; chưa có secret => bỏ qua có ghi chú); environment `production` đã tạo
 - [x] HT1: báo phiên điều phối dòng sổ hạn thiếu (`lotus-share-cloudflare.env`) + tầng 1 cần tạo
-- [ ] 👤 Token tầng 1 + secret tầng 0; deploy CI đầu tiên kiểm chứng; thu hồi tệp chuyển tiếp
+- [x] 👤 Token tầng 1 `cloudflare-tsumind-workers.env` (`--kiem` báo tầng 1, hạn 01/01/2027) + secret tầng 0 environment
+      `production`; deploy CI đầu tiên run 46808837609 ĐẠT (Version `cb5dbc0a`, 2 host 200)
+- [ ] 👤 Thu hồi token cũ `lotus-share-deploy` + xoá `~/.config/tsumind/lotus-share-cloudflare.env`
 
 ## Phase TM7b - Định danh cài đặt và kênh gói (B8, B10, phiếu `20261201-DL1`)
 

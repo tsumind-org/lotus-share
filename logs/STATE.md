@@ -15,12 +15,11 @@
 
 - [ ] **Phase kế: TM7b** (TK1 xong phần agent 02/12, #135). Lần đồng bộ quy ước kế: **v11.0.0 MAJOR** (phiếu NN1 -
       LANGUAGE_SELECTION 5.2-5.3, PRODUCT_POLICY 5.1) - làm theo "Hướng dẫn nâng cấp" trong CHANGELOG, chờ phiếu con NN1. (`docs/PLAN.md`, phiếu `20261201-DL1`), rồi LS1 phần C (chờ 👤 duyệt ADR-0002 repo), SEC3.
-- [ ] 👤 **TK1 (ADR-0003)**: (1) tạo token TẦNG 1 `~/.config/tsumind/cloudflare-tsumind-workers.env` bằng
-      `scripts/nhap-token-cloudflare.sh` (Account API token: Account Workers Scripts Edit; zone `tsumind.com` + `tsudev.com`
-      Workers Routes Edit + Zone Read; hạn 30 ngày) + ghi sổ hạn; (2) token CI KHÁC vào Settings > Environments > `production` >
-      secret `CLOUDFLARE_API_TOKEN` (cùng quyền, hạn 30 ngày) => `website-deploy.yml` tự deploy sau mỗi merge main; (3) sau khi
-      `scripts/deploy-website.sh --kiem` báo "tầng 1" và deploy kiểm chứng: thu hồi token `lotus-share-deploy` (tệp
-      `lotus-share-cloudflare.env`, hiện là CHUYỂN TIẾP, hạn ~02/03/2027).
+- [ ] 👤 **TK1 còn 1 việc**: thu hồi token Cloudflare cũ `lotus-share-deploy` (My Profile > API Tokens) + `rm
+      ~/.config/tsumind/lotus-share-cloudflare.env`. Tầng 1 (`cloudflare-tsumind-workers.env`) + tầng 0 (secret environment
+      `production`, workflow `website-deploy.yml` tự deploy sau mỗi merge main) đã chạy thật 02/12; cả hai hạn 01/01/2027.
+- [ ] Dependabot 02/12: #120 #121 #122 #128 đã gộp (chủ dự án duyệt trong phiên); #123 `qrcode` 0.15 + #125 `flex_color_picker`
+      4.0 (MAJOR) - mở PR nâng cấp riêng, đóng PR bot (AM1).
 - [ ] **Phiếu `20261126-LS1`** - A (nút Dán), B (đổi mạng), LG4 (gỡ "Có gì mới" tự bật) XONG 02/12 (PR #129 tự merge theo
       ADR-0002, 15/15 check xanh), xem `docs/PLAN.md` Phase LS1). Còn: C1 QR kết nối nhanh (👤 duyệt thiết kế
       `docs/adr/0002-ls1-ket-noi-qr-cuc-bo.md` trước), C2 điểm phát cục bộ, 👤 thử thật đổi Wi-Fi Windows + Android.
