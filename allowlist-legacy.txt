@@ -14,6 +14,7 @@
 #    repo linux-packages - lệnh cài/khoá trỏ host đang phục vụ); host cũ trong ten-mien.json (dự phòng tới TM11).
 .*pkg\.tsudev\.com
 ^ten-mien\.json:[0-9]*:  "trangSanPhamCu":
+^scripts/nhap-token-cloudflare\.sh:[0-9]*:.*\(Specific zone\|zone cũ vẫn cần\).*tsudev\.com
 
 # 4. Chờ Phase TM7b (B8, phiếu DL1): định danh cài đặt com.tsudev.* - đổi = mất cài đặt/khóa TLS nếu thiếu bước chuyển dữ liệu
 .*com\.tsudev\.

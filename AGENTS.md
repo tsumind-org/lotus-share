@@ -45,6 +45,12 @@ xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 - **Mức phân loại dữ liệu cao nhất**: D3 (tệp người dùng truyền giữa các thiết bị; khóa TLS riêng của thiết bị)
 - **Người liên hệ khi có sự cố**: team `@tsumind-org/chu-so-huu` (tài khoản chủ dự án `tsumind-tsudev`)
 - **Trang sản phẩm**: `https://lotus.tsumind.com` (mã nguồn ở `website/`)
+- **Token nền tảng** (SECURITY_BASELINE 12.6, ADR-0003; chỉ Cloudflare Worker `lotus-share` + custom domain trên zone dùng
+  chung `tsumind.com`/`tsudev.com`; `account_id` ghim ở `website/wrangler.jsonc`): <!-- TMNC-EXCEPTION: zone cũ tới TM11 -->
+  tầng 0 = workflow `website-deploy.yml`, environment `production` (chỉ `main`), secret `CLOUDFLARE_API_TOKEN` riêng repo;
+  tầng 1 = `~/.config/tsumind/cloudflare-tsumind-workers.env` (Workers Scripts Edit; Workers Routes Edit + Zone Read trên 2
+  zone; hạn <= 30 ngày; tạo bằng `scripts/nhap-token-cloudflare.sh`); tầng 2 = KHÔNG (Workers không cô lập theo dự án, zone
+  dùng chung). `lotus-share-cloudflare.env` chỉ là chuyển tiếp tới khi có tầng 1, rồi thu hồi. `MUST NOT` dùng `cloudflare.env`.
 
 ### B.2. Chạy trong 5 phút
 

@@ -2,7 +2,7 @@
 
 - **Từ:** phiên `tsuswico` (01/12/2026, theo yêu cầu trực tiếp của chủ dự án)
 - **Tới:** phiên agent của repo `lotus-share`
-- **Trạng thái:** MỞ
+- **Trạng thái:** ĐÓNG (02/12/2026 - mọi tiêu chí mục 4 đạt)
 - **Phiếu chủ (điều phối):** `~/projects/tsudev-standards/tsudev-standards/logs/handover/20261201-TMD1_hoan-thien-ten-mien-tsumind-com-va-subdomain-toan-he.md` - phiên `tsudev-standards` theo dõi, gắn chuyển hướng 301 và Access.
 - **Liên quan:** phiếu `20261130-TM7_doi-ten-tsudev-tsumind.md` của repo này (mục B9), `.standards/docs/TSUMIND_MIGRATION.md`
   mục 3.1 + 4 (Giai đoạn A8: P1-T39, P1-T40) + 5 (Phase 5, 9).
@@ -71,8 +71,18 @@ Lưu ý riêng:
     test đối chiếu). Canonical, `og:url`, sitemap, robots, `security.txt`, og-image, README/manifest/pubspec/Inno/RPM ->
     `lotus.tsumind.com`; trang hệ sinh thái -> `tsumind.com`. App/CLI đọc `phien-ban.json` host mới, lỗi thì host cũ.
   - Ứng dụng nhận cả hai tên: site tĩnh, CSP `'self'`, không CORS/OAuth/WebSocket/WebAuthn - không có gì phải khai thêm.
-  - **Chưa deploy**: chưa có token dự án `~/.config/tsumind/lotus-share-cloudflare.env` (việc 👤 ở `logs/STATE.md`).
-    `curl -sI https://lotus.tsumind.com` 02/12: không phân giải (chưa gắn). Bảng đo điền sau lần deploy đầu.
+  - **Deploy 02/12/2026** bằng token dự án `~/.config/tsumind/lotus-share-cloudflare.env` (`scripts/deploy-website.sh`, version
+    `6ee90063`). Đo (`check-hosts.sh lotus` + curl):
+
+    | Đường | `lotus.tsumind.com` | `lotus.tsudev.com` |
+    | --- | --- | --- |
+    | `/` | 200 (canonical host mới) | 200 |
+    | `/phien-ban.json` | 200 | 200 |
+    | `/tai-ve/` | 200 | 200 |
+    | `/tai/windows` | 302 | 302 |
+    | `/.well-known/security.txt` | 200 | 200 |
+
+    `check-hosts.sh lotus`: ĐẠT - mã 200 (cũ 200), chứng chỉ đạt, header thiếu: không.
   - **Danh sách miễn trừ 301 (host `lotus.tsudev.com`)**: `/phien-ban.json` (app + CLI mọi bản đã cài, không theo chuyển
     hướng - 301 = mất bắt buộc cập nhật), `/tai-ve/` (nút "Tải bản mới" của bản đã cài), `/tai/*` (đường tải ngắn in
     trong tài liệu/QR cũ, 302 tới GitHub Releases), `/.well-known/security.txt` (RFC 9116). Mọi đường khác 301 được.
