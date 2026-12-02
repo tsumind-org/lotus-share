@@ -45,6 +45,9 @@ xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 - **Mức phân loại dữ liệu cao nhất**: D3 (tệp người dùng truyền giữa các thiết bị; khóa TLS riêng của thiết bị)
 - **Người liên hệ khi có sự cố**: team `@tsumind-org/chu-so-huu` (tài khoản chủ dự án `tsumind-tsudev`)
 - **Trang sản phẩm**: `https://lotus.tsumind.com` (mã nguồn ở `website/`)
+- **Nền tảng theo giai đoạn** (`LANGUAGE_SELECTION.md` 5.3): GĐ1 Windows + Android → GĐ2 Linux → GĐ3 macOS/iOS; đang ở GĐ1
+  (Linux + macOS đã phát hành từ trước - giữ nguyên); cổng chuyển ở `docs/ARCHITECTURE.md`
+- **Website sản phẩm** (`PRODUCT_POLICY.md` 5.1): `lotus.tsumind.com`; bố cục khai ở `docs/ARCHITECTURE.md`
 - **Token nền tảng** (SECURITY_BASELINE 12.6, ADR-0003; chỉ Cloudflare Worker `lotus-share` + custom domain trên zone dùng
   chung `tsumind.com`/`tsudev.com`; `account_id` ghim ở `website/wrangler.jsonc`): <!-- TMNC-EXCEPTION: zone cũ tới TM11 -->
   tầng 0 = workflow `website-deploy.yml`, environment `production` (chỉ `main`), secret `CLOUDFLARE_API_TOKEN` riêng repo;

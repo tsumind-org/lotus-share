@@ -40,7 +40,9 @@ xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
 ### B.1. Repo này là gì
 
 - **Loại**: <website | app di động | phần mềm desktop | thư viện | dịch vụ>
-- **Stack**: <ghi ngắn, chi tiết ở `docs/ARCHITECTURE.md`>
+- **Stack**: <ghi ngắn, chi tiết ở `docs/ARCHITECTURE.md`; ngôn ngữ mạnh theo `LANGUAGE_SELECTION.md` 5.2>
+- **Nền tảng theo giai đoạn** (`LANGUAGE_SELECTION.md` 5.3): GĐ1 <Web | Windows | Android> → GĐ2 <Linux> → GĐ3 <macOS/iOS>; đang ở <GĐ>
+- **Website sản phẩm** (`PRODUCT_POLICY.md` 5.1): <`<ten>.tsumind.com` | không áp dụng (thư viện/hạ tầng)>; bố cục khai ở `docs/ARCHITECTURE.md`
 - **Mức phân loại dữ liệu cao nhất**: <D0 | D1 | D2 | D3>
 - **Người liên hệ khi có sự cố**: <tên>
 - **Token nền tảng** (`SECURITY_BASELINE.md` 12.6): <tầng 0: workflow deploy CI + Environment `production` | tầng 1: `~/.config/tsumind/<nen-tang>-<tai-khoan>-<nhom-quyen>.env` | tầng 2: `<repo>-<nền tảng>.env` + lý do>; `account_id`/`project_ref` ghim ở <tệp cấu hình>
