@@ -998,6 +998,7 @@ class Translations$lotus$en {
   late final Translations$lotus$updateRequired$en updateRequired = Translations$lotus$updateRequired$en.internal(_root);
   late final Translations$lotus$updateAvailable$en updateAvailable = Translations$lotus$updateAvailable$en.internal(_root);
   late final Translations$lotus$backup$en backup = Translations$lotus$backup$en.internal(_root);
+  late final Translations$lotus$messageInput$en messageInput = Translations$lotus$messageInput$en.internal(_root);
 }
 
 // Path: receiveTab.infoBox
@@ -1971,6 +1972,31 @@ class Translations$lotus$backup$en {
 
   /// en: 'Could not save the file'
   String get errorWrite => 'Could not save the file';
+}
+
+// Path: lotus.messageInput
+class Translations$lotus$messageInput$en {
+  Translations$lotus$messageInput$en.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// en: 'Paste'
+  String get paste => 'Paste';
+
+  /// en: 'Clear'
+  String get clear => 'Clear';
+
+  /// en: 'The clipboard has no text'
+  String get clipboardEmpty => 'The clipboard has no text';
+
+  /// en: '(one) {{n} character} (other) {{n} characters}'
+  String characters({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+    n,
+    one: '${n} character',
+    other: '${n} characters',
+  );
 }
 
 // Path: settingsTab.general.brightnessOptions

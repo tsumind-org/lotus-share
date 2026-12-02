@@ -29,6 +29,7 @@ Hệ quả: chỉ cần **một** trong ba đường (multicast tới máy kia, 
 | 7 | Bước quét HTTP dự phòng chỉ chạy khi trong 1 giây chưa thấy thiết bị nào. Một thiết bị trả lời multicast (vd điện thoại) là đủ để bỏ quét | Máy tính thấy điện thoại nhưng không thấy laptop Linux (multicast tới laptop bị tường lửa chặn) | Lõi Rust `discover_staged` luôn quét mạng con sau 1 giây (`packages/core/src/discovery/mod.rs`) |
 | 8 | Tường lửa Linux (ufw bật sẵn trên Linux Mint, firewalld trên Fedora/openSUSE) chặn UDP/TCP đến | Thiết bị khác không thấy máy Linux, máy Linux vẫn thấy thiết bị khác | Cài đặt > Khắc phục sự cố > **Sửa lỗi tự động** chạy `pkexec` mở cổng trên ufw/firewalld đang bật; công cụ `chan-doan-mang.sh` (trong gói tar.gz/AppImage) kiểm và sửa (`--sua`) |
 | 9 | Windows: Lotus Share dùng chung tệp cấu hình `%APPDATA%\LocalSend\settings.json` với ứng dụng LocalSend cài trên cùng máy | Nhận lại tên thiết bị tiếng Anh (vd "Strategic Tomato"), khóa TLS và cổng của LocalSend đã cài | Tệp riêng `%APPDATA%\Lotus Share\settings.json`; tên ngẫu nhiên tiếng Anh tự đổi sang tiếng Việt khi khởi động |
+| 10 | Đổi mạng khi ứng dụng đang mở (hai máy ở hai Wi-Fi khác nhau, một máy chuyển sang Wi-Fi của máy kia; cắm cáp; thức dậy ở mạng khác). Socket multicast chỉ tham gia nhóm trên các card lúc khởi động; Windows không nghe sự kiện đổi mạng nào (nhánh rỗng ở `local_ip_provider.dart`), nơi khác `connectivity_plus` không báo khi Wi-Fi -> Wi-Fi (loại kết nối không đổi). Danh sách IP + thiết bị giữ của mạng cũ | Cùng Wi-Fi mà không thấy nhau cho tới khi khởi động lại ứng dụng | `NetworkChangeDetector` (`app/lib/util/network_change_detector.dart`) so chữ ký card mạng mỗi 4 giây trên **mọi** nền tảng (chỉ đọc cục bộ) + nhận gợi ý từ `connectivity_plus`, gom 1,5 giây. IP đổi => `NetworkChangedAction` (`scan_facade.dart`): bind lại multicast trên tập card mới (khởi động lại discovery, phát chuỗi thông báo 100 ms / 500 ms / 2 s), bỏ thiết bị IPv4 ở mạng con cũ, quét HTTP mạng mới. Máy kia trả lời `register` => thấy nhau trong vài giây. Nút Làm mới ở màn Gửi đọc lại IP trước, chạy cùng luồng. Máy chủ HTTP nghe `0.0.0.0`/`::` nên không cần bind lại; `MulticastLock` Android không gắn với mạng cụ thể |
 
 ## 3. Công cụ chẩn đoán Windows `support/scripts/chan-doan-mang.ps1`
 
@@ -72,6 +73,10 @@ bash chan-doan-mang.sh --sua    # kiểm + mở cổng trên tường lửa đan
 
 - Rust: `cd packages/core && cargo test --features full` (`util::interface` - địa chỉ broadcast; `discovery` -
   `RecentAnswers`).
+- Rust: `cargo test --features full --test multicast` - `test_repeated_rebind_keeps_discovery_working` (bind lại 5
+  lần liên tiếp không rò socket, vẫn nhận thông báo) - nguyên nhân 10.
+- Dart: `flutter test test/unit/provider/network_change_test.dart` (bộ dò đổi mạng, gom sự kiện, bỏ thiết bị mạng cũ -
+  nguyên nhân 10).
 - Dart: `flutter test test/unit/provider/network_info_provider_test.dart` (xếp hạng card ảo, nhận diện tên card),
   `test/unit/util/alias_generator_test.dart` (đổi tên ngẫu nhiên tiếng Anh).
 - Bộ cài + Android: build thử `release-lotus.yml` (workflow_dispatch) - ISCC biên dịch `[Code]`/`[CustomMessages]`,

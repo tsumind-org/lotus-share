@@ -209,6 +209,14 @@ foreach ($c in $configs) {
 if ($real -eq 0) { Write-Bad 'Không có card mạng thật nào đang kết nối (chỉ có card ảo/VPN). Kết nối Wi-Fi/Ethernet cùng mạng với điện thoại.' }
 elseif ($real -gt 1) { Write-Info 'Có nhiều mạng thật cùng lúc: điện thoại phải ở cùng một trong các mạng trên.' }
 
+# LS1-B (nguyên nhân 10): app phải tham gia nhóm multicast trên card mạng HIỆN TẠI. Không có trên card thật nào
+# => app còn gắn với mạng cũ (bản cũ, vừa đổi Wi-Fi) - mở lại ứng dụng hoặc cập nhật.
+if ($proc -and $real -gt 0) {
+  $joins = (& netsh interface ipv4 show joins 2>$null) -join "`n"
+  if ($joins -match '224\.0\.0\.168') { Write-Ok 'Đã tham gia nhóm multicast 224.0.0.168.' }
+  else { Write-Warn 'Chưa tham gia nhóm multicast 224.0.0.168 trên card nào - ứng dụng có thể còn gắn với mạng cũ (vừa đổi Wi-Fi?). Mở lại Lotus Share hoặc cập nhật bản mới.' }
+}
+
 # 5. Quét mạng tìm thiết bị đang mở Lotus Share (kết nối ĐI, không bị tường lửa máy này chặn).
 function Get-PeerInfo([string]$ip) {
   foreach ($scheme in 'https', 'http') {
