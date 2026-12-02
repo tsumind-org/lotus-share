@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261202-TK1-ADR3 (kèm HT1)
 - **Từ**: phiên điều phối (theo ADR-0003 tsumind-standards, đã chấp nhận 02/12/2026, bộ quy ước v10.11.0) - **Đến**: phiên repo `lotus-share`
 - **Thời điểm**: 02/12/2026
-- **Trạng thái**: XONG phần agent 02/12/2026 (còn 👤 tạo token tầng 1 + secret tầng 0, thu hồi tệp cũ)
+- **Trạng thái**: XONG 02/12/2026 (còn 👤 thu hồi token cũ `lotus-share-deploy`)
 - **Nhánh git**: `chore/tk1-token-tang`
 
 ## 1. Bối cảnh
@@ -59,3 +59,4 @@ Repo này đang dùng: Cloudflare (kiểm kê `tsumind-standards/logs/TK1_TOKEN_
 - Token đã hết chỗ dùng sau khi có tầng 1: `lotus-share-cloudflare.env` (dashboard "lotus-share-deploy") - chủ dự án thu hồi SAU
   khi tầng 1 deploy kiểm chứng. HT1: tệp này THIẾU dòng trong sổ hạn (hạn ~2027-03-02) - đã báo phiên điều phối.
 - Gợi ý toàn hệ: nhóm `workers` (tầng 1) dùng chung được cho mọi repo deploy Worker có custom domain trên `tsumind.com`.
+- 02/12 (sau): chủ dự án tạo tầng 1 + secret tầng 0; `--kiem` báo tầng 1; run CI 46808837609 deploy ĐẠT (Version `cb5dbc0a`).
