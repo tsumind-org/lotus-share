@@ -13,11 +13,9 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] **Phase kế: TM7b** (TK1 xong phần agent 02/12, #135). Lần đồng bộ quy ước kế: **v11.0.0 MAJOR** (phiếu NN1 -
-      LANGUAGE_SELECTION 5.2-5.3, PRODUCT_POLICY 5.1) - làm theo "Hướng dẫn nâng cấp" trong CHANGELOG, chờ phiếu con NN1. (`docs/PLAN.md`, phiếu `20261201-DL1`), rồi LS1 phần C (chờ 👤 duyệt ADR-0002 repo), SEC3.
-- [ ] 👤 **TK1 còn 1 việc**: thu hồi token Cloudflare cũ `lotus-share-deploy` (My Profile > API Tokens) + `rm
-      ~/.config/tsumind/lotus-share-cloudflare.env`. Tầng 1 (`cloudflare-tsumind-workers.env`) + tầng 0 (secret environment
-      `production`, workflow `website-deploy.yml` tự deploy sau mỗi merge main) đã chạy thật 02/12; cả hai hạn 01/01/2027.
+- [ ] **Phase kế: TM7b** (`docs/PLAN.md`, phiếu `20261201-DL1`). TK1 đóng 02/12 (👤 đã xoá `lotus-share-cloudflare.env`);
+      NN1 xong 02/12 (quy ước **v11.1.0**, `docs/ARCHITECTURE.md`). Sau đó: NN1b (THREAT_MODEL trước C1, forbid unsafe, fuzz,
+      cảnh báo = lỗi), NN1c (website: FAQ, /privacy, /terms, giai đoạn, JSON-LD), LS1 phần C (chờ 👤 duyệt ADR-0002), SEC3.
 - [ ] Dependabot 02/12: #120 #121 #122 #128 đã gộp (chủ dự án duyệt trong phiên); #123 `qrcode` 0.15 + #125 `flex_color_picker`
       4.0 (MAJOR) - mở PR nâng cấp riêng, đóng PR bot (AM1).
 - [ ] **Phiếu `20261126-LS1`** - A (nút Dán), B (đổi mạng), LG4 (gỡ "Có gì mới" tự bật) XONG 02/12 (PR #129 tự merge theo

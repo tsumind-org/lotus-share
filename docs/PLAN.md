@@ -39,8 +39,7 @@ Nghiệm thu: `flutter analyze` + `flutter test`, website build + a11y + theme 0
 ## Phase TK1 - Token nền tảng theo ADR-0003 (phiếu `20261202-TK1-ADR3`)
 
 > **XONG 02/12/2026**: PR #135 #136; tầng 1 + tầng 0 chạy thật; deploy kiểm chứng Version `30acc2ff` (2 host 200); `Website deploy` CI chạy xanh
-> (bỏ qua có ghi chú vì chưa có secret). Còn 👤: tạo token tầng 1 `cloudflare-tsumind-workers.env` + secret tầng 0, rồi thu hồi
-> `lotus-share-cloudflare.env` (xem `logs/STATE.md`).
+> (bỏ qua có ghi chú vì chưa có secret). Mục 👤 cuối (thu hồi `lotus-share-cloudflare.env`) xong 02/12 - Phase đóng.
 
 - [x] Đồng bộ `.standards/` v10.10.0 → **v10.11.0** (ADR-0003)
 - [x] Kiểm kê chỗ đọc token: chỉ `scripts/deploy-website.sh` + `scripts/nhap-token-cloudflare.sh` (Cloudflare); không workflow nào
@@ -52,7 +51,54 @@ Nghiệm thu: `flutter analyze` + `flutter test`, website build + a11y + theme 0
 - [x] HT1: báo phiên điều phối dòng sổ hạn thiếu (`lotus-share-cloudflare.env`) + tầng 1 cần tạo
 - [x] 👤 Token tầng 1 `cloudflare-tsumind-workers.env` (`--kiem` báo tầng 1, hạn 01/01/2027) + secret tầng 0 environment
       `production`; deploy CI đầu tiên run 46808837609 ĐẠT (Version `cb5dbc0a`, 2 host 200)
-- [ ] 👤 Thu hồi token cũ `lotus-share-deploy` + xoá `~/.config/tsumind/lotus-share-cloudflare.env`
+- [x] 👤 Thu hồi token cũ `lotus-share-deploy` + xoá `~/.config/tsumind/lotus-share-cloudflare.env` (chủ dự án xoá tệp 02/12)
+
+## Phase NN1 - Đồng bộ quy ước v11.1.0: nền tảng theo giai đoạn, website sản phẩm (phiếu `20261202-NN1`)
+
+- [x] Đồng bộ `.standards/` v10.11.0 → **v11.1.0** (hai lượt, MANIFEST khớp); `tools/gen_product_tokens.py` sinh lại
+- [x] `docs/ARCHITECTURE.md` mới: "Nền tảng theo giai đoạn" (đa nền tảng; GĐ1 Windows + Android, đang ở GĐ1; Linux/macOS đã
+      phát hành giữ nguyên; cổng sang GĐ2/GĐ3) + "Website sản phẩm" (hero ảnh chụp app tràn phải, thứ tự khối, đối chiếu 5.1)
+- [x] `AGENTS.md` B.1: 2 dòng "Nền tảng theo giai đoạn", "Website sản phẩm"
+- [x] Đối chiếu 6 quy tắc `LANGUAGE_SELECTION.md` 5.2 → khoảng trống thành Phase NN1b; thiếu khối/kỹ thuật website 5.1 → Phase NN1c
+- [x] Không thêm/gỡ job CI (giữ `apple.yml`, job Linux/macOS trong `release-lotus.yml`)
+
+Nghiệm thu: `check-standards.sh` đạt, `check-naming.sh` nghiêm thoát 0, CI xanh; PR gộp.
+
+## Phase NN1b - Khoảng trống ngôn ngữ mạnh + kiến trúc bảo mật (`LANGUAGE_SELECTION.md` 5.2, phiếu `20261202-NN1`)
+
+Đối chiếu 02/12/2026. Không viết lại stack (mục 8 điểm 5); mỗi mục bật "cảnh báo = lỗi" là **PR riêng** sau khi sửa hết cảnh báo.
+
+- [ ] Quy tắc 5: `docs/THREAT_MODEL.md` (STRIDE) cho khám phá thiết bị (UDP multicast), HTTPS `/api/lotus/v2/`, nhận tệp,
+      clipboard/văn bản, bắt buộc cập nhật, website; tổng hợp từ `docs/vi/KIEN-TRUC-BAO-MAT.md`, không chép trùng. Làm TRƯỚC
+      mã C1 (QR, Phase LS1)
+- [ ] Quy tắc 3: crate lõi `packages/core` + `cli` chưa `#![forbid(unsafe_code)]` - 3 khối `unsafe` `File::from_raw_fd` (Android
+      SAF, đã có `// SAFETY:`) ở `crypto/hash.rs`, `model/transfer.rs`, `http/server/common/save.rs` ⇒ gom vào một mô-đun FFI
+      `android_fd` có `#[allow(unsafe_code)]`, phần còn lại `forbid`/`deny(unsafe_code)`; build thử Android
+- [ ] Quy tắc 3: thêm `cargo deny` (hoặc `cargo audit`) cho `packages/core` + `cli` trong CI (hiện có `tools/osv_scan.py` +
+      clippy `-D warnings` - giữ)
+- [ ] Quy tắc 2: fuzz bộ phân tích dữ liệu không tin cậy (`cargo-fuzz`: DTO giao thức `/api/lotus/v2/` JSON, gói multicast
+      khám phá, tên tệp/đường dẫn nhận); chạy định kỳ (workflow lịch) + test tệp/gói hỏng
+- [ ] Quy tắc 4: `flutter analyze --fatal-infos` trong `ci.yml` (sửa hết info trước, PR riêng)
+- [ ] Quy tắc 1 + 4: `website/tsconfig.json` (`astro/tsconfigs/strictest` hoặc `strict` + `noUncheckedIndexedAccess`) + `astro check`
+      trong CI; script `website/scripts/*.mjs` chuyển TS hoặc `// @ts-check`
+- [ ] Quy tắc 1: script Python sống > 3 tháng (`tools/*.py`) ⇒ `mypy --strict`/pyright strict trong CI (hoặc ghi lý do miễn)
+- [ ] Quy tắc 6: giao thức v2 có số phiên bản (`/api/lotus/v2/`, trường `version` DTO) nhưng chưa khai tên thuật toán (vân tay
+      SHA-256, TLS) ⇒ ghi vào `docs/GIAO-THUC-LOTUS-V2.md`; giao thức/định dạng MỚI (QR `lotus://connect` ADR-0002) mang
+      `v=` + tên thuật toán. Đổi phá vỡ ⇒ `/api/lotus/v3/` + phiếu tsufiles (AGENTS.md B.5)
+
+Nghiệm thu: mỗi mục có PR riêng xanh; `THREAT_MODEL.md` được tham chiếu từ `docs/ARCHITECTURE.md`.
+
+## Phase NN1c - Website đủ khối bắt buộc (`PRODUCT_POLICY.md` 5.1, phiếu `20261202-NN1`)
+
+- [ ] Khối nền tảng + tải về ghi rõ giai đoạn ("Có trên Windows, Android, Linux, macOS" / "Sắp có trên iOS"); sửa dòng hero đang
+      liệt kê iOS
+- [ ] Khối Câu hỏi thường gặp (trang chủ hoặc `/hoi-dap/`)
+- [ ] `/privacy` + `/terms` theo `LEGAL_COMPLIANCE.md` (app không thu dữ liệu; website không theo dõi)
+- [ ] JSON-LD `SoftwareApplication`; `hreflang` (👤 quyết có bản `en` hay chỉ khai `vi`)
+- [ ] Đo LCP (Lighthouse/Playwright) ≤ 2,5 s, ghi số đo vào `docs/ARCHITECTURE.md`
+- [ ] Giữ kiểu hero + bố cục khác sản phẩm khác (đối chiếu `logs/NN1_TRACKER.md` của bộ quy ước)
+
+Nghiệm thu: website build + a11y + theme 0 lỗi; `check-hosts.sh lotus` đạt sau deploy.
 
 ## Phase TM7b - Định danh cài đặt và kênh gói (B8, B10, phiếu `20261201-DL1`)
 

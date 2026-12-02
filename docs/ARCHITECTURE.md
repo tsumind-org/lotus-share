@@ -1,0 +1,82 @@
+# ARCHITECTURE.md - Lotus Share
+
+Tệp khai báo kiến trúc theo bộ quy ước (`LANGUAGE_SELECTION.md` 5.2-5.3, `PRODUCT_POLICY.md` 5.1). Chi tiết kỹ thuật
+(isolate, lõi Rust, cầu nối Flutter, FOSS build) ở [`KIEN-TRUC-KY-THUAT.md`](KIEN-TRUC-KY-THUAT.md); bảo mật ở
+[`vi/KIEN-TRUC-BAO-MAT.md`](vi/KIEN-TRUC-BAO-MAT.md); giao thức ở [`GIAO-THUC-LOTUS-V2.md`](GIAO-THUC-LOTUS-V2.md).
+
+## Tổng quan
+
+| Lớp | Ngôn ngữ / công nghệ | Ghi chú |
+| --- | --- | --- |
+| Lõi (giao thức, HTTPS, mã hoá, khám phá thiết bị) | Rust (`packages/core`) | Dùng lại cho mọi nền tảng + CLI |
+| Giao diện | Flutter / Dart (`app/`) | Kotlin/Swift/C++ chỉ ở lớp nền tảng sinh sẵn |
+| Công cụ dòng lệnh | Rust (`cli/`, `lotus-share-cli`) | |
+| Website sản phẩm | Astro tĩnh (`website/`) trên Cloudflare Workers | Không JavaScript phía trình duyệt |
+
+Stack khớp bảng mục 5.2 ("Sản phẩm đa nền tảng": lõi Rust + Flutter). Khoảng trống so với 6 quy tắc 5.2 xử lý ở
+`docs/PLAN.md` Phase **NN1b** (không viết lại stack - mục 8 điểm 5).
+
+## Nền tảng theo giai đoạn
+
+Loại sản phẩm: **đa nền tảng (máy tính + điện thoại)** - bảng `LANGUAGE_SELECTION.md` 5.3.
+
+| Giai đoạn | Nền tảng | Trạng thái 02/12/2026 |
+| --- | --- | --- |
+| **GĐ1 (hiện tại)** | Windows + Android | Đã phát hành (bộ cài + zip Windows x64/ARM64, APK Android); winget đang chờ duyệt, Google Play chưa nộp |
+| GĐ2 | Linux | **Đã phát hành trước** (AppImage, `.deb`/`.rpm` qua APT/RPM, tar.gz) - giữ nguyên, không gỡ (quy tắc 4) |
+| GĐ3 | macOS + iOS | macOS `.dmg` (chưa ký) đã phát hành - giữ nguyên; iOS: chỉ `.ipa` không ký để thử (`apple.yml`), chưa phát hành |
+
+- **Đang ở GĐ1.** Việc mới ưu tiên Windows + Android. Linux và macOS là bản đã có từ trước v11.0.0 (sản phẩm gốc đa
+  nền tảng) - tiếp tục dựng/phát hành trong `release-lotus.yml` để người dùng hiện có không mất cập nhật; không thêm
+  job CI mới cho macOS/iOS (quy tắc 3). Job `apple.yml` đã có giữ nguyên (NN1 mục 2.1).
+- Không đảo thứ tự giai đoạn: Linux/macOS phát hành sớm là di sản, không phải quyết định ưu tiên mới (không cần AKB
+  `decision`).
+- Khả năng chuyển nền tảng: lõi Rust không gọi API riêng hệ điều hành ngoài mô-đun có `cfg(target_os)` (Android SAF);
+  định danh cài đặt đã chốt cho mọi nền tảng ở `docs/vi/PHAT-HANH.md` mục 1 (Phase TM7b xét đổi theo `TSUMIND_MIGRATION.md`
+  0.5.1).
+
+**Cổng sang GĐ2** (quy tắc 2 - đạt đủ mới coi Linux là việc ưu tiên):
+
+- [ ] Phát hành ổn định trên kênh chính GĐ1: winget `tsudev.LotusShare` được gộp (PR microsoft/winget-pkgs#478033) **và**
+      Google Play bản chính thức (hoặc Microsoft Store)
+- [ ] 0 lỗi mức cao đang mở (issue nhãn mức cao + `security.yml`/OSV)
+- [ ] Đạt ngân sách tốc độ `LANGUAGE_SELECTION.md` 5.1 và cổng `APP_INTEGRITY.md` (phiếu `20261125-INT1`, Phase SEC3)
+- [ ] `docs/THREAT_MODEL.md` đã viết và rà cho Linux (Phase NN1b)
+
+**Cổng sang GĐ3**: như trên cho GĐ2 + có máy Mac và Apple Developer Program (dự kiến đầu 2027, `docs/vi/APPLE-IOS-MACOS.md`
+mục 4), `THREAT_MODEL.md` rà cho sandbox macOS/iOS.
+
+## Website sản phẩm
+
+- **Host**: `https://lotus.tsumind.com` (Cloudflare Worker `lotus-share`, mã ở `website/`); host cũ giữ song song rồi
+  chuyển hướng theo `TSUMIND_MIGRATION.md`.
+- **Kiểu hero**: *ảnh chụp app lớn tràn phải* - bố cục chữ ký `trinh-dien` (`DESIGN_SYSTEM.md` 1.2.2): chữ + 2 nút bên
+  trái, ảnh chụp thật màn hình Nhận (một ảnh cho Sáng, một cho Tối) tràn mép phải, hoạ tiết **cánh sen** tĩnh (SVG
+  `CanhSen.astro`) phía sau. Không chuyển động, không JavaScript.
+- **Thứ tự khối trang chủ**: hero → "Ba bước là xong" (dải 3 bước đánh số ngang) → Tính năng (lưới thẻ) → Riêng tư và an
+  toàn → Mã nguồn mở → chân trang (khối "Thuộc hệ sinh thái TsuMIND", pháp lý).
+- **Điểm nhấn riêng**: dải "Ba bước" (sản phẩm dùng ngay, không tài khoản); tên thiết bị tiếng Việt ("Sen Hồng Nhanh
+  Nhẹn") trong ảnh chụp; trang `/tai-ve/` có bảng SHA-256 và lệnh cài từng hệ điều hành; tiêu đề Quicksand + bo góc tròn
+  (`tokens/products/lotus`).
+- **Trang khác**: `/tai-ve/`, `/huong-dan/`, `/nhat-ky/` (nhật ký phiên bản), `/bao-mat/` + `/bao-mat/kien-truc/`,
+  `/chinh-sach-ky-ma/`, `/ban-quyen/`, `/ung-ho/`, `/phien-ban.json` (bắt buộc cập nhật), `/tai/*` (chuyển hướng tải).
+
+**Đối chiếu `PRODUCT_POLICY.md` 5.1** (02/12/2026):
+
+| Yêu cầu | Trạng thái |
+| --- | --- |
+| Hero có hình | Đạt |
+| Tính năng | Đạt |
+| Nền tảng + tải về ghi rõ giai đoạn | **Thiếu** - hero ghi "Windows · macOS · Linux · Android · iOS" (iOS chưa phát hành), chưa tách "Có trên" / "Sắp có" |
+| Bảo mật và quyền riêng tư | Đạt (khối trang chủ + `/bao-mat/`) |
+| Câu hỏi thường gặp | **Thiếu** |
+| Nhật ký phiên bản | Đạt (`/nhat-ky/`) |
+| `/privacy`, `/terms` | **Thiếu** |
+| Khối hệ sinh thái | Đạt (chân trang) |
+| CSP không `unsafe-inline` script, HSTS, `nosniff`, `frame-ancestors 'none'`, `Permissions-Policy` | Đạt (`public/_headers`) |
+| `canonical`, Open Graph, `sitemap.xml` | Đạt |
+| `hreflang` vi/en, JSON-LD `SoftwareApplication` | **Thiếu** (site chỉ có tiếng Việt - cần quyết có bản `en` hay chỉ khai `vi`) |
+| Ngân sách tốc độ (LCP ≤ 2,5 s, JS ≤ 170 KB) | JS = 0; LCP chưa đo bằng công cụ |
+| Không SDK theo dõi bên thứ ba | Đạt |
+
+Phần thiếu làm ở `docs/PLAN.md` Phase **NN1c**.
