@@ -623,6 +623,14 @@
       "errorInvalid": "Đây không phải tệp sao lưu của Lotus Share",
       "errorNewer": "Tệp này do bản Lotus Share mới hơn tạo. Hãy cập nhật ứng dụng trước.",
       "errorWrite": "Không lưu được tệp"
+    },
+    "messageInput": {
+      "paste": "Dán",
+      "clear": "Xoá",
+      "clipboardEmpty": "Bộ nhớ tạm không có văn bản",
+      "characters(param=n)": {
+        "other": "{n} ký tự"
+      }
     }
   }
 }

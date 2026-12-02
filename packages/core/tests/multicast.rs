@@ -242,3 +242,35 @@ async fn test_port_is_released_after_stop() {
         "the port must be bindable again after the discovery stopped"
     );
 }
+
+/// lotus-share (LS1-B): đổi mạng => app dừng rồi bind lại multicast trên tập card mới. Bind lại nhiều lần liên tiếp
+/// phải luôn thành công (không rò socket giữ cổng) và socket sau cùng vẫn nhận được thông báo của máy khác.
+#[tokio::test]
+async fn test_repeated_rebind_keeps_discovery_working() {
+    let port = NEXT_PORT.fetch_add(1, Ordering::Relaxed);
+
+    let Some(mut receiver) = start_instance("Rebinding", port).await else {
+        return skip("no network interface available for multicast");
+    };
+
+    for round in 0..5 {
+        let TestInstance {
+            handle, _stop_tx, ..
+        } = receiver;
+        _stop_tx.send(()).unwrap();
+        handle.wait_stopped().await;
+        receiver = start_instance("Rebinding", port)
+            .await
+            .unwrap_or_else(|| panic!("rebind round {round} must succeed"));
+    }
+
+    let Some(sender) = start_instance("AfterRebind", port).await else {
+        return skip("no network interface available for multicast");
+    };
+    sender.handle.announce().await;
+
+    let Some(message) = receiver.next_discovery("fingerprint-of-AfterRebind").await else {
+        return skip("multicast traffic is not delivered on this machine");
+    };
+    assert_eq!(message.alias, "AfterRebind");
+}

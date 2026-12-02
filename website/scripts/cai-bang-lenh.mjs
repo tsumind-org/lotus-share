@@ -63,10 +63,23 @@ const windows = [];
 let wingetCo = false;
 if (goiCauHinh.winget) {
   const duong = `manifests/${goiCauHinh.winget[0].toLowerCase()}/${goiCauHinh.winget.split('.').join('/')}`;
-  const r = await fetch(`https://api.github.com/repos/microsoft/winget-pkgs/contents/${duong}`, {
-    signal: AbortSignal.timeout(20000),
-    headers: { 'User-Agent': 'lotus-share-website', ...(process.env.GITHUB_TOKEN && { authorization: `Bearer ${process.env.GITHUB_TOKEN}` }) },
-  }).catch((e) => loi(`không hỏi được winget-pkgs: ${e.message}`));
+  // API GitHub hay trả 429/403 giới hạn tần suất tạm thời (gặp 01-02/12/2026 cả CI lẫn máy dev, kèm GITHUB_TOKEN):
+  // thử lại có giãn cách (theo retry-after, tối đa 30 giây), lượt cuối không kèm token. Hết lượt mới báo lỗi - không đoán
+  // "chưa có" khi chưa đo được (mục đích của bước này là không hiện lệnh winget sai).
+  const url = `https://api.github.com/repos/microsoft/winget-pkgs/contents/${duong}`;
+  const luot = [true, true, true, false];
+  let r;
+  for (const [i, kemToken] of luot.entries()) {
+    r = await fetch(url, {
+      signal: AbortSignal.timeout(20000),
+      headers: { 'User-Agent': 'lotus-share-website', ...(kemToken && process.env.GITHUB_TOKEN && { authorization: `Bearer ${process.env.GITHUB_TOKEN}` }) },
+    }).catch((e) => loi(`không hỏi được winget-pkgs: ${e.message}`));
+    if (r.status !== 429 && r.status !== 403) break;
+    if (i === luot.length - 1) break;
+    const cho = Math.min(30, Math.max(5 * (i + 1), Number(r.headers.get('retry-after')) || 0));
+    console.log(`[cai-bang-lenh] winget-pkgs trả HTTP ${r.status} - thử lại sau ${cho} giây`);
+    await new Promise((xong) => setTimeout(xong, cho * 1000));
+  }
   if (r.status === 200) wingetCo = true;
   else if (r.status === 404) console.log(`[cai-bang-lenh] winget ${goiCauHinh.winget} chưa có trên winget-pkgs - bỏ qua`);
   else loi(`winget-pkgs trả HTTP ${r.status}`);

@@ -13,17 +13,17 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] 👤 **TMD1 chờ token để deploy** (mã đã gộp - PR #130): tạo `~/.config/tsumind/lotus-share-cloudflare.env` (600,
-      `KEY=VALUE`: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`; quyền Account Workers Scripts:Edit + Zone `tsumind.com` VÀ
-      `tsudev.com` Workers Routes:Edit + DNS:Edit, hạn 30-90 ngày). Rồi agent: `scripts/deploy-website.sh --kiem` ->
-      `scripts/deploy-website.sh` -> `~/projects/tsumind-infra/scripts/check-hosts.sh lotus` -> điền bảng đo vào mục 5 phiếu
-      `20261201-TMD1` + nhắn phiên tsudev-standards. TRƯỚC khi deploy, KHÔNG phát hành bản app/CLI mới (canonical/app đã trỏ
-      host mới; app vẫn dự phòng host cũ). Sau đó Phase TM7b, LS1, SEC3 theo `docs/PLAN.md`.
-- [ ] **TMD1 đổi tên check bắt buộc** (0.6.3): PR riêng đổi `Cổng kiểm quy ước tsudev` -> `Quy ước`, `Website lotus.tsudev.com
-      (build + kiểm tra)` -> `Website` = **PR #131**; chờ phiên điều phối sửa ruleset (phiếu
-      `~/projects/tsudev-standards/tsudev-standards/logs/handover/20261202-TM7XR-CK3_*`) rồi merge NGAY, sau đó
-      `gh pr update-branch` các PR đang mở (#129 LS1, Dependabot).
-- [ ] **Phiếu `20261126-LS1` (chủ dự án 26/11, ưu tiên)** - `logs/handover/20261126-LS1_*.md`; kèm `20261126-LG4` (chuẩn v8.0.0, bỏ nhắc đăng nhập tự động) và `20261126-SEC3`.
+- [ ] **Phase kế: TM7b** (TK1 xong phần agent 02/12, #135). Lần đồng bộ quy ước kế: **v11.0.0 MAJOR** (phiếu NN1 -
+      LANGUAGE_SELECTION 5.2-5.3, PRODUCT_POLICY 5.1) - làm theo "Hướng dẫn nâng cấp" trong CHANGELOG, chờ phiếu con NN1. (`docs/PLAN.md`, phiếu `20261201-DL1`), rồi LS1 phần C (chờ 👤 duyệt ADR-0002 repo), SEC3.
+- [ ] 👤 **TK1 (ADR-0003)**: (1) tạo token TẦNG 1 `~/.config/tsumind/cloudflare-tsumind-workers.env` bằng
+      `scripts/nhap-token-cloudflare.sh` (Account API token: Account Workers Scripts Edit; zone `tsumind.com` + `tsudev.com`
+      Workers Routes Edit + Zone Read; hạn 30 ngày) + ghi sổ hạn; (2) token CI KHÁC vào Settings > Environments > `production` >
+      secret `CLOUDFLARE_API_TOKEN` (cùng quyền, hạn 30 ngày) => `website-deploy.yml` tự deploy sau mỗi merge main; (3) sau khi
+      `scripts/deploy-website.sh --kiem` báo "tầng 1" và deploy kiểm chứng: thu hồi token `lotus-share-deploy` (tệp
+      `lotus-share-cloudflare.env`, hiện là CHUYỂN TIẾP, hạn ~02/03/2027).
+- [ ] **Phiếu `20261126-LS1`** - A (nút Dán), B (đổi mạng), LG4 (gỡ "Có gì mới" tự bật) XONG 02/12 (PR #129 tự merge theo
+      ADR-0002, 15/15 check xanh), xem `docs/PLAN.md` Phase LS1). Còn: C1 QR kết nối nhanh (👤 duyệt thiết kế
+      `docs/adr/0002-ls1-ket-noi-qr-cuc-bo.md` trước), C2 điểm phát cục bộ, 👤 thử thật đổi Wi-Fi Windows + Android.
 
 - [ ] 👤 **Thử thật trước phát hành kế tiếp** (đã gộp 20/11, build thử trên main run ghi ở Đã hoàn thành): khay
       Windows (icon, chuột trái mở cửa sổ, chuột phải menu - #100), Khởi động cùng Windows bật/tắt (#104), Android nhận
@@ -93,6 +93,14 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 02/12/2026 **Phase TMD1 XONG**: chủ dự án tạo token dự án (`scripts/nhap-token-cloudflare.sh`); `scripts/deploy-website.sh`
+  deploy (version `6ee90063`), custom domain `lotus.tsumind.com` + `lotus.tsudev.com`; `check-hosts.sh lotus` ĐẠT (200 như host
+  cũ, chứng chỉ đạt, đủ header). Đường miễn 301 (`/phien-ban.json`, `/tai-ve/`, `/tai/*`, `/.well-known/security.txt`) chạy cả 2 host.
+- 02/12/2026 **TMD1 đổi tên check bắt buộc** (0.6.3, chủ dự án uỷ quyền trong phiên): ruleset "Bảo vệ main" đổi
+  `Cổng kiểm quy ước tsudev` -> `Quy ước`, `Website lotus.tsudev.com (build + kiểm tra)` -> `Website` (script điều phối
+  `ruleset-check-rename.sh --ap`, đọc lại khớp), PR #131 merge; Dependabot được yêu cầu rebase, #119 update-branch (chưa
+  merge - CODEOWNERS để chủ dự án). PR #133: `Website` thử lại khi API winget-pkgs trả 429. Không tạo được token Cloudflare
+  dự án qua API (token điều phối không có quyền API Tokens) => deploy vẫn chờ 👤.
 - 02/12/2026 **Phase TMD1 (phần mã)** - PR #130 tự merge theo ADR-0002 (mọi check xanh): `ten-mien.json` nguồn tên miền duy nhất,
   `wrangler.jsonc` khai 2 host + ghim `account_id`, `scripts/deploy-website.sh --kiem`, app/CLI đọc `phien-ban.json` host mới
   rồi dự phòng host cũ, đổi `tsudev.com` -> `tsumind.com` toàn repo (trừ `pkg.tsudev.com`). Danh sách miễn 301 ở phiếu TMD1 mục 5
