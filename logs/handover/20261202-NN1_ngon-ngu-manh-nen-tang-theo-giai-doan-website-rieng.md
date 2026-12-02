@@ -1,7 +1,7 @@
 # PHIẾU - NN1: ngôn ngữ mạnh, nền tảng theo giai đoạn, website sản phẩm riêng (bộ quy ước v11.0.0 + v11.1.0)
 
 - **Mã phiếu**: 20261202-NN1 - **Từ**: phiên điều phối (tsumind-standards) - **Đến**: phiên repo `lotus-share`
-- **Trạng thái**: MỞ - **Gốc**: chủ dự án yêu cầu 02/12/2026; bộ quy ước phiếu `20261202-NN1`, `20261202-PH1`
+- **Trạng thái**: XONG (02/12/2026, PR #138; phần thiếu ở Phase NN1b/NN1c) - **Gốc**: chủ dự án yêu cầu 02/12/2026; bộ quy ước phiếu `20261202-NN1`, `20261202-PH1`
 - **Ưu tiên**: thường - làm sau việc đang dở; khai báo (mục 2) là PR nhỏ, phần thiếu thành Phase riêng trong `docs/PLAN.md`
 
 ## 1. Đồng bộ
@@ -38,7 +38,15 @@
 
 ## 7. Kết quả (phiên repo điền)
 
-- GĐ hiện tại / GĐ1-2-3: 
-- Website (host, kiểu hero, thứ tự khối): 
-- Khoảng trống 5.2 → Phase: 
-- PR: 
+- GĐ hiện tại / GĐ1-2-3: đa nền tảng (máy tính + điện thoại) - **đang GĐ1** Windows + Android → GĐ2 Linux → GĐ3 macOS + iOS.
+  Linux (AppImage/APT/RPM) + macOS `.dmg` đã phát hành từ trước - giữ nguyên (điểm 4); iOS chỉ `.ipa` thử (`apple.yml` giữ). Không
+  đảo thứ tự (không cần AKB decision). Cổng sang GĐ2: winget + Google Play chính thức, 0 lỗi cao, ngân sách tốc độ + `APP_INTEGRITY`,
+  `THREAT_MODEL.md` - ghi ở `docs/ARCHITECTURE.md`.
+- Website (host, kiểu hero, thứ tự khối): `lotus.tsumind.com`; hero = ảnh chụp app lớn tràn phải (bố cục `trinh-dien`, hoạ tiết
+  cánh sen tĩnh, 0 JS); hero → "Ba bước là xong" → Tính năng → Riêng tư và an toàn → Mã nguồn mở → chân trang hệ sinh thái.
+  Thiếu theo 5.1: khối giai đoạn nền tảng (hero đang liệt kê iOS), FAQ, `/privacy`, `/terms`, JSON-LD, `hreflang`, số đo LCP.
+- Khoảng trống 5.2 → Phase: **NN1b** - `THREAT_MODEL.md` (trước mã QR C1), `forbid(unsafe_code)` (3 khối `from_raw_fd` Android
+  gom vào mô-đun FFI), `cargo deny`, fuzz DTO/gói multicast/tên tệp, `flutter analyze --fatal-infos`, website `tsconfig` strict +
+  `astro check`, mypy cho `tools/*.py`, khai tên thuật toán trong đặc tả giao thức v2. Website → **NN1c**. Đã có: clippy `-D warnings`,
+  OSV, giao thức mang phiên bản (`/api/lotus/v2/`, `version` 2.2), CSP/HSTS đủ.
+- PR: tsumind-org/lotus-share#138 (đồng bộ v11.1.0 + khai báo; không đổi mã chạy, không thêm/gỡ job CI)
