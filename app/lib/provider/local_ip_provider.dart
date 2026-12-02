@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:localsend_app/model/state/network_state.dart';
 import 'package:localsend_app/provider/settings_provider.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
+import 'package:localsend_app/util/network_change_detector.dart';
 import 'package:localsend_isolates/util/network_interfaces.dart';
 import 'package:logging/logging.dart';
 import 'package:network_info_plus/network_info_plus.dart' as plugin;
@@ -25,6 +26,16 @@ class LocalIpService extends ReduxNotifier<NetworkState> {
   final SettingsService _settingsService;
 
   LocalIpService(this._settingsService);
+
+  /// lotus-share (LS1-B): so danh sách card mạng định kỳ trên mọi nền tảng (kể cả Windows, nơi trước đây không có
+  /// nguồn sự kiện nào) - đổi Wi-Fi => lấy lại IP.
+  late final NetworkChangeDetector _detector = NetworkChangeDetector(
+    onChanged: () => unawaited(redux.dispatchAsync(FetchLocalIpAction())),
+  );
+
+  /// lotus-share (LS1-B): gọi khi tập IP cục bộ đổi sau lần lấy đầu (đổi Wi-Fi, cắm cáp, thức dậy ở mạng khác).
+  /// `postInit` gắn hàm bind lại multicast + xoá thiết bị mạng cũ + quét lại.
+  void Function(List<String> previous, List<String> next)? onNetworkChanged;
 
   @override
   NetworkState init() {
@@ -46,12 +57,13 @@ class InitLocalIpAction extends ReduxAction<LocalIpService, NetworkState> {
       // ignore: discarded_futures
       _subscription?.cancel();
 
-      if (checkPlatform([TargetPlatform.windows])) {
-      } else {
-        _subscription = Connectivity().onConnectivityChanged.listen((_) async {
-          await dispatchAsync(FetchLocalIpAction());
-        });
+      // lotus-share (LS1-B): Windows trước đây không nghe gì (nhánh rỗng) => giữ IP mạng cũ đến khi khởi động lại.
+      // connectivity_plus chỉ là gợi ý (Wi-Fi -> Wi-Fi có thể không phát sự kiện); bộ dò so card mạng là nguồn chính.
+      if (!checkPlatform([TargetPlatform.windows])) {
+        _subscription = Connectivity().onConnectivityChanged.listen((_) => notifier._detector.hint());
       }
+      // ignore: discarded_futures
+      notifier._detector.start();
     }
 
     return state;
@@ -65,8 +77,11 @@ class InitLocalIpAction extends ReduxAction<LocalIpService, NetworkState> {
 }
 
 class FetchLocalIpAction extends AsyncReduxAction<LocalIpService, NetworkState> {
+  late NetworkState _previous;
+
   @override
   Future<NetworkState> reduce() async {
+    _previous = state;
     return NetworkState(
       localIps: await _getIp(
         whitelist: notifier._settingsService.state.networkWhitelist,
@@ -75,6 +90,19 @@ class FetchLocalIpAction extends AsyncReduxAction<LocalIpService, NetworkState> 
       initialized: true,
     );
   }
+
+  @override
+  void after() {
+    if (hasNetworkChanged(_previous, state)) {
+      _logger.info('Network changed: ${_previous.localIps} -> ${state.localIps}');
+      notifier.onNetworkChanged?.call(_previous.localIps, state.localIps);
+    }
+  }
+}
+
+/// lotus-share (LS1-B): `true` khi tập IP đổi so với lần lấy trước (bỏ qua lần lấy đầu và thứ tự).
+bool hasNetworkChanged(NetworkState previous, NetworkState next) {
+  return previous.initialized && !const SetEquality<String>().equals(previous.localIps.toSet(), next.localIps.toSet());
 }
 
 Future<List<String>> _getIp({
