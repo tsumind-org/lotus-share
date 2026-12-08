@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 mod app;
 mod banner;
 mod device_list;

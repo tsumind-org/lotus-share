@@ -1,3 +1,5 @@
+#[cfg(target_os = "android")]
+pub(crate) mod android_fd;
 pub mod base64;
 pub mod error;
 pub mod filename;

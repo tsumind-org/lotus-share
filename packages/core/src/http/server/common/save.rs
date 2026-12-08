@@ -146,12 +146,7 @@ pub(crate) async fn save_req_to_target(
         } => {
             let (binary_tx, result_rx) = spawn_file_writer(
                 async move {
-                    use std::os::fd::FromRawFd;
-
-                    // SAFETY: the descriptor is owned by this transfer; wrapping it in
-                    // a File transfers that ownership so it is closed once writing finishes.
-                    let std_file = unsafe { std::fs::File::from_raw_fd(fd) };
-                    Ok(tokio::fs::File::from_std(std_file))
+                    Ok(crate::util::android_fd::tiep_nhan_fd(fd))
                 },
                 file_size,
                 progress_tx,

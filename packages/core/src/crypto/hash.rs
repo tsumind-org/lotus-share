@@ -61,13 +61,8 @@ pub async fn sha256_file_content(
         }
         #[cfg(target_os = "android")]
         FileContent::Fd(fd) => {
-            use std::os::fd::FromRawFd;
-
             tracing::info!("Hashing file content from file descriptor: {fd}");
-            // SAFETY: the descriptor is owned by this call; wrapping it in a File
-            // transfers that ownership so it is closed once hashing finishes.
-            let std_file = unsafe { std::fs::File::from_raw_fd(fd) };
-            let file = tokio::fs::File::from_std(std_file);
+            let file = crate::util::android_fd::tiep_nhan_fd(fd);
             read_and_hash_from_file(&mut hasher, file, cancel_token, progress).await?;
         }
     }
