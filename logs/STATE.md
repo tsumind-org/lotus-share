@@ -13,7 +13,8 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] **Phase kế: TM7b** (`docs/PLAN.md`, phiếu `20261201-DL1`). TK1 đóng 02/12 (👤 đã xoá `lotus-share-cloudflare.env`);
+- [ ] **Phase kế: TM7b** (`docs/PLAN.md`, phiếu `20261201-DL1`). Đầu TM7b: sync quy ước **v11.2.0** (ADR-0004: chạy
+      `.standards/scripts/kiem-tai-khoan-may.sh` trước khi tự gộp; Dependabot vá/minor tự gộp có rào chắn, `qrcode` 0.15 vẫn MAJOR). TK1 đóng 02/12 (👤 đã xoá `lotus-share-cloudflare.env`);
       NN1 xong 02/12 (quy ước **v11.1.0**, `docs/ARCHITECTURE.md`). Sau đó: NN1b (THREAT_MODEL trước C1, forbid unsafe, fuzz,
       cảnh báo = lỗi), NN1c (website: FAQ, /privacy, /terms, giai đoạn, JSON-LD), LS1 phần C (chờ 👤 duyệt ADR-0002), SEC3.
 - [ ] Dependabot 02/12: #120 #121 #122 #128 đã gộp (chủ dự án duyệt trong phiên); #123 `qrcode` 0.15 + #125 `flex_color_picker`

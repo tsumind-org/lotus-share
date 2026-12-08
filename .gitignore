@@ -344,3 +344,6 @@ wasm-pack.log
 !/packages/core/
 !/support/build/
 !/packages/localsend_isolates/rust_builder/cargokit/build_tool/bin/
+
+# Tệp khoá pub sinh khi chạy thử gói vendor (lotus-share: G0 03/12/2026)
+packages/vendor/*/pubspec.lock
