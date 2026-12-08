@@ -2,6 +2,7 @@
 
 > Tài liệu sống. Cập nhật mỗi khi đổi cơ chế bảo mật, nâng phụ thuộc mật mã hoặc chấp nhận rủi ro mới.
 > Lần rà soát đầu: 10/11/2026, trên upstream `localsend/localsend@8476c091` (v1.18.2).
+> Mô hình mối đe dọa STRIDE theo thành phần: [`../THREAT_MODEL.md`](../THREAT_MODEL.md).
 
 ## 1. Phạm vi và tài sản cần bảo vệ
 

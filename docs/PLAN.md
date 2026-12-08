@@ -68,7 +68,7 @@ Nghiệm thu: `check-standards.sh` đạt, `check-naming.sh` nghiêm thoát 0, C
 
 Đối chiếu 02/12/2026. Không viết lại stack (mục 8 điểm 5); mỗi mục bật "cảnh báo = lỗi" là **PR riêng** sau khi sửa hết cảnh báo.
 
-- [ ] Quy tắc 5: `docs/THREAT_MODEL.md` (STRIDE) cho khám phá thiết bị (UDP multicast), HTTPS `/api/lotus/v2/`, nhận tệp,
+- [x] Quy tắc 5: `docs/THREAT_MODEL.md` (STRIDE) cho khám phá thiết bị (UDP multicast), HTTPS `/api/lotus/v2/`, nhận tệp,
       clipboard/văn bản, bắt buộc cập nhật, website; tổng hợp từ `docs/vi/KIEN-TRUC-BAO-MAT.md`, không chép trùng. Làm TRƯỚC
       mã C1 (QR, Phase LS1)
 - [ ] Quy tắc 3: crate lõi `packages/core` + `cli` chưa `#![forbid(unsafe_code)]` - 3 khối `unsafe` `File::from_raw_fd` (Android
