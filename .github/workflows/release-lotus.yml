@@ -1,7 +1,7 @@
 # lotus-share: quy trình phát hành và ký mã.
 #
 # Kích hoạt: đẩy nhãn `v<phiên bản pubspec>` theo VERSIONING (`vYY.M.DDNN`, vd v26.11.1801; nhãn cũ `v*-lotus.*` giữ nguyên), hoặc chạy tay (build thử, không phát hành).
-# Sản phẩm: Windows x64 + ARM64 (bộ cài + ZIP), Linux (x64 + ARM64: AppImage + tar.gz), Android (APK ký bằng khóa TsuMIND), macOS (DMG ký ad-hoc),
+# Sản phẩm: Windows x64 (bộ cài + ZIP; ARM64 chỉ khi chạy tay), Linux (x64 + ARM64: AppImage + tar.gz), Android (APK ký bằng khóa TsuMIND),
 # CLI (Linux, Windows; x64 + ARM64). Chuỗi tin cậy:
 #   1. SHA256SUMS.txt cho mọi tệp, ký không khóa (keyless) bằng Sigstore cosign - danh tính = workflow này ở repo này.
 #   2. Chứng thực nguồn gốc bản build (SLSA build provenance) cho từng tệp: `gh attestation verify`.
@@ -14,6 +14,11 @@ on:
   push:
     tags: ['v[0-9]*.[0-9]*.[0-9]*']
   workflow_dispatch:
+    inputs:
+      arm64:
+        description: 'Dựng thêm Windows ARM64 (ADR-0009 mục 2.2.1: kiến trúc phụ chỉ chạy tay)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -31,9 +36,6 @@ env:
   RUSTUP_VERSION: '1.29.3'
   RUSTUP_INIT_SHA256_LINUX_ARM64: '9f608c142e0e38a78957d0661ba1dfaf0b6fb37184cfaa4b9a0aa57af6184282'
   RUSTUP_INIT_SHA256_WIN_ARM64: '407e0d72f81d26a01f9d032b8317908cbb2917ba22765474b682b41390792ad9'
-  # Team ID Apple (10 ký tự) GHIM ở đây khi có Apple Developer Program; script ký dừng nếu vars.APPLE_TEAM_ID hay
-  # TeamIdentifier của chữ ký khác dòng này. Trống = chưa có tài khoản: macOS ký ad-hoc, không có job TestFlight.
-  APPLE_TEAM_ID_GHIM: ''
 
 jobs:
   prepare:
@@ -128,6 +130,8 @@ jobs:
   windows-arm64:
     name: Windows ARM64
     needs: prepare
+    # Kiến trúc phụ chỉ chạy tay (ADR-0009 mục 2.2.1, phiếu KN5R): bản thẻ đẩy lên chỉ có x64; Windows ARM chạy bản x64 giả lập.
+    if: ${{ inputs.arm64 }}
     runs-on: windows-11-arm
     timeout-minutes: 90
     # Nền tảng mới (12/11/2026): lỗi ở đây không chặn bản phát hành x64.
@@ -411,114 +415,6 @@ jobs:
           path: dist/*
           if-no-files-found: error
 
-  macos:
-    name: macOS (DMG, ký ad-hoc)
-    needs: prepare
-    runs-on: macos-15
-    timeout-minutes: 90
-    # Chưa có Apple Developer ID: bản macOS chỉ ký ad-hoc, chưa công chứng; lỗi ở đây không chặn các nền tảng khác.
-    continue-on-error: true
-    env:
-      V: ${{ needs.prepare.outputs.version }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - name: Cài Flutter (ghim tag + commit)
-        run: |
-          git clone --depth 1 -b "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
-          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$FLUTTER_COMMIT"
-          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-      # connectivity_plus dùng API của macOS 26 SDK (NWPath.isUltraConstrained): cần Xcode 26 trở lên.
-      - name: Chọn Xcode 26 (mới nhất có trên máy chạy)
-        run: |
-          set -euo pipefail
-          xc="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1 || true)"
-          [[ -n "$xc" ]] || { echo "::error::Máy chạy không có Xcode 26"; ls -d /Applications/Xcode*.app; exit 1; }
-          sudo xcode-select -s "$xc/Contents/Developer"
-          xcodebuild -version
-      - name: Build
-        working-directory: app
-        run: |
-          flutter config --no-analytics
-          flutter pub get
-          flutter build macos --release
-      - name: Ký ad-hoc + DMG
-        if: vars.APPLE_TEAM_ID == ''
-        run: |
-          set -euo pipefail
-          app="app/build/macos/Build/Products/Release/Lotus Share.app"
-          codesign --force --deep --sign - "$app"
-          codesign --verify --deep --strict "$app"
-          mkdir -p dist staging && cp -R "$app" staging/ && ln -s /Applications staging/Applications
-          hdiutil create -volname "Lotus Share" -srcfolder staging -ov -format UDZO "dist/lotus-share_${V}_macos-universal.dmg"
-      # Có Apple Developer Program (docs/vi/APPLE-IOS-MACOS.md mục 4): ký Developer ID + công chứng + staple.
-      - name: Ký Developer ID + công chứng + DMG
-        if: vars.APPLE_TEAM_ID != ''
-        env:
-          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
-          APPLE_ASC_KEY_ID: ${{ vars.APPLE_ASC_KEY_ID }}
-          APPLE_ASC_ISSUER_ID: ${{ vars.APPLE_ASC_ISSUER_ID }}
-          APPLE_DEVID_P12_BASE64: ${{ secrets.APPLE_DEVID_P12_BASE64 }}
-          APPLE_P12_PASSWORD: ${{ secrets.APPLE_P12_PASSWORD }}
-          APPLE_ASC_KEY_P8_BASE64: ${{ secrets.APPLE_ASC_KEY_P8_BASE64 }}
-        run: |
-          set -euo pipefail
-          bash scripts/apple/nhap-khoa.sh APPLE_DEVID_P12_BASE64
-          ASC_P8="$(bash scripts/apple/khoa-api.sh)" && export ASC_P8
-          mkdir -p dist
-          bash scripts/apple/ky-cong-chung-macos.sh "app/build/macos/Build/Products/Release/Lotus Share.app" \
-            "dist/lotus-share_${V}_macos-universal.dmg"
-      - name: Xóa khóa Apple khỏi máy chạy
-        if: always() && vars.APPLE_TEAM_ID != ''
-        run: bash scripts/apple/xoa-khoa.sh
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: macos
-          path: dist/*
-          if-no-files-found: error
-
-  # iOS -> TestFlight (chỉ khi đẩy nhãn và đã có Apple Developer Program). IPA KHÔNG vào GitHub Release.
-  ios:
-    name: iOS (TestFlight)
-    needs: prepare
-    if: vars.APPLE_TEAM_ID != '' && github.ref_type == 'tag'
-    runs-on: macos-15
-    timeout-minutes: 120
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - name: Cài Flutter (ghim tag + commit)
-        run: |
-          git clone --depth 1 -b "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
-          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$FLUTTER_COMMIT"
-          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-      - name: Chọn Xcode 26
-        run: |
-          set -euo pipefail
-          xc="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1 || true)"
-          [[ -n "$xc" ]] || { echo "::error::Máy chạy không có Xcode 26"; exit 1; }
-          sudo xcode-select -s "$xc/Contents/Developer"
-      - name: Ký Apple Distribution + tải lên TestFlight
-        env:
-          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
-          APPLE_ASC_KEY_ID: ${{ vars.APPLE_ASC_KEY_ID }}
-          APPLE_ASC_ISSUER_ID: ${{ vars.APPLE_ASC_ISSUER_ID }}
-          APPLE_DIST_P12_BASE64: ${{ secrets.APPLE_DIST_P12_BASE64 }}
-          APPLE_P12_PASSWORD: ${{ secrets.APPLE_P12_PASSWORD }}
-          APPLE_ASC_KEY_P8_BASE64: ${{ secrets.APPLE_ASC_KEY_P8_BASE64 }}
-        run: |
-          set -euo pipefail
-          (cd app && flutter config --no-analytics && flutter pub get)
-          bash scripts/apple/nhap-khoa.sh APPLE_DIST_P12_BASE64
-          ASC_P8="$(bash scripts/apple/khoa-api.sh)" && export ASC_P8
-          bash scripts/apple/ios-testflight.sh
-      - name: Xóa khóa Apple khỏi máy chạy
-        if: always()
-        run: bash scripts/apple/xoa-khoa.sh
-
   cli:
     name: CLI (${{ matrix.os }})
     needs: prepare
@@ -535,10 +431,6 @@ jobs:
             exe: lotus-share-cli
             out: linux-arm64
             optional: true
-          - os: windows-11-arm
-            exe: lotus-share-cli.exe
-            out: windows-arm64.exe
-            optional: true
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     continue-on-error: ${{ matrix.optional == true }}  # ARM64 mới: không chặn bản phát hành
@@ -552,15 +444,12 @@ jobs:
         run: |
           set -euo pipefail
           command -v cargo >/dev/null && exit 0
-          case "$RUNNER_OS" in
-            Linux) t=aarch64-unknown-linux-gnu; f=rustup-init; h=$RUSTUP_INIT_SHA256_LINUX_ARM64 ;;
-            *) t=aarch64-pc-windows-msvc; f=rustup-init.exe; h=$RUSTUP_INIT_SHA256_WIN_ARM64 ;;
-          esac
+          t=aarch64-unknown-linux-gnu; f=rustup-init; h=$RUSTUP_INIT_SHA256_LINUX_ARM64   # chỉ Linux ARM64 (Windows ARM64: job chạy tay)
           curl -fsSLo "$RUNNER_TEMP/$f" "https://static.rust-lang.org/rustup/archive/$RUSTUP_VERSION/$t/$f"
           echo "$h  $RUNNER_TEMP/$f" | sha256sum -c -
           chmod +x "$RUNNER_TEMP/$f" && "$RUNNER_TEMP/$f" -y --default-toolchain none --profile minimal
           "$HOME/.cargo/bin/rustup" toolchain install   # theo rust-toolchain.toml
-          if [ "$RUNNER_OS" = Windows ]; then cygpath -w "$HOME/.cargo/bin"; else echo "$HOME/.cargo/bin"; fi >> "$GITHUB_PATH"
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
       - name: Build (Cargo.lock bắt buộc khớp)
         shell: bash
         run: |
@@ -573,9 +462,44 @@ jobs:
           path: dist/*
           if-no-files-found: error
 
+  cli-windows-arm64:
+    name: CLI (windows-11-arm)
+    needs: prepare
+    # Kiến trúc phụ chỉ chạy tay (ADR-0009 mục 2.2.1, phiếu KN5R).
+    if: ${{ inputs.arm64 }}
+    runs-on: windows-11-arm
+    timeout-minutes: 40
+    continue-on-error: true  # ARM64: không chặn bản phát hành
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Rust (rustup-init ghim SHA-256 nếu máy chạy chưa có)
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v cargo >/dev/null && exit 0
+          t=aarch64-pc-windows-msvc; f=rustup-init.exe; h=$RUSTUP_INIT_SHA256_WIN_ARM64
+          curl -fsSLo "$RUNNER_TEMP/$f" "https://static.rust-lang.org/rustup/archive/$RUSTUP_VERSION/$t/$f"
+          echo "$h  $RUNNER_TEMP/$f" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/$f" && "$RUNNER_TEMP/$f" -y --default-toolchain none --profile minimal
+          "$HOME/.cargo/bin/rustup" toolchain install   # theo rust-toolchain.toml
+          cygpath -w "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - name: Build (Cargo.lock bắt buộc khớp)
+        shell: bash
+        run: |
+          cargo build --release --locked -p localsend-cli  # gói giữ tên upstream, tệp chạy: lotus-share-cli
+          mkdir -p dist
+          cp "target/release/lotus-share-cli.exe" "dist/lotus-share-cli_${{ needs.prepare.outputs.version }}_windows-arm64.exe"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cli-windows-11-arm
+          path: dist/*
+          if-no-files-found: error
+
   publish:
     name: Ký, chứng thực, phát hành
-    needs: [prepare, windows, windows-arm64, linux, linux-arm64, android, macos, cli]
+    needs: [prepare, windows, windows-arm64, linux, linux-arm64, android, cli, cli-windows-arm64]
     if: ${{ always() && needs.windows.result == 'success' && needs.linux.result == 'success' && needs.android.result == 'success' && needs.cli.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -633,7 +557,7 @@ jobs:
 
           - Dấu vân tay chứng thư ký APK (SHA-256): \`$ANDROID_CERT_SHA256\`
           - SHA256SUMS.txt ký bằng Sigstore (SHA256SUMS.txt.sigstore.json); mọi tệp có chứng thực nguồn gốc SLSA.
-          - Bản Windows chưa ký Authenticode, bản macOS ký ad-hoc chưa công chứng.
+          - Bản Windows chưa ký Authenticode.
           EOF
           sed -i 's/^          //' notes.md
           gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --draft --verify-tag \

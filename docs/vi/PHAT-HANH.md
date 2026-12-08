@@ -55,7 +55,9 @@ Từ 2.0 Lotus Share có định danh, thư mục cấu hình (Windows `%APPDATA
 
 Chạy tay (Actions > Phát hành > Run workflow) = build thử, có ký và chứng thực nhưng không tạo bản phát hành.
 
-Job ARM64 (`windows-arm64` trên `windows-11-arm`, `linux-arm64` trên `ubuntu-22.04-arm`, CLI ARM64) và macOS chạy
+Từ 08/12/2026 (ADR-0003 của repo, ADR-0009 bộ quy ước): không còn job macOS/iOS; Windows ARM64 (`windows-arm64`,
+`cli-windows-arm64`) chỉ chạy khi chạy tay với ô `arm64` (`gh workflow run release-lotus.yml -f arm64=true` - build thử, không tạo Release),
+bản thẻ chỉ có Windows x64. Job ARM64 (`linux-arm64` trên `ubuntu-22.04-arm`, CLI Linux ARM64, Windows ARM64 khi chạy tay) chạy
 `continue-on-error`: lỗi ở đó không chặn bản x64, nhưng bản phát hành sẽ THIẾU gói đó - kiểm danh sách tệp trước khi
 Publish. AppImage Linux ARM64 dựng bằng appimage-builder chạy thẳng trên máy ARM (ảnh Docker của action chỉ có
 amd64), phụ thuộc Python ghim hash ở `support/build/appimage/requirements-arm64.txt`; gói `.deb`/`.rpm` arm64 do kho
