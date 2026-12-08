@@ -13,16 +13,14 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] **Phiên 08/12/2026 - 3 PR xanh CHỜ GỘP** (tự gộp bị chặn, phiếu `XD-0035` ở bộ quy ước): `duyet-pr.py` thoát 4 "NGOÀI MÁY" vì
-      `.git/config` repo đặt danh tính `tsudev-tsudev` (vai trò `cam`). 👤 [OWNER] chốt danh tính commit agent (đề xuất noreply của
-      `tsumind-tsudev`) + cho phép ghi lại tác giả trên nhánh tính năng, HOẶC tự gộp trên web theo thứ tự: **#142** (THREAT_MODEL, vá
-      `serde_json` 1.0.157 - check OSV đang đỏ trên main/mọi PR tới khi gộp, rà độc lập opus ĐẠT) → **#140** (G0 lưu phiếu + STATE này) →
-      **#141** (sync quy ước v13.62.0, dừng macOS/iOS, ARM64 chạy tay - ADR-0003; rà độc lập ĐẠT; cần cập nhật nhánh theo main sau #142).
-- [ ] Sau #141: `packaging/package.json` còn khai asset `windows-arm64*` + `macos-universal` mà bản thẻ không còn sinh - gỡ/`paused` trước
-      lần gắn thẻ kế (rà độc lập #141, mức trung bình). Phiếu cần điền "Kết quả": CT0 (G0 xong: phiếu đã commit, worktree `.wt-b11` gỡ),
-      UT1 + KN5R (mục 2-3, 6 xong qua #141; còn `docs/vi/PHAT-TRIEN.md`), RQ1 (bước 3-4 qua #142; còn đo `gh-ra-quet.sh --sau`, dismiss
-      Scorecard Maintained/Vulnerabilities theo `docs/THREAT_MODEL.md` mục 3 SAU khi #142 gộp), HD-0041 (sync xong; còn rà ghi chú "chờ chủ dự án").
-- [ ] NN1b còn 7 mục (THREAT_MODEL xong qua #142): forbid unsafe, cargo deny, fuzz, `--fatal-infos`, tsconfig strict, mypy, tên thuật toán.
+- [x] **Phiên 09/12/2026**: XD-0035 - chủ dự án chốt danh tính commit agent `Tsu MIND <291851597+tsumind-tsudev@users.noreply.github.com>`
+      (đặt trong `.git/config` repo) + cho phép `rebase --exec 'git commit --amend --reset-author'` + `push --force-with-lease` trên NHÁNH
+      TÍNH NĂNG (không `main`). Đã gộp #142 → #140 → #141. Phiếu CT0, UT1, KN5R, RQ1, HD-0041 ĐÓNG. RQ1: dismiss có lý do Scorecard
+      Maintained/Vulnerabilities + Dependabot `rsa` (THREAT_MODEL mục 3); gitleaks/tsuguard lịch sử = khoá thử upstream + giá trị giữ chỗ.
+- [ ] **NN1b - 7 PR chờ gộp** (mỗi PR rà độc lập opus trước khi gộp): #143 cấm unsafe (+ run dựng thử Android 48122813031), #144 cargo-deny,
+      #145 `--fatal-infos`, #146 TS strictest + `wrangler` 4.171.1, #147 mypy --strict, #148 bảng thuật toán, #149 fuzz; PR hậu #141 (asset
+      dừng, PHAT-TRIEN.md, phiếu) gộp SAU cùng. Còn: clippy CLI có 6 cảnh báo cũ (`clone_on_copy`) - CI chưa chạy clippy cho `cli` ⇒ sửa + bật.
+      Worktree tạm `~/worktrees/lotus-share-*` gỡ khi PR gộp; thư mục `target-wt/` ở gốc repo là đích build tạm - xoá cuối phiên.
 - [ ] Dependabot MAJOR #123 `qrcode` 0.15, #125 `flex_color_picker` 4.0: theo ADR-0024 tự gộp được sau rà opus - PR nâng cấp riêng.
 
 - [ ] **Phase kế: TM7b** (`docs/PLAN.md`, phiếu `20261201-DL1`). Đầu TM7b: sync quy ước **v11.2.0** (ADR-0004: chạy

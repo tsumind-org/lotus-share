@@ -24,16 +24,6 @@
       "kind": "installer",
       "installer": "inno"
     },
-    "windows-arm64": {
-      "file": "lotus-share_{version}_windows-arm64.zip",
-      "kind": "portable",
-      "bin": "lotus_share.exe"
-    },
-    "windows-arm64-installer": {
-      "file": "lotus-share_{version}_windows-arm64-setup.exe",
-      "kind": "installer",
-      "installer": "inno"
-    },
     "linux-x64": {
       "file": "lotus-share_{version}_linux-x64.tar.gz",
       "kind": "tar",
@@ -43,11 +33,6 @@
       "file": "lotus-share_{version}_linux-arm64.tar.gz",
       "kind": "tar",
       "bin": "lotus_share"
-    },
-    "macos-universal": {
-      "file": "lotus-share_{version}_macos-universal.dmg",
-      "kind": "dmg",
-      "app": "Lotus Share.app"
     },
     "android-universal": {
       "file": "lotus-share_{version}_android-universal.apk",

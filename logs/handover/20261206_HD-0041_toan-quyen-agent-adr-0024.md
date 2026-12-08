@@ -4,7 +4,7 @@
 - **Loại**: HD - đổi hợp đồng dùng chung
 - **Từ**: tsumind-standards (phiên điều phối) - **Đến**: lotus-share
 - **Thời điểm**: 06/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (09/12/2026)
 - **Ưu tiên / hạn**: vừa - làm trong phiên kế của repo
 
 ## 1. Bối cảnh
@@ -33,5 +33,8 @@ Lưu ý: nếu `duyet-pr.py` trên máy vẫn thoát 3 với làn bản quyền 
 
 ## 4. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
+- **Đã làm**: sync quy ước lên `v13.62.0` (PR #141, vượt `v13.47.0`). Không còn ghi chú "chờ chủ dự án duyệt"/"thoát 3" gốc ADR-0014/0015/0020/0023
+  trong `AGENTS.md`/`docs/PLAN.md`/`logs/STATE.md` (dòng còn lại: "chờ 👤 duyệt ADR-0002" là thiết kế giao diện QR - đúng mục 6.5; dòng
+  pkg.tsudev.com là lịch sử). `git grep` dòng bản quyền `tsudev`/`TsuDEV`: không có (chỉ khoá localStorage `tsudev-theme`, không phải bản
+  quyền). PR treo: #140, #141, #142 đã tự gộp qua `duyet-pr.py` làn C sau khi chủ dự án chốt danh tính commit (XD-0035, 08/12).
+- **Ngày**: 09/12/2026
