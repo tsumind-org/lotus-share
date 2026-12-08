@@ -158,7 +158,7 @@ phần hợp đồng v2: đổi bất kỳ dòng nào làm client cũ không ghi
 | Khoá thiết bị | RSA 2048 bit, khoá riêng PKCS#8 | `packages/core/src/crypto/cert.rs` `generate_self_signed` |
 | Chữ ký chứng thư tự ký | `sha256WithRSAEncryption` (PKCS#1 v1.5 + SHA-256), X.509 v3, `CN=Lotus Share`, không SAN | như trên (rcgen 0.14) |
 | Vân tay thiết bị | SHA-256 trên chứng thư DER, hex chữ HOA 64 ký tự | `fingerprint_from_cert_der` |
-| Kênh truyền | TLS 1.3 và TLS 1.2, bộ mã mặc định của rustls 0.23 + nhà cung cấp `ring`: chỉ trao đổi khoá ECDHE (X25519, P-256, P-384) + AEAD (AES-128/256-GCM, ChaCha20-Poly1305); mTLS | `http/server/mod.rs` `create_tls_config`, `http/client/mod.rs` |
+| Kênh truyền | TLS 1.3 và TLS 1.2, bộ mã mặc định của rustls 0.23 + nhà cung cấp `ring`: chỉ trao đổi khoá ECDHE (X25519, P-256, P-384) + AEAD (AES-128/256-GCM, ChaCha20-Poly1305); mTLS bắt buộc khi tắt chia sẻ qua trình duyệt (mục 5.1). Chế độ `http` (mục 5.2): không TLS, `fingerprint` là chuỗi ngẫu nhiên | `http/server/mod.rs` `create_tls_config`, `http/client/mod.rs` |
 | Kiểm nội dung tệp (tuỳ chọn) | SHA-256, hex (bên nhận so không phân biệt hoa thường), trường `sha256` ở 4.3 | `crypto/hash.rs` |
 | Mã phiên/tệp (`sessionId`, `token`) | UUID v4 (122 bit ngẫu nhiên từ CSPRNG hệ điều hành) | `http/server/v2.rs` |
 
