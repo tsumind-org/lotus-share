@@ -9,8 +9,10 @@
   var MAC_DINH = 'system';
   var NEN = { light: '#eef1f5', dark: '#0a0a0a' };   // --bg-base của .standards/tokens/tokens.css (lớp nền chung)
   var goc = document.documentElement;
+  /** @type {MediaQueryList | null} */
   var heThong = null;
   try { heThong = window.matchMedia('(prefers-color-scheme: dark)'); } catch (e) { heThong = null; }
+  /** @type {string | null} */
   var trongPhien = null;   // localStorage hỏng (chặn cookie, iframe sandbox): vẫn đổi được cho lần xem này
 
   function docLuaChon() {
@@ -18,33 +20,39 @@
     try {
       var v = window.localStorage.getItem(KHOA);
       if (v === 'warm') return 'light';   // chế độ Ấm đã bỏ: người từng chọn Ấm muốn nền sáng
-      return LUA_CHON.indexOf(v) >= 0 ? v : MAC_DINH;
+      return v !== null && LUA_CHON.indexOf(v) >= 0 ? v : MAC_DINH;
     } catch (e) {
       return MAC_DINH;
     }
   }
+  /** @param {string} chon */
   function giai(chon) {
     return chon === 'system' ? (heThong && heThong.matches ? 'dark' : 'light') : chon;
   }
   function dongBoMauThanh() {
     var metas = document.querySelectorAll('meta[name="theme-color"]');
-    for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', NEN[goc.getAttribute('data-theme')] || NEN.dark);
+    var nen = /** @type {Record<string, string | undefined>} */ (NEN)[goc.getAttribute('data-theme') || ''] || NEN.dark;
+    for (var i = 0; i < metas.length; i++) { var m = metas[i]; if (m) m.setAttribute('content', nen); }
   }
   function dongBoNut() {
     var chon = goc.getAttribute('data-theme-chon');
-    var nut = document.querySelectorAll('[data-chon-giao-dien]');
+    var nut = /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[data-chon-giao-dien]'));
     for (var i = 0; i < nut.length; i++) {
-      var dang = nut[i].getAttribute('data-chon-giao-dien') === chon;
-      nut[i].setAttribute('aria-checked', dang ? 'true' : 'false');
-      nut[i].tabIndex = dang ? 0 : -1;   // radiogroup: chỉ nút đang chọn nằm trong thứ tự Tab
+      var n = nut[i];
+      if (!n) continue;
+      var dang = n.getAttribute('data-chon-giao-dien') === chon;
+      n.setAttribute('aria-checked', dang ? 'true' : 'false');
+      n.tabIndex = dang ? 0 : -1;   // radiogroup: chỉ nút đang chọn nằm trong thứ tự Tab
     }
   }
+  /** @param {string} chon */
   function apDung(chon) {
     goc.setAttribute('data-theme', giai(chon));
     goc.setAttribute('data-theme-chon', chon);
     dongBoMauThanh();
     dongBoNut();
   }
+  /** @param {string} gt */
   function chon(gt) {
     trongPhien = null;
     try { window.localStorage.setItem(KHOA, gt); } catch (e) { trongPhien = gt; }
@@ -58,7 +66,7 @@
     if (heThong.addEventListener) heThong.addEventListener('change', khiHeThongDoi);
     else if (heThong.addListener) heThong.addListener(khiHeThongDoi);
   }
-  window.addEventListener('storage', function (e) { if (e.key === KHOA) { trongPhien = null; apDung(docLuaChon()); } });
+  window.addEventListener('storage', function (/** @type {StorageEvent} */ e) { if (e.key === KHOA) { trongPhien = null; apDung(docLuaChon()); } });
 
   function ganNut() {
     dongBoMauThanh();
@@ -69,7 +77,7 @@
     dongBoNut();
     nut.forEach(function (n, i) {
       n.addEventListener('click', function () { chon(n.getAttribute('data-chon-giao-dien')); });
-      n.addEventListener('keydown', function (e) {
+      n.addEventListener('keydown', function (/** @type {KeyboardEvent} */ e) {
         // radiogroup: mũi tên chọn luôn nút kế bên (vòng quanh), như tsumind.com
         var buoc = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
         if (!buoc) return;

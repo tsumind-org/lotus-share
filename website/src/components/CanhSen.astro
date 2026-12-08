@@ -8,9 +8,9 @@ const GOC: [number, number] = [400, 340];
 const p = ([x, y]: [number, number]) => `${(GOC[0] + x * DON_VI).toFixed(1)} ${(GOC[1] + y * DON_VI).toFixed(1)}`;
 const canh = canhSen();
 const duong = canh.map(({ trai, phai }) => 'M' + [...trai, ...phai.slice(0, -1).reverse()].map(p).join(' L') + ' Z');
-const gang = canh.flatMap(({ trai, phai }) => trai.slice(1, -1).map((d, i) => `M${p(d)} L${p(phai[i + 1])}`));
+const gang = canh.flatMap(({ trai, phai }) => trai.slice(1, -1).map((d, i) => `M${p(d)} L${p(phai[i + 1]!)}`));
 const diem = canh.flatMap(({ trai, phai }) => [...trai.slice(1, -1), ...phai.slice(1, -1)]).map(p);
-const ngon = canh.map(({ trai }) => p(trai[trai.length - 1]));
+const ngon = canh.map(({ trai }) => p(trai[trai.length - 1]!));
 ---
 <svg class="hoa-tiet" viewBox="0 0 800 360" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMax meet">
   <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
