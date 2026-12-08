@@ -2,6 +2,8 @@
 name = "localsend-cli"
 version = "26.11.1901"
 edition = "2024"
+license = "Apache-2.0"
+publish = false
 
 [[bin]]
 name = "lotus-share-cli"
