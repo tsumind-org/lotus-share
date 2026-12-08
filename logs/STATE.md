@@ -17,10 +17,11 @@
       (đặt trong `.git/config` repo) + cho phép `rebase --exec 'git commit --amend --reset-author'` + `push --force-with-lease` trên NHÁNH
       TÍNH NĂNG (không `main`). Đã gộp #142 → #140 → #141. Phiếu CT0, UT1, KN5R, RQ1, HD-0041 ĐÓNG. RQ1: dismiss có lý do Scorecard
       Maintained/Vulnerabilities + Dependabot `rsa` (THREAT_MODEL mục 3); gitleaks/tsuguard lịch sử = khoá thử upstream + giá trị giữ chỗ.
-- [ ] **NN1b - 7 PR chờ gộp** (mỗi PR rà độc lập opus trước khi gộp): #143 cấm unsafe (+ run dựng thử Android 48122813031), #144 cargo-deny,
-      #145 `--fatal-infos`, #146 TS strictest + `wrangler` 4.171.1, #147 mypy --strict, #148 bảng thuật toán, #149 fuzz; PR hậu #141 (asset
-      dừng, PHAT-TRIEN.md, phiếu) gộp SAU cùng. Còn: clippy CLI có 6 cảnh báo cũ (`clone_on_copy`) - CI chưa chạy clippy cho `cli` ⇒ sửa + bật.
-      Worktree tạm `~/worktrees/lotus-share-*` gỡ khi PR gộp; thư mục `target-wt/` ở gốc repo là đích build tạm - xoá cuối phiên.
+- [x] **NN1b XONG 09/12** (mỗi PR rà độc lập opus ĐẠT): #143 cấm unsafe (dựng thử Android run 48122813031 xanh), #144 cargo-deny,
+      #145 `--fatal-infos`, #146 TS strictest + `wrangler` 4.171.1, #147 mypy --strict, #148 bảng thuật toán, #149 fuzz, #151 clippy CLI;
+      PR này (#150) gộp sau cùng. Còn: crate `server` 10 cảnh báo clippy cũ (chưa bật trong CI); cổng `git grep 'allow(unsafe_code)'` chỉ cho
+      `android_fd.rs` (góp ý rà #143, đề xuất cho `check-standards`); Scorecard `Fuzzing` tự đóng khi quét lại.
+- [ ] **Phase kế: NN1c** (website đủ khối bắt buộc, `docs/PLAN.md`).
 - [ ] Dependabot MAJOR #123 `qrcode` 0.15, #125 `flex_color_picker` 4.0: theo ADR-0024 tự gộp được sau rà opus - PR nâng cấp riêng.
 
 - [ ] **Phase kế: TM7b** (`docs/PLAN.md`, phiếu `20261201-DL1`). Đầu TM7b: sync quy ước **v11.2.0** (ADR-0004: chạy
