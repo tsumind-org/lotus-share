@@ -1,3 +1,6 @@
+//! Lõi Lotus Share. `unsafe` bị cấm toàn crate; ngoại lệ duy nhất là `util::android_fd` (FFI Android SAF).
+#![deny(unsafe_code)]
+
 #[cfg(feature = "crypto")]
 pub mod crypto;
 #[cfg(feature = "discovery")]
