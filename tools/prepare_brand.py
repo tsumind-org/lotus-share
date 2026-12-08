@@ -34,6 +34,7 @@ def _diem_anh(im: Image.Image) -> Iterable[tuple[int, int, int, int]]:
     """Điểm ảnh RGBA theo hàng (Pillow >= 11; `getdata` chưa có kiểu tĩnh cho từng điểm)."""
     return cast("Iterable[tuple[int, int, int, int]]", im.getdata())
 
+
 def color_to_alpha_white(im: Image.Image) -> Image.Image:
     """Tách nền trắng. Điểm có độ đậm màu (chroma = max-min) cao là nét logo: giữ ĐẶC, đúng màu gốc.
     Điểm gần trắng/xám nhạt (nền, quầng sáng) dùng "color to alpha": càng gần trắng càng trong suốt, màu được
