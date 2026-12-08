@@ -13,7 +13,20 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] **Phase kế: TM7b** (`docs/PLAN.md`, phiếu `20261201-DL1`). TK1 đóng 02/12 (👤 đã xoá `lotus-share-cloudflare.env`);
+- [ ] **Phiên 08/12/2026 - 3 PR xanh CHỜ GỘP** (tự gộp bị chặn, phiếu `XD-0035` ở bộ quy ước): `duyet-pr.py` thoát 4 "NGOÀI MÁY" vì
+      `.git/config` repo đặt danh tính `tsudev-tsudev` (vai trò `cam`). 👤 [OWNER] chốt danh tính commit agent (đề xuất noreply của
+      `tsumind-tsudev`) + cho phép ghi lại tác giả trên nhánh tính năng, HOẶC tự gộp trên web theo thứ tự: **#142** (THREAT_MODEL, vá
+      `serde_json` 1.0.157 - check OSV đang đỏ trên main/mọi PR tới khi gộp, rà độc lập opus ĐẠT) → **#140** (G0 lưu phiếu + STATE này) →
+      **#141** (sync quy ước v13.62.0, dừng macOS/iOS, ARM64 chạy tay - ADR-0003; rà độc lập ĐẠT; cần cập nhật nhánh theo main sau #142).
+- [ ] Sau #141: `packaging/package.json` còn khai asset `windows-arm64*` + `macos-universal` mà bản thẻ không còn sinh - gỡ/`paused` trước
+      lần gắn thẻ kế (rà độc lập #141, mức trung bình). Phiếu cần điền "Kết quả": CT0 (G0 xong: phiếu đã commit, worktree `.wt-b11` gỡ),
+      UT1 + KN5R (mục 2-3, 6 xong qua #141; còn `docs/vi/PHAT-TRIEN.md`), RQ1 (bước 3-4 qua #142; còn đo `gh-ra-quet.sh --sau`, dismiss
+      Scorecard Maintained/Vulnerabilities theo `docs/THREAT_MODEL.md` mục 3 SAU khi #142 gộp), HD-0041 (sync xong; còn rà ghi chú "chờ chủ dự án").
+- [ ] NN1b còn 7 mục (THREAT_MODEL xong qua #142): forbid unsafe, cargo deny, fuzz, `--fatal-infos`, tsconfig strict, mypy, tên thuật toán.
+- [ ] Dependabot MAJOR #123 `qrcode` 0.15, #125 `flex_color_picker` 4.0: theo ADR-0024 tự gộp được sau rà opus - PR nâng cấp riêng.
+
+- [ ] **Phase kế: TM7b** (`docs/PLAN.md`, phiếu `20261201-DL1`). Đầu TM7b: sync quy ước **v11.2.0** (ADR-0004: chạy
+      `.standards/scripts/kiem-tai-khoan-may.sh` trước khi tự gộp; Dependabot vá/minor tự gộp có rào chắn, `qrcode` 0.15 vẫn MAJOR). TK1 đóng 02/12 (👤 đã xoá `lotus-share-cloudflare.env`);
       NN1 xong 02/12 (quy ước **v11.1.0**, `docs/ARCHITECTURE.md`). Sau đó: NN1b (THREAT_MODEL trước C1, forbid unsafe, fuzz,
       cảnh báo = lỗi), NN1c (website: FAQ, /privacy, /terms, giai đoạn, JSON-LD), LS1 phần C (chờ 👤 duyệt ADR-0002), SEC3.
 - [ ] Dependabot 02/12: #120 #121 #122 #128 đã gộp (chủ dự án duyệt trong phiên); #123 `qrcode` 0.15 + #125 `flex_color_picker`
