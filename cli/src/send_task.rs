@@ -92,10 +92,7 @@ async fn send_inner(
         log(format!("{alias}: Không có địa chỉ kết nối được")).await;
         return false;
     };
-    let protocol = match http.protocol {
-        ProtocolType::Http => ProtocolType::Http,
-        ProtocolType::Https => ProtocolType::Https,
-    };
+    let protocol = http.protocol;
     let expected_fingerprint = match http.protocol {
         ProtocolType::Https => Some(device.device.fingerprint.clone()),
         ProtocolType::Http => None,
@@ -121,7 +118,7 @@ async fn send_inner(
     };
     let prepared = match client
         .prepare_upload(
-            protocol.clone(),
+            protocol,
             &http.host,
             http.port,
             None,
@@ -228,7 +225,7 @@ async fn send_inner(
 
         match client
             .upload(
-                protocol.clone(),
+                protocol,
                 &http.host,
                 http.port,
                 None,
@@ -255,7 +252,7 @@ async fn send_inner(
                     // Cancelled locally: the receiver does not know yet.
                     let _ = client
                         .cancel(
-                            protocol.clone(),
+                            protocol,
                             &http.host,
                             http.port,
                             &response.session_id,
@@ -273,7 +270,7 @@ async fn send_inner(
                 .await;
                 let _ = client
                     .cancel(
-                        protocol.clone(),
+                        protocol,
                         &http.host,
                         http.port,
                         &response.session_id,

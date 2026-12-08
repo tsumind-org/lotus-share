@@ -104,6 +104,9 @@ jobs:
         run: cargo test --features full
       - name: Test (signaling server)
         run: cargo test --package server
+      - name: Clippy (CLI)
+        # NN1b: cảnh báo = lỗi cho CLI như lõi. (Crate server: 10 cảnh báo cũ - mục riêng trong STATE.)
+        run: cargo clippy --package localsend-cli --all-targets -- -D warnings
       - name: Test (CLI)
         run: cargo test --package localsend-cli
       - name: Check (plugin crate)
