@@ -1,0 +1,61 @@
+# lotus-share: fuzz định kỳ bộ phân tích dữ liệu không tin cậy của lõi Rust (NN1b, LANGUAGE_SELECTION.md 5.2 quy tắc 2):
+# gói chào UDP multicast, DTO JSON /api/lotus/v2/, tên tệp/đường dẫn nhận. Đích ở packages/core/fuzz/fuzz_targets.
+# Lỗi tìm được: tải artifact "fuzz-loi-<đích>", thêm mẫu vào packages/core/tests/du_lieu_hong.rs rồi sửa.
+name: Fuzz
+
+on:
+  schedule:
+    - cron: '41 3 * * 3'   # 10:41 thứ Tư giờ Việt Nam
+  workflow_dispatch:
+    inputs:
+      giay:
+        description: 'Số giây chạy mỗi đích (1-2400)'
+        default: '600'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fuzz-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Ghim nightly theo ngày + cargo-fuzz theo bản (Cargo.lock của gói, --locked).
+  NIGHTLY: 'nightly-2026-12-02'
+  CARGO_FUZZ_VERSION: '0.13.2'
+
+jobs:
+  fuzz:
+    name: Fuzz (${{ matrix.dich }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        dich: [goi_multicast, dto_v2, ten_tep]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Cài nightly + cargo-fuzz
+        run: |
+          set -euo pipefail
+          rustup toolchain install "$NIGHTLY" --profile minimal
+          cargo +"$NIGHTLY" install cargo-fuzz --version "$CARGO_FUZZ_VERSION" --locked
+      - name: Chạy fuzz
+        working-directory: packages/core/fuzz
+        env:
+          DICH: ${{ matrix.dich }}
+          GIAY: ${{ inputs.giay || '600' }}
+        run: |
+          set -euo pipefail
+          # 0 = chạy vô hạn với libFuzzer; > 2400 vượt timeout job (mẫu lỗi không kịp lưu).
+          [[ "$GIAY" =~ ^[0-9]{1,4}$ ]] && (( GIAY >= 1 && GIAY <= 2400 )) || { echo "::error::giay phải từ 1 đến 2400"; exit 1; }
+          cargo +"$NIGHTLY" fuzz run "$DICH" -- -max_total_time="$GIAY" -rss_limit_mb=2048
+      - name: Lưu mẫu gây lỗi
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fuzz-loi-${{ matrix.dich }}
+          path: packages/core/fuzz/artifacts/
+          retention-days: 30

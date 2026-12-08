@@ -6,6 +6,8 @@ members = [
     "packages/localsend_isolates/rust",
     "server",
 ]
+# Crate fuzz có workspace riêng (nightly + cargo-fuzz).
+exclude = ["packages/core/fuzz"]
 
 # Profiles are only honored in the workspace root manifest.
 
