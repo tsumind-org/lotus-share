@@ -1,4 +1,5 @@
-//! Tên tệp/đường dẫn do bên gửi khai (`fileName` ở `prepare-upload`) trước khi ghi xuống đĩa.
+//! Tên tệp/đường dẫn do bên gửi khai (`fileName` ở `prepare-upload`) qua `util::filename::sanitize_path` - đường nhận của CLI
+//! (`cli/src/util.rs`). Ứng dụng Flutter tự làm sạch tên phía Dart (`receive_controller.dart`), phần đó không nằm trong đích này.
 //! Bất biến: kết quả không chứa dấu phân cách, không phải `.`/`..`, không quá 255 byte, và hợp lệ theo
 //! đúng bộ quy tắc hệ tệp đã chọn (hoặc rỗng - bên gọi thay bằng tên mặc định).
 #![no_main]

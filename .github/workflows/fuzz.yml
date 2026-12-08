@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       giay:
-        description: 'Số giây chạy mỗi đích'
+        description: 'Số giây chạy mỗi đích (1-2400)'
         default: '600'
 
 permissions:
@@ -49,7 +49,8 @@ jobs:
           GIAY: ${{ inputs.giay || '600' }}
         run: |
           set -euo pipefail
-          [[ "$GIAY" =~ ^[0-9]{1,5}$ ]] || { echo "::error::giay phải là số"; exit 1; }
+          # 0 = chạy vô hạn với libFuzzer; > 2400 vượt timeout job (mẫu lỗi không kịp lưu).
+          [[ "$GIAY" =~ ^[0-9]{1,4}$ ]] && (( GIAY >= 1 && GIAY <= 2400 )) || { echo "::error::giay phải từ 1 đến 2400"; exit 1; }
           cargo +"$NIGHTLY" fuzz run "$DICH" -- -max_total_time="$GIAY" -rss_limit_mb=2048
       - name: Lưu mẫu gây lỗi
         if: failure()
