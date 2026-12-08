@@ -71,18 +71,18 @@ Nghiệm thu: `check-standards.sh` đạt, `check-naming.sh` nghiêm thoát 0, C
 - [x] Quy tắc 5: `docs/THREAT_MODEL.md` (STRIDE) cho khám phá thiết bị (UDP multicast), HTTPS `/api/lotus/v2/`, nhận tệp,
       clipboard/văn bản, bắt buộc cập nhật, website; tổng hợp từ `docs/vi/KIEN-TRUC-BAO-MAT.md`, không chép trùng. Làm TRƯỚC
       mã C1 (QR, Phase LS1)
-- [ ] Quy tắc 3: crate lõi `packages/core` + `cli` chưa `#![forbid(unsafe_code)]` - 3 khối `unsafe` `File::from_raw_fd` (Android
+- [ ] (PR #143) Quy tắc 3: crate lõi `packages/core` + `cli` chưa `#![forbid(unsafe_code)]` - 3 khối `unsafe` `File::from_raw_fd` (Android
       SAF, đã có `// SAFETY:`) ở `crypto/hash.rs`, `model/transfer.rs`, `http/server/common/save.rs` ⇒ gom vào một mô-đun FFI
       `android_fd` có `#[allow(unsafe_code)]`, phần còn lại `forbid`/`deny(unsafe_code)`; build thử Android
-- [ ] Quy tắc 3: thêm `cargo deny` (hoặc `cargo audit`) cho `packages/core` + `cli` trong CI (hiện có `tools/osv_scan.py` +
+- [ ] (PR #144) Quy tắc 3: thêm `cargo deny` (hoặc `cargo audit`) cho `packages/core` + `cli` trong CI (hiện có `tools/osv_scan.py` +
       clippy `-D warnings` - giữ)
-- [ ] Quy tắc 2: fuzz bộ phân tích dữ liệu không tin cậy (`cargo-fuzz`: DTO giao thức `/api/lotus/v2/` JSON, gói multicast
+- [ ] (PR #149) Quy tắc 2: fuzz bộ phân tích dữ liệu không tin cậy (`cargo-fuzz`: DTO giao thức `/api/lotus/v2/` JSON, gói multicast
       khám phá, tên tệp/đường dẫn nhận); chạy định kỳ (workflow lịch) + test tệp/gói hỏng
-- [ ] Quy tắc 4: `flutter analyze --fatal-infos` trong `ci.yml` (sửa hết info trước, PR riêng)
-- [ ] Quy tắc 1 + 4: `website/tsconfig.json` (`astro/tsconfigs/strictest` hoặc `strict` + `noUncheckedIndexedAccess`) + `astro check`
+- [ ] (PR #145) Quy tắc 4: `flutter analyze --fatal-infos` trong `ci.yml` (sửa hết info trước, PR riêng)
+- [ ] (PR #146) Quy tắc 1 + 4: `website/tsconfig.json` (`astro/tsconfigs/strictest` hoặc `strict` + `noUncheckedIndexedAccess`) + `astro check`
       trong CI; script `website/scripts/*.mjs` chuyển TS hoặc `// @ts-check`
-- [ ] Quy tắc 1: script Python sống > 3 tháng (`tools/*.py`) ⇒ `mypy --strict`/pyright strict trong CI (hoặc ghi lý do miễn)
-- [ ] Quy tắc 6: giao thức v2 có số phiên bản (`/api/lotus/v2/`, trường `version` DTO) nhưng chưa khai tên thuật toán (vân tay
+- [ ] (PR #147) Quy tắc 1: script Python sống > 3 tháng (`tools/*.py`) ⇒ `mypy --strict`/pyright strict trong CI (hoặc ghi lý do miễn)
+- [ ] (PR #148) Quy tắc 6: giao thức v2 có số phiên bản (`/api/lotus/v2/`, trường `version` DTO) nhưng chưa khai tên thuật toán (vân tay
       SHA-256, TLS) ⇒ ghi vào `docs/GIAO-THUC-LOTUS-V2.md`; giao thức/định dạng MỚI (QR `lotus://connect` ADR-0002) mang
       `v=` + tên thuật toán. Đổi phá vỡ ⇒ `/api/lotus/v3/` + phiếu tsufiles (AGENTS.md B.5)
 
