@@ -3,7 +3,8 @@
 //! Trên Android, tệp do Storage Access Framework cấp đến lõi dưới dạng số mô tả tệp (`RawFd`) qua FFI
 //! (`FileContent::Fd`, `FileUploadTarget::Fd`). Quy ước sở hữu: bên tạo giá trị `Fd` (phía Dart/Kotlin, đã
 //! `detachFd()`) chuyển trọn quyền sở hữu số mô tả cho lõi và không dùng hay đóng nó nữa. Mỗi giá trị `Fd`
-//! chỉ được tiêu thụ đúng một lần (các enum chứa nó không `Clone`, mọi nhánh `match` lấy theo giá trị).
+//! chỉ được tiêu thụ đúng một lần: `RawFd` là `Copy` nên bảo đảm nằm ở chỗ gọi - mọi nhánh `match` lấy `FileContent`/`FileUploadTarget`
+//! theo giá trị (enum không `Clone`) và gọi hàm này đúng một lần. Không gọi ở nơi khác; `#[allow(unsafe_code)]` chỉ được có ở tệp này.
 
 #![allow(unsafe_code)]
 
