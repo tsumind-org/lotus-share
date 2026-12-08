@@ -10,8 +10,11 @@ const dist = join(dirname(fileURLToPath(import.meta.url)), '../dist');
 // Tên miền: một nguồn ../ten-mien.json (phiếu 20261201-TMD1).
 const TEN_MIEN = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../ten-mien.json'), 'utf8'));
 const SITE = TEN_MIEN.trangSanPham;
+/** @type {string[]} */
 const loi = [];
+/** @type {[string, string][]} */
 const lienKet = [];
+/** @param {string} thuMuc */
 function duyet(thuMuc) {
   for (const e of readdirSync(thuMuc, { withFileTypes: true })) {
     const p = join(thuMuc, e.name);
@@ -19,6 +22,7 @@ function duyet(thuMuc) {
     else if (e.isFile() && e.name.endsWith('.html')) kiemTra(p, readFileSync(p, 'utf8'));
   }
 }
+/** @param {string} tep @param {string} html */
 function kiemTra(tep, html) {
   const ten = tep.slice(dist.length);
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
@@ -52,7 +56,7 @@ function kiemTra(tep, html) {
     const chu = html.replace(/<pre[\s\S]*?<\/pre>/g, '').replace(/<[^>]+>/g, ' ');
     if (/[\u2013\u2014]/.test(chu)) loi.push(`${ten}: có em-dash/en-dash trong chữ hiển thị`);
   }
-  for (const m of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) lienKet.push([ten, m[1]]);
+  for (const m of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) lienKet.push([ten, m[1] ?? '']);
 }
 duyet(dist);
 // CSP của production (public/_headers -> dist/_headers): cho phép script cùng nguồn, không 'unsafe-inline'/'unsafe-eval'
@@ -69,7 +73,7 @@ for (const [ten, duong] of lienKet) {
 // toiThieu <= moiNhat <= số build trong app/pubspec.yaml (không công bố bản chưa có, không chặn bản mới nhất).
 {
   let pb;
-  try { pb = JSON.parse(readFileSync(join(dist, 'phien-ban.json'), 'utf8')); } catch (e) { loi.push(`phien-ban.json: ${e.message}`); }
+  try { pb = JSON.parse(readFileSync(join(dist, 'phien-ban.json'), 'utf8')); } catch (e) { loi.push(`phien-ban.json: ${e instanceof Error ? e.message : String(e)}`); }
   if (pb) {
     const pubspec = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../app/pubspec.yaml'), 'utf8');
     const [, ver, build] = pubspec.match(/^version: (\d+\.\d+\.\d+)\+(\d+)$/m) ?? [];
@@ -87,6 +91,7 @@ for (const [ten, duong] of lienKet) {
   const css = readdirSync(thuMucCss).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(thuMucCss, f), 'utf8')).join('\n');
   if (!/\[data-product=["']?lotus["']?\]\{[^}]*--primary:/.test(css)) loi.push('CSS: thiếu khối [data-product=lotus] của .standards/tokens/products.css');
   const nguon = join(dirname(fileURLToPath(import.meta.url)), '../src');
+  /** @type {(d: string) => string[]} */
   const quet = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? quet(join(d, e.name)) : [join(d, e.name)]);
   for (const f of quet(nguon).filter((f) => /\.(css|astro)$/.test(f))) {
     const s = readFileSync(f, 'utf8');

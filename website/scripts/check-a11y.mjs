@@ -14,8 +14,10 @@ let total = 0;
 const list = danhSachTrang();
 const CHE_DO = ['light', 'dark'];
 
+/** @param {import('playwright').Page} page @param {string} nhan */
 async function kiem(page, nhan) {
-  const { violations } = await new AxeBuilder({ page }).withTags(tags).analyze();
+  // @axe-core/playwright kéo playwright-core bản riêng (peer >= 1.0): kiểu Page khác bản nhưng cùng API lúc chạy.
+  const { violations } = await new AxeBuilder({ page: /** @type {any} */ (page) }).withTags(tags).analyze();
   for (const v of violations) {
     total++;
     console.error(`[a11y] LỖI ${nhan}: ${v.id} (${v.impact}) - ${v.help}`);

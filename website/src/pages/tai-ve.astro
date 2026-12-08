@@ -74,7 +74,7 @@ const nhanhPhu = nhanh.slice(4);
           <h3 id={`cai-lenh-${n.heDieuHanh.toLowerCase()}`}>{n.heDieuHanh}</h3>
           {n.kenh.map((k) => (
             <div class="cai-lenh__kenh">
-              <p class="cai-lenh__ten"><strong>{k.kenh}</strong>{k.ghiChu && <span> - {k.ghiChu}</span>}</p>
+              <p class="cai-lenh__ten"><strong>{k.kenh}</strong>{'ghiChu' in k && k.ghiChu && <span> - {k.ghiChu}</span>}</p>
               <div class="cai-lenh__khoi">
                 <pre tabindex="0"><code>{k.lenh.join('\n')}</code></pre>
                 <button type="button" class="nut nut--phu nut--nho cai-lenh__chep" data-chep={k.lenh.join('\n')}><span aria-live="polite">Chép</span><span class="an-di"> lệnh {k.kenh}</span></button>
@@ -125,7 +125,7 @@ const nhanhPhu = nhanh.slice(4);
       <p>So mã SHA-256 của tệp bạn tải với mã ghi ở trên (hoặc trong tệp <code>SHA256SUMS.txt</code> của bản phát hành). Tệp <code>SHA256SUMS.txt</code> được ký bằng Sigstore và mọi gói có chứng thực nguồn gốc bản build (SLSA), nên bạn kiểm được gói đến từ đúng quy trình phát hành của repo này: xem <a href={`${REPO_URL}/blob/main/docs/vi/PHAT-HANH.md#4-người-dùng-kiểm-chứng-tệp-tải-về`} target="_blank" rel="noopener noreferrer">hướng dẫn kiểm chứng</a>.</p>
       <p>Cách bản phát hành được build và ký: <a href="/chinh-sach-ky-ma/">Chính sách ký mã (Code signing policy)</a>.</p>
       <p>Windows (PowerShell):</p>
-      <pre tabindex="0"><code>Get-FileHash .\{vd} -Algorithm SHA256</code></pre>
+      <pre tabindex="0"><code>{`Get-FileHash .\\${vd} -Algorithm SHA256`}</code></pre>
       <p>macOS, Linux:</p>
       <pre tabindex="0"><code>sha256sum lotus-share-*.AppImage     # macOS: shasum -a 256 lotus-share-*.dmg</code></pre>
       <div class="chu-y">

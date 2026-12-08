@@ -26,19 +26,29 @@ const NGUON = {
   brew: 'https://raw.githubusercontent.com/tsumind-org/homebrew-tap/main/catalog.json',
 };
 
+/** @param {string} msg @returns {never} */
 function loi(msg) {
   console.error(`[cai-bang-lenh] LỖI: ${msg}`);
   process.exit(1);
 }
 
+/** @param {unknown} e */
+const thongDiep = (e) => (e instanceof Error ? e.message : String(e));
+
+/** @param {unknown} u */
 const chuan = (u) => String(u || '').replace(/\/+$/, '');
 
+/**
+ * @param {string} kho
+ * @param {string} url
+ * @returns {Promise<{ cat: any, goi: any[] }>} catalog là JSON bên ngoài, kiểm từng trường bên dưới
+ */
 async function tai(kho, url) {
   let res;
   try {
     res = await fetch(url, { signal: AbortSignal.timeout(20000), headers: { 'User-Agent': 'lotus-share-website' } });
   } catch (e) {
-    loi(`không tải được catalog ${kho} (${url}): ${e.message}`);
+    loi(`không tải được catalog ${kho} (${url}): ${thongDiep(e)}`);
   }
   if (!res.ok) loi(`catalog ${kho} trả HTTP ${res.status} (${url})`);
   const cat = await res.json().catch(() => loi(`catalog ${kho} không phải JSON (${url})`));
@@ -48,7 +58,7 @@ async function tai(kho, url) {
   for (const p of cat.packages) {
     if (!/^[a-z][a-z0-9-]+$/.test(p.name || '')) loi(`catalog ${kho}: tên gói không hợp lệ "${p.name}"`);
   }
-  return { cat, goi: cat.packages.filter((p) => CUA_SP.has(chuan(p.homepage)) && !p.replacedBy) };
+  return { cat, goi: cat.packages.filter((/** @type {any} */ p) => CUA_SP.has(chuan(p.homepage)) && !p.replacedBy) };
 }
 
 const goiCauHinh = JSON.parse(readFileSync(join(GOC, 'packaging', 'package.json'), 'utf8'));
@@ -56,7 +66,10 @@ if (chuan(goiCauHinh.homepage) !== SITE) loi(`packaging/package.json homepage ${
 
 const [pkg, scoop, brew] = await Promise.all([tai('pkg', NGUON.pkg), tai('scoop', NGUON.scoop), tai('brew', NGUON.brew)]);
 
+/** @typedef {{ kenh: string, ghiChu?: string, lenh: string[], lenhTao?: string[], nguon: string }} KenhCai */
+/** @type {{ heDieuHanh: string, kenh: KenhCai[] }[]} */
 const nhom = [];
+/** @type {KenhCai[]} */
 const windows = [];
 // Mã winget khai trước khi Microsoft duyệt: chỉ hiện lệnh khi manifest ĐÃ có trong microsoft/winget-pkgs (đo lúc build),
 // không thì người dùng chép một lệnh báo "No package found".
@@ -68,18 +81,20 @@ if (goiCauHinh.winget) {
   // "chưa có" khi chưa đo được (mục đích của bước này là không hiện lệnh winget sai).
   const url = `https://api.github.com/repos/microsoft/winget-pkgs/contents/${duong}`;
   const luot = [true, true, true, false];
+  /** @type {Response | undefined} */
   let r;
   for (const [i, kemToken] of luot.entries()) {
     r = await fetch(url, {
       signal: AbortSignal.timeout(20000),
       headers: { 'User-Agent': 'lotus-share-website', ...(kemToken && process.env.GITHUB_TOKEN && { authorization: `Bearer ${process.env.GITHUB_TOKEN}` }) },
-    }).catch((e) => loi(`không hỏi được winget-pkgs: ${e.message}`));
+    }).catch((e) => loi(`không hỏi được winget-pkgs: ${thongDiep(e)}`));
     if (r.status !== 429 && r.status !== 403) break;
     if (i === luot.length - 1) break;
     const cho = Math.min(30, Math.max(5 * (i + 1), Number(r.headers.get('retry-after')) || 0));
     console.log(`[cai-bang-lenh] winget-pkgs trả HTTP ${r.status} - thử lại sau ${cho} giây`);
     await new Promise((xong) => setTimeout(xong, cho * 1000));
   }
+  if (!r) loi('winget-pkgs: không có lượt hỏi nào');
   if (r.status === 200) wingetCo = true;
   else if (r.status === 404) console.log(`[cai-bang-lenh] winget ${goiCauHinh.winget} chưa có trên winget-pkgs - bỏ qua`);
   else loi(`winget-pkgs trả HTTP ${r.status}`);
@@ -104,9 +119,10 @@ for (const p of scoop.goi) {
 }
 if (windows.length) nhom.push({ heDieuHanh: 'Windows', kenh: windows });
 
-const mac = brew.goi.map((p) => ({ kenh: 'Homebrew', ghiChu: 'macOS', lenh: [p.install], nguon: brew.cat.tap?.url }));
+const mac = brew.goi.map((/** @type {any} */ p) => ({ kenh: 'Homebrew', ghiChu: 'macOS', lenh: [p.install], nguon: brew.cat.tap?.url }));
 if (mac.length) nhom.push({ heDieuHanh: 'macOS', kenh: mac });
 
+/** @type {KenhCai[]} */
 const linux = [];
 for (const p of pkg.goi) {
   for (const k of ['apt', 'dnf']) {

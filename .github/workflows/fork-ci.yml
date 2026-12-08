@@ -84,6 +84,9 @@ jobs:
       # --ignore-scripts: không chạy script cài đặt của gói npm (chặn mã độc chuỗi cung ứng lúc cài).
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm audit --omit=dev --audit-level=high
+      # NN1b (LANGUAGE_SELECTION.md 5.2 quy tắc 1 + 4): TypeScript strictest + checkJs cho src/, scripts/*.mjs, public/theme.js.
+      - name: Kiểm kiểu (astro check, cảnh báo = lỗi)
+        run: npm run check:ts
       - run: npm run build
         env:
           GITHUB_TOKEN: ${{ github.token }}

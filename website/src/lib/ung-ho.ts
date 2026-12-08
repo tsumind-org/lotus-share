@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import duLieu from '../data/ung-ho.json';
 
 export interface VietQr { bin: string; soTaiKhoan: string; payload: string }
-export interface KenhUngHo { ten: string; moTa: string; url?: string; chiTiet: string[]; anhQr?: string; vietqr?: VietQr }
+export interface KenhUngHo { ten: string; moTa: string; url?: string | undefined; chiTiet: string[]; anhQr?: string | undefined; vietqr?: VietQr | undefined }
 
 /** CRC-16/CCITT-FALSE của VietQR (EMVCo), 4 chữ số hex in hoa. */
 export function crc16(s: string): string {

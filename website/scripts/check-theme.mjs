@@ -8,12 +8,19 @@ import { moMayChu } from './may-chu-tinh.mjs';
 
 const { base, dong } = await moMayChu();
 const browser = await chromium.launch();
+/** @typedef {'light' | 'dark'} CheDo */
+/** @type {string[]} */
 const loi = [];
+/** @param {unknown} dk @param {string} mo */
 const ky = (dk, mo) => { if (!dk) loi.push(mo); };
+/** @type {Record<CheDo, string>} */
 const NEN = { light: '#eef1f5', dark: '#0a0a0a' };
+/** @type {Record<CheDo, string>} */
 const NEN_RGB = { light: 'rgb(238, 241, 245)', dark: 'rgb(10, 10, 10)' };
+/** @param {string} c */
 const NUT = (c) => `#giao-dien [data-chon-giao-dien="${c}"]`;
 
+/** @param {import('playwright').BrowserContext} context */
 async function trang(context, theoDoi = true) {
   const page = await context.newPage();
   if (theoDoi) {
@@ -22,17 +29,18 @@ async function trang(context, theoDoi = true) {
   }
   return page;
 }
+/** @param {import('playwright').Page} page */
 const trangThai = (page) => page.evaluate(() => ({
   theme: document.documentElement.dataset.theme,
   chon: document.documentElement.dataset.themeChon,
   luu: (() => { try { return localStorage.getItem('tsudev-theme'); } catch { return 'LOI'; } })(),
-  mau: [...document.querySelectorAll('meta[name="theme-color"]')].map((m) => m.content),
+  mau: [.../** @type {NodeListOf<HTMLMetaElement>} */ (document.querySelectorAll('meta[name="theme-color"]'))].map((m) => m.content),
   nen: getComputedStyle(document.body).backgroundColor,
-  checked: [...document.querySelectorAll('[data-chon-giao-dien]')].filter((b) => b.getAttribute('aria-checked') === 'true').map((b) => b.dataset.chonGiaoDien),
+  checked: [.../** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[data-chon-giao-dien]'))].filter((b) => b.getAttribute('aria-checked') === 'true').map((b) => b.dataset.chonGiaoDien),
 }));
 
 // 1. Khách mới: theo hệ thống - máy sáng thấy Sáng, máy tối thấy Tối
-for (const scheme of ['light', 'dark']) {
+for (const scheme of /** @type {CheDo[]} */ (['light', 'dark'])) {
   const ctx = await browser.newContext({ colorScheme: scheme });
   const page = await trang(ctx);
   await page.goto(base + '/');
@@ -50,20 +58,20 @@ for (const scheme of ['light', 'dark']) {
 {
   const ctx = await browser.newContext({ colorScheme: 'light' });
   await ctx.addInitScript(() => {
-    new MutationObserver((ds, ob) => {
-      if (document.body) { window.__themeKhiCoBody = document.documentElement.dataset.theme; ob.disconnect(); }
+    new MutationObserver((_ds, ob) => {
+      if (document.body) { /** @type {any} */ (window).__themeKhiCoBody = document.documentElement.dataset.theme; ob.disconnect(); }
     }).observe(document, { childList: true, subtree: true });   // chạy trước khi có <html>: theo dõi cả document
   });
   const page = await trang(ctx);
   await page.goto(base + '/huong-dan/');
-  for (const [chon, mongDoi] of [['light', 'light'], ['dark', 'dark'], ['system', 'light'], ['light', 'light']]) {
+  for (const [chon, mongDoi] of /** @type {[string, CheDo][]} */ ([['light', 'light'], ['dark', 'dark'], ['system', 'light'], ['light', 'light']])) {
     await page.click(NUT(chon));
     let s = await trangThai(page);
     ky(s.theme === mongDoi && s.chon === chon && s.luu === chon && s.checked.join() === chon, `bấm ${chon}: ${JSON.stringify(s)}`);
     await page.reload();
     s = await trangThai(page);
     ky(s.theme === mongDoi && s.chon === chon && s.checked.join() === chon, `tải lại sau ${chon}: ${JSON.stringify(s)}`);
-    ky(await page.evaluate(() => window.__themeKhiCoBody) === mongDoi, `${chon}: data-theme chưa có khi <body> bắt đầu (nháy màu)`);
+    ky(await page.evaluate(() => /** @type {any} */ (window).__themeKhiCoBody) === mongDoi, `${chon}: data-theme chưa có khi <body> bắt đầu (nháy màu)`);
     ky(s.mau.every((m) => m === NEN[mongDoi]) && s.nen === NEN_RGB[mongDoi], `màu sau ${chon}: ${s.mau} ${s.nen}`);
   }
   await ctx.close();
@@ -104,11 +112,11 @@ for (const [cu, mongDoi, chon] of [['warm', 'light', 'light'], ['"><img src=x>',
   const ctx = await browser.newContext();
   const page = await trang(ctx);
   await page.goto(base + '/');
-  ky(await page.evaluate(() => [...document.querySelectorAll('[data-chon-giao-dien]')].map((b) => b.tabIndex).join()) === '-1,-1,0', 'tabIndex của radiogroup sai (khách mới: chỉ nút Hệ thống trong thứ tự Tab)');
+  ky(await page.evaluate(() => [.../** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[data-chon-giao-dien]'))].map((b) => b.tabIndex).join()) === '-1,-1,0', 'tabIndex của radiogroup sai (khách mới: chỉ nút Hệ thống trong thứ tự Tab)');
   await page.focus(NUT('dark'));
   await page.keyboard.press('ArrowRight');
   let s = await trangThai(page);
-  ky(s.chon === 'system' && await page.evaluate(() => document.activeElement?.dataset.chonGiaoDien) === 'system', `→ từ Tối: ${JSON.stringify(s)}`);
+  ky(s.chon === 'system' && await page.evaluate(() => /** @type {HTMLElement | null} */ (document.activeElement)?.dataset['chonGiaoDien']) === 'system', `→ từ Tối: ${JSON.stringify(s)}`);
   await page.keyboard.press('ArrowRight');
   ky((await trangThai(page)).chon === 'light', '→ ở nút cuối không vòng về Sáng');
   await page.keyboard.press('ArrowLeft');
