@@ -33,10 +33,10 @@ TEXT2 = "#B4B4B4"
 
 
 def fit(im: Image.Image, size: int) -> Image.Image:
-    return im.convert("RGBa").resize((size, size), Image.LANCZOS).convert("RGBA")
+    return im.convert("RGBa").resize((size, size), Image.Resampling.LANCZOS).convert("RGBA")
 
 
-def on_bg(im: Image.Image, size: int, ratio: float, bg=WHITE) -> Image.Image:
+def on_bg(im: Image.Image, size: int, ratio: float, bg: tuple[int, int, int, int] = WHITE) -> Image.Image:
     canvas = Image.new("RGBA", (size, size), bg)
     m = fit(im, round(size * ratio))
     canvas.alpha_composite(m, ((size - m.width) // 2, (size - m.height) // 2))
@@ -44,7 +44,7 @@ def on_bg(im: Image.Image, size: int, ratio: float, bg=WHITE) -> Image.Image:
 
 
 def hex_rgb(h: str) -> tuple[int, int, int]:
-    return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+    return int(h[1:3], 16), int(h[3:5], 16), int(h[5:7], 16)
 
 
 def canh_sen_geometry() -> list[tuple[list[tuple[float, float]], list[tuple[float, float]]]]:
@@ -67,12 +67,14 @@ def canh_sen_geometry() -> list[tuple[list[tuple[float, float]], list[tuple[floa
     return petals
 
 
-def canh_sen(size, origin, unit, color, opacity) -> Image.Image:
+def canh_sen(size: tuple[int, int], origin: tuple[float, float], unit: float, color: str, opacity: float) -> Image.Image:
     """Vẽ hoạ tiết lên lớp trong suốt rồi giảm alpha cả lớp (chỗ nét chồng nhau không đậm hơn opacity)."""
     layer = Image.new("RGBA", size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     rgb = hex_rgb(color)
-    p = lambda o: (origin[0] + o[0] * unit, origin[1] + o[1] * unit)  # noqa: E731
+    def p(o: tuple[float, float]) -> tuple[float, float]:
+        return origin[0] + o[0] * unit, origin[1] + o[1] * unit
+
     for left, right in canh_sen_geometry():
         d.line([p(o) for o in left + right[::-1][1:]], fill=(*rgb, 255), width=2, joint="curve")
         for i in range(1, len(left) - 1):

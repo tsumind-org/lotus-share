@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
+from typing import Iterable, cast
 
 try:
     from PIL import Image, ImageFilter
@@ -29,6 +30,10 @@ MASTER = 1024
 MARGIN = 0.02  # lề trong suốt mỗi cạnh (tỉ lệ khung)
 
 
+def _diem_anh(im: Image.Image) -> Iterable[tuple[int, int, int, int]]:
+    """Điểm ảnh RGBA theo hàng (Pillow >= 11; `getdata` chưa có kiểu tĩnh cho từng điểm)."""
+    return cast("Iterable[tuple[int, int, int, int]]", im.getdata())
+
 def color_to_alpha_white(im: Image.Image) -> Image.Image:
     """Tách nền trắng. Điểm có độ đậm màu (chroma = max-min) cao là nét logo: giữ ĐẶC, đúng màu gốc.
     Điểm gần trắng/xám nhạt (nền, quầng sáng) dùng "color to alpha": càng gần trắng càng trong suốt, màu được
@@ -36,7 +41,7 @@ def color_to_alpha_white(im: Image.Image) -> Image.Image:
     lo, hi = 40, 110  # ngưỡng chroma
     im = im.convert("RGBA")
     out = []
-    for r, g, b, a0 in im.getdata():
+    for r, g, b, a0 in _diem_anh(im):
         c2a = max(255 - r, 255 - g, 255 - b) / 255.0
         chroma = max(r, g, b) - min(r, g, b)
         t = min(1.0, max(0.0, (chroma - lo) / (hi - lo)))
@@ -65,7 +70,7 @@ def square(im: Image.Image) -> Image.Image:
 
 def resize(im: Image.Image, size: int) -> Image.Image:
     """Đổi kích thước trên ảnh nhân sẵn alpha (premultiplied) để biên không loang màu."""
-    pm = im.convert("RGBa").resize((size, size), Image.LANCZOS)
+    pm = im.convert("RGBa").resize((size, size), Image.Resampling.LANCZOS)
     out = pm.convert("RGBA")
     if size > im.width:  # phóng to: làm nét nhẹ phần màu, giữ nguyên alpha
         a = out.getchannel("A")
@@ -74,11 +79,11 @@ def resize(im: Image.Image, size: int) -> Image.Image:
     return out
 
 
-def accent(im: Image.Image) -> dict:
+def accent(im: Image.Image) -> dict[str, str]:
     """Ba màu chủ đạo của logo (tím, cam, xanh) - lấy theo trung bình các điểm đậm đặc theo vùng sắc độ."""
     import colorsys
-    buckets = {"purple": [], "orange": [], "blue": []}
-    for r, g, b, a in im.resize((256, 256)).getdata():
+    buckets: dict[str, list[tuple[int, int, int]]] = {"purple": [], "orange": [], "blue": []}
+    for r, g, b, a in _diem_anh(im.resize((256, 256))):
         if a < 240:
             continue
         h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
@@ -88,7 +93,7 @@ def accent(im: Image.Image) -> dict:
         key = "orange" if 10 <= deg < 50 else "blue" if 190 <= deg < 235 else "purple" if 255 <= deg < 300 else None
         if key:
             buckets[key].append((r, g, b))
-    res = {}
+    res: dict[str, str] = {}
     for k, px in buckets.items():
         if px:
             n = len(px)
