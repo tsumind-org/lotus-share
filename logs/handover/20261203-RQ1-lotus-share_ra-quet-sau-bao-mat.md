@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-RQ1-lotus-share (`HD` + yêu cầu chủ dự án; phiếu mẹ `20261203-RQ1` ở bộ quy ước)
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối `tsudev-standards-87`) - **Đến**: `tsumind-org/lotus-share` (`~/projects/lotus-share`)
 - **Thời điểm**: 10:44 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (09/12/2026)
 - **Ưu tiên / hạn**: cao - chủ dự án yêu cầu trực tiếp 03/12/2026; báo về trong 48 giờ (ADR-0011 mục 2.5)
 - **AKB**: `tsudisk#LES-20261203-0154`
 
@@ -58,9 +58,17 @@ Script: `.standards/scripts/gh-ra-quet.sh` sau khi sync `v13.0.0`; trước đó
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Trước / sau** (code scanning · Dependabot · secret · PR Dependabot · workflow đỏ · audit · gitleaks · tsuguard):
-- **PR**:
-- **Dismiss có lý do** (số cảnh báo + mục `THREAT_MODEL.md`):
-- **Điều kiện ADR-0011 2.4** (`nguoi-duyet` có `write`? PR mở bị ảnh hưởng?):
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Trước / sau** (code scanning · Dependabot · secret · PR Dependabot · workflow đỏ · audit · gitleaks · tsuguard): trước (03/12) 8 · 0 · - · 2(0)
+  · 0 · - · - · - ; sau (09/12, `gh-ra-quet.sh --sau`) 3 · 0 · 0 · 2(0) · 0 · npm 0 sau #146 (3 cao qua `wrangler` dev, vá ở #146), cargo audit 3 (đều
+  đã chấp nhận có hạn, trùng `deny.toml`) · gitleaks 1 · tsuguard 4. Code scanning còn mở: `Code-Review`, `Branch-Protection` (không dismiss,
+  ADR-0011) + `Fuzzing` (tự đóng khi #149 gộp và Scorecard quét lại).
+- **PR**: #142 (THREAT_MODEL, vá `serde_json` 1.0.157, 3 cảnh báo Scorecard), #144 (cargo-deny), #146 (`wrangler` 4.171.1), #149 (fuzz).
+- **Dismiss có lý do** (số cảnh báo + mục `THREAT_MODEL.md`): code scanning 2 (Scorecard `Maintained` #84, `Vulnerabilities` #82 - mục 3);
+  Dependabot 2 (`rsa` Marvin GHSA-c38w-74pg-36hr #12, #13 - `tolerable_risk`, mục 3, hạn 31/03/2027).
+- **gitleaks/tsuguard lịch sử** (đã đọc, KHÔNG phải HARD STOP 4(c)): khoá PEM thử nghiệm công khai của upstream trong test `cert.rs` (đã có ở
+  `.gitleaksignore`, cùng nội dung ở commit khác); 3 dòng `DEV_EMAIL`/`APP_PASSWORD` trong script macOS cũ của upstream (đã gỡ khỏi repo) là
+  giá trị giữ chỗ (`@example.com`, chuỗi chữ cái tuần tự) - không có giá trị thật nào bị lộ. Job gitleaks của CI xanh.
+- **Điều kiện ADR-0011 2.4** (`nguoi-duyet` có `write`? PR mở bị ảnh hưởng?): ruleset `main` đã áp (1 người duyệt, `bypass_actors` 0); PR của máy
+  gộp qua `duyet-pr.py` bình thường.
+- **Ngày**: 09/12/2026
+- **Ghi chú cho phiên gửi**: Dependabot MAJOR #123 `qrcode` 0.15, #125 `flex_color_picker` 4.0 mở 7 ngày - làm PR nâng cấp riêng (STATE).

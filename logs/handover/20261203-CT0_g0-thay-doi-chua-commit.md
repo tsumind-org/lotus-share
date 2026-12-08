@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-CT0 (`HD` - chuyển bố cục `~/projects` theo ADR-0010)
 - **Từ**: tsumind-standards (phiên `tsudev-standards-87`, điều phối) - **Đến**: `lotus-share`
 - **Thời điểm**: 04:36 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (09/12/2026)
 - **Ưu tiên / hạn**: vừa - trước lô CT5 của repo này (không trả lời sau 24 giờ ⇒ repo để lô sau, KHÔNG chuyển hộ)
 - **AKB**: không
 
@@ -74,6 +74,8 @@ Worktree:
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
+- **Đã làm**: 21 mục chưa commit (phiếu nhận từ 22/11 đến 06/12) đã đọc và commit qua PR #140 (gộp 09/12, rà độc lập opus ĐẠT); dòng
+  `packages/vendor/*/pubspec.lock` vào `.gitignore` (tệp sinh khi chạy thử gói vendor). Nhánh chưa đẩy: 0. Worktree `.wt-b11` đã gỡ;
+  worktree tạm của phiên 09/12 nằm ở `~/worktrees/lotus-share-*` (lô A), gỡ khi PR tương ứng gộp.
+- **Ngày**: 09/12/2026
 - **Ghi chú cho phiên gửi**:
