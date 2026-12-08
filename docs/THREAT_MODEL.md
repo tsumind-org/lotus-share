@@ -1,0 +1,111 @@
+# THREAT_MODEL.md - Mô hình mối đe dọa Lotus Share (STRIDE)
+
+> Tài liệu sống, theo `LANGUAGE_SELECTION.md` mục 5.2 quy tắc 5 và `SECURITY_BASELINE.md` mục 4.5. Cập nhật **trước** khi viết mã
+> tính năng chạm mạng, dữ liệu hay quyền (vd. QR kết nối `lotus://connect`, ADR-0002). Cơ chế chi tiết + lịch sử thay đổi bảo mật:
+> [`docs/vi/KIEN-TRUC-BAO-MAT.md`](vi/KIEN-TRUC-BAO-MAT.md) (không chép lại ở đây). Đặc tả giao thức: [`GIAO-THUC-LOTUS-V2.md`](GIAO-THUC-LOTUS-V2.md).
+>
+> Bản đầu: 08/12/2026 (Phase NN1b). Xem lại: mỗi lần đổi giao thức, thêm đường mạng, hoặc chậm nhất 31/03/2027.
+
+## 1. Hệ thống và ranh giới tin cậy
+
+```text
+ [Máy A: app Flutter + lõi Rust]  <-- UDP multicast 224.0.0.168 / ff12::1075:5ea0 :53420 (khám phá) -->  [Máy B]
+              |                   <-- HTTPS mTLS :53420  /api/lotus/v2/*  (đăng ký, phiên, tải tệp)   -->
+              |                                                                       ^ RB2: mạng LAN không tin cậy
+              | RB3: HTTPS tới lotus.tsumind.com/phien-ban.json (E1 - kiểm phiên bản, chỉ đọc)
+              v
+ [Cloudflare Worker lotus-share: website tĩnh]    RB4: chuỗi cung ứng (GitHub Actions, crates.io, pub.dev, npm)
+ RB1: hệ điều hành + thư mục người dùng (tệp nhận được ghi vào đây)
+```
+
+| Ranh giới | Bên trong (tin) | Bên ngoài (không tin) |
+| --- | --- | --- |
+| RB1 | Tiến trình app, cài đặt (khóa TLS riêng), thư mục lưu đã chọn | Tên tệp/đường dẫn do máy gửi khai, nội dung tệp |
+| RB2 | Thiết bị yêu thích đã so vân tay | Mọi máy khác trong LAN/Wi-Fi (kể cả Wi-Fi công cộng) |
+| RB3 | Tệp `phien-ban.json` qua HTTPS + chứng chỉ hệ thống | Mạng trung gian, DNS |
+| RB4 | Commit trên `main` đã qua CI + ruleset | Gói phụ thuộc mới, action bên thứ ba, PR từ tài khoản ngoài |
+
+Kẻ tấn công giả định: máy trong cùng LAN (nghe lén, giả gói multicast, dò cổng, đoán PIN, gửi dữ liệu dị dạng); kẻ chặn đường
+mạng tới website; kẻ đầu độc phụ thuộc. Ngoài phạm vi: máy đã bị chiếm quyền, người dùng tự chấp nhận tệp từ máy lạ.
+
+## 2. STRIDE theo thành phần
+
+Ký hiệu: S giả mạo, T sửa đổi, R chối bỏ, I lộ thông tin, D từ chối dịch vụ, E leo quyền. "Còn lại" = rủi ro dư, ghi việc ở mục 4.
+
+### 2.1. Khám phá thiết bị (UDP multicast, `packages/core/src/multicast/`, `discovery/`)
+
+| | Mối đe dọa | Biện pháp | Còn lại |
+| --- | --- | --- | --- |
+| S | Máy lạ phát gói khai tên/vân tay của thiết bị yêu thích | Gói multicast chỉ để HIỆN thiết bị; mọi kết nối sau đó ghim vân tay trong bắt tay TLS (client) + mTLS (server) - vân tay giả không qua được TLS | Danh sách thiết bị có thể hiện mục giả trùng tên (người dùng thấy, không tự gửi) |
+| T | Sửa gói trên đường | Gói không mang dữ liệu tin cậy; cổng/giao thức đọc lại qua HTTPS đã ghim | - |
+| I | Lộ tên thiết bị, kiểu máy, cổng trong LAN | Chấp nhận (D1); người dùng đổi tên thiết bị được; tắt "nhận" khi không dùng | Lộ sự hiện diện trong LAN |
+| D | Lũ gói multicast/JSON lớn | Giới hạn kích thước gói UDP; bỏ gói hỏng không panic | Chưa fuzz bộ phân tích gói ⇒ mục 4 |
+
+### 2.2. API HTTPS `/api/lotus/v2/` (`packages/core/src/http/`)
+
+| | Mối đe dọa | Biện pháp | Còn lại |
+| --- | --- | --- | --- |
+| S | Giả máy gửi/nhận | Chứng thư TLS tự sinh, danh tính = SHA-256 DER; client ghim vân tay trong bắt tay, server bắt mTLS và bỏ gói đăng ký vân tay lệch chứng thư | Lần gặp đầu tin theo kiểu TOFU (so vân tay bằng mắt khi thêm yêu thích) |
+| T | Sửa dữ liệu trên đường | TLS 1.2/1.3 (rustls + ring); tùy chọn checksum tệp nhận | Chế độ HTTP (người dùng tự tắt mã hóa) không có toàn vẹn - cảnh báo trong Cài đặt |
+| R | Máy gửi chối đã gửi | Lịch sử nhận lưu cục bộ kèm vân tay | Không có bằng chứng mật mã gửi bên thứ ba (chủ ý: không máy chủ) |
+| I | Nghe lén nội dung | TLS; không proxy hệ thống, không theo chuyển hướng | HTTP khi người dùng tắt mã hóa |
+| D | Lũ kết nối, phiên treo, tệp khổng lồ | 64 kết nối đồng thời, 8 mỗi IP, một phiên tải lên; PIN sai 3 lần ⇒ 429 (theo khối /64 IPv6) | Chưa fuzz DTO JSON ⇒ mục 4 |
+| E | Bỏ qua bước Chấp nhận | Mọi phiên cần bấm Chấp nhận; Lưu nhanh chỉ cho yêu thích nhận diện bằng vân tay mTLS (không tin vân tay tự khai ở HTTP) | - |
+
+### 2.3. Nhận tệp (lõi `http/server/v2.rs`, `util/filename.rs`; app `receive_controller.dart`)
+
+| | Mối đe dọa | Biện pháp | Còn lại |
+| --- | --- | --- | --- |
+| T/E | Tên tệp `../../.bashrc`, đường dẫn tuyệt đối, tên thiết bị Windows (`CON`), ký tự cấm | `filename::normalize` làm sạch tên do máy gửi khai theo luật hệ tệp đích (Windows/FAT, HFS/APFS, POSIX), cắt 255 byte; ghi trong thư mục người dùng chọn | Chưa fuzz `normalize` ⇒ mục 4 |
+| T | Ghi đè tệp sẵn có | Đổi tên khi trùng | - |
+| D | Đầy đĩa | Người dùng thấy kích thước trước khi Chấp nhận | Không có hạn mức đĩa tự động |
+| E | Tệp thực thi được mở tự động | App không tự mở/chạy tệp nhận; Android SAF ghi qua mô tả tệp (khối `unsafe` `from_raw_fd` có `// SAFETY:`) | Gom `unsafe` về một mô-đun FFI ⇒ mục 4 |
+
+### 2.4. Văn bản và bộ nhớ tạm
+
+| | Mối đe dọa | Biện pháp | Còn lại |
+| --- | --- | --- | --- |
+| I | App đọc lén bộ nhớ tạm | Nút Dán chỉ đọc khi người dùng bấm (Phase LS1-A); không tự đọc nền | - |
+| T | Văn bản nhận chứa liên kết độc | Hiển thị dạng văn bản thuần, người dùng tự chép/mở | Người dùng có thể bấm liên kết lừa đảo |
+
+### 2.5. Bắt buộc cập nhật (`app/lib/util/update_check.dart`, `website/public/phien-ban.json`)
+
+| | Mối đe dọa | Biện pháp | Còn lại |
+| --- | --- | --- | --- |
+| S/T | Giả `phien-ban.json` để ép "cập nhật" sang trang độc | HTTPS + chứng chỉ hệ thống tới host cố định trong app; hộp thoại chỉ mở trang Tải về chính thức, không tải/chạy tệp | Tệp phiên bản chưa ký (APP_INTEGRITY, cổng 5e) ⇒ mục 4 |
+| D | Nâng `toiThieu` giả để khoá app | Chỉ chặn khi đọc được tệp hợp lệ; lỗi mạng ⇒ không chặn (fail-open có chủ ý: app không phụ thuộc Internet) | Kẻ chiếm website có thể khoá app ⇒ ký tệp phiên bản (mục 4) |
+| I | Lộ thông tin máy khi kiểm | Yêu cầu GET không kèm định danh, không telemetry (ADR-0008, đường E1) | - |
+
+### 2.6. Website `lotus.tsumind.com` (Cloudflare Worker, `website/`)
+
+| | Mối đe dọa | Biện pháp | Còn lại |
+| --- | --- | --- | --- |
+| S/T | Sửa trang Tải về trỏ tệp độc | Deploy chỉ từ CI tầng 0 (environment `production`, chỉ `main`, kiểm SHA đã qua CI); tệp tải về ở GitHub Release kèm SHA256SUMS ký Sigstore + chứng thực SLSA | Token Cloudflare lộ ⇒ xoay theo `SECURITY_BASELINE` 12.3 |
+| I/E | XSS, nhúng khung | Trang tĩnh, không biểu mẫu, không script bên thứ ba; header CSP, HSTS, `X-Frame-Options`, `nosniff` (kiểm bằng `check-hosts.sh`) | - |
+
+### 2.7. Chuỗi cung ứng và phát hành (RB4)
+
+| | Mối đe dọa | Biện pháp | Còn lại |
+| --- | --- | --- | --- |
+| T | Gói phụ thuộc độc/có lỗ hổng | `Cargo.lock` `--locked`, `pubspec.lock`, `npm ci --ignore-scripts`; `tools/osv_scan.py` chặn CI; Dependabot; CodeQL; gitleaks | Chưa `cargo deny` ⇒ mục 4 |
+| T | Action bên thứ ba bị chiếm | Mọi action ghim SHA; `permissions` tối thiểu; không checkout mã chưa tin trong job có bí mật | - |
+| S | Giả bộ cài | APK ký khóa riêng (vân tay ghim trong workflow); SHA256SUMS ký Sigstore keyless; SBOM SPDX | Windows chưa có Authenticode (SignPath đang chờ) |
+
+## 3. Cảnh báo code scanning được chấp nhận (dismiss có lý do)
+
+Theo `SECURITY_BASELINE.md` mục 4.5: chỉ dismiss khi có lý do ở đây; **Code-Review** và **Branch-Protection** KHÔNG dismiss (ADR-0011).
+
+| Cảnh báo | Lý do | Xem lại |
+| --- | --- | --- |
+| Scorecard `Maintained` | Repo tạo dưới 90 ngày (đổi tên/chuyển org 11/2026); tự hết khi đủ tuổi - không sửa được ở mức mã | 31/03/2027 |
+| Scorecard `Fuzzing` | Chưa có fuzz; đang làm (mục 4, Phase NN1b) - để MỞ tới khi có `cargo-fuzz` + workflow lịch | khi có fuzz |
+| Scorecard `Vulnerabilities` | Chỉ còn các mã đã chấp nhận có hạn trong `tools/osv_scan.py` (`ACCEPTED`, xem `vi/KIEN-TRUC-BAO-MAT.md` mục 5): WebRTC đang tắt, `rsa` 0.9 chỉ sinh khóa/xác minh, cảnh báo "ngừng bảo trì". Scorecard không đọc danh sách chấp nhận | 31/03/2027 |
+| Scorecard `Code-Review`, `Branch-Protection` | KHÔNG dismiss - phiên điều phối áp ruleset 1 người duyệt (ADR-0011) | - |
+
+## 4. Việc còn lại (theo dõi ở `docs/PLAN.md` Phase NN1b, SEC3)
+
+1. Fuzz: DTO `/api/lotus/v2/`, gói multicast, `filename::normalize` (`cargo-fuzz`, workflow lịch).
+2. `#![forbid(unsafe_code)]` cho lõi + CLI; gom 3 khối `from_raw_fd` vào mô-đun `android_fd`.
+3. `cargo deny` (giấy phép, nguồn, lỗ hổng) trong CI.
+4. Ký tệp phiên bản (`app-integrity.json`, APP_INTEGRITY) để kẻ chiếm website không khoá/đổi hướng được app.
+5. Giao thức/định dạng mới mang `v=` + tên thuật toán (QR `lotus://connect`, ADR-0002); cập nhật mục 2 trước khi viết mã.

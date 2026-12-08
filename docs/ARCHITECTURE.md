@@ -16,6 +16,9 @@ Tệp khai báo kiến trúc theo bộ quy ước (`LANGUAGE_SELECTION.md` 5.2-5
 Stack khớp bảng mục 5.2 ("Sản phẩm đa nền tảng": lõi Rust + Flutter). Khoảng trống so với 6 quy tắc 5.2 xử lý ở
 `docs/PLAN.md` Phase **NN1b** (không viết lại stack - mục 8 điểm 5).
 
+Mô hình mối đe dọa (STRIDE, ranh giới tin cậy, rủi ro chấp nhận): [`THREAT_MODEL.md`](THREAT_MODEL.md) - cập nhật trước khi viết
+mã tính năng chạm mạng, dữ liệu hay quyền.
+
 ## Nền tảng theo giai đoạn
 
 Loại sản phẩm: **đa nền tảng (máy tính + điện thoại)** - bảng `LANGUAGE_SELECTION.md` 5.3.
