@@ -60,15 +60,21 @@ jobs:
       - name: Dependencies (cargokit - rust_builder)
         working-directory: packages/localsend_isolates/rust_builder/cargokit/build_tool
         run: flutter pub get
+      # NN1b (LANGUAGE_SELECTION.md 5.2 quy tắc 4): cảnh báo = lỗi, kể cả mức info.
       - name: Analyze (app)
         working-directory: app
-        run: flutter analyze
+        run: flutter analyze --fatal-infos
       - name: Test (app)
         working-directory: app
         run: flutter test
       - name: Dependencies (localsend_isolates)
         working-directory: packages/localsend_isolates
         run: flutter pub get
+      # Bỏ rust_builder/cargokit (công cụ dựng chép từ bên thứ ba, có mã sinh) - chỉ phân tích mã của dự án.
+      - name: Analyze (localsend_isolates, typed_isolates)
+        run: |
+          (cd packages/localsend_isolates && flutter analyze --fatal-infos lib test)
+          (cd packages/typed_isolates && flutter analyze --fatal-infos)
       - name: Test (localsend_isolates)
         working-directory: packages/localsend_isolates
         run: flutter test
