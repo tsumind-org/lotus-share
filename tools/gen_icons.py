@@ -29,6 +29,8 @@ BLACK = (0, 0, 0, 255)
 RED = (0xD9, 0x2D, 0x20, 255)
 GREEN = (0x16, 0x80, 0x3C, 255)
 
+Rgba = tuple[int, int, int, int]
+
 MARK = Image.open(SRC).convert("RGBA")
 MW, MH = MARK.size
 
@@ -38,10 +40,10 @@ def mark_fit(box: int) -> Image.Image:
     scale = box / max(MW, MH)
     if scale > 1:
         raise SystemExit(f"Nguồn {MW}x{MH} quá nhỏ cho {box}px - không phóng to (BRAND_ASSETS mục 7)")
-    return MARK.resize((max(1, round(MW * scale)), max(1, round(MH * scale))), Image.LANCZOS)
+    return MARK.resize((max(1, round(MW * scale)), max(1, round(MH * scale))), Image.Resampling.LANCZOS)
 
 
-def silhouette(im: Image.Image, color) -> Image.Image:
+def silhouette(im: Image.Image, color: Rgba) -> Image.Image:
     """Bản một màu (khay hệ thống, monochrome Android, biểu tượng thanh menu macOS)."""
     solid = Image.new("RGBA", im.size, color)
     # Bỏ quầng sáng bán trong suốt (alpha thấp), chỉ giữ nét đặc - nếu không bản một màu thành một khối xám.
@@ -49,7 +51,8 @@ def silhouette(im: Image.Image, color) -> Image.Image:
     return solid
 
 
-def compose(size: int, ratio: float, *, bg=None, shape: str = "none", radius: float = 0.0, mono=None) -> Image.Image:
+def compose(size: int, ratio: float, *, bg: Rgba | None = None, shape: str = "none", radius: float = 0.0,
+            mono: Rgba | None = None) -> Image.Image:
     """Dấu hiệu ở giữa canvas vuông `size`; `ratio` = tỉ lệ chiều lớn nhất của dấu hiệu so với canvas."""
     work = max(size, 64) * 4 if size < 256 else size  # vẽ lớn rồi thu nhỏ để biên hình nền mịn
     canvas = Image.new("RGBA", (work, work), (0, 0, 0, 0))
@@ -68,7 +71,7 @@ def compose(size: int, ratio: float, *, bg=None, shape: str = "none", radius: fl
     if mono is not None:
         m = silhouette(m, mono)
     canvas.alpha_composite(m, ((work - m.width) // 2, (work - m.height) // 2))
-    return canvas if work == size else canvas.resize((size, size), Image.LANCZOS)
+    return canvas if work == size else canvas.resize((size, size), Image.Resampling.LANCZOS)
 
 
 def save(img: Image.Image, rel: str, mode: str | None = None) -> None:
@@ -92,7 +95,7 @@ def save_ico(rel: str) -> None:
     print(f"  {path.relative_to(ROOT)}  ico 16/24/32/48/64/128/256")
 
 
-def badge(img: Image.Image, color, kind: str) -> Image.Image:
+def badge(img: Image.Image, color: Rgba, kind: str) -> Image.Image:
     """Huy hiệu tròn góc trên phải (Dock macOS: lỗi/thành công)."""
     out = img.copy()
     s = img.width

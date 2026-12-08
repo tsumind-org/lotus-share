@@ -51,6 +51,23 @@ jobs:
           python3 -I ../tools/fix_slang_format.py
           git diff --exit-code -- lib/gen || { echo "::error::app/lib/gen lệch nguồn JSON - chạy 'dart run slang' rồi commit"; exit 1; }
 
+  python-types:
+    name: Kiểu Python (mypy --strict)
+    # NN1b (LANGUAGE_SELECTION.md 5.2 quy tắc 1): script Python sống lâu (tools/, website/scripts/) kiểm kiểu chặt.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Cài mypy + Pillow (ghim mã băm)
+        run: 'python3 -m pip install --require-hashes --only-binary=:all: --no-deps -r tools/requirements-kiem-kieu.txt'
+      - name: mypy --strict
+        run: python3 -m mypy --strict --python-version 3.12 tools/*.py website/scripts/brand_assets.py
+
   standards:
     name: Quy ước # tên check bắt buộc của ruleset (trung tính, TSUMIND_MIGRATION 0.6.3) - đổi tên = sửa ruleset cùng lúc
     runs-on: ubuntu-24.04

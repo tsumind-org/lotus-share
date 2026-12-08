@@ -18,6 +18,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 I18N = ROOT / "app" / "assets" / "i18n"
@@ -45,7 +46,7 @@ def base_key(key: str) -> str:
     return MODIFIER.sub("", key)
 
 
-def flatten(node: dict, prefix: str = "") -> dict[str, object]:
+def flatten(node: dict[str, Any], prefix: str = "") -> dict[str, object]:
     out: dict[str, object] = {}
     for key, value in node.items():
         if key.startswith("@"):
@@ -58,9 +59,12 @@ def flatten(node: dict, prefix: str = "") -> dict[str, object]:
     return out
 
 
-def load(path: Path) -> dict:
+def load(path: Path) -> dict[str, Any]:
     with path.open(encoding="utf-8") as fh:
-        return json.load(fh)
+        data = json.load(fh)
+    if not isinstance(data, dict):
+        raise SystemExit(f"{path}: gốc JSON phải là object")
+    return data
 
 
 def plural_parents(flat: dict[str, object]) -> set[str]:

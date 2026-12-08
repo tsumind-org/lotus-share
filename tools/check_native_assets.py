@@ -9,6 +9,7 @@ Dùng: python3 -I tools/check_native_assets.py <thư mục bundle> <thư mục t
   Windows: python3 -I tools/check_native_assets.py app/build/windows/x64/runner/Release .
 """
 
+import io
 import json
 import sys
 from pathlib import Path
@@ -17,7 +18,8 @@ from pathlib import Path
 def main() -> int:
     # Máy chạy Windows dùng cp1252 cho console: ép UTF-8 để in được tiếng Việt.
     for stream in (sys.stdout, sys.stderr):
-        stream.reconfigure(encoding="utf-8")
+        if isinstance(stream, io.TextIOWrapper):
+            stream.reconfigure(encoding="utf-8")
     if len(sys.argv) != 3:
         print(__doc__, file=sys.stderr)
         return 2

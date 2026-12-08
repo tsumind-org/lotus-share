@@ -17,6 +17,7 @@ import sys
 import tomllib
 import urllib.request
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.osv.dev/v1"
@@ -65,10 +66,13 @@ def packages() -> list[tuple[str, str, str]]:
     return found
 
 
-def post(path: str, body: dict) -> dict:
+def post(path: str, body: dict[str, Any]) -> dict[str, Any]:
     req = urllib.request.Request(f"{API}/{path}", json.dumps(body).encode(), UA)
     with urllib.request.urlopen(req, timeout=60) as res:
-        return json.load(res)
+        data = json.load(res)
+    if not isinstance(data, dict):
+        raise SystemExit(f"OSV {path}: phản hồi không phải object JSON")
+    return data
 
 
 def main() -> int:

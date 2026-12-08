@@ -42,12 +42,12 @@ def argb(value: str) -> str:
     raise SystemExit(f"Không đọc được màu: {value}")
 
 
-def radii() -> dict:
+def radii() -> dict[str, int]:
     css = SRC_CSS.read_text(encoding="utf-8")
     m = re.search(r':root\[data-product="%s"\]\s*\{([^}]*)\}' % PRODUCT, css)
     if not m:
         raise SystemExit(f'{SRC_CSS}: thiếu khối :root[data-product="{PRODUCT}"]')
-    out = {}
+    out: dict[str, int] = {}
     for k in ("sm", "md", "lg", "control"):
         v = re.search(r"--radius-%s:\s*(\d+)px;" % k, m.group(1))
         if not v:
