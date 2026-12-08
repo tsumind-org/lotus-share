@@ -1,7 +1,7 @@
 # lotus-share: quy trình phát hành và ký mã.
 #
 # Kích hoạt: đẩy nhãn `v<phiên bản pubspec>` theo VERSIONING (`vYY.M.DDNN`, vd v26.11.1801; nhãn cũ `v*-lotus.*` giữ nguyên), hoặc chạy tay (build thử, không phát hành).
-# Sản phẩm: Windows x64 + ARM64 (bộ cài + ZIP), Linux (x64 + ARM64: AppImage + tar.gz), Android (APK ký bằng khóa TsuMIND), macOS (DMG ký ad-hoc),
+# Sản phẩm: Windows x64 (bộ cài + ZIP; ARM64 chỉ khi chạy tay), Linux (x64 + ARM64: AppImage + tar.gz), Android (APK ký bằng khóa TsuMIND),
 # CLI (Linux, Windows; x64 + ARM64). Chuỗi tin cậy:
 #   1. SHA256SUMS.txt cho mọi tệp, ký không khóa (keyless) bằng Sigstore cosign - danh tính = workflow này ở repo này.
 #   2. Chứng thực nguồn gốc bản build (SLSA build provenance) cho từng tệp: `gh attestation verify`.
@@ -557,7 +557,7 @@ jobs:
 
           - Dấu vân tay chứng thư ký APK (SHA-256): \`$ANDROID_CERT_SHA256\`
           - SHA256SUMS.txt ký bằng Sigstore (SHA256SUMS.txt.sigstore.json); mọi tệp có chứng thực nguồn gốc SLSA.
-          - Bản Windows chưa ký Authenticode, bản macOS ký ad-hoc chưa công chứng.
+          - Bản Windows chưa ký Authenticode.
           EOF
           sed -i 's/^          //' notes.md
           gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --draft --verify-tag \

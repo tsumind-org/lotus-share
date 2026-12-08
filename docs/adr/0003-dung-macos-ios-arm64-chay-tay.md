@@ -28,7 +28,8 @@ git show 2d0b1012f67cb75b5ef20ae70486bccb3f230d25:.github/workflows/apple.yml > 
 git show 2d0b1012f67cb75b5ef20ae70486bccb3f230d25:.github/workflows/release-lotus.yml > /tmp/release-cu.yml   # chép lại khối job macos + ios + APPLE_TEAM_ID_GHIM
 ```
 
-Windows ARM64 trong bản phát hành: `gh workflow run release-lotus.yml -f arm64=true` (chạy tay), hoặc lập ADR ngoại lệ kèm số đo.
+Dựng thử Windows ARM64: `gh workflow run release-lotus.yml -f arm64=true` (chạy tay trên main chỉ là build thử, KHÔNG tạo Release; muốn
+có trong Release phải tải tệp của lượt đó lên Release có sẵn bằng `gh release upload`), hoặc lập ADR ngoại lệ kèm số đo.
 
 ## 4. Hệ quả
 
