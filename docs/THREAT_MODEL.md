@@ -68,13 +68,17 @@ Ký hiệu: S giả mạo, T sửa đổi, R chối bỏ, I lộ thông tin, D t
 | I | App đọc lén bộ nhớ tạm | Nút Dán chỉ đọc khi người dùng bấm (Phase LS1-A); không tự đọc nền | - |
 | T | Văn bản nhận chứa liên kết độc | Hiển thị dạng văn bản thuần, người dùng tự chép/mở | Người dùng có thể bấm liên kết lừa đảo |
 
-### 2.5. Bắt buộc cập nhật (`app/lib/util/update_check.dart`, `website/public/phien-ban.json`)
+### 2.5. Bắt buộc cập nhật + cập nhật một chạm (`app/lib/util/update_check.dart`, `website/public/phien-ban.json`, ADR-0004)
 
 | | Mối đe dọa | Biện pháp | Còn lại |
 | --- | --- | --- | --- |
-| S/T | Giả `phien-ban.json` để ép "cập nhật" sang trang độc | HTTPS + chứng chỉ hệ thống tới host cố định trong app; hộp thoại chỉ mở trang Tải về chính thức, không tải/chạy tệp | Tệp phiên bản chưa ký (APP_INTEGRITY, cổng 5e) ⇒ mục 4 |
-| D | Nâng `toiThieu` giả để khoá app | Chỉ chặn khi đọc được tệp hợp lệ; lỗi mạng ⇒ không chặn (fail-open có chủ ý: app không phụ thuộc Internet) | Kẻ chiếm website có thể khoá app ⇒ ký tệp phiên bản (mục 4) |
-| I | Lộ thông tin máy khi kiểm | Yêu cầu GET không kèm định danh, không telemetry (ADR-0008, đường E1) | - |
+| S/T | Giả `phien-ban.json` để ép "cập nhật" sang trang độc | HTTPS + chứng chỉ hệ thống tới host cố định trong app; URL tải dựng từ hằng số, không lấy từ nội dung tệp | Tệp phiên bản chưa ký: chỉ quyết định "có bản mới" - chuyển sang bản kê toàn hệ có chữ ký (SEC3/INT1) |
+| S/T | Gói cập nhật giả (chiếm GitHub Release, website, DNS, mạng giữa) | Mô tả gói `_update-<nền tảng>-<kiến trúc>.json` ký Ed25519 bằng khoá updater riêng sản phẩm (Environment `release`, chỉ thẻ `v*`, người duyệt), khoá công khai ghim trong lõi Rust; kiểm chữ ký TRƯỚC khi đọc JSON, rồi `product`/`platform`/`arch`, `asset` đúng khuôn, `size` + SHA-256 tệp tải; Android kiểm thêm chứng thư APK trùng vân tay ghim + `packageName`; khoá ghim rỗng ⇒ fail closed (chỉ Tải thủ công) | Lộ khoá updater ⇒ ký được gói giả: khoá chỉ ở Environment `release`, job ký đối chiếu khoá ghim; xoay = phát hành bản ghim hai khoá trước |
+| T | Hạ cấp (phát lại mô tả gói cũ ký thật, hoặc mô tả cũ đặt dưới thẻ mới) | `version == latest` VÀ `version` > bản đang chạy; bộ cài Inno im lặng thoát khi `DisplayVersion` đã ≥ mình; Android `versionCode` > bản đang chạy | `latest` từ tệp chưa ký (chuyển tiếp) chỉ chọn được bản chính thức mới hơn, không hạ được |
+| T/E | Tráo tệp đã kiểm trước khi cài (TOCTOU), tệp tạm sót | Tệp tạm trong thư mục riêng của người dùng (`%LOCALAPPDATA%\TsuMIND\Lotus Share\Cache\update`, Android `cacheDir`), kiểm băm trên đúng tệp sẽ giao trình cài, xoá khi lỗi/huỷ và dọn lúc khởi động | Tiến trình cùng người dùng sửa được tệp - cùng mức tin với chính app |
+| E | Cập nhật gây UAC/chạy với quyền cao | Cài theo người dùng (`PrivilegesRequired=lowest`), không UAC ở luồng chuẩn; gỡ bản theo máy cũ chỉ khi người dùng chạy bộ cài có giao diện | Quy tắc tường lửa do Windows hỏi lần đầu (không tạo được khi không có quyền quản trị) |
+| D | Nâng `toiThieu` giả để khoá app | Chỉ chặn khi đọc được tệp hợp lệ; lỗi mạng ⇒ không chặn (fail-open có chủ ý: app không phụ thuộc Internet); tải gói giới hạn cỡ (dừng khi vượt `size`, ≤ 512 MiB) | Kẻ chiếm website có thể khoá app ⇒ ký tệp phiên bản (mục 4) |
+| I | Lộ thông tin máy khi kiểm/tải | GET không kèm định danh, cookie, telemetry (ADR-0008, E1/E2); khai `network-egress.json` | - |
 
 ### 2.6. Website `lotus.tsumind.com` (Cloudflare Worker, `website/`)
 

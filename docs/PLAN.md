@@ -127,8 +127,11 @@ cài đúng bản cho hệ điều hành/kiến trúc; chặn bản bị can thi
 mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều bảo đảm được là bản bị sửa không nhận cập nhật trong app, gói cài luôn
 được kiểm chữ ký, không hạ cấp. Làm TRƯỚC Android A của TM7b (cầu nối dùng chung luồng cài Android).
 
-- [ ] Thiết kế + `docs/THREAT_MODEL.md` (mục cập nhật): khoá ký mô tả gói (2.7.1) - 👤 chủ dự án tạo khoá (agent không tạo/xoay khoá
-      ký); khoá công khai ghim trong app; chống hạ cấp; tệp tạm + xoá khi lỗi/huỷ
+- [x] Thiết kế + `docs/THREAT_MODEL.md` (mục cập nhật): khoá ký mô tả gói (2.7.1); khoá công khai ghim trong app; chống hạ cấp; tệp tạm
+      + xoá khi lỗi/huỷ - `docs/adr/0004-cn2-cap-nhat-mot-cham.md`, THREAT_MODEL mục 2.5 (09/12/2026)
+- [ ] 👤 Chủ dự án chạy `scripts/tao-khoa-updater.sh` (Environment `release`, secret `LOTUS_UPDATER_KEY`, `data/updater/jwks.json`) - agent
+      không tạo/xoay khoá ký; trước đó app fail closed (chỉ Tải thủ công)
+- [ ] Lõi Rust `packages/core/src/update/` (feature `update`): kiểm mô tả gói + tải + băm, test 2.7 (a)-(f) mức lõi; cầu nối FRB
 - [ ] Phát hành: workflow ký mô tả gói (`version`, tên tệp, kích thước, SHA-256 theo hệ điều hành/kiến trúc) đặt cạnh tệp Release
 - [ ] Windows: bộ cài Inno theo người dùng (`PrivilegesRequired=lowest`, `{localappdata}\Programs\TsuMIND\Lotus Share`, nhóm Start Menu
       `TsuMIND`), chuyển bản cài cũ `{autopf}` không mất cài đặt; cập nhật ngầm `/VERYSILENT /SUPPRESSMSGBOXES` rồi tự mở lại; bản cài qua
@@ -140,6 +143,7 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 - [ ] Modal trong app (2.2/2.7): tiến trình %, Huỷ, Thử lại, Tải thủ công; không mở trình duyệt ở luồng chuẩn; CLI `lotus-share-cli update`
 - [ ] `app-integrity.json` (`install_scope: per-user`, `silent_update`), `docs/ARCHITECTURE.md` bảng 3 thư mục
 - [ ] Test 2.7 (a)-(f) + 👤 kiểm tay Windows thật (không UAC, không cửa sổ cài) và Android thật
+- Sau CN2 (ADR-0004 mục 4): Phase Linux (AppImage `rename` nguyên tử, APT/RPM in lệnh) - ngoại lệ ADR-0009 làm Linux song song
 
 ## Phase LS1 - Nút Dán văn bản, khám phá thiết bị sau khi đổi mạng, kết nối QR (phiếu `20261126-LS1`, kèm `LG4`)
 
