@@ -1,12 +1,90 @@
 ---
+// Trang Bản quyền (phiếu 20261125-BQ1): tác giả, đồng tác giả (tác giả dự án gốc), những người đóng góp của repo gốc và
+// repo lotus-share, các phiên bản - từ bản chụp src/data/ban-quyen.json (scripts/ban-quyen-github.mjs, không gọi GitHub
+// lúc xem). NOTICE + LICENSE giữ nguyên văn bên dưới: trang chỉ BỔ SUNG ghi công, không thay NOTICE.
 import TaiLieu from '../components/TaiLieu.astro';
-import { docTep } from '../lib/noi-dung';
+import { REPO_URL, docTep } from '../lib/noi-dung';
+import { banQuyen as bq } from '../lib/ban-quyen';
 const giayPhep = docTep('LICENSE');
 const thongBao = docTep('NOTICE');
+const hoSo = (login: string) => `https://github.com/${login}`;
+const soCommit = (n: number) => n.toLocaleString('vi-VN');
+const ngoai = { target: '_blank', rel: 'noopener noreferrer' };
+const TEN_NHOM: Record<string, string> = {
+  'localsend/localsend': 'Dự án gốc LocalSend',
+  'tsumind-org/lotus-share': 'Lotus Share',
+};
+const mucLuc = [
+  { id: 'tac-gia', ten: 'Tác giả' },
+  { id: 'nguoi-dong-gop', ten: 'Người đóng góp' },
+  { id: 'phien-ban', ten: 'Các phiên bản' },
+  { id: 'thong-bao-sua-doi', ten: 'Thông báo (NOTICE)' },
+  { id: 'giay-phep-apache', ten: 'Giấy phép Apache 2.0' },
+];
 ---
-<TaiLieu tieuDe="Bản quyền" moTa="Bản quyền và giấy phép của Lotus Share: toàn văn Giấy phép Apache 2.0, tệp thông báo NOTICE và tóm tắt quyền, nghĩa vụ khi dùng lại mã nguồn." duongDan="/ban-quyen/">
+<TaiLieu tieuDe="Bản quyền" moTa="Bản quyền Lotus Share: tác giả, đồng tác giả, những người đóng góp, các phiên bản, toàn văn Giấy phép Apache 2.0 và tệp thông báo NOTICE." duongDan="/ban-quyen/" mucLuc={mucLuc}>
   <h1>Bản quyền</h1>
-  <p>Lotus Share là sản phẩm của TsuMIND. Toàn bộ mã nguồn phát hành theo Giấy phép Apache 2.0 dưới đây; thông báo bản quyền bắt buộc theo giấy phép nằm trong tệp NOTICE và LICENSE.</p>
+  <p class="ban-quyen__tom-tat"><strong>Tác giả: TsuMIND + {bq.soContributors} người đóng góp</strong></p>
+  <p>Lotus Share là phần mềm mã nguồn mở của TsuMIND, xây dựng tiếp từ mã nguồn của dự án LocalSend do cộng đồng phát triển. Trang này ghi công mọi người đã góp mã, kèm danh sách phiên bản. Số liệu chụp từ GitHub ngày {bq.chupNgay} và cập nhật hằng tuần; trang không gọi GitHub khi bạn xem.</p>
+
+  <h2 id="tac-gia">Tác giả và đồng tác giả</h2>
+  <ul class="ban-quyen__tac-gia">
+    <li class="the">
+      <img src="/brand/lotus-share-96.png" alt="" width="48" height="48" loading="lazy" decoding="async" />
+      <div>
+        <p class="ban-quyen__vai">Tác giả</p>
+        <h3>TsuMIND (Nguyễn Trang Tình Sử)</h3>
+        <p>Phát triển Lotus Share: <a href={REPO_URL} {...ngoai}>{bq.tacGia.repo}</a> · {soCommit(bq.tacGia.commit)} commit</p>
+      </div>
+    </li>
+    <li class="the">
+      <img src={`/ban-quyen/anh/${bq.dongTacGia.anh}`} alt="" width="48" height="48" loading="lazy" decoding="async" />
+      <div>
+        <p class="ban-quyen__vai">Đồng tác giả - tác giả gốc</p>
+        <h3><a href={hoSo(bq.dongTacGia.login)} {...ngoai}>{bq.dongTacGia.ten || bq.dongTacGia.login}</a></h3>
+        <p>Tác giả dự án gốc <a href={`https://github.com/${bq.dongTacGia.repo}`} {...ngoai}>{bq.dongTacGia.repo}</a> · {soCommit(bq.dongTacGia.commit)} commit</p>
+      </div>
+    </li>
+  </ul>
+
+  <h2 id="nguoi-dong-gop">Những người đóng góp</h2>
+  <p>Tài khoản GitHub có commit trong repo, xếp theo số commit. Không tính tài khoản tự động (bot) và tài khoản của tác giả. Repo Lotus Share giữ nguyên lịch sử của dự án gốc, nên nhóm Lotus Share chỉ đếm phần commit thêm sau phần thừa hưởng (mỗi người được ghi công một lần cho mỗi commit; con số của nhóm này là ước lượng).</p>
+  {bq.nhom.map((g) => (
+    <>
+      <h3 id={`dong-gop-${(g.repo.split('/')[1] ?? g.repo).toLowerCase()}`}>{TEN_NHOM[g.repo] ?? g.repo} <span class="goi__ten">({g.repo}, {g.ds.length} người)</span></h3>
+      {g.ds.length ? (
+        <ul class="ban-quyen__luoi">
+          {g.ds.map((n) => (
+            <li>
+              <a href={hoSo(n.login)} {...ngoai}>
+                <img src={`/ban-quyen/anh/${n.anh}`} alt="" width="40" height="40" loading="lazy" decoding="async" />
+                <span><span class="ban-quyen__ten">{n.ten || n.login}</span>{n.ten && <span class="ban-quyen__login">@{n.login}</span>}<span class="ban-quyen__login">{soCommit(n.commit)} commit</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>Chưa có người đóng góp ngoài tác giả. Muốn góp mã? Xem <a href={`${REPO_URL}/issues`} {...ngoai}>các việc đang mở</a> trên GitHub.</p>
+      )}
+    </>
+  ))}
+
+  <h2 id="phien-ban">Các phiên bản</h2>
+  <div class="bang">
+    <table>
+      <thead><tr><th scope="col">Phiên bản</th><th scope="col">Ngày</th><th scope="col">Ghi chú</th></tr></thead>
+      <tbody>
+        {bq.phienBan.map((p) => (
+          <tr>
+            <th scope="row">{p.tag}{p.moiNhat && <span class="ban-quyen__nhan">Mới nhất</span>}{p.thuNghiem && <span class="ban-quyen__nhan">Thử nghiệm</span>}</th>
+            <td>{p.ngay}</td>
+            <td><a href={p.url} {...ngoai}>GitHub<span class="an-di">: ghi chú phát hành {p.tag}</span></a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Ghi chú của từng bản cũng có ở <a href="/nhat-ky/">Nhật ký thay đổi</a>.</p>
 
   <h2 id="thong-bao-sua-doi">Thông báo (NOTICE, nguyên văn)</h2>
   <pre class="giay-phep" tabindex="0" lang="en">{thongBao}</pre>
@@ -15,4 +93,5 @@ const thongBao = docTep('NOTICE');
   <pre class="giay-phep" tabindex="0" lang="en">{giayPhep}</pre>
   <p>Tóm tắt không chính thức: bạn được dùng, sao chép, sửa, phân phối, kể cả cho mục đích thương mại, miễn là giữ thông báo bản quyền, giấy phép và tệp NOTICE, và ghi rõ các tệp đã sửa. Giấy phép cũng cấp quyền sử dụng bằng sáng chế của người đóng góp. Phần mềm được cung cấp "nguyên trạng", không kèm bảo đảm. Khi có khác biệt, bản tiếng Anh ở trên có giá trị.</p>
   <p>Các thư viện bên thứ ba giữ giấy phép riêng; danh sách đầy đủ xem trong ứng dụng ở Cài đặt, Giới thiệu, <em>Giấy phép và bản quyền</em>.</p>
+  <p class="goi__ten">Nguồn số liệu: <a href={`${REPO_URL}/blob/main/website/src/data/ban-quyen.json`} {...ngoai}>ban-quyen.json</a> trên GitHub.</p>
 </TaiLieu>

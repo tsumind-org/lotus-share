@@ -89,14 +89,15 @@ Sau `dart run slang`, chạy `python3 -I tools/fix_slang_format.py` (dấu `;` c
 | Tên nội bộ `localsend_app`, `localsend_isolates`, crate `localsend`, package Kotlin `org.localsend.localsend_app`, tên kênh nền tảng | Người dùng không thấy; đổi cần build thử mọi nền tảng (cầu nối Rust-Flutter sinh mã) | Đổi trong task riêng (logs/STATE.md); định danh cài đặt đã riêng: `docs/vi/PHAT-HANH.md` mục 1 |
 | Tên gói `lotus-share` (Scoop, Homebrew, APT, RPM; winget `tsudev.LotusShare`) thay khuôn `tsudev-<ten>` (PACKAGING.md mục 2) | Đổi tên sản phẩm 12/11/2026 (chủ dự án). Tên cũ `tsudev-lotus` vẫn nhận bản mới: APT gói chuyển tiếp, RPM Provides+Obsoletes, cask/manifest tên cũ deprecate (CI kiểm nâng cấp thật) | Đề xuất ở `tsumind-standards` phiếu `logs/handover/20261112-02_de-xuat-ten-goi-thuong-hieu-rieng.md`; ngoại lệ ghi đích danh `tenRieng` ở `linux-packages/products.json` |
 | AppImage + `.zsync` giữ tên `lotus-share-<ver>-linux-<x86-64\|arm-64>.AppImage` thay khuôn `{tên-gói}_{ver}_{os}-{arch}` (VERSIONING v3) | AppImage đã cài nhúng thông tin cập nhật zsync dò theo mẫu tên cũ; đổi tên là AppImageUpdate im lặng không thấy bản mới (phiếu `logs/handover/20261117-V1_*` mục 6) | Giữ vĩnh viễn hoặc đến khi mọi AppImage đã cài mang thông tin cập nhật mới (cần phát hành song song tên cũ >= 1 năm) |
-| Không ghi "Dựa trên LocalSend x.y.z" ở Release notes / Giới thiệu (VERSIONING v3, mục bản fork) | Quyết định chủ dự án 12/11/2026 (B.5): sản phẩm độc lập, không tham chiếu thương hiệu LocalSend; ghi công gốc giữ ở LICENSE + NOTICE (Giới thiệu > Giấy phép) theo Apache-2.0 mục 4 | Giữ; nếu chuẩn bắt buộc thì đề xuất ngoại lệ ở `tsumind-standards` |
+| Không ghi "Dựa trên LocalSend x.y.z" ở Release notes / Giới thiệu (VERSIONING v3, mục bản fork) | Quyết định chủ dự án 12/11/2026 (B.5): sản phẩm độc lập; ghi công gốc ở LICENSE + NOTICE (Giới thiệu > Giấy phép) theo Apache-2.0 mục 4. Từ 10/12/2026 (phiếu BQ1, chủ dự án chốt) trang `/ban-quyen/` website ghi rõ đồng tác giả + người đóng góp của dự án gốc LocalSend | Giữ cho Release notes / Giới thiệu; nếu chuẩn bắt buộc thì đề xuất ngoại lệ ở `tsumind-standards` |
 | Cập nhật một chạm Windows dùng Inno theo người dùng + mô tả gói ký, không Velopack; bản qua winget tự cập nhật bằng chính bộ cài thay `winget upgrade` (APP_INTEGRITY 2.7 bảng kênh) | Inno đã có ở mọi kênh, winget chỉ chạy bộ cài này và đọc cùng khoá gỡ cài đặt HKCU; an toàn dựa vào mô tả gói ký (2.7.1) như nhau (ADR-0004 mục 2.4) | Giữ; manifest winget chuyển `Scope: user` CÙNG bản phát hành đầu có Inno theo người dùng |
 | Logo riêng Lotus Share làm icon/favicon thay dấu hiệu chung TsuMIND (BRAND_ASSETS mục 12.3) | Quyết định chủ dự án 11/11/2026: mỗi sản phẩm có điểm nhấn riêng | Đề xuất ở `tsumind-standards` phiếu `logs/handover/20261112-01_de-xuat-logo-rieng-tung-san-pham.md` (đã bổ sung Lotus Share); chân trang website vẫn ghi `© TsuMIND` |
 
 ### B.5. Việc riêng của repo cần biết trước khi sửa
 
 - **Không còn gộp mã LocalSend** (từ 12/11/2026, quyết định chủ dự án): không có remote `upstream`, không tham chiếu
-  giao thức/cấu hình/thương hiệu LocalSend. Lỗ hổng trong mã bắt nguồn từ đó: tự vá.
+  giao thức/cấu hình/thương hiệu LocalSend (ngoại lệ duy nhất: ghi công ở trang `/ban-quyen/`, phiếu BQ1). Lỗ hổng trong mã
+  bắt nguồn từ đó: tự vá.
 - **Giao thức riêng** từ 2.0: cổng 53420, nhóm multicast `224.0.0.168` / `ff12::1075:5ea0`, API `/api/lotus/v2/`
   (`docs/vi/KHAM-PHA-THIET-BI.md`). Bản 1.x không nói chuyện được với 2.x.
 - **Hợp đồng giao thức cho client khác trong hệ** (TsuFiles): `docs/GIAO-THUC-LOTUS-V2.md` + mẫu `docs/giao-thuc-mau/`
@@ -110,7 +111,10 @@ Sau `dart run slang`, chạy `python3 -I tools/fix_slang_format.py` (dấu `;` c
 - Không bao giờ chép khóa riêng, keystore Android, chứng thư ký mã vào repo (`/secrets` đã ignore).
 - LICENSE giữ nguyên văn (kể cả dòng bản quyền gốc - Apache-2.0 mục 4c bắt buộc giữ thông báo bản quyền trong mã
   nguồn); NOTICE + LICENSE hiện trong ứng dụng ở Giới thiệu > Giấy phép và bản quyền (`app/assets/legal/`, test
-  `legal_assets_test.dart` chặn lệch). Không thêm ghi công ở chỗ khác.
+  `legal_assets_test.dart` chặn lệch). Ghi công bổ sung DUY NHẤT ở trang `/ban-quyen/` website (phiếu BQ1, chủ dự án chốt
+  10/12/2026): tác giả TsuMIND, đồng tác giả = tác giả repo gốc `localsend/localsend`, người đóng góp cả hai repo, các phiên bản -
+  bản chụp `website/src/data/ban-quyen.json` do `website/scripts/ban-quyen-github.mjs` sinh, workflow `ban-quyen.yml` mở PR hằng tuần.
+  Không thêm ghi công ở chỗ khác.
 - Hướng dẫn kỹ thuật (isolate, lõi Rust, FOSS build): `docs/KIEN-TRUC-KY-THUAT.md`.
 - Định danh cài đặt (`com.tsudev.lotusshare`, `lotus_share`, AppId Inno) và quy trình phát hành, khóa ký: `docs/vi/PHAT-HANH.md`.
   Khóa ký APK nằm ngoài repo (`~/.config/lotus-share/keys/`); KHÔNG BAO GIỜ commit.

@@ -10,7 +10,8 @@
     "deploy": "npm run build && wrangler deploy",
     "check:a11y": "node scripts/check-a11y.mjs",
     "check:theme": "node scripts/check-theme.mjs",
-    "check:ts": "astro check --minimumFailingSeverity warning"
+    "check:ts": "astro check --minimumFailingSeverity warning",
+    "chup:ban-quyen": "node scripts/ban-quyen-github.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

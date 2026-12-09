@@ -1,6 +1,6 @@
 # PHIẾU BQ1 - Trang "Bản quyền": tác giả, đồng tác giả, contributors, các phiên bản
 
-- **Mã phiếu**: 20261125-BQ1 - **Từ**: phiên `tsudev-7d` (repo tsudev), 25/11/2026 - **Trạng thái**: MỞ
+- **Mã phiếu**: 20261125-BQ1 - **Từ**: phiên `tsudev-7d` (repo tsudev), 25/11/2026 - **Trạng thái**: ĐANG XỬ LÝ (chờ gộp PR)
 - **Phiếu gốc**: `~/projects/tsudev/logs/handover/20261125-ECO1_nhan-open-private-ho-so-ung-ho-go-pro.md` (mục 1.2, 5)
 - **Yêu cầu chủ dự án (25/11/2026)**: minh bạch quyền tác giả - người dùng phân biệt được sản phẩm do cá nhân/cộng đồng
   xây; đáp ứng điều khoản giấy phép và pháp luật về quyền tác giả.
@@ -25,3 +25,15 @@
 ## Kết quả xử lý
 
 - 25/11/2026 - tsudev-7d: mở phiếu.
+- 10/12/2026 - lotus-share (Claude): chủ dự án CHỐT hướng "Đủ theo BQ1" (thay quyết định 12/11/2026 ở AGENTS.md B.4/B.5 về phần
+  ghi công): trang Bản quyền website ghi tác giả TsuMIND; đồng tác giả = repo gốc (tên + liên kết như NOTICE); contributors của CẢ repo
+  gốc lẫn `tsumind-org/lotus-share` (lọc bot); danh sách phiên bản. Khi làm: sửa AGENTS.md B.4 dòng "Không ghi Dựa trên LocalSend" +
+  B.5 "Không thêm ghi công ở chỗ khác" cho khớp; NOTICE/LICENSE giữ nguyên. Chưa viết mã (phiên sau, sau CN2 bước Inno hoặc xen trước).
+- 10/12/2026 - lotus-share (Claude): LÀM XONG trên nhánh `feat/bq1-ban-quyen`. Mục 1: `/ban-quyen/` có Tác giả TsuMIND (328 commit
+  riêng), Đồng tác giả Tienisto (Tien Nam Do, `localsend/localsend`), người đóng góp 2 nhóm (ảnh tự host, tên, hồ sơ, số commit; lọc bot +
+  tài khoản tự động + tài khoản chủ dự án), 7 phiên bản (DD/MM/YYYY, nhãn Mới nhất). Repo lotus-share mang cả lịch sử gốc ⇒ nhóm Lotus
+  Share chỉ đếm commit vượt phần thừa hưởng (hiện 0 người ngoài chủ dự án). Mục 2: `website/scripts/ban-quyen-github.mjs` (+ `--check`),
+  `website/src/lib/ban-quyen.ts` kiểm lúc build, workflow `.github/workflows/ban-quyen.yml` thứ Hai hằng tuần (ghim SHA, quyền theo job).
+  Mục 3: NOTICE/LICENSE không đổi, vẫn nguyên văn cuối trang. Mục 4: `Tác giả: TsuMIND + 250 người đóng góp` (tiếng Việt theo ADR-0021;
+  tsumind.com đang ghi 240 - chênh do khác cách đếm, xem phiếu BQ1C nếu cần). Mục 5: a11y Sáng/Tối 0 lỗi, theme 0 lỗi, không chữ "do AI".
+  AGENTS.md B.4/B.5 sửa cùng PR.
