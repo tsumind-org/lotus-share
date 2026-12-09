@@ -110,13 +110,36 @@ Nghiệm thu: website build + a11y + theme 0 lỗi; `check-hosts.sh lotus` đạ
       dự án chọn 09/12, theo bảng B8 chuẩn)
 - [x] Test chặn hồi quy `app/test/unit/config/dinh_danh_cai_dat_test.dart` (CompanyName, cấm hàm thư mục phụ thuộc CompanyName,
       ID Linux/macOS giữ); khoá ký/updater/keystore không đổi (`git diff` rỗng)
-- [ ] Android A - bản cầu nối (ID cũ, phát hành TRƯỚC): `phien-ban.json` thêm trường tuỳ chọn báo ID mới; app ID cũ thấy trường
-      ⇒ hộp thoại một lần: xuất Sao lưu -> tải bản mới -> nhập Sao lưu -> mở Cài đặt ứng dụng để gỡ bản cũ; test widget + parse
+- [ ] Android A - bản cầu nối (ID cũ, phát hành TRƯỚC; cần CN2 mục Android xong): `phien-ban.json` thêm trường tuỳ chọn báo ID mới;
+      app ID cũ thấy trường ⇒ hộp thoại 4 bước (agent chọn theo ủy quyền 09/12): [Xuất sao lưu] -> [Cài bản mới] (tải + kiểm chứng thư
+      + `PackageInstaller`, một xác nhận hệ điều hành) -> nhập sao lưu ở bản mới -> [Mở cài đặt để gỡ bản này]; "Để sau" giữ dòng nhắc ở
+      Cài đặt; test widget + parse
 - [ ] Android B - đổi `applicationId` `com.tsumind.lotusshare` (cùng keystore, `ANDROID_CERT_SHA256` không đổi) ở bản phát hành
       SAU bản cầu nối; app mới thấy gói cũ (`<queries>`) ⇒ nhắc một lần nhập Sao lưu + gỡ bản cũ; bật trường ở `phien-ban.json`
 - [ ] B10: winget `tsumind.LotusShare`, bucket Scoop `tsumind`, APT/RPM theo cầu nối `PACKAGING.md`; bản cầu nối kênh cũ
 - [ ] 👤 Cửa hàng: listing mới nếu đổi `applicationId` (không tự gỡ listing cũ)
 - [ ] Gỡ mẫu nhóm 5 khỏi `allowlist-legacy.txt`; nhóm 4 thu về đúng tệp Linux/macOS/iOS giữ vĩnh viễn sau Android B
+
+## Phase CN2 - Cập nhật một chạm + vị trí cài/dữ liệu `TsuMIND` (`APP_INTEGRITY.md` 2.2/2.7/2.7.1, `INSTALL_LOCATIONS.md`, phiếu KN-0049)
+
+Chỉ đạo chủ dự án 09/12/2026 (ủy quyền tự chọn giải pháp): có bản mới ⇒ app đã cài hiện yêu cầu cập nhật; bấm cập nhật ⇒ tự tải + tự
+cài đúng bản cho hệ điều hành/kiến trúc; chặn bản bị can thiệp; mọi thứ ở chỗ mang tên `TsuMIND`. Giới hạn nói thật (`APP_INTEGRITY.md`
+mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều bảo đảm được là bản bị sửa không nhận cập nhật trong app, gói cài luôn
+được kiểm chữ ký, không hạ cấp. Làm TRƯỚC Android A của TM7b (cầu nối dùng chung luồng cài Android).
+
+- [ ] Thiết kế + `docs/THREAT_MODEL.md` (mục cập nhật): khoá ký mô tả gói (2.7.1) - 👤 chủ dự án tạo khoá (agent không tạo/xoay khoá
+      ký); khoá công khai ghim trong app; chống hạ cấp; tệp tạm + xoá khi lỗi/huỷ
+- [ ] Phát hành: workflow ký mô tả gói (`version`, tên tệp, kích thước, SHA-256 theo hệ điều hành/kiến trúc) đặt cạnh tệp Release
+- [ ] Windows: bộ cài Inno theo người dùng (`PrivilegesRequired=lowest`, `{localappdata}\Programs\TsuMIND\Lotus Share`, nhóm Start Menu
+      `TsuMIND`), chuyển bản cài cũ `{autopf}` không mất cài đặt; cập nhật ngầm `/VERYSILENT /SUPPRESSMSGBOXES` rồi tự mở lại; bản cài qua
+      winget/Scoop ⇒ gọi ngầm trình quản lý gói; bản portable ⇒ chỉ báo + Tải thủ công
+- [ ] Dữ liệu Windows `%APPDATA%\Lotus Share` -> `%APPDATA%\TsuMIND\Lotus Share` (chép lần chạy đầu, giữ chỗ cũ tới TM11,
+      `INSTALL_LOCATIONS.md` mục 6) + test nâng cấp; mở rộng `dinh_danh_cai_dat_test.dart` (cấm `SharedPreferencesAsync`/`WithCache`, quét
+      `packages/localsend_isolates/lib` - góp ý rà #160)
+- [ ] Android APK: tải đúng ABI, kiểm SHA-256 + chứng thư APK trùng vân tay ghim TRƯỚC khi giao `PackageInstaller` (session API)
+- [ ] Modal trong app (2.2/2.7): tiến trình %, Huỷ, Thử lại, Tải thủ công; không mở trình duyệt ở luồng chuẩn; CLI `lotus-share-cli update`
+- [ ] `app-integrity.json` (`install_scope: per-user`, `silent_update`), `docs/ARCHITECTURE.md` bảng 3 thư mục
+- [ ] Test 2.7 (a)-(f) + 👤 kiểm tay Windows thật (không UAC, không cửa sổ cài) và Android thật
 
 ## Phase LS1 - Nút Dán văn bản, khám phá thiết bị sau khi đổi mạng, kết nối QR (phiếu `20261126-LS1`, kèm `LG4`)
 

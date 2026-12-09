@@ -35,11 +35,11 @@
       (rà opus ĐẠT trên PR bot): #156 `qrcode` 0.15 (thay #123), #157 Pillow 13 (thay #152), #158 `flex_color_picker` 4.0 (thay #125) - đã
       gộp, PR bot đóng. Lock #158 kéo `test` 1.32 vẫn xanh ⇒ luật `ignore test >=1.32` trong `.github/dependabot.yml` có thể đã lỗi thời
       (xem lại khi rà Dependabot kế).
-- [ ] **TM7b đang làm 09/12** (nhánh `feat/tm7b-dinh-danh-cai-dat`): 👤 chủ dự án chọn đổi Android `applicationId` ->
-      `com.tsumind.lotusshare`. Đã: Windows `CompanyName` -> `TsuMIND` (không cần bước chép - cài đặt ở `%APPDATA%\Lotus Share`),
-      Linux/macOS/iOS giữ ID, test `dinh_danh_cai_dat_test.dart`, phiếu DL1 điền Kết quả. Kế: Android A (bản cầu nối ID cũ) ->
-      phát hành -> Android B (đổi ID), rồi B10 kênh gói. Rà quét 17:35 còn 1 vi phạm = Scorecard Code-Review/Branch-Protection
-      (đã có lý do THREAT_MODEL mục 3, ADR-0011).
+- [ ] **TM7b đang làm** (09/12): #160 ĐÃ GỘP (Windows `CompanyName` -> `TsuMIND`, Linux/macOS/iOS giữ ID, test định danh; rà opus
+      ĐẠT). 👤 chủ dự án chọn đổi Android `applicationId` -> `com.tsumind.lotusshare` và ủy quyền agent tự chọn giải pháp cập nhật ⇒
+      **Phase kế: CN2** (cập nhật một chạm + vị trí `TsuMIND`, `docs/PLAN.md`), rồi Android A -> phát hành -> Android B -> B10.
+      Phiếu KN-0049 gửi bộ quy ước (đã nhận: nâng cổng chặn phát hành 2.7 + INSTALL_LOCATIONS, quét toàn hệ). AKB `LES-20261209-1912-9adf`.
+      👤 CN2 cần chủ dự án tạo khoá ký mô tả gói (2.7.1) - agent không tạo khoá ký.
 - [ ] **Phase kế: TM7b** (`docs/PLAN.md`, phiếu `20261201-DL1`). Đầu TM7b: sync quy ước **v11.2.0** (ADR-0004: chạy
       `.standards/scripts/kiem-tai-khoan-may.sh` trước khi tự gộp; Dependabot vá/minor tự gộp có rào chắn, `qrcode` 0.15 vẫn MAJOR). TK1 đóng 02/12 (👤 đã xoá `lotus-share-cloudflare.env`);
       NN1 xong 02/12 (quy ước **v11.1.0**, `docs/ARCHITECTURE.md`). Sau đó: NN1b (THREAT_MODEL trước C1, forbid unsafe, fuzz,
