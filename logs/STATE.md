@@ -43,6 +43,8 @@
 - [ ] **CN2 đang làm** (09/12): thiết kế ADR-0004 + THREAT_MODEL 2.5 + `scripts/tao-khoa-updater.sh` (PR `docs/cn2-thiet-ke`). 👤 Chủ dự án
       chạy `./scripts/tao-khoa-updater.sh` trong terminal thật (tạo Environment `release` + secret `LOTUS_UPDATER_KEY`, ghi khoá công khai
       vào `data/updater/jwks.json`), rồi báo agent ghim khoá. Bước kế: lõi Rust `packages/core/src/update/`.
+      09/12: #162 gộp; khoá `lotus-share-updater-2026` ĐÃ TẠO (Environment `release`: thẻ `v*`, người duyệt, `can_admins_bypass=false`;
+      không sao lưu). Bước kế: lõi Rust ghim khoá từ `data/updater/jwks.json` (test chặn lệch); HD-0068 hạn 23/12.
 - [ ] **Phase kế: TM7b** (`docs/PLAN.md`, phiếu `20261201-DL1`). Đầu TM7b: sync quy ước **v11.2.0** (ADR-0004: chạy
       `.standards/scripts/kiem-tai-khoan-may.sh` trước khi tự gộp; Dependabot vá/minor tự gộp có rào chắn, `qrcode` 0.15 vẫn MAJOR). TK1 đóng 02/12 (👤 đã xoá `lotus-share-cloudflare.env`);
       NN1 xong 02/12 (quy ước **v11.1.0**, `docs/ARCHITECTURE.md`). Sau đó: NN1b (THREAT_MODEL trước C1, forbid unsafe, fuzz,

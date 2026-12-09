@@ -1,1 +1,1 @@
-{"keys":[]}
+{"keys":[{"kty":"OKP","crv":"Ed25519","x":"cTgKCuHHUBtu0bQqcbjN_1EYax4312_wzUoH0t2q0IM","use":"sig","alg":"EdDSA","kid":"lotus-share-updater-2026"}]}
