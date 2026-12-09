@@ -44,7 +44,7 @@ trình cài của nền tảng; KHÔNG có đường Dart nào tự đọc mô t
 - Nội dung đúng 2.7.1: `{"v":1,"product":"lotus-share","platform","arch","version","asset","size","sha256"}`; trường lạ ⇒ từ chối.
 - `.sig` = JWS payload tách `<b64url(header)>..<b64url(chữ ký)>`, header `{"alg":"EdDSA","kid":"lotus-share-updater-2026"}`, chữ ký phủ
   `b64url(header) + "." + b64url(đúng các byte đã tải)` - cùng định dạng bản kê, kiểm bằng `verify_strict`, rồi mới phân tích JSON.
-- URL dựng từ hằng số + `latest` đã kiểm cú pháp `^\d{2}\.\d{1,2}\.\d{4}$`:
+- URL dựng từ hằng số + `latest` đã kiểm cú pháp `^[0-9]{2}\.[0-9]{1,2}\.[0-9]{4}$` (chỉ chữ số ASCII; so phiên bản theo số từng phần, không so chuỗi):
   `https://github.com/tsumind-org/lotus-share/releases/download/v<V>/<tên>`. Không lấy URL từ dữ liệu tải về.
 - Thứ tự kiểm, sai bước nào dừng + xoá tệp tạm: cỡ `.sig`/mô tả (≤ 1 KiB / 4 KiB) ⇒ chữ ký với khoá ghim ⇒ lược đồ ⇒ `product`/`platform`/
   `arch` khớp bản đang chạy ⇒ `version == latest` (2.2) VÀ `version` > bản đang chạy (`VERSIONING.md` mục 2) ⇒ `asset` đúng khuôn tên của cặp
@@ -54,27 +54,36 @@ trình cài của nền tảng; KHÔNG có đường Dart nào tự đọc mô t
 ### 2.4. Windows: Inno Setup theo người dùng (không chuyển Velopack)
 
 - `PrivilegesRequired=lowest`, bỏ `PrivilegesRequiredOverridesAllowed`, `DefaultDirName={localappdata}\Programs\TsuMIND\Lotus Share`,
-  lối tắt `{userprograms}\TsuMIND\Lotus Share.lnk`, giữ `AppId` (bản cài đè đúng chỗ, winget/Scoop đọc cùng khoá gỡ cài đặt HKCU).
+  `UsePreviousAppDir=no`, lối tắt `{userprograms}\TsuMIND\Lotus Share.lnk`, giữ `AppId` (winget đọc cùng khoá gỡ cài đặt HKCU).
+- **Chuyển thư mục của bản theo người dùng cũ**: bộ cài cũ cho chọn "chỉ mình tôi" (`PrivilegesRequiredOverridesAllowed=dialog`) nên đã
+  có bản ở `%LOCALAPPDATA%\Programs\Lotus Share`. Bộ cài mới (bước `ssInstall`): `InstallLocation` của khoá HKCU `{AppId}_is1` khác `{app}`
+  ⇒ chạy trình gỡ cũ `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART` (theo người dùng, không UAC; dữ liệu ở `%APPDATA%` không bị chạm) rồi cài
+  vào chỗ mới.
   Giữ Inno vì: bộ cài đã có ở mọi kênh (Release, winget đang duyệt), gỡ bản `tsudev-lotus` cũ, công cụ chẩn đoán mạng; Velopack thêm
-  một định dạng gói + đổi thư mục chương trình lần nữa mà không thêm an toàn (mô tả gói ký vẫn bắt buộc).
+  một định dạng gói + đổi thư mục chương trình lần nữa mà không thêm an toàn (mô tả gói ký vẫn bắt buộc). Lệch bảng 2.7 (Velopack,
+  `winget upgrade`) khai ở `AGENTS.md` B.4; manifest winget chuyển `Scope: user` ở bản kế.
 - **Cập nhật ngầm**: app chạy bộ cài đã kiểm bằng `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /MOLAI=1` rồi thoát; mục
   `[Run]` có `Check` đọc `{param:MOLAI}` mở lại app sau khi cài. Inno cài nguyên tử theo tệp và có nhật ký gỡ, bản cũ hỏng khi cài dở thì
-  vẫn có bộ cài trong `Cache\update` để Thử lại. Bộ cài chống hạ cấp lần hai: `DisplayVersion` trong khoá gỡ cài đặt ≥ phiên bản của
-  mình ⇒ thoát (mã 1) khi chạy im lặng.
-- **Nhận biết kênh lúc chạy** (theo đường dẫn tệp chạy, chuẩn hoá chữ hoa/thường):
+  vẫn có bộ cài trong `Cache\update` để Thử lại. Bộ cài chống hạ cấp lần hai: `DisplayVersion` (HKCU) so THEO SỐ từng phần ≥ phiên bản
+  của mình ⇒ thoát (mã 1) khi chạy im lặng.
+- **Chống tráo tệp (TOCTOU)**: lõi Rust mở bộ cài đã tải chỉ cho chia sẻ ĐỌC (`share_mode` = `FILE_SHARE_READ`, cấm ghi/xoá/đổi tên), băm
+  trên đúng handle đó, giữ handle tới khi tự `CreateProcess` bộ cài (`std::process::Command` trong lõi, không qua Dart).
+- **Nhận biết kênh lúc chạy** (đường dẫn chuẩn hoá, so không phân biệt hoa/thường; KHÔNG so đường dẫn cứng cho Inno):
   | Dấu hiệu | Kênh | Cách cập nhật |
   | --- | --- | --- |
-  | Nằm trong `%LOCALAPPDATA%\Programs\TsuMIND\Lotus Share` + có khoá gỡ cài đặt HKCU `{AppId}_is1` | Inno theo người dùng (kể cả cài qua winget - winget chỉ chạy bộ cài này, đọc cùng khoá) | luồng 2.3 + chạy ngầm bộ cài |
+  | `InstallLocation` của khoá HKCU `{AppId}_is1` trùng thư mục tệp chạy (kể cả chỗ cũ `%LOCALAPPDATA%\Programs\Lotus Share`) | Inno theo người dùng (kể cả cài qua winget - winget chỉ chạy bộ cài này, đọc cùng khoá) | luồng 2.3 + chạy ngầm bộ cài (bộ cài tự chuyển sang chỗ `TsuMIND`) |
   | Nằm trong `\scoop\apps\lotus-share\` | Scoop | chạy ẩn `scoop update lotus-share` (không tự ghi đè tệp của Scoop), rồi mở lại |
-  | Nằm trong `Program Files` (bản cài theo máy trước CN2) | Inno theo máy cũ | luồng 2.3 cài bản theo người dùng; bộ cài khi chạy CÓ giao diện mới hỏi gỡ bản theo máy (một UAC, người dùng bấm) - KHÔNG bao giờ ở chế độ im lặng |
+  | Khoá HKLM `{AppId}_is1` trùng thư mục tệp chạy (bản theo máy) | Inno theo máy - chỉ có ở bản ≤ 26.11.1901 (không có mã CN2) hoặc người dùng tự cài theo máy | chỉ Tải thủ công. Bộ cài mới KHÔNG gỡ/yêu cầu gỡ bản theo máy (2.7 `MUST NOT`); trang Tải về + ghi chú phát hành hướng dẫn gỡ ở Cài đặt > Ứng dụng nếu muốn |
   | Khác (bản `.zip` di động, bản tự dựng) | Không có trình cài | chỉ báo + Tải thủ công |
 - **Tường lửa**: bộ cài theo người dùng không tạo được quy tắc tường lửa (cần quản trị). Lần đầu mở cổng 53420, Windows tự hỏi; quy tắc gắn
   đường dẫn tệp chạy - cập nhật cài đè cùng chỗ nên không hỏi lại. Công cụ "Sửa lỗi kết nối" vẫn tự xin quyền khi người dùng chạy.
 
 ### 2.5. Dữ liệu Windows về `%APPDATA%\TsuMIND\Lotus Share` (`INSTALL_LOCATIONS.md` mục 6)
 
-Lần chạy đầu của bản mới: chưa có `%APPDATA%\TsuMIND\Lotus Share\settings.json` mà có `%APPDATA%\Lotus Share\settings.json` ⇒ chép (tệp tạm
-+ đổi tên nguyên tử, không xoá chỗ cũ tới TM11). Chép lỗi ⇒ đọc tiếp chỗ cũ (không mất khoá TLS/thiết bị tin cậy). Bộ đệm cập nhật:
+Lần chạy đầu của bản mới: chưa có dấu `%APPDATA%\TsuMIND\Lotus Share\.da-chuyen` mà có `%APPDATA%\Lotus Share\settings.json` ⇒ chép mọi
+tệp của thư mục cũ (tệp tạm + đổi tên nguyên tử), kiểm đủ (cỡ + băm từng tệp), ghi dấu `.da-chuyen` (nguồn, thời điểm); không xoá chỗ cũ
+tới TM11 (`INSTALL_LOCATIONS.md` 6.1). Chép/kiểm lỗi ⇒ không ghi dấu, đọc tiếp chỗ cũ (không mất khoá TLS/thiết bị tin cậy), lần sau thử
+lại. Test nâng cấp từ cài đặt thật của 26.11.1901 (6.3). Bộ đệm cập nhật:
 `%LOCALAPPDATA%\TsuMIND\Lotus Share\Cache\update\`. Chế độ di động (`settings.json` cạnh `.exe`) giữ nguyên.
 
 ### 2.6. Android: `PackageInstaller` phiên cài đặt
@@ -82,8 +91,10 @@ Lần chạy đầu của bản mới: chưa có `%APPDATA%\TsuMIND\Lotus Share\
 Chọn APK theo `Build.SUPPORTED_ABIS[0]` (arm64-v8a ⇒ `arm64`, armeabi-v7a ⇒ `armv7`, x86_64 ⇒ `x64`). Sau luồng 2.3, lớp Kotlin kiểm
 lần nữa bằng `PackageManager.getPackageArchiveInfo(..., GET_SIGNING_CERTIFICATES)`: `packageName` = của chính app, `versionCode` > bản
 đang chạy, SHA-256 chứng thư ký trùng vân tay ghim (cùng giá trị `ANDROID_CERT_SHA256` của workflow - test chặn lệch); rồi mới ghi vào
-phiên `PackageInstaller` (luồng ghi, không cần FileProvider) và `commit`. Android bắt buộc một màn xác nhận của hệ điều hành (giới hạn
-được phép). Cầu nối đổi `applicationId` (TM7b Android A) mở rộng phép kiểm `packageName` sau.
+phiên `PackageInstaller` (luồng ghi, không cần FileProvider), tính lại SHA-256 trên chính luồng ghi vào phiên - lệch băm đã kiểm ⇒
+`abandon` (chống tráo tệp giữa lúc kiểm và lúc ghi) - rồi `commit`. Android bắt buộc một màn xác nhận của hệ điều hành (giới hạn
+được phép). Cầu nối đổi `applicationId` (TM7b Android A) mở rộng phép kiểm `packageName` sau. Bản Google Play (khi nộp, DP-0010) dùng In-App
+Updates `IMMEDIATE`, bản dựng Play bỏ quyền `REQUEST_INSTALL_PACKAGES` và mã tự cài (chính sách Play cấm tự cập nhật ngoài Play).
 
 ### 2.7. Giao diện + CLI
 
@@ -101,10 +112,15 @@ GET không kèm định danh/cookie, tôn trọng proxy hệ thống, thời h�
 
 ## 3. Hệ quả
 
+- **Cổng phát hành (`APP_INTEGRITY.md` 2.5 + 8.1)**: bản có CN2 KHÔNG được phát hành trước khi có cổng phiên bản mục 2 (đọc bản kê chung +
+  modal khoá) và test "bản cũ thấy yêu cầu cập nhật" - SEC3/INT1 phải xong cùng đợt phát hành, không tách sau.
+
 - Người dùng bản theo máy (≤ 26.11.1901) phải cài tay bản đầu tiên có CN2 một lần (bản cũ không có mã tự cài - `APP_INTEGRITY.md` 2.4);
   website + ghi chú phát hành nói rõ. Từ đó về sau một chạm.
-- Lộ khoá updater = kẻ có khoá ký được gói giả cho mọi bản đã cài ⇒ khoá chỉ ở Environment `release` (chỉ thẻ `v*`, người duyệt chủ dự án),
-  job ký đối chiếu khoá công khai suy ra với khoá ghim trước khi ký; xoay khoá = phát hành bản ghim hai khoá trước (như bản kê).
+- Lộ khoá updater = kẻ có khoá ký được gói giả cho mọi bản đã cài ⇒ khoá chỉ ở Environment `release`: chỉ thẻ `v*` (ruleset thẻ: chỉ quản
+  trị tạo), người duyệt bắt buộc + `can_admins_bypass: false`. Nói thật: tài khoản người duyệt nằm trên máy agent và agent tự duyệt
+  Environment theo ADR-0022/0024 bộ quy ước - rào chắn thật là ruleset thẻ + rà độc lập + CI xanh + job ký đối chiếu khoá công khai suy ra
+  với khoá ghim trước khi ký. Xoay khoá = phát hành bản ghim hai khoá trước (như bản kê).
 - Bản không có khoá ghim (dựng từ mã nguồn, khoá rỗng) không bao giờ tự cài.
 
 ## 4. Ngoài phạm vi CN2 (Phase sau)
@@ -121,6 +137,7 @@ nhận biết kênh Windows, chép dữ liệu lần chạy đầu. Kiểm tay �
 
 ## 6. Khoá updater (👤 chủ dự án)
 
-`scripts/tao-khoa-updater.sh` (chủ dự án chạy một lần trong terminal thật): tạo Environment `release` (chỉ thẻ `v*`, người duyệt chủ dự
-án), sinh Ed25519 trong bộ nhớ, khoá riêng vào secret `LOTUS_UPDATER_KEY` qua stdin (không ghi đĩa, không in), sao lưu tuỳ chọn `age -p`,
-ghi khoá công khai `data/updater/jwks.json`. Agent ghim vào `packages/core/src/update/keys.rs` (test chặn lệch). Agent KHÔNG tạo/xoay khoá.
+`scripts/tao-khoa-updater.sh` (chủ dự án chạy một lần trong terminal thật): tạo Environment `release` (chỉ thẻ `v*`, người duyệt bắt
+buộc, `can_admins_bypass: false`), sinh Ed25519 trong bộ nhớ, khoá riêng vào secret `LOTUS_UPDATER_KEY` qua stdin (không ghi đĩa, không in), sao lưu tuỳ chọn `age -p`,
+ghi khoá công khai `data/updater/jwks.json`. Agent ghim vào `packages/core/src/update/keys.rs` (test chặn lệch). Agent KHÔNG tự tạo/xoay khoá; cờ `--uy-quyen` (không sao lưu) chỉ
+dùng khi chủ dự án ủy quyền rõ cho đúng khoá này trong phiên.

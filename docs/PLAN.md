@@ -143,6 +143,7 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 - [ ] Modal trong app (2.2/2.7): tiến trình %, Huỷ, Thử lại, Tải thủ công; không mở trình duyệt ở luồng chuẩn; CLI `lotus-share-cli update`
 - [ ] `app-integrity.json` (`install_scope: per-user`, `silent_update`), `docs/ARCHITECTURE.md` bảng 3 thư mục
 - [ ] Test 2.7 (a)-(f) + 👤 kiểm tay Windows thật (không UAC, không cửa sổ cài) và Android thật
+- Cổng phát hành: bản có CN2 KHÔNG phát hành trước cổng phiên bản mục 2 (bản kê chung + modal khoá, SEC3/INT1) - ADR-0004 mục 3
 - Sau CN2 (ADR-0004 mục 4): Phase Linux (AppImage `rename` nguyên tử, APT/RPM in lệnh) - ngoại lệ ADR-0009 làm Linux song song
 
 ## Phase LS1 - Nút Dán văn bản, khám phá thiết bị sau khi đổi mạng, kết nối QR (phiếu `20261126-LS1`, kèm `LG4`)

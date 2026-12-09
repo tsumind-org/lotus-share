@@ -59,7 +59,7 @@ if [[ $UY_QUYEN == 0 ]]; then
 fi
 
 id=$(gh api "users/$NGUOI_DUYET" --jq .id)
-printf '{"wait_timer":0,"prevent_self_review":true,"reviewers":[{"type":"User","id":%s}],"deployment_branch_policy":{"protected_branches":false,"custom_branch_policies":true}}' "$id" \
+printf '{"wait_timer":0,"prevent_self_review":true,"can_admins_bypass":false,"reviewers":[{"type":"User","id":%s}],"deployment_branch_policy":{"protected_branches":false,"custom_branch_policies":true}}' "$id" \
   | gh api -X PUT "repos/$REPO/environments/$MOI_TRUONG" --input - >/dev/null
 chinh_sach="repos/$REPO/environments/$MOI_TRUONG/deployment-branch-policies"
 if ! gh api "$chinh_sach" --jq '.branch_policies[]|select(.type=="tag").name' | grep -qxF 'v*'; then
