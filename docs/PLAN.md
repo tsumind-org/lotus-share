@@ -136,6 +136,8 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 - [ ] Windows: bộ cài Inno theo người dùng (`PrivilegesRequired=lowest`, `{localappdata}\Programs\TsuMIND\Lotus Share`, nhóm Start Menu
       `TsuMIND`), chuyển bản cài cũ `{autopf}` không mất cài đặt; cập nhật ngầm `/VERYSILENT /SUPPRESSMSGBOXES` rồi tự mở lại; bản cài qua
       winget/Scoop ⇒ gọi ngầm trình quản lý gói; bản portable ⇒ chỉ báo + Tải thủ công
+- [ ] Phiếu HD-0068 (bộ quy ước 13.70.0, hạn 23/12/2026): sync 13.70.0; `.standards/scripts/check-install-update.sh` thoát 0 (Inno `{userpf}\TsuMIND`,
+      lối tắt trong nhóm `{autoprograms}\TsuMIND\`, `app-integrity.json` + `update_gate.silent_test`); `release-lotus.yml` gọi cổng TRƯỚC tạo Release
 - [ ] Dữ liệu Windows `%APPDATA%\Lotus Share` -> `%APPDATA%\TsuMIND\Lotus Share` (chép lần chạy đầu, giữ chỗ cũ tới TM11,
       `INSTALL_LOCATIONS.md` mục 6) + test nâng cấp; mở rộng `dinh_danh_cai_dat_test.dart` (cấm `SharedPreferencesAsync`/`WithCache`, quét
       `packages/localsend_isolates/lib` - góp ý rà #160)

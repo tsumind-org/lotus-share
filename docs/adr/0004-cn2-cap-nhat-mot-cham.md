@@ -53,8 +53,9 @@ trình cài của nền tảng; KHÔNG có đường Dart nào tự đọc mô t
 
 ### 2.4. Windows: Inno Setup theo người dùng (không chuyển Velopack)
 
-- `PrivilegesRequired=lowest`, bỏ `PrivilegesRequiredOverridesAllowed`, `DefaultDirName={localappdata}\Programs\TsuMIND\Lotus Share`,
-  `UsePreviousAppDir=no`, lối tắt `{userprograms}\TsuMIND\Lotus Share.lnk`, giữ `AppId` (winget đọc cùng khoá gỡ cài đặt HKCU).
+- `PrivilegesRequired=lowest`, bỏ `PrivilegesRequiredOverridesAllowed`, `DefaultDirName={userpf}\TsuMIND\Lotus Share` (= `%LOCALAPPDATA%\Programs\...`),
+  `UsePreviousAppDir=no`, lối tắt `{autoprograms}\TsuMIND\Lotus Share.lnk` + `{autoprograms}\TsuMIND\{cm:NetDoctorName}` (cổng
+  `check-install-update.sh`, HD-0068), giữ `AppId` (winget đọc cùng khoá gỡ cài đặt HKCU).
 - **Chuyển thư mục của bản theo người dùng cũ**: bộ cài cũ cho chọn "chỉ mình tôi" (`PrivilegesRequiredOverridesAllowed=dialog`) nên đã
   có bản ở `%LOCALAPPDATA%\Programs\Lotus Share`. Bộ cài mới KHÔNG chạy trình gỡ cũ (cài
   hỏng sau khi đã gỡ = máy không còn app; trình gỡ cùng `AppId` còn xoá khoá gỡ cài đặt + giá trị tự khởi động). Thay vào đó: `InitializeSetup`
