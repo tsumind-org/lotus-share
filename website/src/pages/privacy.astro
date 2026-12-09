@@ -18,12 +18,12 @@ const ketNoi = [
   {
     viec: 'Tìm thiết bị lân cận',
     toi: 'Chỉ mạng nội bộ: gói phát nhóm (multicast) cổng 53420 và quét địa chỉ trong cùng mạng con',
-    gui: 'Tên thiết bị, loại thiết bị, vân tay chứng thư và cổng của ứng dụng - để máy khác trong mạng hiện bạn trong mục Thiết bị lân cận. Không đi ra Internet.',
+    gui: 'Tên thiết bị, loại thiết bị, hãng máy hoặc hệ điều hành, vân tay chứng thư, phiên bản giao thức và cổng của ứng dụng - để máy khác trong mạng hiện bạn trong mục Thiết bị lân cận. Không đi ra Internet.',
   },
   {
     viec: 'Gửi và nhận tệp, tin nhắn',
     toi: 'Chỉ máy bạn chọn trong cùng mạng nội bộ',
-    gui: 'Tệp và văn bản bạn chọn gửi, qua HTTPS; hai máy kiểm chứng thư của nhau khi bắt tay. Bên nhận phải bấm Chấp nhận (trừ khi bạn tự bật Lưu nhanh).',
+    gui: 'Tệp và văn bản bạn chọn gửi, mặc định qua HTTPS với hai máy kiểm chứng thư của nhau khi bắt tay (tắt "Mã hóa" trong Cài đặt nâng cao thì truyền không mã hóa). Bên nhận phải bấm Chấp nhận (trừ khi bạn tự bật Lưu nhanh).',
   },
   {
     viec: 'Chia sẻ qua liên kết (chỉ khi bạn bật)',
@@ -52,7 +52,7 @@ const ketNoi = [
 
       <h2 id="tom-tat">Tóm tắt</h2>
       <ul>
-        <li>Tệp đi <strong>thẳng từ máy này sang máy kia</strong> trong cùng mạng Wi-Fi hoặc LAN, được mã hóa. Không qua máy
+        <li>Tệp đi <strong>thẳng từ máy này sang máy kia</strong> trong cùng mạng Wi-Fi hoặc LAN, mặc định được mã hóa (HTTPS). Không qua máy
           chủ trung gian, không qua đám mây.</li>
         <li>Lotus Share <strong>không có tài khoản</strong>, không thu thập dữ liệu sử dụng, không gửi báo lỗi tự động, không
           quảng cáo, không công cụ theo dõi của bên thứ ba.</li>
@@ -90,8 +90,9 @@ const ketNoi = [
           </tbody>
         </table>
       </div>
-      <p>Liên kết trong ứng dụng (trang này, mã nguồn, trang Ủng hộ) chỉ mở trong trình duyệt khi bạn bấm, là trang cố
-        định, không kèm thông tin về máy hay tệp của bạn.</p>
+      <p>Liên kết trong ứng dụng (chính sách riêng tư, mã nguồn, trang Ủng hộ) chỉ mở trong trình duyệt khi bạn bấm, là
+        trang cố định, không kèm thông tin về máy hay tệp của bạn. Liên kết do máy khác gửi tới bạn dưới dạng tin nhắn chỉ mở
+        khi bạn bấm vào.</p>
 
       <h2 id="website">Website {host}</h2>
       <ul>

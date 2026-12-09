@@ -31,7 +31,7 @@ const baoMat = [
 // Trạng thái nền tảng theo ADR-0009 bộ quy ước (Lotus Share là ngoại lệ làm Linux song song); PRODUCT_POLICY 5.1 điểm 4.
 const nenTang: { ten: string; trangThai: string; co: boolean; ghiChu: string }[] = [
   { ten: 'Windows', trangThai: 'Có', co: true, ghiChu: 'Windows 10, 11 (x64, ARM64): bộ cài .exe, bản di động .zip hoặc Scoop.' },
-  { ten: 'Android', trangThai: 'Có', co: true, ghiChu: 'Android 5.0 trở lên: tệp .apk ký bằng khóa riêng của Lotus Share.' },
+  { ten: 'Android', trangThai: 'Có', co: true, ghiChu: 'Android 7.0 trở lên: tệp .apk ký bằng khóa riêng của Lotus Share.' },
   { ten: 'Linux', trangThai: 'Có', co: true, ghiChu: 'AppImage, .tar.gz, hoặc kho APT/RPM có chữ ký.' },
   { ten: 'macOS', trangThai: 'Tạm dừng phát triển', co: false, ghiChu: 'Bản đã phát hành vẫn tải và dùng được; chưa có bản mới.' },
   { ten: 'iOS', trangThai: 'Tạm dừng phát triển', co: false, ghiChu: 'Chưa phát hành trên App Store.' },
@@ -39,7 +39,7 @@ const nenTang: { ten: string; trangThai: string; co: boolean; ghiChu: string }[]
 const lenhWindows = caiBangLenh.nhom.find((n) => n.heDieuHanh === 'Windows')?.kenh ?? [];
 const hoiDap: { h: string; d: string }[] = [
   { h: 'Có cần Internet không?', d: 'Không. Hai máy chỉ cần cùng một mạng Wi-Fi hoặc LAN, kể cả mạng không ra được Internet (điểm phát từ điện thoại cũng được). Ứng dụng chỉ dùng Internet để đọc tệp phiên bản khi mở; không có cũng vẫn gửi nhận bình thường.' },
-  { h: 'Tệp có đi qua máy chủ nào không?', d: 'Không. Tệp đi thẳng từ máy gửi sang máy nhận qua HTTPS, hai máy kiểm chứng thư của nhau. Lotus Share không có máy chủ trung gian hay đám mây.' },
+  { h: 'Tệp có đi qua máy chủ nào không?', d: 'Không. Tệp đi thẳng từ máy gửi sang máy nhận, mặc định qua HTTPS với hai máy kiểm chứng thư của nhau. Lotus Share không có máy chủ trung gian hay đám mây.' },
   { h: 'Hai máy không thấy nhau thì làm sao?', d: 'Kiểm tra hai máy cùng mạng, tường lửa cho phép Lotus Share (cổng 53420), và mạng không bật cách ly thiết bị (thường gặp ở Wi-Fi khách). Vẫn không thấy thì nhập địa chỉ IP của máy kia. Chi tiết ở trang Tải về, mục Không thấy thiết bị.' },
   { h: 'Gửi được cho máy chưa cài ứng dụng không?', d: 'Được. Bật Chia sẻ qua liên kết, máy kia mở liên kết trong trình duyệt (cùng mạng) để tải về; có thể đặt mã PIN.' },
   { h: 'Có giới hạn dung lượng không?', d: 'Không giới hạn dung lượng hay số tệp. Tốc độ phụ thuộc mạng Wi-Fi hoặc LAN của bạn.' },
@@ -55,7 +55,7 @@ const jsonLd = {
   description: 'Gửi tệp và tin nhắn giữa điện thoại, máy tính trong cùng mạng Wi-Fi, không cần Internet, mã hóa, giao diện tiếng Việt.',
   url: `${SITE}/`,
   applicationCategory: 'UtilitiesApplication',
-  operatingSystem: 'Windows 10, Windows 11, Android 5.0+, Linux',
+  operatingSystem: 'Windows 10, Windows 11, Android 7.0+, Linux',
   inLanguage: 'vi',
   license: 'https://www.apache.org/licenses/LICENSE-2.0',
   isAccessibleForFree: true,
