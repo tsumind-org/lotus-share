@@ -716,11 +716,14 @@ fn mau_tu_cong_cu_ky() {
     assert_eq!(p.asset, Target::WindowsX64.asset_name(NEW));
     assert_eq!(p.size, pkg.len() as u64);
     assert_eq!(p.sha256, sha(pkg));
-    // Một byte lệch ⇒ chữ ký hỏng.
+    // Một chữ số `sha256` lệch (JSON vẫn hợp lệ) ⇒ chữ ký hỏng.
     let mut bad = body.to_vec();
-    let n = bad.len();
-    bad[n - 2] ^= 1;
-    assert!(verify_descriptor_with(&bad, sig, &pinned(), Target::WindowsX64, NEW, CUR).is_err());
+    let i = bad.windows(10).position(|w| w == b"\"sha256\":\"").unwrap() + 10;
+    bad[i] = if bad[i] == b'0' { b'1' } else { b'0' };
+    assert!(matches!(
+        verify_descriptor_with(&bad, sig, &pinned(), Target::WindowsX64, NEW, CUR),
+        Err(UpdateError::BadSignature)
+    ));
 }
 
 /// `data/updater/dich.json` (công cụ ký đọc) khớp từng đích của [`Target::ALL`]: thiếu/thừa/lệch tên ⇒ app không tìm thấy mô tả gói.

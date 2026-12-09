@@ -90,6 +90,7 @@ class KyMoTaGoi(unittest.TestCase):
                                               "x": k.b64url(k.public_from_private(SEED7_DER))}]}))
         k.run(self.dist, V, ROOT / "data/updater/dich.json", jwks, "thu", SEED7_DER)
         name = f"lotus-share_{V}_update-windows-x64.json"
+        # Chỉ đặt KY_MO_TA_GHI_MAU khi CHỦ Ý đổi định dạng (rồi test Rust phải còn xanh); CI không đặt - khi đặt, so mẫu luôn đạt.
         if os.environ.get("KY_MO_TA_GHI_MAU"):
             MAU.mkdir(exist_ok=True)
             for n in (name, f"{name}.sig"):

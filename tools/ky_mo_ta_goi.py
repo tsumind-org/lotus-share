@@ -46,8 +46,13 @@ def b64url_decode(s: str) -> bytes:
     return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
 
 
+def child_env() -> dict[str, str]:
+    """Môi trường cho tiến trình con: bỏ khoá - openssl nhận khoá qua stdin, không cần biến."""
+    return {k: v for k, v in os.environ.items() if k != "LOTUS_UPDATER_KEY"}
+
+
 def openssl(args: list[str], stdin: bytes) -> bytes:
-    r = subprocess.run(["openssl", *args], input=stdin, capture_output=True, check=False)
+    r = subprocess.run(["openssl", *args], input=stdin, capture_output=True, check=False, env=child_env())
     if r.returncode != 0:
         # Chỉ báo mã thoát: stderr của openssl có thể nhắc tới đầu vào.
         raise Loi(f"openssl {args[0]} thất bại (mã {r.returncode})")
@@ -80,7 +85,7 @@ def verify(public: bytes, message: bytes, sig: bytes, tmp: Path) -> bool:
     r = subprocess.run(
         ["openssl", "pkeyutl", "-verify", "-rawin", "-pubin", "-keyform", "DER", "-inkey", str(pub),
          "-in", str(msg), "-sigfile", str(s)],
-        capture_output=True, check=False,
+        capture_output=True, check=False, env=child_env(),
     )
     return r.returncode == 0
 

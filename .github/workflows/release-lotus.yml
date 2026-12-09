@@ -503,7 +503,8 @@ jobs:
   ky-mo-ta-goi:
     name: Ký mô tả gói cập nhật
     needs: [prepare, windows, windows-arm64, android, cli, cli-windows-arm64]
-    if: ${{ always() && needs.prepare.outputs.tag != '' && needs.windows.result == 'success' && needs.android.result == 'success' && needs.cli.result == 'success' }}
+    # Chỉ thẻ chính thức `v<ver>`: thẻ beta/rc không ký (mô tả gói cùng `version` mà khác SHA với bản chính thức).
+    if: ${{ always() && needs.prepare.outputs.tag == format('v{0}', needs.prepare.outputs.version) && needs.windows.result == 'success' && needs.android.result == 'success' && needs.cli.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment: release
@@ -549,11 +550,12 @@ jobs:
           name: mo-ta-goi
           path: mo-ta/*
           if-no-files-found: error
+          retention-days: 7
 
   publish:
     name: Ký, chứng thực, phát hành
     needs: [prepare, windows, windows-arm64, linux, linux-arm64, android, cli, cli-windows-arm64, ky-mo-ta-goi]
-    if: ${{ always() && needs.windows.result == 'success' && needs.linux.result == 'success' && needs.android.result == 'success' && needs.cli.result == 'success' && (needs.prepare.outputs.tag == '' || needs.ky-mo-ta-goi.result == 'success') }}
+    if: ${{ always() && needs.windows.result == 'success' && needs.linux.result == 'success' && needs.android.result == 'success' && needs.cli.result == 'success' && (needs.prepare.outputs.tag != format('v{0}', needs.prepare.outputs.version) || needs.ky-mo-ta-goi.result == 'success') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
