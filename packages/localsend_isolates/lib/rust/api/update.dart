@@ -10,7 +10,9 @@ import 'package:localsend_isolates/rust/frb_generated.dart';
 
 part 'update.freezed.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `from`
+// These functions are ignored because they are not marked as `pub`: `is_update_dir`
+// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `BusyGuard`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `drop`, `from`
 
 RsUpdater createUpdater() => RustLib.instance.api.crateApiUpdateCreateUpdater();
 
@@ -37,8 +39,11 @@ abstract class RsUpdater implements RustOpaqueInterface {
 
 /// Lý do dừng; mọi lý do đều giữ nguyên bản đang chạy.
 enum RsUpdateError {
-  /// Không có gói cho nền tảng/kiến trúc này.
+  /// Không có gói cho nền tảng/kiến trúc này, hoặc thư mục đệm không phải thư mục `update`.
   unsupported,
+
+  /// Đang có một lượt tải khác (Thử lại khi lượt trước chưa xong).
+  busy,
   notNewer,
   network,
   tooLarge,

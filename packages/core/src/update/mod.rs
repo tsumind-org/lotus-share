@@ -298,8 +298,19 @@ pub fn urls(base: &str, target: Target, latest: &str) -> (String, String, String
     )
 }
 
-/// Kiểm mô tả gói (bước 1-2). Chữ ký đứng vững rồi mới đọc JSON.
+/// Kiểm mô tả gói (bước 1-2) bằng khoá ghim [`keys::UPDATER`] - không có đường công khai nào truyền khoá khác.
 pub fn verify_descriptor(
+    body: &[u8],
+    sig: &[u8],
+    target: Target,
+    latest: &str,
+    current: &str,
+) -> Result<Package, UpdateError> {
+    verify_descriptor_with(body, sig, keys::UPDATER, target, latest, current)
+}
+
+/// Như [`verify_descriptor`] với khoá cho trước (test). Chữ ký đứng vững rồi mới đọc JSON.
+pub(crate) fn verify_descriptor_with(
     body: &[u8],
     sig: &[u8],
     keys: &[PinnedKey],
@@ -481,7 +492,7 @@ async fn run(
     let (d_url, s_url, a_url) = urls(ep.base, target, latest);
     let sig = get_small(&client, &s_url, MAX_SIGNATURE_BYTES).await?;
     let body = get_small(&client, &d_url, MAX_DESCRIPTOR_BYTES).await?;
-    let pkg = verify_descriptor(&body, &sig, ep.keys, target, latest, current)?;
+    let pkg = verify_descriptor_with(&body, &sig, ep.keys, target, latest, current)?;
 
     std::fs::create_dir_all(dir).map_err(|_| UpdateError::Io)?;
     clean(dir);
@@ -575,7 +586,12 @@ async fn download(
         _ => {}
     }
     // Tệp đồng bộ: huỷ (bỏ future) đóng handle ngay, nên `clean` xoá được tệp tạm cả trên Windows.
-    let mut f = File::create(dest).map_err(|_| UpdateError::Io)?;
+    // `create_new`: không theo liên kết mềm `.part` ai đó cài sẵn sau `clean`.
+    let mut f = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(dest)
+        .map_err(|_| UpdateError::Io)?;
     let mut h = Sha256::new();
     let mut got: u64 = 0;
     progress(0, size);

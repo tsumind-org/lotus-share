@@ -5052,14 +5052,15 @@ impl SseDecode for crate::api::update::RsUpdateError {
         let mut inner = <i32>::sse_decode(deserializer);
         return match inner {
             0 => crate::api::update::RsUpdateError::Unsupported,
-            1 => crate::api::update::RsUpdateError::NotNewer,
-            2 => crate::api::update::RsUpdateError::Network,
-            3 => crate::api::update::RsUpdateError::TooLarge,
-            4 => crate::api::update::RsUpdateError::BadSignature,
-            5 => crate::api::update::RsUpdateError::Mismatch,
-            6 => crate::api::update::RsUpdateError::HashMismatch,
-            7 => crate::api::update::RsUpdateError::Cancelled,
-            8 => crate::api::update::RsUpdateError::Io,
+            1 => crate::api::update::RsUpdateError::Busy,
+            2 => crate::api::update::RsUpdateError::NotNewer,
+            3 => crate::api::update::RsUpdateError::Network,
+            4 => crate::api::update::RsUpdateError::TooLarge,
+            5 => crate::api::update::RsUpdateError::BadSignature,
+            6 => crate::api::update::RsUpdateError::Mismatch,
+            7 => crate::api::update::RsUpdateError::HashMismatch,
+            8 => crate::api::update::RsUpdateError::Cancelled,
+            9 => crate::api::update::RsUpdateError::Io,
             _ => unreachable!("Invalid variant for RsUpdateError: {}", inner),
         };
     }
@@ -6574,14 +6575,15 @@ impl flutter_rust_bridge::IntoDart for crate::api::update::RsUpdateError {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self {
             Self::Unsupported => 0.into_dart(),
-            Self::NotNewer => 1.into_dart(),
-            Self::Network => 2.into_dart(),
-            Self::TooLarge => 3.into_dart(),
-            Self::BadSignature => 4.into_dart(),
-            Self::Mismatch => 5.into_dart(),
-            Self::HashMismatch => 6.into_dart(),
-            Self::Cancelled => 7.into_dart(),
-            Self::Io => 8.into_dart(),
+            Self::Busy => 1.into_dart(),
+            Self::NotNewer => 2.into_dart(),
+            Self::Network => 3.into_dart(),
+            Self::TooLarge => 4.into_dart(),
+            Self::BadSignature => 5.into_dart(),
+            Self::Mismatch => 6.into_dart(),
+            Self::HashMismatch => 7.into_dart(),
+            Self::Cancelled => 8.into_dart(),
+            Self::Io => 9.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -8017,14 +8019,15 @@ impl SseEncode for crate::api::update::RsUpdateError {
         <i32>::sse_encode(
             match self {
                 crate::api::update::RsUpdateError::Unsupported => 0,
-                crate::api::update::RsUpdateError::NotNewer => 1,
-                crate::api::update::RsUpdateError::Network => 2,
-                crate::api::update::RsUpdateError::TooLarge => 3,
-                crate::api::update::RsUpdateError::BadSignature => 4,
-                crate::api::update::RsUpdateError::Mismatch => 5,
-                crate::api::update::RsUpdateError::HashMismatch => 6,
-                crate::api::update::RsUpdateError::Cancelled => 7,
-                crate::api::update::RsUpdateError::Io => 8,
+                crate::api::update::RsUpdateError::Busy => 1,
+                crate::api::update::RsUpdateError::NotNewer => 2,
+                crate::api::update::RsUpdateError::Network => 3,
+                crate::api::update::RsUpdateError::TooLarge => 4,
+                crate::api::update::RsUpdateError::BadSignature => 5,
+                crate::api::update::RsUpdateError::Mismatch => 6,
+                crate::api::update::RsUpdateError::HashMismatch => 7,
+                crate::api::update::RsUpdateError::Cancelled => 8,
+                crate::api::update::RsUpdateError::Io => 9,
                 _ => {
                     unimplemented!("");
                 }

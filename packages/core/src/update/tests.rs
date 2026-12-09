@@ -63,13 +63,12 @@ fn tmp() -> PathBuf {
 }
 
 fn files(dir: &Path) -> Vec<String> {
+    // `unwrap`: thư mục biến mất không được tính là "không còn tệp tạm".
     let mut v: Vec<String> = std::fs::read_dir(dir)
-        .map(|rd| {
-            rd.flatten()
-                .map(|e| e.file_name().to_string_lossy().into_owned())
-                .collect()
-        })
-        .unwrap_or_default();
+        .unwrap()
+        .flatten()
+        .map(|e| e.file_name().to_string_lossy().into_owned())
+        .collect();
     v.sort();
     v
 }
@@ -239,18 +238,18 @@ async fn b_bam_hoac_co_sai() {
 fn b_vuot_tran_co() {
     let desc = descriptor_for(T, NEW, MAX_PACKAGE_BYTES + 1, &sha(b"x"));
     assert_eq!(
-        verify_descriptor(&desc, &sign(&desc), &pinned(), T, NEW, CUR),
+        verify_descriptor_with(&desc, &sign(&desc), &pinned(), T, NEW, CUR),
         Err(UpdateError::TooLarge)
     );
     let big = vec![b' '; MAX_DESCRIPTOR_BYTES + 1];
     assert_eq!(
-        verify_descriptor(&big, &sign(&big), &pinned(), T, NEW, CUR),
+        verify_descriptor_with(&big, &sign(&big), &pinned(), T, NEW, CUR),
         Err(UpdateError::TooLarge)
     );
     let desc = descriptor(NEW, b"x");
     let long_sig = vec![b'a'; MAX_SIGNATURE_BYTES + 1];
     assert_eq!(
-        verify_descriptor(&desc, &long_sig, &pinned(), T, NEW, CUR),
+        verify_descriptor_with(&desc, &long_sig, &pinned(), T, NEW, CUR),
         Err(UpdateError::TooLarge)
     );
 }
@@ -303,7 +302,7 @@ fn c_chu_ky_khong_hop_le() {
     ];
     for (i, (body, sig, keys)) in cases.into_iter().enumerate() {
         assert_eq!(
-            verify_descriptor(&body, &sig, &keys, T, NEW, CUR),
+            verify_descriptor_with(&body, &sig, &keys, T, NEW, CUR),
             Err(UpdateError::BadSignature),
             "ca {i}"
         );
@@ -311,7 +310,7 @@ fn c_chu_ky_khong_hop_le() {
     // Đối chứng: cùng dữ liệu, chữ ký đúng ⇒ qua; dòng mới cuối `.sig` được phép.
     let mut sig = sign(&desc);
     sig.push(b'\n');
-    assert!(verify_descriptor(&desc, &sig, &pinned(), T, NEW, CUR).is_ok());
+    assert!(verify_descriptor_with(&desc, &sig, &pinned(), T, NEW, CUR).is_ok());
 }
 
 // (c) Qua mạng: chữ ký sai ⇒ không tải gói, không tệp tạm.
@@ -350,7 +349,7 @@ async fn d_khong_moi_hon() {
     ] {
         let desc = descriptor(latest, b"x");
         assert_eq!(
-            verify_descriptor(&desc, &sign(&desc), &pinned(), T, latest, CUR),
+            verify_descriptor_with(&desc, &sign(&desc), &pinned(), T, latest, CUR),
             Err(UpdateError::NotNewer),
             "{latest}"
         );
@@ -368,7 +367,7 @@ async fn d_khong_moi_hon() {
     // Bản đang chạy không đọc được (bản tự dựng) ⇒ không bao giờ tự cài.
     let desc = descriptor(NEW, b"x");
     assert_eq!(
-        verify_descriptor(&desc, &sign(&desc), &pinned(), T, NEW, "dev"),
+        verify_descriptor_with(&desc, &sign(&desc), &pinned(), T, NEW, "dev"),
         Err(UpdateError::NotNewer)
     );
 }
@@ -441,7 +440,7 @@ fn f_mo_ta_khac_latest() {
     for v in ["26.12.0501", "26.12.2001", CUR] {
         let desc = descriptor(v, b"goi cu");
         assert_eq!(
-            verify_descriptor(&desc, &sign(&desc), &pinned(), T, NEW, CUR),
+            verify_descriptor_with(&desc, &sign(&desc), &pinned(), T, NEW, CUR),
             Err(UpdateError::Mismatch),
             "{v}"
         );
@@ -488,7 +487,7 @@ fn mo_ta_khong_danh_cho_ban_nay() {
         d[k] = val.clone();
         let body = d.to_string().into_bytes();
         assert_eq!(
-            verify_descriptor(&body, &sign(&body), &pinned(), T, NEW, CUR),
+            verify_descriptor_with(&body, &sign(&body), &pinned(), T, NEW, CUR),
             Err(UpdateError::Mismatch),
             "{k}={val}"
         );
@@ -497,13 +496,13 @@ fn mo_ta_khong_danh_cho_ban_nay() {
     d.as_object_mut().unwrap().remove("sha256");
     let body = d.to_string().into_bytes();
     assert_eq!(
-        verify_descriptor(&body, &sign(&body), &pinned(), T, NEW, CUR),
+        verify_descriptor_with(&body, &sign(&body), &pinned(), T, NEW, CUR),
         Err(UpdateError::Mismatch)
     );
     // Đúng mô tả nhưng app hỏi cho đích khác.
     let body = base.to_string().into_bytes();
     assert_eq!(
-        verify_descriptor(
+        verify_descriptor_with(
             &body,
             &sign(&body),
             &pinned(),
@@ -513,7 +512,7 @@ fn mo_ta_khong_danh_cho_ban_nay() {
         ),
         Err(UpdateError::Mismatch)
     );
-    assert!(verify_descriptor(&body, &sign(&body), &pinned(), T, NEW, CUR).is_ok());
+    assert!(verify_descriptor_with(&body, &sign(&body), &pinned(), T, NEW, CUR).is_ok());
 }
 
 // Tệp trong thư mục đệm bị sửa sau khi tải ⇒ kiểm lại trước khi cài phát hiện.
@@ -561,6 +560,16 @@ fn giu_handle_chan_trao_tep() {
     assert!(std::fs::remove_file(&path).is_err());
     drop(held);
     assert!(std::fs::remove_file(&path).is_ok());
+}
+
+#[test]
+fn ham_cong_khai_chi_dung_khoa_ghim() {
+    // Ký bằng khoá thử: bản công khai (khoá production) phải từ chối.
+    let desc = descriptor(NEW, b"goi");
+    assert_eq!(
+        verify_descriptor(&desc, &sign(&desc), T, NEW, CUR),
+        Err(UpdateError::BadSignature)
+    );
 }
 
 #[test]
