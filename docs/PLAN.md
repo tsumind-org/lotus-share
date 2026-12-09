@@ -104,13 +104,19 @@ Nghiệm thu: website build + a11y + theme 0 lỗi; `check-hosts.sh lotus` đạ
 
 Điều kiện: Phase TMD1 xong (kênh cập nhật trên `*.tsumind.com`).
 
-- [ ] Quyết định theo DL1: Windows `CompanyName` (thư mục `%APPDATA%\TsuDEV\Lotus Share`) - đổi kèm bước chép lần chạy đầu
-      (mẫu qulythuchi `legacy_dir_native.dart` + test) hoặc giữ vĩnh viễn; Linux `APPLICATION_ID`, macOS bundle: khuyến nghị GIỮ
-      (libsecret/sandbox không đọc được chỗ cũ); Android `applicationId` = app mới - 👤 chủ dự án quyết
-- [ ] Bước chuyển dữ liệu có test; khoá ký/updater/keystore không đổi (`git diff` rỗng)
+- [x] Quyết định theo DL1 (09/12/2026): Windows `CompanyName` -> `TsuMIND` KHÔNG cần bước chép (cài đặt + khoá TLS ở
+      `%APPDATA%\Lotus Share\settings.json` tự dựng, portable cạnh `.exe`; không plugin nào dùng `%APPDATA%\<CompanyName>`);
+      Linux `APPLICATION_ID` + macOS/iOS bundle GIỮ vĩnh viễn; **Android `applicationId` -> `com.tsumind.lotusshare`** (👤 chủ
+      dự án chọn 09/12, theo bảng B8 chuẩn)
+- [x] Test chặn hồi quy `app/test/unit/config/dinh_danh_cai_dat_test.dart` (CompanyName, cấm hàm thư mục phụ thuộc CompanyName,
+      ID Linux/macOS giữ); khoá ký/updater/keystore không đổi (`git diff` rỗng)
+- [ ] Android A - bản cầu nối (ID cũ, phát hành TRƯỚC): `phien-ban.json` thêm trường tuỳ chọn báo ID mới; app ID cũ thấy trường
+      ⇒ hộp thoại một lần: xuất Sao lưu -> tải bản mới -> nhập Sao lưu -> mở Cài đặt ứng dụng để gỡ bản cũ; test widget + parse
+- [ ] Android B - đổi `applicationId` `com.tsumind.lotusshare` (cùng keystore, `ANDROID_CERT_SHA256` không đổi) ở bản phát hành
+      SAU bản cầu nối; app mới thấy gói cũ (`<queries>`) ⇒ nhắc một lần nhập Sao lưu + gỡ bản cũ; bật trường ở `phien-ban.json`
 - [ ] B10: winget `tsumind.LotusShare`, bucket Scoop `tsumind`, APT/RPM theo cầu nối `PACKAGING.md`; bản cầu nối kênh cũ
 - [ ] 👤 Cửa hàng: listing mới nếu đổi `applicationId` (không tự gỡ listing cũ)
-- [ ] Gỡ mẫu nhóm 4-5 khỏi `allowlist-legacy.txt`
+- [ ] Gỡ mẫu nhóm 5 khỏi `allowlist-legacy.txt`; nhóm 4 thu về đúng tệp Linux/macOS/iOS giữ vĩnh viễn sau Android B
 
 ## Phase LS1 - Nút Dán văn bản, khám phá thiết bị sau khi đổi mạng, kết nối QR (phiếu `20261126-LS1`, kèm `LG4`)
 

@@ -8,6 +8,7 @@
 PRODUCT_NAME = Lotus Share
 
 // The application's bundle identifier
+// lotus-share: GIỮ vĩnh viễn com.tsudev.*: container sandbox theo bundle ID, đổi = mất cài đặt + khoá TLS (phiếu DL1)
 PRODUCT_BUNDLE_IDENTIFIER = com.tsudev.lotusshare
 
 // The copyright displayed in application information
