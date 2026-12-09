@@ -50,6 +50,10 @@
       (`~/.cache/frb-2.12.0/bin/`; bản trong `~/.cargo/bin` là 2.13.0). Flutter 3.47.9 ở `~/.local/share/flutter-sdk/bin` (thư mục con `3.47.9/`
       ghi trong CLAUDE.md/AGENTS.md không tồn tại). `flutter pub get` bằng bản ghim hạ 4 gói trong `pubspec.lock` (lock #158) - đừng commit lẫn.
       Phiếu HD-0080 (CI nâng bản kê, 13.71.0) MỞ: làm cùng HD-0068 trước bản phát hành kế.
+      10/12 (nhánh `feat/cn2-ky-mo-ta-goi`): job `ky-mo-ta-goi` (Environment `release`) + `tools/ky_mo_ta_goi.py` + test; đích chung
+      `data/updater/dich.json`; mẫu chéo Python↔Rust (`packages/core/src/update/mau/`). Bước kế CN2: Windows Inno theo người dùng + HD-0068.
+      Đo 10/12: chưa có biến SignPath/`APPLE_TEAM_ID` (gh variable list rỗng); winget #478033 vẫn MỞ (cập nhật cuối 21/11); bản mới nhất
+      v26.11.1901; không còn upstream (B.5). Apple/macOS/iOS DỪNG theo ADR-0009 ⇒ không làm phần B kế hoạch ký mã.
 - [ ] **Phase kế: TM7b** (`docs/PLAN.md`, phiếu `20261201-DL1`). Đầu TM7b: sync quy ước **v11.2.0** (ADR-0004: chạy
       `.standards/scripts/kiem-tai-khoan-may.sh` trước khi tự gộp; Dependabot vá/minor tự gộp có rào chắn, `qrcode` 0.15 vẫn MAJOR). TK1 đóng 02/12 (👤 đã xoá `lotus-share-cloudflare.env`);
       NN1 xong 02/12 (quy ước **v11.1.0**, `docs/ARCHITECTURE.md`). Sau đó: NN1b (THREAT_MODEL trước C1, forbid unsafe, fuzz,

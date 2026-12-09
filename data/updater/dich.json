@@ -1,0 +1,14 @@
+{
+  "_ghi_chu": "Đích có mô tả gói ký (ADR-0004 mục 2.3). Nguồn chung cho tools/ky_mo_ta_goi.py và test Rust update::tests (khớp Target::ALL). bat_buoc=false: chỉ có khi chạy tay với kiến trúc phụ (ADR-0009 mục 2.2.1) hoặc job tuỳ chọn.",
+  "dich": [
+    {"platform": "windows", "arch": "x64", "asset": "lotus-share_{v}_windows-x64-setup.exe", "bat_buoc": true},
+    {"platform": "windows", "arch": "arm64", "asset": "lotus-share_{v}_windows-arm64-setup.exe", "bat_buoc": false},
+    {"platform": "android", "arch": "arm64", "asset": "lotus-share_{v}_android-arm64.apk", "bat_buoc": true},
+    {"platform": "android", "arch": "armv7", "asset": "lotus-share_{v}_android-armv7.apk", "bat_buoc": true},
+    {"platform": "android", "arch": "x64", "asset": "lotus-share_{v}_android-x64.apk", "bat_buoc": true},
+    {"platform": "cli-windows", "arch": "x64", "asset": "lotus-share-cli_{v}_windows-x64.exe", "bat_buoc": true},
+    {"platform": "cli-windows", "arch": "arm64", "asset": "lotus-share-cli_{v}_windows-arm64.exe", "bat_buoc": false},
+    {"platform": "cli-linux", "arch": "x64", "asset": "lotus-share-cli_{v}_linux-x64", "bat_buoc": true},
+    {"platform": "cli-linux", "arch": "arm64", "asset": "lotus-share-cli_{v}_linux-arm64", "bat_buoc": false}
+  ]
+}
