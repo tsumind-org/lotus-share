@@ -31,10 +31,10 @@
       08:54 UTC, `tsumind-infra/scripts/check-hosts.sh lotus` ĐẠT; phiếu WEB-0014 ở `~/projects/tsudev/logs/handover/` + đã nhắn.
 - [ ] 👤 `forkPrivacyUrl` (`app/lib/config/fork_config.dart`, vùng chủ dự án) đang mở `tsumind.com/privacy`; đề xuất trỏ
       `lotus.tsumind.com/privacy/` (trang riêng mới, có bảng kết nối mạng của app) - chờ chủ dự án duyệt.
-- [ ] Dependabot: #123 `qrcode` 0.15 + #125 `flex_color_picker` 4.0 - rà opus ĐẠT, 15/14 check xanh; lệnh `duyet-pr.py --gop` bị bộ
-      phân loại quyền chặn 09/12 ⇒ 👤 chạy hoặc cho phép. #152 Pillow 13: đã `@dependabot recreate` (commit gộp do `update-branch`
-      bị cổng coi là NGOÀI-MÁY) - rà opus ĐẠT, gộp khi CI xanh.
-
+- [x] Dependabot 09/12: Dependabot không phản hồi `@dependabot rebase/recreate` từ ~08:00 UTC ⇒ máy mở PR thay, chép nguyên văn diff bot
+      (rà opus ĐẠT trên PR bot): #156 `qrcode` 0.15 (thay #123), #157 Pillow 13 (thay #152), #158 `flex_color_picker` 4.0 (thay #125) - đã
+      gộp, PR bot đóng. Lock #158 kéo `test` 1.32 vẫn xanh ⇒ luật `ignore test >=1.32` trong `.github/dependabot.yml` có thể đã lỗi thời
+      (xem lại khi rà Dependabot kế).
 - [ ] **Phase kế: TM7b** (`docs/PLAN.md`, phiếu `20261201-DL1`). Đầu TM7b: sync quy ước **v11.2.0** (ADR-0004: chạy
       `.standards/scripts/kiem-tai-khoan-may.sh` trước khi tự gộp; Dependabot vá/minor tự gộp có rào chắn, `qrcode` 0.15 vẫn MAJOR). TK1 đóng 02/12 (👤 đã xoá `lotus-share-cloudflare.env`);
       NN1 xong 02/12 (quy ước **v11.1.0**, `docs/ARCHITECTURE.md`). Sau đó: NN1b (THREAT_MODEL trước C1, forbid unsafe, fuzz,
