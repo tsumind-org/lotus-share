@@ -2213,6 +2213,7 @@ dependencies = [
  "tungstenite 0.30.0",
  "unicode-normalization",
  "uuid",
+ "webpki-root-certs",
  "webrtc",
  "x509-parser 0.18.1",
 ]

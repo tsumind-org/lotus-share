@@ -50,6 +50,11 @@ x509-parser = { version = "0.18.1", features = ["verify"], optional = true }
 # `accept_resilience` test to lower this process' descriptor limit.
 libc = "0.2"
 
+# lotus-share: gốc tin Mozilla cho tải cập nhật trên Android (bộ kiểm chứng chỉ hệ thống cần JNI). Đã có trong cây qua
+# rustls-platform-verifier.
+[target.'cfg(target_os = "android")'.dependencies]
+webpki-root-certs = { version = "1.0.12", optional = true }
+
 # lotus-share: bật tính năng `test-util` cho test tích hợp + ví dụ (client bỏ qua kiểm chứng chỉ chỉ có ở đó).
 [dev-dependencies]
 localsend = { path = ".", features = ["test-util"] }
@@ -68,4 +73,6 @@ webrtc-signaling = ["tokio-tungstenite"]
 webrtc = ["crypto", "flate2", "dep:webrtc", "webrtc-signaling", "x509-parser"]
 # lotus-share: chỉ dùng trong test/ví dụ - KHÔNG bật ở ứng dụng hay CLI (client bỏ qua kiểm chứng chỉ TLS).
 test-util = []
-full = ["crypto", "discovery", "http", "multicast", "webrtc"]
+# lotus-share: cập nhật một chạm (ADR-0004) - kiểm mô tả gói ký Ed25519, tải, băm.
+update = ["crypto", "reqwest", "rustls", "dep:webpki-root-certs"]
+full = ["crypto", "discovery", "http", "multicast", "update", "webrtc"]

@@ -131,7 +131,9 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
       + xoá khi lỗi/huỷ - `docs/adr/0004-cn2-cap-nhat-mot-cham.md`, THREAT_MODEL mục 2.5 (09/12/2026)
 - [x] (09/12/2026, agent chạy `--uy-quyen` theo uỷ quyền chủ dự án; không sao lưu - mất secret ⇒ xoay bằng bản ghim hai khoá) Chủ dự án chạy `scripts/tao-khoa-updater.sh` (Environment `release`, secret `LOTUS_UPDATER_KEY`, `data/updater/jwks.json`) - agent
       không tạo/xoay khoá ký; trước đó app fail closed (chỉ Tải thủ công)
-- [ ] Lõi Rust `packages/core/src/update/` (feature `update`): kiểm mô tả gói + tải + băm, test 2.7 (a)-(f) mức lõi; cầu nối FRB
+- [x] Lõi Rust `packages/core/src/update/` (feature `update`): kiểm mô tả gói + tải + băm, test 2.7 (a)-(f) mức lõi; cầu nối FRB
+      (nhánh `feat/cn2-loi-update`, 09/12/2026: `RsUpdater` giữ gói đã kiểm + handle; chạy bộ cài làm ở mục Windows; `network-egress.json`
+      chưa có trong repo - khai host E2 cùng NB1R, trước khi giao diện gọi luồng này)
 - [ ] Phát hành: workflow ký mô tả gói (`version`, tên tệp, kích thước, SHA-256 theo hệ điều hành/kiến trúc) đặt cạnh tệp Release
 - [ ] Windows: bộ cài Inno theo người dùng (`PrivilegesRequired=lowest`, `{localappdata}\Programs\TsuMIND\Lotus Share`, nhóm Start Menu
       `TsuMIND`), chuyển bản cài cũ `{autopf}` không mất cài đặt; cập nhật ngầm `/VERYSILENT /SUPPRESSMSGBOXES` rồi tự mở lại; bản cài qua
