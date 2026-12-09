@@ -34,6 +34,8 @@
       `Tác giả: TsuMIND + N người đóng góp`; sửa AGENTS.md B.4/B.5 cùng PR. Chi tiết trong phiếu mục Kết quả.
       10/12: làm xong trên nhánh `feat/bq1-ban-quyen` (N = 250; script `website/scripts/ban-quyen-github.mjs`, workflow `ban-quyen.yml`).
       Chạy lại cục bộ: `cd website && GITHUB_TOKEN=$(gh auth token --user tsumind-tsudev) npm run chup:ban-quyen`.
+- [ ] **Phiếu HD-0101** (10/12, bộ quy ước 13.73.0, ADR-0030): gỡ hẳn TsuMIND Pro + modal xác nhận trước khi mở liên kết ra ngoài app;
+      gộp vào lần phát hành kế (cùng HD-0068, HD-0080). Chi tiết `logs/handover/20261210_HD-0101_go-pro-va-modal-ngoai-app.md`.
 - [ ] 👤 `forkPrivacyUrl` (`app/lib/config/fork_config.dart`, vùng chủ dự án) đang mở `tsumind.com/privacy`; đề xuất trỏ
       `lotus.tsumind.com/privacy/` (trang riêng mới, có bảng kết nối mạng của app) - chờ chủ dự án duyệt.
 - [x] Dependabot 09/12: Dependabot không phản hồi `@dependabot rebase/recreate` từ ~08:00 UTC ⇒ máy mở PR thay, chép nguyên văn diff bot
