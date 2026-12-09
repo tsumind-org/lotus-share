@@ -40,6 +40,9 @@
       **Phase kế: CN2** (cập nhật một chạm + vị trí `TsuMIND`, `docs/PLAN.md`), rồi Android A -> phát hành -> Android B -> B10.
       Phiếu KN-0049 gửi bộ quy ước (đã nhận: nâng cổng chặn phát hành 2.7 + INSTALL_LOCATIONS, quét toàn hệ). AKB `LES-20261209-1912-9adf`.
       👤 CN2 cần chủ dự án tạo khoá ký mô tả gói (2.7.1) - agent không tạo khoá ký.
+- [ ] **CN2 đang làm** (09/12): thiết kế ADR-0004 + THREAT_MODEL 2.5 + `scripts/tao-khoa-updater.sh` (PR `docs/cn2-thiet-ke`). 👤 Chủ dự án
+      chạy `./scripts/tao-khoa-updater.sh` trong terminal thật (tạo Environment `release` + secret `LOTUS_UPDATER_KEY`, ghi khoá công khai
+      vào `data/updater/jwks.json`), rồi báo agent ghim khoá. Bước kế: lõi Rust `packages/core/src/update/`.
 - [ ] **Phase kế: TM7b** (`docs/PLAN.md`, phiếu `20261201-DL1`). Đầu TM7b: sync quy ước **v11.2.0** (ADR-0004: chạy
       `.standards/scripts/kiem-tai-khoan-may.sh` trước khi tự gộp; Dependabot vá/minor tự gộp có rào chắn, `qrcode` 0.15 vẫn MAJOR). TK1 đóng 02/12 (👤 đã xoá `lotus-share-cloudflare.env`);
       NN1 xong 02/12 (quy ước **v11.1.0**, `docs/ARCHITECTURE.md`). Sau đó: NN1b (THREAT_MODEL trước C1, forbid unsafe, fuzz,
