@@ -145,6 +145,8 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
       `packages/localsend_isolates/lib` - góp ý rà #160)
 - [ ] Android APK: tải đúng ABI, kiểm SHA-256 + chứng thư APK trùng vân tay ghim TRƯỚC khi giao `PackageInstaller` (session API)
 - [ ] Modal trong app (2.2/2.7): tiến trình %, Huỷ, Thử lại, Tải thủ công; không mở trình duyệt ở luồng chuẩn; CLI `lotus-share-cli update`
+      (rà #164: FRB không huỷ future Rust khi Dart chỉ bỏ Stream ⇒ rời modal LUÔN `cancel()` token; mỗi lần Thử lại tạo token mới;
+      `RsUpdater.fetch` báo `busy` khi lượt trước chưa xong; thư mục đệm phải tên `update`)
 - [ ] `app-integrity.json` (`install_scope: per-user`, `silent_update`), `docs/ARCHITECTURE.md` bảng 3 thư mục
 - [ ] Test 2.7 (a)-(f) + 👤 kiểm tay Windows thật (không UAC, không cửa sổ cài) và Android thật
 - Cổng phát hành: bản có CN2 KHÔNG phát hành trước cổng phiên bản mục 2 (bản kê chung + modal khoá, SEC3/INT1) - ADR-0004 mục 3
