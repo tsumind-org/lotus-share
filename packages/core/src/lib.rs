@@ -10,6 +10,8 @@ pub mod http;
 pub mod model;
 #[cfg(feature = "multicast")]
 pub mod multicast;
+#[cfg(feature = "update")]
+pub mod update;
 pub mod util;
 pub mod webrtc;
 
