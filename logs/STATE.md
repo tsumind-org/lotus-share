@@ -29,6 +29,11 @@
       có nút Chép, Câu hỏi thường gặp, `/privacy` + `/terms` riêng (chân trang trỏ về đây), JSON-LD, không `hreflang` (ADR-0021); LCP
       di động 1,4-2,0 s (bỏ `lazy` ảnh hero Sáng). Gộp #154 (rà opus lượt 2 ĐẠT: sửa Android 7.0 - minSdk 24, "mặc định HTTPS"); deploy
       08:54 UTC, `tsumind-infra/scripts/check-hosts.sh lotus` ĐẠT; phiếu WEB-0014 ở `~/projects/tsudev/logs/handover/` + đã nhắn.
+- [ ] **Phiếu `20261125-BQ1`** (chủ dự án nhắc lại 10/12, CHỐT "Đủ theo BQ1"): trang Bản quyền website = tác giả TsuMIND + đồng tác giả
+      repo gốc + contributors cả hai repo (script REST + JSON trong repo, Action hằng tuần mở PR) + danh sách phiên bản + dòng
+      `Tác giả: TsuMIND + N người đóng góp`; sửa AGENTS.md B.4/B.5 cùng PR. Chi tiết trong phiếu mục Kết quả.
+      10/12: làm xong trên nhánh `feat/bq1-ban-quyen` (N = 250; script `website/scripts/ban-quyen-github.mjs`, workflow `ban-quyen.yml`).
+      Chạy lại cục bộ: `cd website && GITHUB_TOKEN=$(gh auth token --user tsumind-tsudev) npm run chup:ban-quyen`.
 - [ ] 👤 `forkPrivacyUrl` (`app/lib/config/fork_config.dart`, vùng chủ dự án) đang mở `tsumind.com/privacy`; đề xuất trỏ
       `lotus.tsumind.com/privacy/` (trang riêng mới, có bảng kết nối mạng của app) - chờ chủ dự án duyệt.
 - [x] Dependabot 09/12: Dependabot không phản hồi `@dependabot rebase/recreate` từ ~08:00 UTC ⇒ máy mở PR thay, chép nguyên văn diff bot

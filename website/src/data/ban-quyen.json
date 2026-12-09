@@ -1,0 +1,1573 @@
+{
+  "chupNgay": "10/12/2026",
+  "nguon": "GitHub REST /repos/{owner}/{repo}/contributors + /releases; website/scripts/ban-quyen-github.mjs",
+  "tacGia": {
+    "ten": "TsuMIND",
+    "repo": "tsumind-org/lotus-share",
+    "commit": 328
+  },
+  "dongTacGia": {
+    "repo": "localsend/localsend",
+    "login": "Tienisto",
+    "ten": "Tien Nam Do",
+    "commit": 1465,
+    "anh": "38380847.jpg"
+  },
+  "soContributors": 250,
+  "contributors": [
+    {
+      "repo": "localsend/localsend",
+      "ds": [
+        {
+          "login": "ShlomoCode",
+          "ten": "Shlomo",
+          "commit": 111,
+          "anh": "78599753.jpg"
+        },
+        {
+          "login": "sergd88",
+          "ten": "Sergiy Tkachuk",
+          "commit": 61,
+          "anh": "125032334.jpg"
+        },
+        {
+          "login": "TheGB0077",
+          "ten": "Gabriel Lima",
+          "commit": 28,
+          "anh": "39922116.jpg"
+        },
+        {
+          "login": "gidano",
+          "ten": "",
+          "commit": 22,
+          "anh": "4068977.png"
+        },
+        {
+          "login": "nkh0472",
+          "ten": "",
+          "commit": 20,
+          "anh": "67589323.png"
+        },
+        {
+          "login": "Arvanta",
+          "ten": "FGh",
+          "commit": 18,
+          "anh": "53800521.png"
+        },
+        {
+          "login": "soya-daizu",
+          "ten": "soya_daizu",
+          "commit": 18,
+          "anh": "18283756.png"
+        },
+        {
+          "login": "Matthaiks",
+          "ten": "",
+          "commit": 14,
+          "anh": "3577122.png"
+        },
+        {
+          "login": "Neo1102",
+          "ten": "ИEØ_ΙΙØZ",
+          "commit": 13,
+          "anh": "22034115.png"
+        },
+        {
+          "login": "nebojsatomic",
+          "ten": "Nebojsa Tomic",
+          "commit": 12,
+          "anh": "1038256.png"
+        },
+        {
+          "login": "Amereyeu",
+          "ten": "Amerey",
+          "commit": 11,
+          "anh": "59344168.png"
+        },
+        {
+          "login": "Nixuge",
+          "ten": "",
+          "commit": 11,
+          "anh": "33488576.png"
+        },
+        {
+          "login": "graphemecluster",
+          "ten": "",
+          "commit": 10,
+          "anh": "53967830.png"
+        },
+        {
+          "login": "mertssmnoglu",
+          "ten": "Mert Şişmanoğlu",
+          "commit": 10,
+          "anh": "61623638.jpg"
+        },
+        {
+          "login": "BryanJames16",
+          "ten": "Bryan James",
+          "commit": 9,
+          "anh": "12033449.jpg"
+        },
+        {
+          "login": "EFLKumo",
+          "ten": "EFL",
+          "commit": 8,
+          "anh": "96906415.jpg"
+        },
+        {
+          "login": "faea726",
+          "ten": "Noir",
+          "commit": 8,
+          "anh": "37011495.png"
+        },
+        {
+          "login": "nidexingg",
+          "ten": "Yichen MA",
+          "commit": 7,
+          "anh": "117574639.jpg"
+        },
+        {
+          "login": "sitiom",
+          "ten": "Ryan",
+          "commit": 7,
+          "anh": "56180050.png"
+        },
+        {
+          "login": "Caesarovich",
+          "ten": "",
+          "commit": 6,
+          "anh": "38408878.png"
+        },
+        {
+          "login": "Francesco146",
+          "ten": "Francesco Marastoni",
+          "commit": 6,
+          "anh": "49027005.jpg"
+        },
+        {
+          "login": "Jesse205",
+          "ten": "",
+          "commit": 6,
+          "anh": "51242302.jpg"
+        },
+        {
+          "login": "ShafayetAhmad",
+          "ten": "Shafayet Ahmad Kanon",
+          "commit": 6,
+          "anh": "77695915.jpg"
+        },
+        {
+          "login": "albanobattistella",
+          "ten": "",
+          "commit": 5,
+          "anh": "34811668.png"
+        },
+        {
+          "login": "esaracho",
+          "ten": "Esteban Daniel Saracho",
+          "commit": 5,
+          "anh": "17080020.jpg"
+        },
+        {
+          "login": "LoboGuardian",
+          "ten": "LoboGuardian 🐺",
+          "commit": 5,
+          "anh": "30099451.jpg"
+        },
+        {
+          "login": "beholdenkey",
+          "ten": "Justin Bailey",
+          "commit": 4,
+          "anh": "44618918.png"
+        },
+        {
+          "login": "ethicnology",
+          "ten": "Azad",
+          "commit": 4,
+          "anh": "25751709.png"
+        },
+        {
+          "login": "Flitskikker",
+          "ten": "Martijn van B.",
+          "commit": 4,
+          "anh": "3516155.png"
+        },
+        {
+          "login": "multipetros",
+          "ten": "Petros Kyladitis",
+          "commit": 4,
+          "anh": "2099834.jpg"
+        },
+        {
+          "login": "Nolle10",
+          "ten": "Oliver K. Svendsen",
+          "commit": 4,
+          "anh": "37912255.jpg"
+        },
+        {
+          "login": "Radk6",
+          "ten": "Rad",
+          "commit": 4,
+          "anh": "256600759.jpg"
+        },
+        {
+          "login": "UnifeGi",
+          "ten": "",
+          "commit": 4,
+          "anh": "81927620.jpg"
+        },
+        {
+          "login": "vicajilau",
+          "ten": "Victor Carreras",
+          "commit": 4,
+          "anh": "34163765.jpg"
+        },
+        {
+          "login": "watchakorn-18k",
+          "ten": "Watchakorn Buddeewong",
+          "commit": 4,
+          "anh": "74919942.png"
+        },
+        {
+          "login": "admhn",
+          "ten": "Adam",
+          "commit": 3,
+          "anh": "61081143.png"
+        },
+        {
+          "login": "aliwert",
+          "ten": "Ali Mert",
+          "commit": 3,
+          "anh": "154356044.jpg"
+        },
+        {
+          "login": "Gloridust",
+          "ten": "Ethan Zou",
+          "commit": 3,
+          "anh": "88082356.png"
+        },
+        {
+          "login": "hugok79",
+          "ten": "Hugo Carvalho",
+          "commit": 3,
+          "anh": "16929048.png"
+        },
+        {
+          "login": "jermanuts",
+          "ten": "",
+          "commit": 3,
+          "anh": "109705802.png"
+        },
+        {
+          "login": "LandDar",
+          "ten": "",
+          "commit": 3,
+          "anh": "173207727.png"
+        },
+        {
+          "login": "mgmix",
+          "ten": "Evan Song",
+          "commit": 3,
+          "anh": "30217149.jpg"
+        },
+        {
+          "login": "MisterChangRay",
+          "ten": "ray.zh",
+          "commit": 3,
+          "anh": "16421384.png"
+        },
+        {
+          "login": "pavel-miniutka",
+          "ten": "Pavel Miniutka",
+          "commit": 3,
+          "anh": "9590440.jpg"
+        },
+        {
+          "login": "Pr0gger1",
+          "ten": "Artem Kraus",
+          "commit": 3,
+          "anh": "61430541.png"
+        },
+        {
+          "login": "RishiASheth",
+          "ten": "Rishi A Sheth",
+          "commit": 3,
+          "anh": "145460443.png"
+        },
+        {
+          "login": "SelaseKay",
+          "ten": "Jude Selase Kwashie",
+          "commit": 3,
+          "anh": "64037520.jpg"
+        },
+        {
+          "login": "septs",
+          "ten": "",
+          "commit": 3,
+          "anh": "3842474.jpg"
+        },
+        {
+          "login": "sergioperezcheco",
+          "ten": "Checo",
+          "commit": 3,
+          "anh": "104541981.jpg"
+        },
+        {
+          "login": "ArthurLobopro",
+          "ten": "Arthur Lobo",
+          "commit": 2,
+          "anh": "64273139.png"
+        },
+        {
+          "login": "BigPebble123",
+          "ten": "Such a big pebble",
+          "commit": 2,
+          "anh": "156148427.png"
+        },
+        {
+          "login": "cem256",
+          "ten": "Cem Avcı",
+          "commit": 2,
+          "anh": "101732768.png"
+        },
+        {
+          "login": "devcxl",
+          "ten": "半颗白菜",
+          "commit": 2,
+          "anh": "64475363.jpg"
+        },
+        {
+          "login": "dodog",
+          "ten": "Jozef Gaal",
+          "commit": 2,
+          "anh": "976639.png"
+        },
+        {
+          "login": "eltociear",
+          "ten": "Ikko Eltociear Ashimine",
+          "commit": 2,
+          "anh": "22633385.jpg"
+        },
+        {
+          "login": "florian-lefebvre",
+          "ten": "Florian Lefebvre",
+          "commit": 2,
+          "anh": "69633530.jpg"
+        },
+        {
+          "login": "gdonisi",
+          "ten": "Giovanni Donisi",
+          "commit": 2,
+          "anh": "82442402.png"
+        },
+        {
+          "login": "gitstart",
+          "ten": "GitStart",
+          "commit": 2,
+          "anh": "1501599.png"
+        },
+        {
+          "login": "GlgApr",
+          "ten": "0xanarki",
+          "commit": 2,
+          "anh": "11390074.jpg"
+        },
+        {
+          "login": "I21b",
+          "ten": "don’t have a name currently",
+          "commit": 2,
+          "anh": "169070113.png"
+        },
+        {
+          "login": "ivansapr",
+          "ten": "Ivan Saprykin",
+          "commit": 2,
+          "anh": "4011122.jpg"
+        },
+        {
+          "login": "ix5",
+          "ten": "",
+          "commit": 2,
+          "anh": "10212877.png"
+        },
+        {
+          "login": "jalenzz",
+          "ten": "Jiale Zhu",
+          "commit": 2,
+          "anh": "57910033.jpg"
+        },
+        {
+          "login": "jessemoe",
+          "ten": "Stark",
+          "commit": 2,
+          "anh": "43443357.jpg"
+        },
+        {
+          "login": "Kaitul",
+          "ten": "Kung-chih",
+          "commit": 2,
+          "anh": "42119227.jpg"
+        },
+        {
+          "login": "kant",
+          "ten": "Darío Hereñú",
+          "commit": 2,
+          "anh": "32717.jpg"
+        },
+        {
+          "login": "KISHORE-KUMAR-S",
+          "ten": "KISHORE KUMAR S",
+          "commit": 2,
+          "anh": "77736919.jpg"
+        },
+        {
+          "login": "leanwell",
+          "ten": "Linwel C.",
+          "commit": 2,
+          "anh": "90960666.jpg"
+        },
+        {
+          "login": "manuelzzz",
+          "ten": "Manuel Santos Souza",
+          "commit": 2,
+          "anh": "89389164.jpg"
+        },
+        {
+          "login": "Nabsatang02",
+          "ten": "Nabtang",
+          "commit": 2,
+          "anh": "127403261.png"
+        },
+        {
+          "login": "NightFeather0615",
+          "ten": "NightFeather",
+          "commit": 2,
+          "anh": "77222233.png"
+        },
+        {
+          "login": "plinkr",
+          "ten": "Aliet Expósito García",
+          "commit": 2,
+          "anh": "43612387.jpg"
+        },
+        {
+          "login": "potatosalad775",
+          "ten": "Jinwoo Lee",
+          "commit": 2,
+          "anh": "7566778.jpg"
+        },
+        {
+          "login": "sf0nt",
+          "ten": "",
+          "commit": 2,
+          "anh": "209067.jpg"
+        },
+        {
+          "login": "trag1c",
+          "ten": "",
+          "commit": 2,
+          "anh": "77130613.png"
+        },
+        {
+          "login": "virgil724",
+          "ten": "",
+          "commit": 2,
+          "anh": "108603174.jpg"
+        },
+        {
+          "login": "yevhenii-sir",
+          "ten": "Yevhenii Sirenko",
+          "commit": 2,
+          "anh": "36339434.jpg"
+        },
+        {
+          "login": "A-M-D-R-3-W",
+          "ten": "",
+          "commit": 1,
+          "anh": "84816543.png"
+        },
+        {
+          "login": "agil3st",
+          "ten": "Agil Setiawan",
+          "commit": 1,
+          "anh": "29949806.png"
+        },
+        {
+          "login": "ahmetveburak",
+          "ten": "Ahmet Burak",
+          "commit": 1,
+          "anh": "31131727.jpg"
+        },
+        {
+          "login": "aindriu80",
+          "ten": "Aindriú Mac Giolla Eoin",
+          "commit": 1,
+          "anh": "8885837.png"
+        },
+        {
+          "login": "alemalvarez",
+          "ten": "Alejandro Mata",
+          "commit": 1,
+          "anh": "78230702.png"
+        },
+        {
+          "login": "alienishi",
+          "ten": "Aditya Aryaman Das",
+          "commit": 1,
+          "anh": "128703909.png"
+        },
+        {
+          "login": "AliEslamnejad",
+          "ten": "Ali Eslamnejad",
+          "commit": 1,
+          "anh": "108622934.jpg"
+        },
+        {
+          "login": "allubie",
+          "ten": "Ishtiaque",
+          "commit": 1,
+          "anh": "114308818.png"
+        },
+        {
+          "login": "AmerDje",
+          "ten": "",
+          "commit": 1,
+          "anh": "109025136.jpg"
+        },
+        {
+          "login": "AnessZurba",
+          "ten": "",
+          "commit": 1,
+          "anh": "11440331.png"
+        },
+        {
+          "login": "anishkargaonkar",
+          "ten": "Anish Kargaonkar",
+          "commit": 1,
+          "anh": "32673168.jpg"
+        },
+        {
+          "login": "antheducation",
+          "ten": "",
+          "commit": 1,
+          "anh": "285449162.png"
+        },
+        {
+          "login": "ArtemChikolaev",
+          "ten": "Artem Chikolaev",
+          "commit": 1,
+          "anh": "90254026.jpg"
+        },
+        {
+          "login": "barbax7",
+          "ten": "Andrea Barbagallo",
+          "commit": 1,
+          "anh": "66796758.jpg"
+        },
+        {
+          "login": "basil",
+          "ten": "Basil Crow",
+          "commit": 1,
+          "anh": "29850.png"
+        },
+        {
+          "login": "biliyoyo520",
+          "ten": "yoyo",
+          "commit": 1,
+          "anh": "78149096.png"
+        },
+        {
+          "login": "Bittu-the-coder",
+          "ten": "Bittu Prajapati",
+          "commit": 1,
+          "anh": "171529234.jpg"
+        },
+        {
+          "login": "blvckpvblo",
+          "ten": "Momar",
+          "commit": 1,
+          "anh": "32232005.png"
+        },
+        {
+          "login": "BrianMwit",
+          "ten": "Pitchaya Boonsarngsuk",
+          "commit": 1,
+          "anh": "9075947.png"
+        },
+        {
+          "login": "bskim45",
+          "ten": "Bumsoo Kim",
+          "commit": 1,
+          "anh": "5674934.jpg"
+        },
+        {
+          "login": "bttrx",
+          "ten": "Robert Riebisch",
+          "commit": 1,
+          "anh": "15858666.png"
+        },
+        {
+          "login": "bunnysayzz",
+          "ten": "Azhar",
+          "commit": 1,
+          "anh": "91439361.png"
+        },
+        {
+          "login": "carloscgm",
+          "ten": "Carlos Guillén",
+          "commit": 1,
+          "anh": "147244081.jpg"
+        },
+        {
+          "login": "chanmaoganda",
+          "ten": "Ethan Wang",
+          "commit": 1,
+          "anh": "121547473.jpg"
+        },
+        {
+          "login": "chenx-dust",
+          "ten": "Chenx Dust",
+          "commit": 1,
+          "anh": "16610294.png"
+        },
+        {
+          "login": "Chethan616",
+          "ten": "Chethan Krishna",
+          "commit": 1,
+          "anh": "106482422.png"
+        },
+        {
+          "login": "christophwarner",
+          "ten": "Christopher Warner",
+          "commit": 1,
+          "anh": "186302.jpg"
+        },
+        {
+          "login": "CHUNG-HAO",
+          "ten": "",
+          "commit": 1,
+          "anh": "67829896.jpg"
+        },
+        {
+          "login": "clemenzi",
+          "ten": "Valerio Clemenzi",
+          "commit": 1,
+          "anh": "77632836.png"
+        },
+        {
+          "login": "codesmith-emmy",
+          "ten": "Emmanuel",
+          "commit": 1,
+          "anh": "154705254.jpg"
+        },
+        {
+          "login": "ColoursofOSINT",
+          "ten": "Archmail",
+          "commit": 1,
+          "anh": "130006229.jpg"
+        },
+        {
+          "login": "Coopydood",
+          "ten": "",
+          "commit": 1,
+          "anh": "39441479.jpg"
+        },
+        {
+          "login": "cupcake08",
+          "ten": "Ankit Bhankharia",
+          "commit": 1,
+          "anh": "71999020.jpg"
+        },
+        {
+          "login": "czar0",
+          "ten": "Cesare Valitutto",
+          "commit": 1,
+          "anh": "14276211.png"
+        },
+        {
+          "login": "davidbergqvist",
+          "ten": "",
+          "commit": 1,
+          "anh": "71325139.png"
+        },
+        {
+          "login": "Davte",
+          "ten": "",
+          "commit": 1,
+          "anh": "30200121.jpg"
+        },
+        {
+          "login": "deepthumar81",
+          "ten": "",
+          "commit": 1,
+          "anh": "125574212.jpg"
+        },
+        {
+          "login": "deuteros-gex",
+          "ten": "",
+          "commit": 1,
+          "anh": "67225583.png"
+        },
+        {
+          "login": "dhruvanbhalara",
+          "ten": "Dhruvan Bhalara",
+          "commit": 1,
+          "anh": "53393418.png"
+        },
+        {
+          "login": "dvsilch",
+          "ten": "",
+          "commit": 1,
+          "anh": "64416955.png"
+        },
+        {
+          "login": "dz0ny",
+          "ten": "Janez Troha",
+          "commit": 1,
+          "anh": "239513.png"
+        },
+        {
+          "login": "elfriob",
+          "ten": "",
+          "commit": 1,
+          "anh": "107931221.png"
+        },
+        {
+          "login": "erelado",
+          "ten": "Erel",
+          "commit": 1,
+          "anh": "20738487.png"
+        },
+        {
+          "login": "ERy03",
+          "ten": "Ryota",
+          "commit": 1,
+          "anh": "76512208.jpg"
+        },
+        {
+          "login": "evanmohr",
+          "ten": "Evan Mohr",
+          "commit": 1,
+          "anh": "80165419.png"
+        },
+        {
+          "login": "fanties",
+          "ten": "知微坚果",
+          "commit": 1,
+          "anh": "22397401.jpg"
+        },
+        {
+          "login": "farhaanaliii",
+          "ten": "Farhan",
+          "commit": 1,
+          "anh": "87860980.jpg"
+        },
+        {
+          "login": "Felix3322",
+          "ten": "Felix Liu",
+          "commit": 1,
+          "anh": "115849429.jpg"
+        },
+        {
+          "login": "florian-sabonchi",
+          "ten": "Florian Sabonchi",
+          "commit": 1,
+          "anh": "54689374.jpg"
+        },
+        {
+          "login": "forecaster-cyber",
+          "ten": "Serge Brainin",
+          "commit": 1,
+          "anh": "75746148.jpg"
+        },
+        {
+          "login": "furkanipek",
+          "ten": "Furkan İ.",
+          "commit": 1,
+          "anh": "26392861.jpg"
+        },
+        {
+          "login": "FutoTan",
+          "ten": "",
+          "commit": 1,
+          "anh": "35399423.png"
+        },
+        {
+          "login": "Gabbar-v7",
+          "ten": "Gabbar",
+          "commit": 1,
+          "anh": "147980619.jpg"
+        },
+        {
+          "login": "gavindang2911",
+          "ten": "Gavin Dang",
+          "commit": 1,
+          "anh": "57620352.jpg"
+        },
+        {
+          "login": "GhagSagar23",
+          "ten": "Sagar Ghag",
+          "commit": 1,
+          "anh": "32163934.png"
+        },
+        {
+          "login": "gmourahub",
+          "ten": "Guilherme Moura",
+          "commit": 1,
+          "anh": "7013919.jpg"
+        },
+        {
+          "login": "guihkx",
+          "ten": "Guilherme Silva",
+          "commit": 1,
+          "anh": "626206.png"
+        },
+        {
+          "login": "guilhermetk",
+          "ten": "Guilherme Nandi Tiscoski",
+          "commit": 1,
+          "anh": "931742.jpg"
+        },
+        {
+          "login": "gvenusleo",
+          "ten": "liuyuxin",
+          "commit": 1,
+          "anh": "79075347.png"
+        },
+        {
+          "login": "h9419",
+          "ten": "Harry Tsang",
+          "commit": 1,
+          "anh": "58384315.png"
+        },
+        {
+          "login": "harriseldon",
+          "ten": "David Greengas",
+          "commit": 1,
+          "anh": "1074107.png"
+        },
+        {
+          "login": "hasankarli",
+          "ten": "Hasan Karlı",
+          "commit": 1,
+          "anh": "42219301.jpg"
+        },
+        {
+          "login": "hkhatuwal",
+          "ten": "Himanshu",
+          "commit": 1,
+          "anh": "64070528.jpg"
+        },
+        {
+          "login": "I-Want-ToBelieve",
+          "ten": "",
+          "commit": 1,
+          "anh": "24669431.jpg"
+        },
+        {
+          "login": "i1hwan",
+          "ten": "",
+          "commit": 1,
+          "anh": "35260883.jpg"
+        },
+        {
+          "login": "igorruckert",
+          "ten": "Igor Rückert",
+          "commit": 1,
+          "anh": "3202395.jpg"
+        },
+        {
+          "login": "iharshsavaliya",
+          "ten": "Harsh Savaliya",
+          "commit": 1,
+          "anh": "92785452.jpg"
+        },
+        {
+          "login": "ilius",
+          "ten": "Saeed Rasooli",
+          "commit": 1,
+          "anh": "197648.jpg"
+        },
+        {
+          "login": "im-ichat",
+          "ten": "",
+          "commit": 1,
+          "anh": "112089893.png"
+        },
+        {
+          "login": "imeerkhurram",
+          "ten": "Meer Khurram",
+          "commit": 1,
+          "anh": "199657909.jpg"
+        },
+        {
+          "login": "jakob30061",
+          "ten": "Jakob",
+          "commit": 1,
+          "anh": "72307968.png"
+        },
+        {
+          "login": "Jamalianpour",
+          "ten": "Mohammad Jamalianpour",
+          "commit": 1,
+          "anh": "29815018.jpg"
+        },
+        {
+          "login": "jan-vandenberg",
+          "ten": "Jan van den Berg",
+          "commit": 1,
+          "anh": "13764557.jpg"
+        },
+        {
+          "login": "jepharaujo",
+          "ten": "Jeferson Araujo",
+          "commit": 1,
+          "anh": "63349553.jpg"
+        },
+        {
+          "login": "jooapa",
+          "ten": "",
+          "commit": 1,
+          "anh": "37744313.png"
+        },
+        {
+          "login": "Josephur",
+          "ten": "",
+          "commit": 1,
+          "anh": "6666442.jpg"
+        },
+        {
+          "login": "jowinjohnchemban",
+          "ten": "Jowin John Chemban",
+          "commit": 1,
+          "anh": "29167718.jpg"
+        },
+        {
+          "login": "juaoose",
+          "ten": "Juan R",
+          "commit": 1,
+          "anh": "994594.jpg"
+        },
+        {
+          "login": "julianxhokaxhiu",
+          "ten": "Julian Xhokaxhiu",
+          "commit": 1,
+          "anh": "1237070.png"
+        },
+        {
+          "login": "k6G52m4Dz75W",
+          "ten": "",
+          "commit": 1,
+          "anh": "74605402.png"
+        },
+        {
+          "login": "kimcore",
+          "ten": "Taewan Kim",
+          "commit": 1,
+          "anh": "36142378.jpg"
+        },
+        {
+          "login": "kneeyard126",
+          "ten": "",
+          "commit": 1,
+          "anh": "88488983.png"
+        },
+        {
+          "login": "kushal34712",
+          "ten": "Kushal Agrawal",
+          "commit": 1,
+          "anh": "98145879.png"
+        },
+        {
+          "login": "kuxiaowo",
+          "ten": "",
+          "commit": 1,
+          "anh": "230182869.png"
+        },
+        {
+          "login": "KyleKun",
+          "ten": "Caio Pedroso",
+          "commit": 1,
+          "anh": "36611739.png"
+        },
+        {
+          "login": "lchaumont",
+          "ten": "",
+          "commit": 1,
+          "anh": "78728111.jpg"
+        },
+        {
+          "login": "leopalmieri-spec",
+          "ten": "DropMind",
+          "commit": 1,
+          "anh": "273412594.png"
+        },
+        {
+          "login": "LewisLosa",
+          "ten": "Eyüp Şengöz",
+          "commit": 1,
+          "anh": "95869100.jpg"
+        },
+        {
+          "login": "Lightning-Lion",
+          "ten": "",
+          "commit": 1,
+          "anh": "85005672.png"
+        },
+        {
+          "login": "Limfjorden",
+          "ten": "",
+          "commit": 1,
+          "anh": "66277585.png"
+        },
+        {
+          "login": "lingyicute",
+          "ten": "Yi Ling",
+          "commit": 1,
+          "anh": "160479206.jpg"
+        },
+        {
+          "login": "linsui",
+          "ten": "",
+          "commit": 1,
+          "anh": "36977733.png"
+        },
+        {
+          "login": "LivioZ",
+          "ten": "",
+          "commit": 1,
+          "anh": "61353261.png"
+        },
+        {
+          "login": "loucass",
+          "ten": "loucas",
+          "commit": 1,
+          "anh": "144062523.jpg"
+        },
+        {
+          "login": "louipa",
+          "ten": "Louis Painter",
+          "commit": 1,
+          "anh": "62307563.jpg"
+        },
+        {
+          "login": "lucasmz-dev",
+          "ten": "Lucas",
+          "commit": 1,
+          "anh": "55422065.png"
+        },
+        {
+          "login": "luojiyin1987",
+          "ten": "luo jiyin",
+          "commit": 1,
+          "anh": "6524977.jpg"
+        },
+        {
+          "login": "mango766",
+          "ten": "eason",
+          "commit": 1,
+          "anh": "85663565.jpg"
+        },
+        {
+          "login": "mehmetbahadirgungor",
+          "ten": "Mehmet Bahadır Güngör",
+          "commit": 1,
+          "anh": "124069095.png"
+        },
+        {
+          "login": "mg-512",
+          "ten": "Marios",
+          "commit": 1,
+          "anh": "232176012.png"
+        },
+        {
+          "login": "miiyuh",
+          "ten": "stelle",
+          "commit": 1,
+          "anh": "67309046.jpg"
+        },
+        {
+          "login": "mikropsoft",
+          "ten": "𝗛𝗼𝗹𝗶",
+          "commit": 1,
+          "anh": "75412448.jpg"
+        },
+        {
+          "login": "moucho",
+          "ten": "Marcos",
+          "commit": 1,
+          "anh": "1095644.jpg"
+        },
+        {
+          "login": "MrEbonycat",
+          "ten": "Mr.Ebonycat",
+          "commit": 1,
+          "anh": "23693576.jpg"
+        },
+        {
+          "login": "mubassari",
+          "ten": "Muhammad Mauli Mubassari",
+          "commit": 1,
+          "anh": "16849752.png"
+        },
+        {
+          "login": "natsuk4ze",
+          "ten": "Yu Ohama",
+          "commit": 1,
+          "anh": "50433979.png"
+        },
+        {
+          "login": "nblfikr",
+          "ten": "",
+          "commit": 1,
+          "anh": "56732307.jpg"
+        },
+        {
+          "login": "nidara-duo",
+          "ten": "EseniYO",
+          "commit": 1,
+          "anh": "208914682.png"
+        },
+        {
+          "login": "nitheesh-daram",
+          "ten": "Nitheesh Daram",
+          "commit": 1,
+          "anh": "54185106.jpg"
+        },
+        {
+          "login": "nixigaj",
+          "ten": "Erik Junsved",
+          "commit": 1,
+          "anh": "46706140.png"
+        },
+        {
+          "login": "nmny-d",
+          "ten": "NMNY",
+          "commit": 1,
+          "anh": "117938502.jpg"
+        },
+        {
+          "login": "nrps9909",
+          "ten": "Ting-An Chen",
+          "commit": 1,
+          "anh": "73953029.png"
+        },
+        {
+          "login": "nurlangarash",
+          "ten": "Nurlan Garash",
+          "commit": 1,
+          "anh": "68768916.jpg"
+        },
+        {
+          "login": "o2e",
+          "ten": "",
+          "commit": 1,
+          "anh": "24642961.png"
+        },
+        {
+          "login": "Olivetti",
+          "ten": "",
+          "commit": 1,
+          "anh": "1502093.jpg"
+        },
+        {
+          "login": "otanim",
+          "ten": "Arman Yeghiazaryan",
+          "commit": 1,
+          "anh": "7108843.jpg"
+        },
+        {
+          "login": "Pandapip1",
+          "ten": "Gavin John",
+          "commit": 1,
+          "anh": "45835846.png"
+        },
+        {
+          "login": "pantshaswat",
+          "ten": "Shaswat Pant",
+          "commit": 1,
+          "anh": "111427682.jpg"
+        },
+        {
+          "login": "parrazam",
+          "ten": "parra",
+          "commit": 1,
+          "anh": "5850410.png"
+        },
+        {
+          "login": "pgoslatara",
+          "ten": "Pádraic Slattery",
+          "commit": 1,
+          "anh": "14027534.jpg"
+        },
+        {
+          "login": "Pr0metheus2",
+          "ten": "Andrej Tobola",
+          "commit": 1,
+          "anh": "9161285.png"
+        },
+        {
+          "login": "programmermager",
+          "ten": "Muhammad Widodo",
+          "commit": 1,
+          "anh": "7869219.jpg"
+        },
+        {
+          "login": "Q1CHENL",
+          "ten": "Qichen Liu 刘启辰",
+          "commit": 1,
+          "anh": "74327704.jpg"
+        },
+        {
+          "login": "ramazansancar",
+          "ten": "Ramazan Sancar",
+          "commit": 1,
+          "anh": "8878055.jpg"
+        },
+        {
+          "login": "ramyaramyarao11278-cmd",
+          "ten": "",
+          "commit": 1,
+          "anh": "255335028.png"
+        },
+        {
+          "login": "ReallLucky",
+          "ten": "",
+          "commit": 1,
+          "anh": "138239837.png"
+        },
+        {
+          "login": "realtvop",
+          "ten": "飞机上的长电视",
+          "commit": 1,
+          "anh": "79362411.jpg"
+        },
+        {
+          "login": "ReksaTresna",
+          "ten": "",
+          "commit": 1,
+          "anh": "22597554.png"
+        },
+        {
+          "login": "Remik1r3n",
+          "ten": "",
+          "commit": 1,
+          "anh": "62464927.png"
+        },
+        {
+          "login": "rishi-singh26",
+          "ten": "Rishi Singh",
+          "commit": 1,
+          "anh": "47683539.jpg"
+        },
+        {
+          "login": "rivertwilight",
+          "ten": "René Wang",
+          "commit": 1,
+          "anh": "52880665.jpg"
+        },
+        {
+          "login": "RivMt",
+          "ten": "KANG SAN",
+          "commit": 1,
+          "anh": "40086827.png"
+        },
+        {
+          "login": "Rostislav12345",
+          "ten": "Rostislav",
+          "commit": 1,
+          "anh": "116183972.png"
+        },
+        {
+          "login": "RS-labhub",
+          "ten": "Rohan Sharma",
+          "commit": 1,
+          "anh": "117426013.png"
+        },
+        {
+          "login": "Rudra-Ji",
+          "ten": "Rudra",
+          "commit": 1,
+          "anh": "92840555.jpg"
+        },
+        {
+          "login": "S-ecki",
+          "ten": "Simon Eckerstorfer",
+          "commit": 1,
+          "anh": "75510543.jpg"
+        },
+        {
+          "login": "samdelong",
+          "ten": "sam delong",
+          "commit": 1,
+          "anh": "20839292.jpg"
+        },
+        {
+          "login": "samjakbal",
+          "ten": "",
+          "commit": 1,
+          "anh": "19746759.png"
+        },
+        {
+          "login": "Scienticious",
+          "ten": "Mirza Jaun",
+          "commit": 1,
+          "anh": "11726108.jpg"
+        },
+        {
+          "login": "Seidko",
+          "ten": "",
+          "commit": 1,
+          "anh": "64234553.png"
+        },
+        {
+          "login": "Shlomo116",
+          "ten": "",
+          "commit": 1,
+          "anh": "87476993.png"
+        },
+        {
+          "login": "ShrootBuck",
+          "ten": "Zayd Krunz",
+          "commit": 1,
+          "anh": "70227235.jpg"
+        },
+        {
+          "login": "Simpidbit",
+          "ten": "",
+          "commit": 1,
+          "anh": "63816403.jpg"
+        },
+        {
+          "login": "Sobaaaan",
+          "ten": "",
+          "commit": 1,
+          "anh": "108736416.png"
+        },
+        {
+          "login": "sprupak07",
+          "ten": "Rupak Sapkota",
+          "commit": 1,
+          "anh": "92013902.png"
+        },
+        {
+          "login": "spydon",
+          "ten": "Lukas Klingsbo",
+          "commit": 1,
+          "anh": "744771.jpg"
+        },
+        {
+          "login": "Sqbika",
+          "ten": "Tamás Skobl",
+          "commit": 1,
+          "anh": "8141984.jpg"
+        },
+        {
+          "login": "stijnphr",
+          "ten": "",
+          "commit": 1,
+          "anh": "164176784.png"
+        },
+        {
+          "login": "Supremesir",
+          "ten": "Fáng",
+          "commit": 1,
+          "anh": "32538902.png"
+        },
+        {
+          "login": "swgtds",
+          "ten": "Swagata Das",
+          "commit": 1,
+          "anh": "107251536.jpg"
+        },
+        {
+          "login": "tanmay63-design",
+          "ten": "",
+          "commit": 1,
+          "anh": "179202077.png"
+        },
+        {
+          "login": "taozhiyu",
+          "ten": "涛之雨",
+          "commit": 1,
+          "anh": "49258735.png"
+        },
+        {
+          "login": "tatsumain",
+          "ten": "Tatu",
+          "commit": 1,
+          "anh": "39967469.jpg"
+        },
+        {
+          "login": "theguy000",
+          "ten": "TheGuy",
+          "commit": 1,
+          "anh": "52881001.png"
+        },
+        {
+          "login": "tiagobarreto",
+          "ten": "Tiago Barreto",
+          "commit": 1,
+          "anh": "45082.jpg"
+        },
+        {
+          "login": "tomole444",
+          "ten": "tomle",
+          "commit": 1,
+          "anh": "36937933.png"
+        },
+        {
+          "login": "tomz00",
+          "ten": "Tomas",
+          "commit": 1,
+          "anh": "91416789.png"
+        },
+        {
+          "login": "toopkungza",
+          "ten": "ToopKungZa",
+          "commit": 1,
+          "anh": "91062662.png"
+        },
+        {
+          "login": "turkaysoft",
+          "ten": "Eray",
+          "commit": 1,
+          "anh": "142736624.jpg"
+        },
+        {
+          "login": "twinstar6980",
+          "ten": "TwinStar",
+          "commit": 1,
+          "anh": "37923060.png"
+        },
+        {
+          "login": "veygax",
+          "ten": "",
+          "commit": 1,
+          "anh": "84923630.png"
+        },
+        {
+          "login": "vic-blt",
+          "ten": "Vic",
+          "commit": 1,
+          "anh": "48869999.jpg"
+        },
+        {
+          "login": "Voltra",
+          "ten": "",
+          "commit": 1,
+          "anh": "25990549.png"
+        },
+        {
+          "login": "vreoo",
+          "ten": "nibras shami",
+          "commit": 1,
+          "anh": "74427567.png"
+        },
+        {
+          "login": "wkk-dev",
+          "ten": "wkr",
+          "commit": 1,
+          "anh": "159266689.jpg"
+        },
+        {
+          "login": "xezpeleta",
+          "ten": "Xabi",
+          "commit": 1,
+          "anh": "1846038.jpg"
+        },
+        {
+          "login": "xiaoxiaolexlh",
+          "ten": "",
+          "commit": 1,
+          "anh": "122715157.png"
+        },
+        {
+          "login": "xingnengmao666",
+          "ten": "Mr. Shi",
+          "commit": 1,
+          "anh": "88268143.jpg"
+        },
+        {
+          "login": "ygorigor",
+          "ten": "Igor",
+          "commit": 1,
+          "anh": "1684359.png"
+        },
+        {
+          "login": "Ziggbro",
+          "ten": "",
+          "commit": 1,
+          "anh": "90351730.jpg"
+        },
+        {
+          "login": "zpp0196",
+          "ten": "",
+          "commit": 1,
+          "anh": "27493167.png"
+        },
+        {
+          "login": "zsoltika",
+          "ten": "Zsolt Botykai",
+          "commit": 1,
+          "anh": "89671.jpg"
+        }
+      ]
+    },
+    {
+      "repo": "tsumind-org/lotus-share",
+      "ds": []
+    }
+  ],
+  "phienBan": [
+    {
+      "tag": "v26.11.1901",
+      "ngay": "19/11/2026",
+      "url": "https://github.com/tsumind-org/lotus-share/releases/tag/v26.11.1901",
+      "moiNhat": true,
+      "thuNghiem": false
+    },
+    {
+      "tag": "v26.11.1801",
+      "ngay": "18/11/2026",
+      "url": "https://github.com/tsumind-org/lotus-share/releases/tag/v26.11.1801",
+      "moiNhat": false,
+      "thuNghiem": false
+    },
+    {
+      "tag": "v2.0.0-lotus.7",
+      "ngay": "13/11/2026",
+      "url": "https://github.com/tsumind-org/lotus-share/releases/tag/v2.0.0-lotus.7",
+      "moiNhat": false,
+      "thuNghiem": false
+    },
+    {
+      "tag": "v1.18.2-lotus.5",
+      "ngay": "12/11/2026",
+      "url": "https://github.com/tsumind-org/lotus-share/releases/tag/v1.18.2-lotus.5",
+      "moiNhat": false,
+      "thuNghiem": false
+    },
+    {
+      "tag": "v1.18.2-lotus.4",
+      "ngay": "12/11/2026",
+      "url": "https://github.com/tsumind-org/lotus-share/releases/tag/v1.18.2-lotus.4",
+      "moiNhat": false,
+      "thuNghiem": false
+    },
+    {
+      "tag": "v1.18.2-lotus.3",
+      "ngay": "12/11/2026",
+      "url": "https://github.com/tsumind-org/lotus-share/releases/tag/v1.18.2-lotus.3",
+      "moiNhat": false,
+      "thuNghiem": false
+    },
+    {
+      "tag": "v1.18.2-lotus.2",
+      "ngay": "10/11/2026",
+      "url": "https://github.com/tsumind-org/lotus-share/releases/tag/v1.18.2-lotus.2",
+      "moiNhat": false,
+      "thuNghiem": false
+    }
+  ]
+}
