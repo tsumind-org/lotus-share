@@ -1,6 +1,6 @@
 # PHIẾU BQ1 - Trang "Bản quyền": tác giả, đồng tác giả, contributors, các phiên bản
 
-- **Mã phiếu**: 20261125-BQ1 - **Từ**: phiên `tsudev-7d` (repo tsudev), 25/11/2026 - **Trạng thái**: ĐANG XỬ LÝ (chờ gộp PR)
+- **Mã phiếu**: 20261125-BQ1 - **Từ**: phiên `tsudev-7d` (repo tsudev), 25/11/2026 - **Trạng thái**: ĐÓNG (10/12/2026)
 - **Phiếu gốc**: `~/projects/tsudev/logs/handover/20261125-ECO1_nhan-open-private-ho-so-ung-ho-go-pro.md` (mục 1.2, 5)
 - **Yêu cầu chủ dự án (25/11/2026)**: minh bạch quyền tác giả - người dùng phân biệt được sản phẩm do cá nhân/cộng đồng
   xây; đáp ứng điều khoản giấy phép và pháp luật về quyền tác giả.
@@ -37,3 +37,6 @@
   Mục 3: NOTICE/LICENSE không đổi, vẫn nguyên văn cuối trang. Mục 4: `Tác giả: TsuMIND + 250 người đóng góp` (tiếng Việt theo ADR-0021;
   tsumind.com đang ghi 240 - chênh do khác cách đếm, xem phiếu BQ1C nếu cần). Mục 5: a11y Sáng/Tối 0 lỗi, theme 0 lỗi, không chữ "do AI".
   AGENTS.md B.4/B.5 sửa cùng PR.
+- 10/12/2026 - lotus-share (Claude): gộp #166 (`bb30f9d4`; rà opus độc lập ĐẠT, 2 góp ý nhẹ đã sửa), deploy production thành công,
+  `lotus.tsumind.com/ban-quyen/` hiện "Tác giả: TsuMIND + 250 người đóng góp". Lệch số trên tsumind.com (240) ⇒ phiếu LO-0032 gửi
+  `~/projects/tsudev/logs/handover/` + đã nhắn. ĐÓNG.
