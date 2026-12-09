@@ -28,7 +28,7 @@ trình cài của nền tảng; KHÔNG có đường Dart nào tự đọc mô t
 
 ### 2.2. Nguồn `latest`
 
-1. Bản kê toàn hệ có chữ ký `https://tsumind.com/.well-known/tsudev/versions.json` (+ `.sig`, khoá `tsu-versions-*` ghim như tsutmylink),
+1. Bản kê toàn hệ có chữ ký `https://tsumind.com/.well-known/tsudev/versions.json` (+ `.sig`, khoá `tsu-versions-*` ghim như tsutmylink), <!-- TMNC-EXCEPTION: đường bản kê đang phục vụ, /.well-known/tsumind/ còn 404 -->
    sản phẩm `lotus-share`, kênh `github`, `platforms.<nền tảng>` (mục 2.1.1). Hôm nay bản kê chưa có mục `lotus-share` (đo 09/12/2026) -
    thêm mục là việc của Phase SEC3/INT1 + phiên website chính (phiếu `XD` khi tới đó).
 2. Chưa có mục sản phẩm ⇒ chuyển tiếp: `phienBan` của `phien-ban.json` (đường cũ, mục 2.5). Tệp này chưa ký, nhưng nó chỉ quyết định "có
@@ -57,8 +57,8 @@ trình cài của nền tảng; KHÔNG có đường Dart nào tự đọc mô t
   `UsePreviousAppDir=no`, lối tắt `{userprograms}\TsuMIND\Lotus Share.lnk`, giữ `AppId` (winget đọc cùng khoá gỡ cài đặt HKCU).
 - **Chuyển thư mục của bản theo người dùng cũ**: bộ cài cũ cho chọn "chỉ mình tôi" (`PrivilegesRequiredOverridesAllowed=dialog`) nên đã
   có bản ở `%LOCALAPPDATA%\Programs\Lotus Share`. Bộ cài mới KHÔNG chạy trình gỡ cũ (cài
-  hỏng sau khi đã gỡ = máy không còn app; trình gỡ cùng `AppId` còn xoá khoá gỡ cài đặt + giá trị tự khởi động). Thay vào đó: `ssInstall`
-  ghi nhớ `InstallLocation` cũ (HKCU `{AppId}_is1`) và giá trị `Run\lotus-share`; `ssPostInstall` (cài mới đã thành công) mới xoá thư mục
+  hỏng sau khi đã gỡ = máy không còn app; trình gỡ cùng `AppId` còn xoá khoá gỡ cài đặt + giá trị tự khởi động). Thay vào đó: `InitializeSetup`
+  (trước mọi trang, kể cả trang gỡ bản theo máy) ghi nhớ `InstallLocation` cũ (HKCU `{AppId}_is1`) và giá trị `Run\lotus-share`; `ssPostInstall` (cài mới đã thành công) mới xoá thư mục
   cũ - CHỈ khi nó đúng hằng `{localappdata}\Programs\Lotus Share` - và đúng ba lối tắt cũ trỏ vào đó: `{userprograms}\Lotus Share.lnk`,
   `{userprograms}\Lotus Share - Sửa lỗi kết nối.lnk` (cả tên tiếng Anh `Lotus Share - Fix connection problems.lnk`), `{userdesktop}\Lotus
   Share.lnk` (có thì tạo lại trỏ tệp chạy mới). **Bước cuối cùng** của bộ cài (sau mọi việc gỡ, kể cả gỡ bản theo máy ở dòng HKLM dưới):
