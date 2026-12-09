@@ -1,0 +1,18 @@
+# Cấu hình Tsu Guard (`tsuguard scan --history --all`, SECURITY_BASELINE 4.5 điểm 5, rà quét 09/12/2026).
+#
+# Mỗi mục ghim CẢ luật LẪN đường dẫn LẪN vân tay của đúng giá trị đã kiểm bằng mắt - không bỏ qua cả thư mục hay cả luật
+# (cùng nguyên tắc `.gitleaksignore`). Cả 2 mục (4 phát hiện) là dương tính giả trong lịch sử mã gốc; không mục nào là bí mật thật.
+# Vân tay là HMAC với khoá cục bộ của máy: chỉ khớp trên máy đã sinh - máy khác quét sẽ thấy lại và phải kiểm lại bằng mắt.
+# Secret THẬT thì KHÔNG thêm vào đây: xoay khoá trước.
+
+[[allow]]
+rule = 'private-key'
+path = '''^packages/core/src/crypto/cert\.rs$'''
+fingerprint = '892e0dac7ebe32f883b7bd0855454f8a'
+reason = 'khoá PEM thử nghiệm công khai trong test của mã gốc (trùng mục .gitleaksignore), không dùng ký/mã hoá dữ liệu thật'
+
+[[allow]]
+rule = 'tsuguard-env-password'
+path = '''^(support/)?scripts/compile_mac_(dmg|cli)\.sh$'''
+fingerprint = '66cc504d7461892dc22c9e955e258ae2'
+reason = 'APP_PASSWORD giữ chỗ (chuỗi chữ cái tuần tự) trong script macOS cũ của mã gốc, đã gỡ khỏi repo'

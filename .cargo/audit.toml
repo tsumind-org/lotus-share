@@ -1,0 +1,9 @@
+# Cấu hình `cargo audit` (rà sâu gh-ra-quet.sh, SECURITY_BASELINE 4.5.1).
+# Ngoại lệ PHẢI trùng `deny.toml` [advisories].ignore và bảng ACCEPTED của tools/osv_scan.py (lý do + hạn rà lại 31/03/2027
+# ở docs/THREAT_MODEL.md mục 3). Bản sao: packages/core/fuzz/.cargo/audit.toml.
+[advisories]
+ignore = [
+    "RUSTSEC-2023-0071", # rsa 0.9 Marvin: chỉ sinh khoá + xác minh PSS bằng khoá công khai
+    "RUSTSEC-2026-0387", # crypto-bigint 0.5 chỉ qua webrtc (đang tắt)
+    "RUSTSEC-2026-0620", # curve25519-dalek 4.x chỉ qua webrtc (đang tắt), lõi dùng 5.1.0
+]
