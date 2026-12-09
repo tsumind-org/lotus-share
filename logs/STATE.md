@@ -21,6 +21,10 @@
       #145 `--fatal-infos`, #146 TS strictest + `wrangler` 4.171.1, #147 mypy --strict, #148 bảng thuật toán, #149 fuzz, #151 clippy CLI;
       PR này (#150) gộp sau cùng. Còn: crate `server` 10 cảnh báo clippy cũ (chưa bật trong CI); cổng `git grep 'allow(unsafe_code)'` chỉ cho
       `android_fd.rs` (góp ý rà #143, đề xuất cho `check-standards`); Scorecard `Fuzzing` tự đóng khi quét lại.
+- [x] **Rà sâu 09/12** (HD-0061, `logs/RA_QUET.md` 6 vi phạm): gộp #152 Pillow 13 (rà opus ĐẠT); dismiss Dependabot #57 `rsa` fuzz
+      (cùng lý do #12/#13); PR `chore/ra-quet-09-12`: `.gitleaksignore` + `.tsuguard.toml` (khoá PEM thử + `APP_PASSWORD` giữ chỗ của mã gốc,
+      đã kiểm không in giá trị), `.cargo/audit.toml` trùng `deny.toml`, serde 1.0.229 bị yank -> 1.0.230. Còn: #123/#125 MAJOR, Scorecard
+      Code-Review/Branch-Protection (không dismiss, THREAT_MODEL mục 3). KN-0042 ĐÓNG.
 - [ ] **Phase kế: NN1c** (website đủ khối bắt buộc, `docs/PLAN.md`).
 - [ ] Dependabot MAJOR #123 `qrcode` 0.15, #125 `flex_color_picker` 4.0: theo ADR-0024 tự gộp được sau rà opus - PR nâng cấp riêng.
 

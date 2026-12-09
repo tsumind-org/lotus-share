@@ -4,3 +4,4 @@ fb17512bdcc6116cba4debdfa571cba7bd016151:packages/core/src/crypto/cert.rs:privat
 0b332bdd6185c4c9d274bcc0d1ce580d26c00d8c:core/src/main.rs:private-key:36
 f8f574bd236f047fac5c31c7bb36fe43ad564be1:core/src/main.rs:private-key:33
 aa71dbb9e3f5f7426f49a8925b9d76831f399503:test/unit/util/security_helper_test.dart:private-key:35
+8476c091c5a107e4507b6b3ec0cb15a069e857b5:packages/core/src/crypto/cert.rs:private-key:248

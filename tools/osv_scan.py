@@ -24,7 +24,8 @@ API = "https://api.osv.dev/v1"
 UA = {"Content-Type": "application/json", "User-Agent": "lotus-share-osv-scan"}
 
 # Rủi ro đã chấp nhận: MỖI dòng phải có lý do và hạn xem lại (DD/MM/YYYY). Hết hạn => quét trượt lại.
-# Mã lỗ hổng (không phải cảnh báo "ngừng bảo trì") ở đây PHẢI có dòng `ignore` tương ứng trong deny.toml (job cargo-deny).
+# Mã lỗ hổng (không phải cảnh báo "ngừng bảo trì") ở đây PHẢI có dòng `ignore` tương ứng trong deny.toml (job cargo-deny)
+# và .cargo/audit.toml (+ packages/core/fuzz/.cargo/audit.toml).
 ACCEPTED: dict[str, tuple[str, str]] = {
     "RUSTSEC-2023-0071": (
         "rsa 0.9 (Marvin) chưa có bản vá trong nhánh 0.9. Lõi chỉ dùng rsa để SINH khóa và XÁC MINH chữ ký PSS "
