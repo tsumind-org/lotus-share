@@ -129,6 +129,22 @@ pre {
 .muc h2 { font-size: 1.75rem; margin: 0 0 0.5rem; letter-spacing: -0.015em; }
 .muc__dan { color: var(--text-secondary); margin: 0 0 2rem; max-width: 44rem; }
 
+/* Khối nền tảng (trang chủ): dải trạng thái 5 cột ngăn bằng hairline, không thẻ; nền tảng tạm dừng chữ mờ một bậc */
+.nen-tang { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); list-style: none; padding: 0; margin: 0 0 1.75rem; border-block: 1px solid var(--border); }
+.nen-tang__muc { padding: 1.1rem 1rem 1.2rem; border-inline-start: 1px solid var(--border); }
+.nen-tang__muc:first-child { border-inline-start: 0; padding-inline-start: 0; }
+.nen-tang__muc h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+.nen-tang__muc p { margin: 0; color: var(--text-secondary); font-size: 0.92rem; }
+.nen-tang__muc .nen-tang__trang-thai { margin-bottom: 0.5rem; color: var(--text-link); font-weight: 600; font-size: 0.88rem; }
+.nen-tang__muc--dung .nen-tang__trang-thai { color: var(--text-secondary); font-weight: 500; }
+.nen-tang__muc--dung h3 { color: var(--text-secondary); }
+
+/* Câu hỏi thường gặp: <details> gốc (không JS), ngăn bằng hairline */
+.hoi-dap { max-width: 48rem; border-top: 1px solid var(--border); }
+.hoi-dap__muc { border-bottom: 1px solid var(--border); }
+.hoi-dap__muc summary { cursor: pointer; padding: 1rem 0; font-weight: 600; }
+.hoi-dap__muc p { margin: 0 0 1.1rem; color: var(--text-secondary); }
+
 /* Thẻ: nền bề mặt + viền hairline, bo 8px; hover chỉ đổi viền và nền một bậc */
 .the-luoi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
 .the { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.2rem 1.25rem; transition: border-color 0.15s ease, background-color 0.15s ease; }
@@ -220,6 +236,8 @@ kbd { border: 1px solid var(--border-strong); border-bottom-width: 2px; border-r
 
 @media (max-width: 960px) {
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nen-tang { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .nen-tang__muc:nth-child(3n + 1) { border-inline-start: 0; padding-inline-start: 0; }
   .the--lon { grid-row: auto; }
 }
 @media (max-width: 860px) {
@@ -238,6 +256,9 @@ kbd { border: 1px solid var(--border-strong); border-bottom-width: 2px; border-r
 }
 @media (max-width: 560px) {
   .bento { grid-template-columns: minmax(0, 1fr); }
+  .nen-tang { grid-template-columns: minmax(0, 1fr); }
+  .nen-tang__muc { border-inline-start: 0; padding-inline: 0; border-top: 1px solid var(--border); }
+  .nen-tang__muc:first-child { border-top: 0; }
   .the--lon, .the--rong { grid-column: auto; }
 }
 

@@ -1,0 +1,119 @@
+---
+// Trang /privacy/: thông báo xử lý dữ liệu RIÊNG của Lotus Share (PRODUCT_POLICY 5.1 điểm 4, LEGAL_COMPLIANCE mục 6 bước 1,
+// Phase NN1c). Bổ sung cho Chính sách bảo vệ dữ liệu cá nhân chung của TsuMIND (bên kiểm soát, đầu mối, căn cứ pháp lý ở
+// đó) - KHÔNG chép thông tin chủ sở hữu sang đây. Chỉ ghi điều ứng dụng làm THẬT: đối chiếu mã khi sửa
+// (app/lib/util/update_check.dart, app/lib/config/fork_config.dart, giao thức docs/GIAO-THUC-LOTUS-V2.md) và
+// docs/THREAT_MODEL.md. Thêm kết nối mạng mới vào ứng dụng => sửa bảng dưới đây TRƯỚC khi phát hành.
+import Trang from '../layouts/Trang.astro';
+import { REPO_URL, SITE, TRANG_HE_SINH_THAI } from '../lib/noi-dung';
+const ngoai = { target: '_blank', rel: 'noopener noreferrer' };
+const HIEU_LUC = '09/12/2026';
+const host = new URL(SITE).host;
+const ketNoi = [
+  {
+    viec: 'Kiểm tra phiên bản (mỗi lần mở ứng dụng)',
+    toi: `${host}/phien-ban.json (dự phòng: tên miền cũ của trang này)`,
+    gui: 'Một yêu cầu đọc tệp phiên bản vài trăm byte. Không gửi mã máy, tên thiết bị, tên tệp hay danh sách thiết bị. Không tải được thì ứng dụng vẫn chạy bình thường.',
+  },
+  {
+    viec: 'Tìm thiết bị lân cận',
+    toi: 'Chỉ mạng nội bộ: gói phát nhóm (multicast) cổng 53420 và quét địa chỉ trong cùng mạng con',
+    gui: 'Tên thiết bị, loại thiết bị, vân tay chứng thư và cổng của ứng dụng - để máy khác trong mạng hiện bạn trong mục Thiết bị lân cận. Không đi ra Internet.',
+  },
+  {
+    viec: 'Gửi và nhận tệp, tin nhắn',
+    toi: 'Chỉ máy bạn chọn trong cùng mạng nội bộ',
+    gui: 'Tệp và văn bản bạn chọn gửi, qua HTTPS; hai máy kiểm chứng thư của nhau khi bắt tay. Bên nhận phải bấm Chấp nhận (trừ khi bạn tự bật Lưu nhanh).',
+  },
+  {
+    viec: 'Chia sẻ qua liên kết (chỉ khi bạn bật)',
+    toi: 'Trình duyệt của máy trong cùng mạng nội bộ mở liên kết bạn đưa',
+    gui: 'Tệp bạn chọn chia sẻ; có thể đặt mã PIN. Tắt chia sẻ thì liên kết hết hiệu lực.',
+  },
+];
+---
+<Trang tieuDe="Quyền riêng tư" moTa="Lotus Share gửi tệp thẳng giữa các máy trong mạng nội bộ: không tài khoản, không thu thập dữ liệu, không đám mây. Danh sách đủ các kết nối mạng." duongDan="/privacy/">
+  <div class="khung tai-lieu">
+    <nav class="tai-lieu__menu" aria-label="Quyền riêng tư">
+      <p>Quyền riêng tư</p>
+      <ul>
+        <li><a href="#tom-tat">Tóm tắt</a></li>
+        <li><a href="#pham-vi">Phạm vi</a></li>
+        <li><a href="#tep-cua-ban">Tệp của bạn</a></li>
+        <li><a href="#ket-noi-mang">Kết nối mạng</a></li>
+        <li><a href="#website">Website này</a></li>
+        <li><a href="#quyen">Quyền của bạn</a></li>
+        <li><a href="#thay-doi">Thay đổi</a></li>
+      </ul>
+    </nav>
+    <article class="van-ban">
+      <h1>Quyền riêng tư của Lotus Share</h1>
+      <p>Hiệu lực từ {HIEU_LUC}.</p>
+
+      <h2 id="tom-tat">Tóm tắt</h2>
+      <ul>
+        <li>Tệp đi <strong>thẳng từ máy này sang máy kia</strong> trong cùng mạng Wi-Fi hoặc LAN, được mã hóa. Không qua máy
+          chủ trung gian, không qua đám mây.</li>
+        <li>Lotus Share <strong>không có tài khoản</strong>, không thu thập dữ liệu sử dụng, không gửi báo lỗi tự động, không
+          quảng cáo, không công cụ theo dõi của bên thứ ba.</li>
+        <li>Kết nối ra Internet duy nhất của ứng dụng là đọc tệp phiên bản trên trang này khi mở ứng dụng. Danh sách đủ ở mục
+          <a href="#ket-noi-mang">Kết nối mạng</a>.</li>
+      </ul>
+
+      <h2 id="pham-vi">Phạm vi</h2>
+      <p>Trang này áp dụng cho ứng dụng Lotus Share (Windows, Android, Linux, và bản macOS đã phát hành), công cụ dòng lệnh
+        <code>lotus-share-cli</code> và website <code>{host}</code>. Đây là phần bổ sung riêng cho Lotus Share của
+        <a href={`${TRANG_HE_SINH_THAI}/privacy`} {...ngoai}>Chính sách bảo vệ dữ liệu cá nhân của TsuMIND ↗</a>: bên kiểm
+        soát dữ liệu, đầu mối liên hệ, căn cứ pháp lý (Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, Nghị định
+        356/2025/NĐ-CP) và thời hạn xử lý yêu cầu nêu ở trang đó. Khi hai trang khác nhau về Lotus Share, trang này được ưu
+        tiên.</p>
+
+      <h2 id="tep-cua-ban">Tệp của bạn</h2>
+      <ul>
+        <li>Tệp nhận được lưu vào thư mục bạn chọn trên máy nhận. Lotus Share không giữ bản sao ở nơi khác.</li>
+        <li>Lịch sử nhận, thiết bị yêu thích, cài đặt và khóa TLS riêng của máy chỉ lưu trên máy bạn. Khóa riêng không bao giờ
+          rời máy; máy khác chỉ thấy vân tay chứng thư.</li>
+        <li>Nhật ký chẩn đoán (nếu có) chỉ ở trên máy; chỉ rời máy khi chính bạn đính kèm vào báo lỗi.</li>
+      </ul>
+
+      <h2 id="ket-noi-mang">Kết nối mạng của ứng dụng</h2>
+      <p>Như mọi kết nối mạng, máy chủ nhận yêu cầu kiểm tra phiên bản thấy địa chỉ IP của bạn và thời điểm kết nối;
+        Cloudflare (nơi chạy website) xử lý thông tin đó theo chính sách của họ. Tính năng cần máy chủ ngoài (WebRTC) đang
+        tắt trong mã nguồn.</p>
+      <div class="bang" tabindex="0" role="region" aria-label="Bảng kết nối mạng của ứng dụng">
+        <table>
+          <thead><tr><th scope="col">Việc</th><th scope="col">Kết nối tới</th><th scope="col">Gửi đi</th></tr></thead>
+          <tbody>
+            {ketNoi.map((k) => (
+              <tr><th scope="row">{k.viec}</th><td>{k.toi}</td><td>{k.gui}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>Liên kết trong ứng dụng (trang này, mã nguồn, trang Ủng hộ) chỉ mở trong trình duyệt khi bạn bấm, là trang cố
+        định, không kèm thông tin về máy hay tệp của bạn.</p>
+
+      <h2 id="website">Website {host}</h2>
+      <ul>
+        <li>Website là trang tĩnh: không cookie, không biểu mẫu, không công cụ thống kê hay theo dõi, không nạp tài nguyên
+          của bên thứ ba.</li>
+        <li>Lựa chọn giao diện Sáng/Tối được lưu trong bộ nhớ trình duyệt của bạn (<code>localStorage</code>), không gửi đi
+          đâu.</li>
+        <li>Website chạy trên Cloudflare; như mọi máy chủ web, Cloudflare ghi nhận địa chỉ IP và thông tin yêu cầu để chuyển
+          trang và chống tấn công. Tệp tải về nằm trên GitHub Releases và các kho gói chính thức.</li>
+      </ul>
+
+      <h2 id="quyen">Quyền của bạn</h2>
+      <p>Lotus Share không giữ dữ liệu cá nhân của bạn trên máy chủ nào, nên không có hồ sơ nào để xem, sửa hay xoá. Muốn
+        xoá sạch dấu vết trên máy: dùng nút xoá lịch sử trong ứng dụng, rồi gỡ ứng dụng và xoá thư mục dữ liệu của nó (trên
+        Windows nằm trong <code>%APPDATA%</code>, trên Android hệ điều hành tự xoá khi gỡ). Câu hỏi hoặc yêu cầu về dữ liệu
+        cá nhân gửi tới đầu mối nêu ở <a href={`${TRANG_HE_SINH_THAI}/privacy`} {...ngoai}>chính sách chung ↗</a>; báo lỗ
+        hổng bảo mật theo trang <a href="/bao-mat/">Bảo mật</a>.</p>
+
+      <h2 id="thay-doi">Thay đổi</h2>
+      <p>Mọi thay đổi trang này đi kèm <a href={REPO_URL} {...ngoai}>mã nguồn công khai ↗</a> và ghi ở
+        <a href="/nhat-ky/">Nhật ký thay đổi</a>. Thêm kết nối mạng mới vào ứng dụng thì cập nhật trang này trước khi phát
+        hành bản có kết nối đó.</p>
+    </article>
+  </div>
+</Trang>

@@ -25,7 +25,10 @@
       (cùng lý do #12/#13); PR `chore/ra-quet-09-12`: `.gitleaksignore` + `.tsuguard.toml` (khoá PEM thử + `APP_PASSWORD` giữ chỗ của mã gốc,
       đã kiểm không in giá trị), `.cargo/audit.toml` trùng `deny.toml`, serde 1.0.229 bị yank -> 1.0.230. Còn: #123/#125 MAJOR, Scorecard
       Code-Review/Branch-Protection (không dismiss, THREAT_MODEL mục 3). KN-0042 ĐÓNG.
-- [ ] **Phase kế: NN1c** (website đủ khối bắt buộc, `docs/PLAN.md`).
+- [x] **NN1c 09/12** (PR `feat/nn1c-website`): khối Nền tảng (Có Windows/Android/Linux; macOS, iOS tạm dừng - ADR-0009) + lệnh Scoop
+      có nút Chép, Câu hỏi thường gặp, `/privacy` + `/terms` riêng (chân trang trỏ về đây), JSON-LD, không `hreflang` (ADR-0021); LCP
+      di động 1,4-2,0 s (bỏ `lazy` ảnh hero Sáng). Sau deploy: `check-hosts.sh lotus` + phiếu WEB cho `tsumind-org/tsumind` (đổi trạng
+      thái nền tảng).
 - [ ] Dependabot MAJOR #123 `qrcode` 0.15, #125 `flex_color_picker` 4.0: theo ADR-0024 tự gộp được sau rà opus - PR nâng cấp riêng.
 
 - [ ] **Phase kế: TM7b** (`docs/PLAN.md`, phiếu `20261201-DL1`). Đầu TM7b: sync quy ước **v11.2.0** (ADR-0004: chạy
