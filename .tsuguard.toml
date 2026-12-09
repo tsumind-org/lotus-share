@@ -1,7 +1,7 @@
 # Cấu hình Tsu Guard (`tsuguard scan --history --all`, SECURITY_BASELINE 4.5 điểm 5, rà quét 09/12/2026).
 #
 # Mỗi mục ghim CẢ luật LẪN đường dẫn LẪN vân tay của đúng giá trị đã kiểm bằng mắt - không bỏ qua cả thư mục hay cả luật
-# (cùng nguyên tắc `.gitleaksignore`). Cả 4 mục là dương tính giả trong lịch sử mã gốc; không mục nào là bí mật thật.
+# (cùng nguyên tắc `.gitleaksignore`). Cả 2 mục (4 phát hiện) là dương tính giả trong lịch sử mã gốc; không mục nào là bí mật thật.
 # Vân tay là HMAC với khoá cục bộ của máy: chỉ khớp trên máy đã sinh - máy khác quét sẽ thấy lại và phải kiểm lại bằng mắt.
 # Secret THẬT thì KHÔNG thêm vào đây: xoay khoá trước.
 
