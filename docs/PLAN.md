@@ -129,7 +129,7 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 
 - [x] Thiết kế + `docs/THREAT_MODEL.md` (mục cập nhật): khoá ký mô tả gói (2.7.1); khoá công khai ghim trong app; chống hạ cấp; tệp tạm
       + xoá khi lỗi/huỷ - `docs/adr/0004-cn2-cap-nhat-mot-cham.md`, THREAT_MODEL mục 2.5 (09/12/2026)
-- [ ] 👤 Chủ dự án chạy `scripts/tao-khoa-updater.sh` (Environment `release`, secret `LOTUS_UPDATER_KEY`, `data/updater/jwks.json`) - agent
+- [x] (09/12/2026, agent chạy `--uy-quyen` theo uỷ quyền chủ dự án; không sao lưu - mất secret ⇒ xoay bằng bản ghim hai khoá) Chủ dự án chạy `scripts/tao-khoa-updater.sh` (Environment `release`, secret `LOTUS_UPDATER_KEY`, `data/updater/jwks.json`) - agent
       không tạo/xoay khoá ký; trước đó app fail closed (chỉ Tải thủ công)
 - [ ] Lõi Rust `packages/core/src/update/` (feature `update`): kiểm mô tả gói + tải + băm, test 2.7 (a)-(f) mức lõi; cầu nối FRB
 - [ ] Phát hành: workflow ký mô tả gói (`version`, tên tệp, kích thước, SHA-256 theo hệ điều hành/kiến trúc) đặt cạnh tệp Release
