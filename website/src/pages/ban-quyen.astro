@@ -48,7 +48,7 @@ const mucLuc = [
   </ul>
 
   <h2 id="nguoi-dong-gop">Những người đóng góp</h2>
-  <p>Tài khoản GitHub có commit trong repo, xếp theo số commit. Không tính tài khoản tự động (bot) và tài khoản của tác giả. Repo Lotus Share giữ nguyên lịch sử của dự án gốc, nên nhóm Lotus Share chỉ đếm phần commit thêm sau phần thừa hưởng (mỗi người được ghi công một lần cho mỗi commit).</p>
+  <p>Tài khoản GitHub có commit trong repo, xếp theo số commit. Không tính tài khoản tự động (bot) và tài khoản của tác giả. Repo Lotus Share giữ nguyên lịch sử của dự án gốc, nên nhóm Lotus Share chỉ đếm phần commit thêm sau phần thừa hưởng (mỗi người được ghi công một lần cho mỗi commit; con số của nhóm này là ước lượng).</p>
   {bq.nhom.map((g) => (
     <>
       <h3 id={`dong-gop-${(g.repo.split('/')[1] ?? g.repo).toLowerCase()}`}>{TEN_NHOM[g.repo] ?? g.repo} <span class="goi__ten">({g.repo}, {g.ds.length} người)</span></h3>

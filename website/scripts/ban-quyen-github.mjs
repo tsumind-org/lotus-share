@@ -11,6 +11,9 @@
 // Repo lotus-share trên GitHub MANG CẢ LỊCH SỬ của repo gốc (tách từ đó), nên contributors API của nó đếm cả commit
 // thừa hưởng. Phần "của Lotus Share" của mỗi người = số commit ở lotus-share TRỪ số commit ở repo gốc (âm thì 0):
 // commit thừa hưởng đã nằm ở nhóm repo gốc, không ghi công hai lần. Người chỉ có ở lotus-share giữ nguyên số.
+// Đây là ƯỚC LƯỢNG: người vừa góp ở repo gốc sau thời điểm tách vừa có commit mới ở lotus-share có thể bị đếm thiếu ở
+// nhóm Lotus Share (vẫn có mặt ở nhóm repo gốc nên không mất ghi công). API contributors chỉ trả tối đa ~500 tài khoản
+// đầu theo số commit; vượt ngưỡng thì phần đuôi không có trong danh sách (hiện ~250, còn xa).
 //
 // Lọc (AKB LES-20261125-1630-f807): bot (`type: Bot`, đuôi `[bot]`), tài khoản tự động GitHub không gắn `Bot`
 // (weblate, claude...), tài khoản của chủ dự án (đã là "Tác giả"). Commit không gắn tài khoản GitHub (anon) không

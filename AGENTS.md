@@ -96,7 +96,8 @@ Sau `dart run slang`, chạy `python3 -I tools/fix_slang_format.py` (dấu `;` c
 ### B.5. Việc riêng của repo cần biết trước khi sửa
 
 - **Không còn gộp mã LocalSend** (từ 12/11/2026, quyết định chủ dự án): không có remote `upstream`, không tham chiếu
-  giao thức/cấu hình/thương hiệu LocalSend. Lỗ hổng trong mã bắt nguồn từ đó: tự vá.
+  giao thức/cấu hình/thương hiệu LocalSend (ngoại lệ duy nhất: ghi công ở trang `/ban-quyen/`, phiếu BQ1). Lỗ hổng trong mã
+  bắt nguồn từ đó: tự vá.
 - **Giao thức riêng** từ 2.0: cổng 53420, nhóm multicast `224.0.0.168` / `ff12::1075:5ea0`, API `/api/lotus/v2/`
   (`docs/vi/KHAM-PHA-THIET-BI.md`). Bản 1.x không nói chuyện được với 2.x.
 - **Hợp đồng giao thức cho client khác trong hệ** (TsuFiles): `docs/GIAO-THUC-LOTUS-V2.md` + mẫu `docs/giao-thuc-mau/`
