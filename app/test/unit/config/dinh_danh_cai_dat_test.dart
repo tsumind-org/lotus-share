@@ -6,7 +6,7 @@ import 'package:test/test.dart';
 ///
 /// - Windows: `path_provider_windows` đặt thư mục dữ liệu theo `%APPDATA%\<CompanyName>\<ProductName>`. Lotus Share KHÔNG
 ///   dùng thư mục đó (cài đặt + khoá TLS ở `%APPDATA%\Lotus Share\settings.json` hoặc `settings.json` cạnh `.exe` ở chế độ
-///   portable), nên đổi `CompanyName` TsuDEV -> TsuMIND không cần bước chép. Mã mới dùng thư mục phụ thuộc `CompanyName`
+///   portable), nên đổi `CompanyName` sang TsuMIND không cần bước chép. Mã mới dùng thư mục phụ thuộc `CompanyName`
 ///   phải kèm bước chép lần chạy đầu (mẫu qulythuchi `legacy_dir_native.dart`) rồi mới sửa test này.
 /// - Linux `APPLICATION_ID` (shared_preferences_linux lưu ở `~/.local/share/<id>`) và macOS bundle ID (container sandbox)
 ///   GIỮ vĩnh viễn: đổi là mất cài đặt, khoá TLS, thiết bị tin cậy.
@@ -23,7 +23,7 @@ void main() {
       if (!f.path.endsWith('.dart') || f.path.contains('${Platform.pathSeparator}gen${Platform.pathSeparator}')) continue;
       if (cam.hasMatch(f.readAsStringSync())) viPham.add(f.path);
     }
-    expect(viPham, isEmpty, reason: 'Thêm bước chép dữ liệu từ %APPDATA%\\TsuDEV (phiếu DL1) trước khi dùng các hàm này');
+    expect(viPham, isEmpty, reason: 'Thêm bước chép dữ liệu từ thư mục CompanyName cũ (phiếu DL1) trước khi dùng các hàm này');
   });
 
   test('không phụ thuộc gói lưu trữ ở thư mục CompanyName', () {
