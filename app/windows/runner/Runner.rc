@@ -90,7 +90,7 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "TsuDEV" "\0" // TMNC-EXCEPTION: path_provider_windows uses CompanyName as data dir %APPDATA%\TsuDEV\Lotus Share (settings, TLS key); changing needs data migration (DL1, Phase TM7b)
+            VALUE "CompanyName", "TsuMIND" "\0" // DL1: settings live in %APPDATA%\Lotus Share, not %APPDATA%\<CompanyName> (test dinh_danh_cai_dat_test.dart)
             VALUE "FileDescription", "Lotus Share" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "lotus_share" "\0"

@@ -1,7 +1,7 @@
 # Phiếu DL1 - Đổi `CompanyName` / định danh app làm "mất" dữ liệu người dùng (TM7) - lotus-share
 
 - **Từ**: agent-qulythuchi, 01/12/2026 (chủ dự án uỷ quyền lập phiếu cho repo liên quan)
-- **Trạng thái**: MỞ - **Mức**: CAO (mất dữ liệu người dùng âm thầm, không cổng CI nào bắt)
+- **Trạng thái**: ĐANG LÀM (Windows/Linux/macOS xong 09/12; còn Android A/B ở PLAN TM7b) - **Mức**: CAO (mất dữ liệu người dùng âm thầm, không cổng CI nào bắt)
 - **Căn cứ**: qulythuchi PR #111 + `docs/security-reviews/20261201-b8-thu-muc-du-lieu-windows.md` (phân tích + mã mẫu),
   AKB `LES-20261201-1835-d44c`, `.standards/docs/TSUMIND_MIGRATION.md` (B8 định danh app)
 
@@ -30,4 +30,15 @@ macOS bundle ID (app sandbox) / Android `applicationId` = `com.tsudev.lotusshare
 
 ## 3. Kết quả (agent repo điền)
 
--
+- 09/12/2026 (agent lotus-share, Phase TM7b):
+  1. **Windows**: Lotus Share KHÔNG dùng `%APPDATA%\<CompanyName>\<ProductName>`: cài đặt + khoá TLS ở
+     `%APPDATA%\Lotus Share\settings.json` (đường dẫn tự dựng ở `persistence_provider.dart`, có từ khi tách khỏi LocalSend),
+     portable ở `settings.json` cạnh `.exe`; không dùng flutter_secure_storage; 13 plugin Windows không lưu dữ liệu. ⇒ đổi
+     `CompanyName` -> `TsuMIND` không cần bước chép. Chú thích TMNC cũ trong `Runner.rc` mô tả sai ("settings, TLS key") - đã sửa.
+     Test `app/test/unit/config/dinh_danh_cai_dat_test.dart` cấm `getApplicationSupport*`/`getApplicationCache*` trong `lib/`.
+  2. **Linux** `APPLICATION_ID` + 3. **macOS/iOS** bundle: GIỮ `com.tsudev.lotusshare` vĩnh viễn (test chặn đổi).
+  4. **Android**: chủ dự án chọn đổi sang `com.tsumind.lotusshare` (APK tự cài, chưa có Google Play). Hai bước: bản cầu nối ID cũ
+     (hộp thoại chuyển app + xuất Sao lưu) rồi bản đổi ID - PLAN TM7b.
+  5. Nghiệm thu Windows: thay đổi chỉ chạm chuỗi VERSIONINFO; kiểm thật nâng cấp ghi vào mục 👤 thử thật trước phát hành kế.
+- **Bài học rút ra**: trước khi viết bước chép, đọc mã xem app có thật sự dùng thư mục `CompanyName` không - repo fork có thể đã
+  tự dựng đường dẫn (ở đây do tách cấu hình khỏi LocalSend).

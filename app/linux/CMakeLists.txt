@@ -10,6 +10,7 @@ set(BINARY_NAME "lotus_share")
 # The unique GTK application identifier for this application. See:
 # https://wiki.gnome.org/HowDoI/ChooseApplicationID
 # lotus-share: đổi định danh (Flutter đọc dòng dưới bằng regex, KHÔNG thêm chú thích cuối dòng)
+# GIỮ vĩnh viễn com.tsudev.*: shared_preferences_linux lưu ở ~/.local/share/<id>, đổi = mất cài đặt + khoá TLS (phiếu DL1)
 set(APPLICATION_ID "com.tsudev.lotusshare")
 
 # Explicitly opt in to modern CMake behaviors to avoid warnings with recent
