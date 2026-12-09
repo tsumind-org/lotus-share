@@ -27,9 +27,13 @@
       Code-Review/Branch-Protection (không dismiss, THREAT_MODEL mục 3). KN-0042 ĐÓNG.
 - [x] **NN1c 09/12** (PR `feat/nn1c-website`): khối Nền tảng (Có Windows/Android/Linux; macOS, iOS tạm dừng - ADR-0009) + lệnh Scoop
       có nút Chép, Câu hỏi thường gặp, `/privacy` + `/terms` riêng (chân trang trỏ về đây), JSON-LD, không `hreflang` (ADR-0021); LCP
-      di động 1,4-2,0 s (bỏ `lazy` ảnh hero Sáng). Sau deploy: `check-hosts.sh lotus` + phiếu WEB cho `tsumind-org/tsumind` (đổi trạng
-      thái nền tảng).
-- [ ] Dependabot MAJOR #123 `qrcode` 0.15, #125 `flex_color_picker` 4.0: theo ADR-0024 tự gộp được sau rà opus - PR nâng cấp riêng.
+      di động 1,4-2,0 s (bỏ `lazy` ảnh hero Sáng). Gộp #154 (rà opus lượt 2 ĐẠT: sửa Android 7.0 - minSdk 24, "mặc định HTTPS"); deploy
+      08:54 UTC, `tsumind-infra/scripts/check-hosts.sh lotus` ĐẠT; phiếu WEB-0014 ở `~/projects/tsudev/logs/handover/` + đã nhắn.
+- [ ] 👤 `forkPrivacyUrl` (`app/lib/config/fork_config.dart`, vùng chủ dự án) đang mở `tsumind.com/privacy`; đề xuất trỏ
+      `lotus.tsumind.com/privacy/` (trang riêng mới, có bảng kết nối mạng của app) - chờ chủ dự án duyệt.
+- [ ] Dependabot: #123 `qrcode` 0.15 + #125 `flex_color_picker` 4.0 - rà opus ĐẠT, 15/14 check xanh; lệnh `duyet-pr.py --gop` bị bộ
+      phân loại quyền chặn 09/12 ⇒ 👤 chạy hoặc cho phép. #152 Pillow 13: đã `@dependabot recreate` (commit gộp do `update-branch`
+      bị cổng coi là NGOÀI-MÁY) - rà opus ĐẠT, gộp khi CI xanh.
 
 - [ ] **Phase kế: TM7b** (`docs/PLAN.md`, phiếu `20261201-DL1`). Đầu TM7b: sync quy ước **v11.2.0** (ADR-0004: chạy
       `.standards/scripts/kiem-tai-khoan-may.sh` trước khi tự gộp; Dependabot vá/minor tự gộp có rào chắn, `qrcode` 0.15 vẫn MAJOR). TK1 đóng 02/12 (👤 đã xoá `lotus-share-cloudflare.env`);
