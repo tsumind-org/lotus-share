@@ -1,7 +1,9 @@
 ---
 import Trang from '../layouts/Trang.astro';
 import CanhSen from '../components/CanhSen.astro';
-import { banMoiNhat, REPO_URL } from '../lib/noi-dung';
+import { banMoiNhat, REPO_URL, SITE } from '../lib/noi-dung';
+// Sinh lúc build bởi scripts/cai-bang-lenh.mjs từ catalog chính thức của các kho gói.
+import caiBangLenh from '../data/cai-bang-lenh.json';
 
 const ban = await banMoiNhat();
 const buoc = [
@@ -11,13 +13,13 @@ const buoc = [
 ];
 // Bố cục trinh-dien: khối tính năng dạng bento (co = lon 2x2 | rong 2 cột | ngang cả hàng; trống = 1 ô)
 const tinhNang: { t: string; d: string; co?: 'lon' | 'rong' | 'ngang'; nen?: string[] }[] = [
-  { t: 'Mọi hệ điều hành', d: 'Gửi từ điện thoại sang máy tính và ngược lại như nhau, cùng một giao diện tiếng Việt.', co: 'lon', nen: ['Windows', 'macOS', 'Linux', 'Android', 'iOS'] },
+  { t: 'Máy tính và điện thoại', d: 'Gửi từ điện thoại sang máy tính và ngược lại như nhau, cùng một giao diện tiếng Việt.', co: 'lon', nen: ['Windows', 'Android', 'Linux'] },
   { t: 'Luôn mới nhất', d: 'Ứng dụng tự kiểm tra phiên bản khi mở; bản quá cũ được yêu cầu cập nhật để mọi máy nói cùng một giao thức.' },
   { t: 'Tệp lớn, nhiều tệp', d: 'Không giới hạn dung lượng hay số tệp. Gửi nguyên thư mục, gửi cho nhiều máy cùng lúc.' },
   { t: 'Chia sẻ qua liên kết', co: 'rong', d: 'Máy không cài ứng dụng vẫn nhận được: mở liên kết trong trình duyệt, có thể đặt mã PIN.' },
   { t: 'Thiết bị yêu thích', d: 'Lưu máy hay dùng để gửi nhanh; chế độ Lưu nhanh chỉ tự nhận từ máy yêu thích.' },
   { t: 'Dòng lệnh', d: 'Công cụ dòng lệnh cho máy chủ không giao diện và script tự động hóa, dùng chung lõi giao thức.' },
-  { t: 'Tiếng Việt mặc định', co: 'rong', d: 'Giao diện tiếng Việt đầy đủ ngay lần mở đầu, tên thiết bị ngẫu nhiên kiểu "Xoài Thông Minh"; vẫn đổi được sang hơn 60 ngôn ngữ.' },
+  { t: 'Tiếng Việt mặc định', co: 'rong', d: 'Giao diện tiếng Việt đầy đủ ngay lần mở đầu, tên thiết bị ngẫu nhiên kiểu "Xoài Thông Minh".' },
   { t: 'Miễn phí, không quảng cáo', co: 'ngang', d: 'Mã nguồn mở theo giấy phép Apache 2.0, không theo dõi, không thu thập dữ liệu.' },
 ];
 const baoMat = [
@@ -26,8 +28,47 @@ const baoMat = [
   { t: 'Chống dò mã PIN', d: 'Tối đa 3 lần sai rồi chặn; Lotus Share đếm theo cả khối địa chỉ IPv6 nên đổi địa chỉ không lách được.' },
   { t: 'Kiểm tra liên tục', d: 'Mỗi thay đổi đi qua CodeQL, gitleaks, soát lỗ hổng thư viện Rust và Dart, kiểm bản dịch tiếng Việt.' },
 ];
+// Trạng thái nền tảng theo ADR-0009 bộ quy ước (Lotus Share là ngoại lệ làm Linux song song); PRODUCT_POLICY 5.1 điểm 4.
+const nenTang: { ten: string; trangThai: string; co: boolean; ghiChu: string }[] = [
+  { ten: 'Windows', trangThai: 'Có', co: true, ghiChu: 'Windows 10, 11 (x64, ARM64): bộ cài .exe, bản di động .zip hoặc Scoop.' },
+  { ten: 'Android', trangThai: 'Có', co: true, ghiChu: 'Android 7.0 trở lên: tệp .apk ký bằng khóa riêng của Lotus Share.' },
+  { ten: 'Linux', trangThai: 'Có', co: true, ghiChu: 'AppImage, .tar.gz, hoặc kho APT/RPM có chữ ký.' },
+  { ten: 'macOS', trangThai: 'Tạm dừng phát triển', co: false, ghiChu: 'Bản đã phát hành vẫn tải và dùng được; chưa có bản mới.' },
+  { ten: 'iOS', trangThai: 'Tạm dừng phát triển', co: false, ghiChu: 'Chưa phát hành trên App Store.' },
+];
+const lenhWindows = caiBangLenh.nhom.find((n) => n.heDieuHanh === 'Windows')?.kenh ?? [];
+const hoiDap: { h: string; d: string }[] = [
+  { h: 'Có cần Internet không?', d: 'Không. Hai máy chỉ cần cùng một mạng Wi-Fi hoặc LAN, kể cả mạng không ra được Internet (điểm phát từ điện thoại cũng được). Ứng dụng chỉ dùng Internet để đọc tệp phiên bản khi mở; không có cũng vẫn gửi nhận bình thường.' },
+  { h: 'Tệp có đi qua máy chủ nào không?', d: 'Không. Tệp đi thẳng từ máy gửi sang máy nhận, mặc định qua HTTPS với hai máy kiểm chứng thư của nhau. Lotus Share không có máy chủ trung gian hay đám mây.' },
+  { h: 'Hai máy không thấy nhau thì làm sao?', d: 'Kiểm tra hai máy cùng mạng, tường lửa cho phép Lotus Share (cổng 53420), và mạng không bật cách ly thiết bị (thường gặp ở Wi-Fi khách). Vẫn không thấy thì nhập địa chỉ IP của máy kia. Chi tiết ở trang Tải về, mục Không thấy thiết bị.' },
+  { h: 'Gửi được cho máy chưa cài ứng dụng không?', d: 'Được. Bật Chia sẻ qua liên kết, máy kia mở liên kết trong trình duyệt (cùng mạng) để tải về; có thể đặt mã PIN.' },
+  { h: 'Có giới hạn dung lượng không?', d: 'Không giới hạn dung lượng hay số tệp. Tốc độ phụ thuộc mạng Wi-Fi hoặc LAN của bạn.' },
+  { h: 'Lotus Share có thu thập dữ liệu không?', d: 'Không. Không tài khoản, không thống kê sử dụng, không quảng cáo. Danh sách đủ các kết nối mạng ở trang Quyền riêng tư.' },
+  { h: 'Có mất phí không?', d: 'Không. Lotus Share miễn phí, mã nguồn mở theo giấy phép Apache 2.0, không bản trả phí. Bạn có thể ủng hộ dự án một cách tự nguyện.' },
+];
+// JSON-LD SoftwareApplication (PRODUCT_POLICY 5.1 điểm 5, CERTIFICATION 2.2): <script type="application/ld+json"> là dữ liệu,
+// trình duyệt không chạy nên CSP script-src 'self' không chặn; check-dist.mjs chỉ cho phép đúng loại này ngoài /theme.js.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Lotus Share',
+  description: 'Gửi tệp và tin nhắn giữa điện thoại, máy tính trong cùng mạng Wi-Fi, không cần Internet, mã hóa, giao diện tiếng Việt.',
+  url: `${SITE}/`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Windows 10, Windows 11, Android 7.0+, Linux',
+  inLanguage: 'vi',
+  license: 'https://www.apache.org/licenses/LICENSE-2.0',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
+  downloadUrl: `${SITE}/tai-ve/`,
+  ...(ban ? { softwareVersion: ban.phienBan } : {}),
+  image: `${SITE}/og-image.png`,
+  publisher: { '@type': 'Organization', name: 'TsuMIND', url: 'https://tsumind.com' },
+  sameAs: [REPO_URL],
+};
 ---
 <Trang moTa="Lotus Share: gửi tệp và tin nhắn giữa điện thoại, máy tính trong cùng mạng Wi-Fi, không cần Internet, mã hóa đầu cuối, giao diện tiếng Việt." duongDan="/">
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} slot="head" />
   <!-- Bố cục chữ ký trinh-dien (DESIGN_SYSTEM mục 1.2.2): chữ trái, ảnh chụp app lớn tràn phải; hoạ tiết canh-sen tĩnh -->
   <section class="mo-dau">
     <CanhSen />
@@ -40,12 +81,13 @@ const baoMat = [
           <a class="nut nut--chinh" href="/tai-ve/">Tải Lotus Share</a>
           <a class="nut nut--phu" href="/huong-dan/">Xem hướng dẫn</a>
         </div>
-        <p class="mo-dau__ghi-chu">Windows · macOS · Linux · Android · iOS · giấy phép Apache 2.0</p>
+        <p class="mo-dau__ghi-chu">Windows · Android · Linux · miễn phí · giấy phép Apache 2.0</p>
       </div>
       <figure class="anh-app">
-        <!-- Ảnh chụp thật màn hình Nhận (bản Linux), một ảnh cho mỗi chế độ; ảnh ẩn không tải nhờ loading="lazy" -->
+        <!-- Ảnh chụp thật màn hình Nhận (bản Linux), một ảnh cho mỗi chế độ (~30 KB mỗi ảnh). Không lazy cho ảnh Sáng: lazy làm
+             ảnh hero ở chế độ Sáng thành LCP chậm (2,8 s di động, đo 09/12/2026); tải cả hai chỉ thêm ~30 KB. -->
         <img class="anh-app__toi" src="/anh/app-nhan-toi.webp" alt="Màn hình Nhận của Lotus Share: tên thiết bị Sen Hồng Nhanh Nhẹn, thanh bên Nhận, Gửi, Cài đặt" width="1280" height="800" fetchpriority="high">
-        <img class="anh-app__sang" src="/anh/app-nhan-sang.webp" alt="Màn hình Nhận của Lotus Share: tên thiết bị Sen Hồng Nhanh Nhẹn, thanh bên Nhận, Gửi, Cài đặt" width="1280" height="800" loading="lazy">
+        <img class="anh-app__sang" src="/anh/app-nhan-sang.webp" alt="Màn hình Nhận của Lotus Share: tên thiết bị Sen Hồng Nhanh Nhẹn, thanh bên Nhận, Gửi, Cài đặt" width="1280" height="800" fetchpriority="high">
       </figure>
     </div>
   </section>
@@ -76,6 +118,35 @@ const baoMat = [
     </div>
   </section>
 
+  <section class="muc" aria-labelledby="nen-tang">
+    <div class="khung">
+      <h2 id="nen-tang">Có trên Windows, Android, Linux</h2>
+      <p class="muc__dan">Tải bộ cài từ <a href="/tai-ve/">trang Tải về</a> (kèm mã SHA-256), hoặc cài bằng lệnh để tự cập nhật về sau.</p>
+      <ul class="nen-tang">
+        {nenTang.map((x) => (
+          <li class:list={['nen-tang__muc', !x.co && 'nen-tang__muc--dung']}>
+            <h3>{x.ten}</h3>
+            <p class="nen-tang__trang-thai">{x.trangThai}</p>
+            <p>{x.ghiChu}</p>
+          </li>
+        ))}
+      </ul>
+      {lenhWindows.map((k) => (
+        <div class="cai-lenh__kenh">
+          <p class="cai-lenh__ten"><strong>Windows - {k.kenh}</strong></p>
+          <div class="cai-lenh__khoi">
+            <pre tabindex="0"><code>{k.lenh.join('\n')}</code></pre>
+            <button type="button" class="nut nut--phu nut--nho cai-lenh__chep" data-chep={k.lenh.join('\n')}><span aria-live="polite">Chép</span><span class="an-di"> lệnh {k.kenh}</span></button>
+          </div>
+        </div>
+      ))}
+      <div class="mo-dau__nut">
+        <a class="nut nut--chinh" href="/tai-ve/">Tải Lotus Share</a>
+        <a class="nut nut--phu" href="/tai-ve/#cai-bang-lenh">Mọi cách cài bằng lệnh</a>
+      </div>
+    </div>
+  </section>
+
   <section class="muc" aria-labelledby="bao-mat">
     <div class="khung">
       <h2 id="bao-mat">Riêng tư và an toàn</h2>
@@ -83,6 +154,20 @@ const baoMat = [
       <ul class="the-luoi">
         {baoMat.map((x) => <li class="the"><h3>{x.t}</h3><p>{x.d}</p></li>)}
       </ul>
+    </div>
+  </section>
+
+  <section class="muc" aria-labelledby="hoi-dap">
+    <div class="khung">
+      <h2 id="hoi-dap">Câu hỏi thường gặp</h2>
+      <div class="hoi-dap">
+        {hoiDap.map((x) => (
+          <details class="hoi-dap__muc">
+            <summary>{x.h}</summary>
+            <p>{x.d}</p>
+          </details>
+        ))}
+      </div>
     </div>
   </section>
 

@@ -12,8 +12,8 @@
           "kenh": "Scoop",
           "ghiChu": "không cần quyền quản trị để cài",
           "lenh": [
-            "scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket",
-            "scoop install tsudev/lotus-share"
+            "scoop bucket add tsumind https://github.com/tsumind-org/scoop-bucket",
+            "scoop install tsumind/lotus-share"
           ],
           "lenhTao": [],
           "nguon": "https://github.com/tsumind-org/scoop-bucket"
@@ -39,8 +39,8 @@
         {
           "kenh": "APT (Debian, Ubuntu)",
           "lenh": [
-            "curl -fsSL https://pkg.tsudev.com/tsudev-archive-keyring.gpg | sudo tee /usr/share/keyrings/tsudev.gpg >/dev/null",
-            "echo \"deb [signed-by=/usr/share/keyrings/tsudev.gpg] https://pkg.tsudev.com/apt stable main\" | sudo tee /etc/apt/sources.list.d/tsudev.list",
+            "curl -fsSL https://pkg.tsumind.com/tsumind-archive-keyring.gpg | sudo tee /usr/share/keyrings/tsumind.gpg >/dev/null",
+            "echo \"deb [signed-by=/usr/share/keyrings/tsumind.gpg] https://pkg.tsumind.com/apt stable main\" | sudo tee /etc/apt/sources.list.d/tsumind.list",
             "sudo apt update",
             "sudo apt install lotus-share"
           ],
@@ -49,7 +49,7 @@
         {
           "kenh": "DNF (Fedora, RHEL)",
           "lenh": [
-            "sudo curl -fsSLo /etc/yum.repos.d/tsudev.repo https://pkg.tsudev.com/rpm/tsudev.repo",
+            "sudo curl -fsSLo /etc/yum.repos.d/tsumind.repo https://pkg.tsumind.com/rpm/tsumind.repo",
             "sudo dnf install lotus-share"
           ],
           "nguon": "https://pkg.tsudev.com"

@@ -1,0 +1,77 @@
+---
+// Trang /terms/: điều khoản RIÊNG của Lotus Share (PRODUCT_POLICY 5.1 điểm 4, LEGAL_COMPLIANCE mục 6 bước 1, Phase NN1c),
+// bổ sung cho Điều khoản sử dụng chung của TsuMIND (mẫu .standards/templates/legal/TERMS_OF_USE.md mục 1: điều khoản riêng
+// ưu tiên cho sản phẩm đó). Không chép thông tin chủ sở hữu/luật áp dụng sang đây - ở trang chung.
+import Trang from '../layouts/Trang.astro';
+import { REPO_URL, SITE, TRANG_HE_SINH_THAI } from '../lib/noi-dung';
+const ngoai = { target: '_blank', rel: 'noopener noreferrer' };
+const HIEU_LUC = '09/12/2026';
+const host = new URL(SITE).host;
+---
+<Trang tieuDe="Điều khoản sử dụng" moTa="Điều khoản sử dụng Lotus Share: phần mềm miễn phí, mã nguồn mở Apache 2.0, gửi tệp trong mạng nội bộ, cập nhật bắt buộc vì an toàn, giới hạn trách nhiệm." duongDan="/terms/">
+  <div class="khung tai-lieu">
+    <nav class="tai-lieu__menu" aria-label="Điều khoản sử dụng">
+      <p>Điều khoản</p>
+      <ul>
+        <li><a href="#pham-vi">Phạm vi</a></li>
+        <li><a href="#giay-phep">Giấy phép</a></li>
+        <li><a href="#mien-phi">Miễn phí</a></li>
+        <li><a href="#su-dung">Sử dụng đúng mục đích</a></li>
+        <li><a href="#cap-nhat">Cập nhật</a></li>
+        <li><a href="#trach-nhiem">Trách nhiệm</a></li>
+        <li><a href="#lien-he">Liên hệ</a></li>
+      </ul>
+    </nav>
+    <article class="van-ban">
+      <h1>Điều khoản sử dụng Lotus Share</h1>
+      <p>Hiệu lực từ {HIEU_LUC}.</p>
+
+      <h2 id="pham-vi">Phạm vi</h2>
+      <p>Điều khoản này áp dụng cho ứng dụng Lotus Share, công cụ dòng lệnh <code>lotus-share-cli</code> và website
+        <code>{host}</code>. Đây là phần riêng cho Lotus Share của
+        <a href={`${TRANG_HE_SINH_THAI}/terms`} {...ngoai}>Điều khoản sử dụng chung của TsuMIND ↗</a> (chủ sở hữu, luật áp
+        dụng, cách giải quyết tranh chấp nêu ở trang đó); khi hai trang khác nhau về Lotus Share, trang này được ưu tiên. Cách
+        Lotus Share xử lý dữ liệu: <a href="/privacy/">Quyền riêng tư</a>.</p>
+
+      <h2 id="giay-phep">Giấy phép</h2>
+      <p>Mã nguồn Lotus Share phát hành theo <a href="/ban-quyen/">giấy phép Apache 2.0</a>: bạn được dùng, sao chép, sửa,
+        phân phối lại, kể cả cho mục đích thương mại, miễn là giữ thông báo bản quyền, tệp NOTICE và giấy phép. Khi điều
+        khoản này khác giấy phép Apache 2.0 về quyền với mã nguồn, giấy phép được ưu tiên. Tên và biểu trưng Lotus Share,
+        TsuMIND không nằm trong giấy phép mã nguồn (Apache 2.0 mục 6): bản bạn tự sửa và phân phối lại cần đổi tên và định
+        danh cài đặt để người dùng không nhầm với bản chính thức.</p>
+
+      <h2 id="mien-phi">Miễn phí, không quảng cáo</h2>
+      <p>Lotus Share miễn phí, không giới hạn tính năng, không quảng cáo, không bản trả phí. Website này không bán hàng và
+        không nhận thanh toán. Bạn có thể ủng hộ dự án một cách tự nguyện qua trang <a href="/ung-ho/">Ủng hộ</a>; ủng hộ
+        không đổi lấy tính năng hay quyền lợi nào trong ứng dụng.</p>
+
+      <h2 id="su-dung">Sử dụng đúng mục đích</h2>
+      <ul>
+        <li>Bạn chịu trách nhiệm có quyền với tệp bạn gửi (bản quyền, dữ liệu cá nhân của người khác, tài liệu mật) và chỉ
+          gửi tới người nhận đồng ý nhận.</li>
+        <li>Chỉ dùng Lotus Share trong mạng bạn được phép dùng. Không dùng ứng dụng hay website này để phát tán mã độc, tấn
+          công thiết bị khác, hay làm điều pháp luật Việt Nam cấm (Luật An ninh mạng 116/2025/QH15).</li>
+        <li>Không sửa ứng dụng để giả danh bản chính thức hay vượt cơ chế cập nhật bắt buộc rồi phát tán dưới tên Lotus
+          Share.</li>
+      </ul>
+
+      <h2 id="cap-nhat">Cập nhật và cập nhật bắt buộc</h2>
+      <p>Mỗi lần mở, ứng dụng đọc tệp phiên bản trên trang này. Khi một bản cũ có lỗ hổng nghiêm trọng hoặc không còn nói
+        chuyện được với bản mới, Lotus Share yêu cầu cập nhật trước khi nhận tệp tiếp. Bản cũ vẫn tải được ở
+        <a href={`${REPO_URL}/releases`} {...ngoai}>GitHub Releases ↗</a>, nhưng không còn được hỗ trợ bảo mật.</p>
+
+      <h2 id="trach-nhiem">Giới hạn trách nhiệm</h2>
+      <p>Lotus Share được cung cấp "như hiện có", không bảo đảm dưới bất kỳ hình thức nào, như ghi trong giấy phép Apache
+        2.0. Truyền tệp có thể gián đoạn khi mạng chập chờn hoặc máy ngủ; hãy kiểm tệp nhận được và giữ bản sao tệp quan
+        trọng. Trong phạm vi pháp luật cho phép, TsuMIND không chịu trách nhiệm thiệt hại gián tiếp hay mất dữ liệu do dùng
+        phần mềm; điều này không loại trừ trách nhiệm mà luật không cho phép loại trừ, cũng như quyền của người tiêu
+        dùng.</p>
+
+      <h2 id="lien-he">Liên hệ, thay đổi</h2>
+      <p>Báo lỗi, góp ý: <a href={`${REPO_URL}/issues`} {...ngoai}>GitHub Issues ↗</a>. Lỗ hổng bảo mật: trang
+        <a href="/bao-mat/">Bảo mật</a>. Khiếu nại và liên hệ khác: đầu mối ở
+        <a href={`${TRANG_HE_SINH_THAI}/terms`} {...ngoai}>điều khoản chung ↗</a>. Thay đổi trang này ghi ở
+        <a href="/nhat-ky/">Nhật ký thay đổi</a>; thay đổi bất lợi cho người dùng được báo trước ít nhất 30 ngày.</p>
+    </article>
+  </div>
+</Trang>

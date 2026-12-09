@@ -1,6 +1,6 @@
 import { SITE } from '../lib/noi-dung';
 
-const TRANG = ['/', '/tai-ve/', '/huong-dan/', '/bao-mat/', '/bao-mat/kien-truc/', '/nhat-ky/', '/ban-quyen/', '/chinh-sach-ky-ma/', '/ung-ho/'];
+const TRANG = ['/', '/tai-ve/', '/huong-dan/', '/bao-mat/', '/bao-mat/kien-truc/', '/nhat-ky/', '/ban-quyen/', '/chinh-sach-ky-ma/', '/ung-ho/', '/privacy/', '/terms/'];
 
 export function GET() {
   const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${TRANG.map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`;

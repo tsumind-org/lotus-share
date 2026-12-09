@@ -56,30 +56,31 @@ mục 4), `THREAT_MODEL.md` rà cho sandbox macOS/iOS.
 - **Kiểu hero**: *ảnh chụp app lớn tràn phải* - bố cục chữ ký `trinh-dien` (`DESIGN_SYSTEM.md` 1.2.2): chữ + 2 nút bên
   trái, ảnh chụp thật màn hình Nhận (một ảnh cho Sáng, một cho Tối) tràn mép phải, hoạ tiết **cánh sen** tĩnh (SVG
   `CanhSen.astro`) phía sau. Không chuyển động, không JavaScript.
-- **Thứ tự khối trang chủ**: hero → "Ba bước là xong" (dải 3 bước đánh số ngang) → Tính năng (lưới thẻ) → Riêng tư và an
-  toàn → Mã nguồn mở → chân trang (khối "Thuộc hệ sinh thái TsuMIND", pháp lý).
+- **Thứ tự khối trang chủ**: hero → "Ba bước là xong" (dải 3 bước đánh số ngang) → Tính năng (lưới bento) → Nền tảng (dải
+  trạng thái 5 cột ngăn hairline + lệnh Scoop có nút Chép) → Riêng tư và an toàn → Câu hỏi thường gặp (`<details>` gốc, không
+  JS) → Mã nguồn mở → chân trang (khối "Thuộc hệ sinh thái TsuMIND", pháp lý).
 - **Điểm nhấn riêng**: dải "Ba bước" (sản phẩm dùng ngay, không tài khoản); tên thiết bị tiếng Việt ("Sen Hồng Nhanh
   Nhẹn") trong ảnh chụp; trang `/tai-ve/` có bảng SHA-256 và lệnh cài từng hệ điều hành; tiêu đề Quicksand + bo góc tròn
   (`tokens/products/lotus`).
 - **Trang khác**: `/tai-ve/`, `/huong-dan/`, `/nhat-ky/` (nhật ký phiên bản), `/bao-mat/` + `/bao-mat/kien-truc/`,
-  `/chinh-sach-ky-ma/`, `/ban-quyen/`, `/ung-ho/`, `/phien-ban.json` (bắt buộc cập nhật), `/tai/*` (chuyển hướng tải).
+  `/chinh-sach-ky-ma/`, `/ban-quyen/`, `/ung-ho/`, `/privacy/`, `/terms/`, `/phien-ban.json` (bắt buộc cập nhật), `/tai/*` (chuyển hướng tải).
 
-**Đối chiếu `PRODUCT_POLICY.md` 5.1** (02/12/2026):
+**Đối chiếu `PRODUCT_POLICY.md` 5.1** (02/12/2026, cập nhật 09/12/2026 - Phase NN1c):
 
 | Yêu cầu | Trạng thái |
 | --- | --- |
 | Hero có hình | Đạt |
 | Tính năng | Đạt |
-| Nền tảng + tải về ghi rõ giai đoạn | **Thiếu** - hero ghi "Windows · macOS · Linux · Android · iOS" (iOS chưa phát hành), chưa tách "Có trên" / "Sắp có" |
+| Nền tảng + tải về ghi rõ trạng thái | Đạt - khối "Có trên Windows, Android, Linux"; macOS, iOS "Tạm dừng phát triển" (ADR-0009; Linux là ngoại lệ làm song song); lệnh Scoop có nút Chép, winget thêm khi được duyệt |
 | Bảo mật và quyền riêng tư | Đạt (khối trang chủ + `/bao-mat/`) |
-| Câu hỏi thường gặp | **Thiếu** |
+| Câu hỏi thường gặp | Đạt (trang chủ, 7 câu) |
 | Nhật ký phiên bản | Đạt (`/nhat-ky/`) |
-| `/privacy`, `/terms` | **Thiếu** |
+| `/privacy`, `/terms` | Đạt - phần riêng của Lotus Share, dẫn về chính sách chung `tsumind.com`; bảng kết nối mạng đối chiếu `app/lib/util/update_check.dart` |
 | Khối hệ sinh thái | Đạt (chân trang) |
 | CSP không `unsafe-inline` script, HSTS, `nosniff`, `frame-ancestors 'none'`, `Permissions-Policy` | Đạt (`public/_headers`) |
 | `canonical`, Open Graph, `sitemap.xml` | Đạt |
-| `hreflang` vi/en, JSON-LD `SoftwareApplication` | **Thiếu** (site chỉ có tiếng Việt - cần quyết có bản `en` hay chỉ khai `vi`) |
-| Ngân sách tốc độ (LCP ≤ 2,5 s, JS ≤ 170 KB) | JS = 0; LCP chưa đo bằng công cụ |
+| JSON-LD `SoftwareApplication`; `lang="vi"`, không `hreflang` | Đạt - JSON-LD trang chủ đủ trường `CERTIFICATION.md` 2.2; chỉ tiếng Việt theo ADR-0021 nên không `hreflang` |
+| Ngân sách tốc độ (LCP ≤ 2,5 s, JS ≤ 170 KB) | Đạt - JS chỉ `theme.js` (vài KB). LCP trang chủ đo 09/12/2026 (Playwright Chromium, máy chủ tĩnh cục bộ với header production, CPU chậm 4x, mạng 1,6 Mbps / 150 ms, 3 lần): di động 1,4-2,0 s, máy tính 1,4-1,7 s (phần tử LCP là ảnh hero). Trước khi bỏ `loading="lazy"` ở ảnh hero chế độ Sáng: di động 2,2-2,8 s |
 | Không SDK theo dõi bên thứ ba | Đạt |
 
-Phần thiếu làm ở `docs/PLAN.md` Phase **NN1c**.
+Phase **NN1c** (`docs/PLAN.md`) đã bù các mục thiếu.

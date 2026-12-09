@@ -90,13 +90,13 @@ Nghiệm thu: mỗi mục có PR riêng xanh; `THREAT_MODEL.md` được tham ch
 
 ## Phase NN1c - Website đủ khối bắt buộc (`PRODUCT_POLICY.md` 5.1, phiếu `20261202-NN1`)
 
-- [ ] Khối nền tảng + tải về ghi rõ giai đoạn ("Có trên Windows, Android, Linux, macOS" / "Sắp có trên iOS"); sửa dòng hero đang
-      liệt kê iOS
-- [ ] Khối Câu hỏi thường gặp (trang chủ hoặc `/hoi-dap/`)
-- [ ] `/privacy` + `/terms` theo `LEGAL_COMPLIANCE.md` (app không thu dữ liệu; website không theo dõi)
-- [ ] JSON-LD `SoftwareApplication`; `hreflang` (👤 quyết có bản `en` hay chỉ khai `vi`)
-- [ ] Đo LCP (Lighthouse/Playwright) ≤ 2,5 s, ghi số đo vào `docs/ARCHITECTURE.md`
-- [ ] Giữ kiểu hero + bố cục khác sản phẩm khác (đối chiếu `logs/NN1_TRACKER.md` của bộ quy ước)
+- [x] Khối nền tảng + tải về ghi rõ trạng thái: "Có trên Windows, Android, Linux"; macOS, iOS "Tạm dừng phát triển" (ADR-0009 thay
+      chữ "Sắp có"); dòng hero và thẻ bento bỏ macOS/iOS
+- [x] Khối Câu hỏi thường gặp (trang chủ hoặc `/hoi-dap/`)
+- [x] `/privacy` + `/terms` theo `LEGAL_COMPLIANCE.md` (app không thu dữ liệu; website không theo dõi)
+- [x] JSON-LD `SoftwareApplication`; không `hreflang` (ADR-0021: chỉ tiếng Việt - không cần 👤 quyết)
+- [x] Đo LCP (Lighthouse/Playwright) ≤ 2,5 s, ghi số đo vào `docs/ARCHITECTURE.md`
+- [x] Giữ kiểu hero + bố cục khác sản phẩm khác (đối chiếu `logs/NN1_TRACKER.md` của bộ quy ước)
 
 Nghiệm thu: website build + a11y + theme 0 lỗi; `check-hosts.sh lotus` đạt sau deploy.
 

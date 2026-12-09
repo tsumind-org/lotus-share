@@ -59,6 +59,7 @@ const dangO = (href: string) => duongDan.startsWith(href);
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
+    <slot name="head" />
   </head>
   <body data-platform="web">
     <a class="bo-qua" href="#noi-dung">Bỏ qua tới nội dung</a>
@@ -99,8 +100,8 @@ const dangO = (href: string) => duongDan.startsWith(href);
           </div>
           <nav aria-label="Hệ sinh thái TsuMIND">
             <ul class="chan-trang__lien-ket">
-              <li><a href={`${TRANG_HE_SINH_THAI}/terms`} target="_blank" rel="noopener noreferrer">Điều khoản sử dụng</a></li>
-              <li><a href={`${TRANG_HE_SINH_THAI}/privacy`} target="_blank" rel="noopener noreferrer">Chính sách riêng tư</a></li>
+              <li><a href="/terms/">Điều khoản sử dụng</a></li>
+              <li><a href="/privacy/">Quyền riêng tư</a></li>
               <li><a href={`${TRANG_HE_SINH_THAI}/projects`} target="_blank" rel="noopener noreferrer">Sản phẩm khác</a></li>
             </ul>
           </nav>

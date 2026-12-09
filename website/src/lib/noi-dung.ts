@@ -132,7 +132,7 @@ export const NEN_TANG: { ma: string; ten: string; mau: RegExp }[] = [
   { ma: 'macos', ten: 'macOS 12+ (chip Apple và Intel)', mau: /\.dmg$/ },
   { ma: 'linux-x64', ten: 'Linux x64', mau: /(-linux-x86-64|_linux-x64)\.(AppImage|deb|rpm|tar\.gz)$/ },
   { ma: 'linux-arm64', ten: 'Linux ARM64', mau: /(-linux-arm-64|_linux-arm64)\.(AppImage|deb|rpm|tar\.gz)$/ },
-  { ma: 'android', ten: 'Android 5.0+', mau: /\.apk$/ },
+  { ma: 'android', ten: 'Android 7.0+', mau: /\.apk$/ },
   { ma: 'cli', ten: 'Dòng lệnh (CLI)', mau: /^lotus-share-cli[-_]/ },
 ];
 
