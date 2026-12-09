@@ -56,12 +56,15 @@ trình cài của nền tảng; KHÔNG có đường Dart nào tự đọc mô t
 - `PrivilegesRequired=lowest`, bỏ `PrivilegesRequiredOverridesAllowed`, `DefaultDirName={localappdata}\Programs\TsuMIND\Lotus Share`,
   `UsePreviousAppDir=no`, lối tắt `{userprograms}\TsuMIND\Lotus Share.lnk`, giữ `AppId` (winget đọc cùng khoá gỡ cài đặt HKCU).
 - **Chuyển thư mục của bản theo người dùng cũ**: bộ cài cũ cho chọn "chỉ mình tôi" (`PrivilegesRequiredOverridesAllowed=dialog`) nên đã
-  có bản ở `%LOCALAPPDATA%\Programs\Lotus Share`. Bộ cài mới (bước `ssInstall`): `InstallLocation` của khoá HKCU `{AppId}_is1` khác `{app}`
-  ⇒ chạy trình gỡ cũ `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART` (theo người dùng, không UAC; dữ liệu ở `%APPDATA%` không bị chạm) rồi cài
-  vào chỗ mới.
+  có bản ở `%LOCALAPPDATA%\Programs\Lotus Share`. Bộ cài mới KHÔNG chạy trình gỡ cũ (cài
+  hỏng sau khi đã gỡ = máy không còn app; trình gỡ cùng `AppId` còn xoá khoá gỡ cài đặt + giá trị tự khởi động). Thay vào đó: `ssInstall`
+  ghi nhớ `InstallLocation` cũ (HKCU `{AppId}_is1`) và giá trị `Run\lotus-share`; `ssPostInstall` (cài mới đã thành công) mới xoá thư mục
+  cũ - CHỈ khi nó đúng hằng `{localappdata}\Programs\Lotus Share` - và lối tắt cũ ở gốc Start Menu, rồi ghi lại `Run\lotus-share` trỏ tệp
+  chạy mới nếu trước đó có. Test nâng cấp có ca tự khởi động.
   Giữ Inno vì: bộ cài đã có ở mọi kênh (Release, winget đang duyệt), gỡ bản `tsudev-lotus` cũ, công cụ chẩn đoán mạng; Velopack thêm
   một định dạng gói + đổi thư mục chương trình lần nữa mà không thêm an toàn (mô tả gói ký vẫn bắt buộc). Lệch bảng 2.7 (Velopack,
-  `winget upgrade`) khai ở `AGENTS.md` B.4; manifest winget chuyển `Scope: user` ở bản kế.
+  `winget upgrade`) khai ở `AGENTS.md` B.4; manifest winget chuyển `Scope: user` CÙNG bản phát hành đầu có Inno theo người dùng (manifest còn theo máy ⇒ winget có thể chạy bộ cài
+  với quyền cao, `PrivilegesRequired=lowest` sẽ cài vào hồ sơ tài khoản quản trị).
 - **Cập nhật ngầm**: app chạy bộ cài đã kiểm bằng `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /MOLAI=1` rồi thoát; mục
   `[Run]` có `Check` đọc `{param:MOLAI}` mở lại app sau khi cài. Inno cài nguyên tử theo tệp và có nhật ký gỡ, bản cũ hỏng khi cài dở thì
   vẫn có bộ cài trong `Cache\update` để Thử lại. Bộ cài chống hạ cấp lần hai: `DisplayVersion` (HKCU) so THEO SỐ từng phần ≥ phiên bản
@@ -73,7 +76,7 @@ trình cài của nền tảng; KHÔNG có đường Dart nào tự đọc mô t
   | --- | --- | --- |
   | `InstallLocation` của khoá HKCU `{AppId}_is1` trùng thư mục tệp chạy (kể cả chỗ cũ `%LOCALAPPDATA%\Programs\Lotus Share`) | Inno theo người dùng (kể cả cài qua winget - winget chỉ chạy bộ cài này, đọc cùng khoá) | luồng 2.3 + chạy ngầm bộ cài (bộ cài tự chuyển sang chỗ `TsuMIND`) |
   | Nằm trong `\scoop\apps\lotus-share\` | Scoop | chạy ẩn `scoop update lotus-share` (không tự ghi đè tệp của Scoop), rồi mở lại |
-  | Khoá HKLM `{AppId}_is1` trùng thư mục tệp chạy (bản theo máy) | Inno theo máy - chỉ có ở bản ≤ 26.11.1901 (không có mã CN2) hoặc người dùng tự cài theo máy | chỉ Tải thủ công. Bộ cài mới KHÔNG gỡ/yêu cầu gỡ bản theo máy (2.7 `MUST NOT`); trang Tải về + ghi chú phát hành hướng dẫn gỡ ở Cài đặt > Ứng dụng nếu muốn |
+  | Khoá HKLM `{AppId}_is1` trùng thư mục tệp chạy (bản theo máy) | Inno theo máy - chỉ có ở bản ≤ 26.11.1901 (không có mã CN2) hoặc người dùng tự cài theo máy | chỉ Tải thủ công. Luồng chuẩn (im lặng) không bao giờ chạm bản theo máy (2.7 `MUST NOT`). Bộ cài chạy CÓ giao diện thấy khoá HKLM ⇒ cảnh báo hai bản sẽ tranh cổng 53420 và đề nghị gỡ bản theo máy (một UAC, người dùng chọn, không bắt buộc) |
   | Khác (bản `.zip` di động, bản tự dựng) | Không có trình cài | chỉ báo + Tải thủ công |
 - **Tường lửa**: bộ cài theo người dùng không tạo được quy tắc tường lửa (cần quản trị). Lần đầu mở cổng 53420, Windows tự hỏi; quy tắc gắn
   đường dẫn tệp chạy - cập nhật cài đè cùng chỗ nên không hỏi lại. Công cụ "Sửa lỗi kết nối" vẫn tự xin quyền khi người dùng chạy.
