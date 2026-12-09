@@ -7,6 +7,7 @@
 #   2. Chứng thực nguồn gốc bản build (SLSA build provenance) cho từng tệp: `gh attestation verify`.
 #   3. SBOM (SPDX) của mã nguồn.
 #   4. APK ký bằng khóa TsuMIND; dấu vân tay chứng thư được GHIM bên dưới - secret bị tráo thì phát hành dừng.
+#   5. Mô tả gói cập nhật một chạm `*_update-<nền tảng>-<kiến trúc>.json` + `.sig` (Ed25519, khoá ghim trong app; ADR-0004).
 # Kiểm chứng phía người dùng: docs/vi/PHAT-HANH.md.
 name: Phát hành
 
@@ -497,10 +498,62 @@ jobs:
           path: dist/*
           if-no-files-found: error
 
+  # Mô tả gói cập nhật một chạm (ADR-0004 mục 2.3, APP_INTEGRITY 2.7.1): chỉ job này giữ khoá updater (Environment `release`:
+  # chỉ thẻ `v*`, người duyệt bắt buộc). Không chạy ở bản build thử. Đầu ra đi qua `publish` nên cũng nằm trong SHA256SUMS + SLSA.
+  ky-mo-ta-goi:
+    name: Ký mô tả gói cập nhật
+    needs: [prepare, windows, windows-arm64, android, cli, cli-windows-arm64]
+    if: ${{ always() && needs.prepare.outputs.tag != '' && needs.windows.result == 'success' && needs.android.result == 'success' && needs.cli.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: release
+    permissions:
+      contents: read
+    env:
+      V: ${{ needs.prepare.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/ky_mo_ta_goi.py
+            data/updater
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: dist
+          pattern: windows*
+          merge-multiple: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: dist
+          pattern: android
+          merge-multiple: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: dist
+          pattern: cli-*
+          merge-multiple: true
+      - name: Ký (khoá công khai suy ra phải trùng data/updater/jwks.json; kiểm lại từng chữ ký)
+        env:
+          LOTUS_UPDATER_KEY: ${{ secrets.LOTUS_UPDATER_KEY }}
+        run: python3 -I tools/ky_mo_ta_goi.py --dist dist --version "$V"
+      - name: Gom mô tả gói
+        run: |
+          set -euo pipefail
+          mkdir mo-ta
+          mv dist/lotus-share_"$V"_update-*.json dist/lotus-share_"$V"_update-*.json.sig mo-ta/
+          ls -la mo-ta
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mo-ta-goi
+          path: mo-ta/*
+          if-no-files-found: error
+
   publish:
     name: Ký, chứng thực, phát hành
-    needs: [prepare, windows, windows-arm64, linux, linux-arm64, android, cli, cli-windows-arm64]
-    if: ${{ always() && needs.windows.result == 'success' && needs.linux.result == 'success' && needs.android.result == 'success' && needs.cli.result == 'success' }}
+    needs: [prepare, windows, windows-arm64, linux, linux-arm64, android, cli, cli-windows-arm64, ky-mo-ta-goi]
+    if: ${{ always() && needs.windows.result == 'success' && needs.linux.result == 'success' && needs.android.result == 'success' && needs.cli.result == 'success' && (needs.prepare.outputs.tag == '' || needs.ky-mo-ta-goi.result == 'success') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
@@ -557,6 +610,7 @@ jobs:
 
           - Dấu vân tay chứng thư ký APK (SHA-256): \`$ANDROID_CERT_SHA256\`
           - SHA256SUMS.txt ký bằng Sigstore (SHA256SUMS.txt.sigstore.json); mọi tệp có chứng thực nguồn gốc SLSA.
+          - Mô tả gói cập nhật (\`*_update-*.json\` + \`.sig\`) ký Ed25519, khoá công khai: data/updater/jwks.json.
           - Bản Windows chưa ký Authenticode.
           EOF
           sed -i 's/^          //' notes.md

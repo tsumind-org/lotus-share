@@ -704,3 +704,38 @@ fn ten_tep_khop_workflow_phat_hanh() {
         assert_eq!(t.asset_name(NEW), format!("lotus-share-cli_{NEW}_{out}"));
     }
 }
+
+/// Mẫu do `tools/ky_mo_ta_goi.py` ký bằng khoá thử `sk(7)` (test Python `test_trung_mau_lot_rust` giữ mẫu trùng byte):
+/// công cụ ký của workflow phát hành và lõi kiểm của app nói cùng một định dạng.
+#[test]
+fn mau_tu_cong_cu_ky() {
+    let body = include_bytes!("mau/lotus-share_26.12.1001_update-windows-x64.json");
+    let sig = include_bytes!("mau/lotus-share_26.12.1001_update-windows-x64.json.sig");
+    let p = verify_descriptor_with(body, sig, &pinned(), Target::WindowsX64, NEW, CUR).unwrap();
+    let pkg = b"lotus-share mau thu\n";
+    assert_eq!(p.asset, Target::WindowsX64.asset_name(NEW));
+    assert_eq!(p.size, pkg.len() as u64);
+    assert_eq!(p.sha256, sha(pkg));
+    // Một byte lệch ⇒ chữ ký hỏng.
+    let mut bad = body.to_vec();
+    let n = bad.len();
+    bad[n - 2] ^= 1;
+    assert!(verify_descriptor_with(&bad, sig, &pinned(), Target::WindowsX64, NEW, CUR).is_err());
+}
+
+/// `data/updater/dich.json` (công cụ ký đọc) khớp từng đích của [`Target::ALL`]: thiếu/thừa/lệch tên ⇒ app không tìm thấy mô tả gói.
+#[test]
+fn dich_json_khop_target_all() {
+    let v: serde_json::Value =
+        serde_json::from_str(include_str!("../../../../data/updater/dich.json")).unwrap();
+    let list = v["dich"].as_array().unwrap();
+    assert_eq!(list.len(), Target::ALL.len());
+    for (d, t) in list.iter().zip(Target::ALL) {
+        assert_eq!(d["platform"], t.platform());
+        assert_eq!(d["arch"], t.arch());
+        assert_eq!(
+            d["asset"].as_str().unwrap().replace("{v}", NEW),
+            t.asset_name(NEW)
+        );
+    }
+}

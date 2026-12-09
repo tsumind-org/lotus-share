@@ -134,7 +134,9 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 - [x] Lõi Rust `packages/core/src/update/` (feature `update`): kiểm mô tả gói + tải + băm, test 2.7 (a)-(f) mức lõi; cầu nối FRB
       (nhánh `feat/cn2-loi-update`, 09/12/2026: `RsUpdater` giữ gói đã kiểm + handle; chạy bộ cài làm ở mục Windows; `network-egress.json`
       chưa có trong repo - khai host E2 cùng NB1R, trước khi giao diện gọi luồng này)
-- [ ] Phát hành: workflow ký mô tả gói (`version`, tên tệp, kích thước, SHA-256 theo hệ điều hành/kiến trúc) đặt cạnh tệp Release
+- [x] Phát hành: workflow ký mô tả gói (`version`, tên tệp, kích thước, SHA-256 theo hệ điều hành/kiến trúc) đặt cạnh tệp Release
+      (10/12/2026: job `ky-mo-ta-goi` + `tools/ky_mo_ta_goi.py`, đích ở `data/updater/dich.json` có test Rust khớp `Target::ALL`; mẫu ký
+      bằng khoá thử `sk(7)` trùng byte giữa test Python và test lõi `mau_tu_cong_cu_ky`. Chạy thật lần đầu ở bản thẻ kế)
 - [ ] Windows: bộ cài Inno theo người dùng (`PrivilegesRequired=lowest`, `{localappdata}\Programs\TsuMIND\Lotus Share`, nhóm Start Menu
       `TsuMIND`), chuyển bản cài cũ `{autopf}` không mất cài đặt; cập nhật ngầm `/VERYSILENT /SUPPRESSMSGBOXES` rồi tự mở lại; bản cài qua
       winget/Scoop ⇒ gọi ngầm trình quản lý gói; bản portable ⇒ chỉ báo + Tải thủ công
