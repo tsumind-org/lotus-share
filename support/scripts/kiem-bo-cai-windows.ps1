@@ -30,6 +30,9 @@ $script:loi = 0
 $LogDir = Join-Path $env:RUNNER_TEMP 'inno-log'
 New-Item -ItemType Directory -Force $LogDir | Out-Null
 $script:soLog = 0
+# Runner mới có thể chưa có khoá Run / thư mục SendTo (máy người dùng luôn có).
+if (-not (Test-Path $RunKey)) { New-Item -Path $RunKey -Force | Out-Null }
+New-Item -ItemType Directory -Force (Split-Path $SendTo) | Out-Null
 
 function Dat([bool]$ok, [string]$m) {
   if ($ok) { Write-Host "  ĐẠT  $m" } else { Write-Host "  TRƯỢT $m" -ForegroundColor Red; $script:loi++ }
