@@ -46,7 +46,12 @@ pub enum RsUpdateEvent {
     /// Số byte đã tải trên tổng số (đã giãn nhịp, không báo mọi khối).
     Progress { received: u64, total: u64 },
     /// Gói đã kiểm, [RsUpdater] đang giữ handle. Luôn là sự kiện cuối.
-    Ready { path: String, version: String },
+    Ready {
+        path: String,
+        version: String,
+        /// SHA-256 đã kiểm (hex thường) - Android băm lại trên luồng ghi vào phiên cài đặt (ADR-0004 mục 2.6).
+        sha256: String,
+    },
     /// Đã dừng, không còn tệp tạm. Luôn là sự kiện cuối.
     Failed { reason: RsUpdateError },
 }
@@ -139,6 +144,7 @@ impl RsUpdater {
                 let event = RsUpdateEvent::Ready {
                     path: package.path.to_string_lossy().into_owned(),
                     version: package.package.version.clone(),
+                    sha256: package.package.sha256.clone(),
                 };
                 *self.package.lock().unwrap_or_else(|e| e.into_inner()) = Some(package);
                 event

@@ -39,6 +39,7 @@ private const val API_LEVEL_ANDROID_17 = 37
 class MainActivity : FlutterActivity() {
     private var pendingResult: MethodChannel.Result? = null
     private var pendingPermissionResult: MethodChannel.Result? = null
+    private val updateInstaller by lazy { UpdateInstaller(this) }
 
     /// share_handler drops share intents arriving via onNewIntent while the Dart side
     /// is not subscribed to its media stream yet, which happens when this singleTask
@@ -166,6 +167,20 @@ class MainActivity : FlutterActivity() {
                     } else {
                         pendingPermissionResult = result
                         requestPermissions(arrayOf(PERMISSION_ACCESS_LOCAL_NETWORK), REQUEST_CODE_LOCAL_NETWORK)
+                    }
+                }
+
+                "getUpdateArch" -> result.success(updateInstaller.arch())
+
+                "installUpdate" -> {
+                    val path = call.argument<String>("path")
+                    val sha256 = call.argument<String>("sha256")
+                    if (path == null || sha256 == null) {
+                        result.error("INVALID_ARGUMENT", "Missing path or sha256", null)
+                    } else {
+                        updateInstaller.install(path, sha256) { error ->
+                            if (error == null) result.success(null) else result.error(error, null, null)
+                        }
                     }
                 }
 

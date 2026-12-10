@@ -150,7 +150,9 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
       `INSTALL_LOCATIONS.md` mục 6) + test nâng cấp; mở rộng `dinh_danh_cai_dat_test.dart` (cấm `SharedPreferencesAsync`/`WithCache`, quét
       `packages/localsend_isolates/lib` - góp ý rà #160) (10/12/2026: `windows_settings_path.dart`, tệp dấu `da-chuyen`, chép lỗi thì
       dùng tiếp chỗ cũ; xoá bản cũ ở TM11)
-- [ ] Android APK: tải đúng ABI, kiểm SHA-256 + chứng thư APK trùng vân tay ghim TRƯỚC khi giao `PackageInstaller` (session API)
+- [x] Android APK: tải đúng ABI, kiểm SHA-256 + chứng thư APK trùng vân tay ghim TRƯỚC khi giao `PackageInstaller` (session API)
+      (10/12/2026: `UpdateInstaller.kt` + `util/native/android_installer.dart`; `RsUpdateEvent.ready` thêm `sha256`; chưa chỗ nào trong
+      app gọi - nối ở mục Modal, thư mục tải phải là `cacheDir/update`; chưa thử trên máy Android thật)
 - [ ] Modal trong app (2.2/2.7): tiến trình %, Huỷ, Thử lại, Tải thủ công; không mở trình duyệt ở luồng chuẩn; CLI `lotus-share-cli update`
       (rà #164: FRB không huỷ future Rust khi Dart chỉ bỏ Stream ⇒ rời modal LUÔN `cancel()` token; mỗi lần Thử lại tạo token mới;
       `RsUpdater.fetch` báo `busy` khi lượt trước chưa xong; thư mục đệm phải tên `update`)
