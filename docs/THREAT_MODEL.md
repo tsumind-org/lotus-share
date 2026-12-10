@@ -106,6 +106,10 @@ Theo `SECURITY_BASELINE.md` mục 4.5: chỉ dismiss khi có lý do ở đây; *
 | Scorecard `Vulnerabilities` | Chỉ còn các mã đã chấp nhận có hạn trong `tools/osv_scan.py` (`ACCEPTED`, xem `vi/KIEN-TRUC-BAO-MAT.md` mục 5): WebRTC đang tắt, `rsa` 0.9 chỉ sinh khóa/xác minh, cảnh báo "ngừng bảo trì". Scorecard không đọc danh sách chấp nhận | 31/03/2027 |
 | Scorecard `Code-Review`, `Branch-Protection` | KHÔNG dismiss - phiên điều phối áp ruleset 1 người duyệt (ADR-0011) | - |
 
+**Workflow đỏ chấp nhận tạm** (rà sâu 10/12/2026): lượt `Dependabot Updates` 48475129598 (`css-what`, 10/12 11:51) đỏ vì Dependabot
+không tự nâng được phụ thuộc bắc cầu (`security_update_not_possible`); lỗ hổng đã vá bằng `overrides` ở `website/package.json`
+(#170), Dependabot alerts mở = 0, `npm audit` = 0. Lượt cũ không chạy lại được; tự hết khi có lượt Dependabot kế (lịch hằng tháng).
+
 ## 4. Việc còn lại (theo dõi ở `docs/PLAN.md` Phase NN1b, SEC3)
 
 1. Fuzz: DTO `/api/lotus/v2/`, gói multicast, `filename::normalize` (`cargo-fuzz`, workflow lịch).
