@@ -197,3 +197,36 @@ jobs:
             echo "Toolchain versions match."
           fi
 
+
+  # lotus-share: dịch thử bộ cài Inno (cú pháp + mã Pascal [Code]) với tải giả trên mỗi PR - bộ cài thật chỉ dựng ở
+  # workflow phát hành, lỗi [Code] lọt tới lúc gắn thẻ thì chặn cả bản phát hành.
+  inno:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Dịch thử bộ cài Inno (tải giả)
+        shell: pwsh
+        run: |
+          $payload = "$env:RUNNER_TEMP\inno"; $result = "$env:RUNNER_TEMP\inno-result"
+          New-Item -ItemType Directory -Force $payload, "$payload\data", $result | Out-Null
+          Set-Content "$payload\lotus_share.exe" 'gia'
+          Set-Content "$payload\gia.dll" 'gia'
+          Set-Content "$payload\data\gia.txt" 'gia'
+          Copy-Item app\assets\packaging\logo.ico $payload
+          iscc /DSkipSignTool "/DPayloadDir=$payload" "/DResultDir=$result" support\scripts\compile_windows_exe-inno.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Move-Item "$result\lotus-share-setup.exe" "$result\moi.exe" -Force
+          iscc /DArm64 /DSkipSignTool "/DPayloadDir=$payload" "/DResultDir=$env:RUNNER_TEMP\inno-arm64" support\scripts\compile_windows_exe-inno.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Bộ cài cũ (cài theo máy/theo người dùng, trước CN2) ghim theo commit để kiểm bước chuyển; đặt cạnh tệp .iss
+          # hiện tại vì đường dẫn tương đối tới tệp ngôn ngữ và chan-doan-mang.ps1.
+          git fetch --depth=1 origin 243588cc91a8d47e2fe2dfed9d5c679c69c6ea3a
+          cmd /c "git show 243588cc91a8d47e2fe2dfed9d5c679c69c6ea3a:support/scripts/compile_windows_exe-inno.iss > support\scripts\_cu.iss"   # giữ nguyên byte (có BOM)
+          iscc /DSkipSignTool "/DPayloadDir=$payload" "/DResultDir=$result" support\scripts\_cu.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Move-Item "$result\lotus-share-setup.exe" "$result\cu.exe" -Force
+          "INNO_RESULT=$result" >> $env:GITHUB_ENV
+      - name: Cài thật + bước chuyển từ bản cũ (runner dùng một lần)
+        shell: pwsh
+        run: ./support/scripts/kiem-bo-cai-windows.ps1 -OldSetup "$env:INNO_RESULT\cu.exe" -NewSetup "$env:INNO_RESULT\moi.exe"

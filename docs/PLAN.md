@@ -137,11 +137,15 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 - [x] Phát hành: workflow ký mô tả gói (`version`, tên tệp, kích thước, SHA-256 theo hệ điều hành/kiến trúc) đặt cạnh tệp Release
       (10/12/2026: job `ky-mo-ta-goi` + `tools/ky_mo_ta_goi.py`, đích ở `data/updater/dich.json` có test Rust khớp `Target::ALL`; mẫu ký
       bằng khoá thử `sk(7)` trùng byte giữa test Python và test lõi `mau_tu_cong_cu_ky`. Chạy thật lần đầu ở bản thẻ kế)
-- [ ] Windows: bộ cài Inno theo người dùng (`PrivilegesRequired=lowest`, `{localappdata}\Programs\TsuMIND\Lotus Share`, nhóm Start Menu
-      `TsuMIND`), chuyển bản cài cũ `{autopf}` không mất cài đặt; cập nhật ngầm `/VERYSILENT /SUPPRESSMSGBOXES` rồi tự mở lại; bản cài qua
-      winget/Scoop ⇒ gọi ngầm trình quản lý gói; bản portable ⇒ chỉ báo + Tải thủ công
-- [ ] Phiếu HD-0068 (bộ quy ước 13.70.0, hạn 23/12/2026): sync 13.70.0; `.standards/scripts/check-install-update.sh` thoát 0 (Inno `{userpf}\TsuMIND`,
-      lối tắt trong nhóm `{autoprograms}\TsuMIND\`, `app-integrity.json` + `update_gate.silent_test`); `release-lotus.yml` gọi cổng TRƯỚC tạo Release
+- [x] Windows: bộ cài Inno theo người dùng (`PrivilegesRequired=lowest`, `{userpf}\TsuMIND\Lotus Share`, nhóm Start Menu `TsuMIND`), chuyển
+      bản cài cũ (theo máy: một bước nâng quyền gỡ + tường lửa; theo người dùng `{userpf}\Lotus Share`: gỡ ngầm) không mất cài đặt, ghi lại khoá
+      Run + lối tắt Gửi tới; cập nhật ngầm không bao giờ hỏi UAC. Kiểm cài thật trên runner: job CI `inno` + `support/scripts/kiem-bo-cai-windows.ps1`
+      (10/12/2026)
+- [ ] Windows phía app: cập nhật ngầm `/VERYSILENT /SUPPRESSMSGBOXES` rồi tự mở lại; bản cài qua winget/Scoop ⇒ gọi ngầm trình quản lý gói;
+      bản portable ⇒ chỉ báo + Tải thủ công (làm cùng mục Modal)
+- [x] Phiếu HD-0068 (10/12/2026): sync 13.74.0; cổng thoát 0; `app-integrity.json` (`silent_update` = `na` tới khi modal xong - đổi `true` +
+      `update_gate.silent_test` cùng PR modal); `release-lotus.yml` job `prepare` gọi `scripts/cong-cai-dat.sh` (tải cổng theo commit ghim, kiểm
+      SHA-256 với MANIFEST - bộ quy ước chưa đồng bộ tệp, phiếu LO-0033)
 - [ ] Dữ liệu Windows `%APPDATA%\Lotus Share` -> `%APPDATA%\TsuMIND\Lotus Share` (chép lần chạy đầu, giữ chỗ cũ tới TM11,
       `INSTALL_LOCATIONS.md` mục 6) + test nâng cấp; mở rộng `dinh_danh_cai_dat_test.dart` (cấm `SharedPreferencesAsync`/`WithCache`, quét
       `packages/localsend_isolates/lib` - góp ý rà #160)

@@ -66,6 +66,9 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "Phiên bản $version, nhãn '${tag:-(build thử)}'"
+      # Chặn phát hành trước mọi bước dựng (HD-0068): bộ cài theo người dùng vào TsuMIND, app-integrity.json hợp lệ.
+      - name: Cổng cài đặt + cập nhật một chạm (check-install-update.sh, APP_INTEGRITY.md 8.1)
+        run: ./scripts/cong-cai-dat.sh
 
   windows:
     name: Windows x64
