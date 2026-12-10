@@ -30,7 +30,7 @@ zsync nhúng trong tệp, đổi là AppImageUpdate im lặng không thấy bả
 windows-arm|android-universal|linux-arm>` (sinh lúc build website vào `_redirects`, xem `docs/vi/KHAM-PHA-THIET-BI.md`
 cho phần tường lửa của bộ cài).
 
-Từ 2.0 Lotus Share có định danh, thư mục cấu hình (Windows `%APPDATA%\Lotus Share`) và giao thức mạng riêng (cổng
+Từ 2.0 Lotus Share có định danh, thư mục cấu hình (Windows `%APPDATA%\TsuMIND\Lotus Share`; bản trước dùng `%APPDATA%\Lotus Share`, được chép sang ở lần chạy đầu) và giao thức mạng riêng (cổng
 53420, xem `docs/vi/KHAM-PHA-THIET-BI.md`), không dùng chung gì với ứng dụng khác.
 
 ## 2. Phát hành một bản mới

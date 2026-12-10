@@ -20,6 +20,7 @@ import 'package:localsend_app/util/native/platform_check.dart';
 import 'package:localsend_app/util/security_helper.dart';
 import 'package:localsend_app/util/shared_preferences/shared_preferences_file.dart';
 import 'package:localsend_app/util/shared_preferences/shared_preferences_portable.dart';
+import 'package:localsend_app/util/shared_preferences/windows_settings_path.dart';
 import 'package:localsend_app/util/ui/animations_status.dart';
 import 'package:localsend_isolates/constants.dart';
 import 'package:localsend_isolates/model/device.dart';
@@ -34,12 +35,9 @@ part 'persistence_provider_migrations.dart';
 
 final _logger = Logger('PersistenceService');
 
-/// lotus-share: thư mục cấu hình riêng. Trước đây dùng chung `%APPDATA%\\LocalSend\\settings.json` với LocalSend,
-/// nên Lotus Share nhận lại tên thiết bị, khóa TLS, cổng... của LocalSend đã cài trên máy. Không chép gì từ tệp đó.
-String get _windowsFile {
-  final appData = Platform.environment['APPDATA'];
-  return '$appData\\Lotus Share\\settings.json';
-}
+/// lotus-share: thư mục cấu hình riêng, không dùng chung hay chép gì từ tệp của LocalSend đã cài trên máy.
+/// Tính một lần: bước chép từ chỗ cũ chạy ở lần đọc đầu tiên.
+final String _windowsFile = resolveWindowsSettingsFile(Platform.environment['APPDATA']!);
 
 // Version of the storage
 const _version = 'ls_version';

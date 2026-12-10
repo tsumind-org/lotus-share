@@ -95,6 +95,10 @@ Ký hiệu: S giả mạo, T sửa đổi, R chối bỏ, I lộ thông tin, D t
 | T | Action bên thứ ba bị chiếm | Mọi action ghim SHA; `permissions` tối thiểu; không checkout mã chưa tin trong job có bí mật | - |
 | S | Giả bộ cài | APK ký khóa riêng (vân tay ghim trong workflow); SHA256SUMS ký Sigstore keyless; SBOM SPDX | Windows chưa có Authenticode (SignPath đang chờ) |
 
+**Chuyển chỗ cài đặt Windows** (10/12/2026, `INSTALL_LOCATIONS.md` mục 6): khoá TLS riêng nằm trong `settings.json` được chép sang
+`%APPDATA%\TsuMIND\Lotus Share` và còn một bản ở `%APPDATA%\Lotus Share` tới TM11. Cả hai cùng thư mục người dùng, cùng quyền (RB1)
+nên không thêm đối tượng đọc được; đặt lại cài đặt ở bản này không xoá bản cũ - TM11 phải xoá.
+
 ## 3. Cảnh báo code scanning được chấp nhận (dismiss có lý do)
 
 Theo `SECURITY_BASELINE.md` mục 4.5: chỉ dismiss khi có lý do ở đây; **Code-Review** và **Branch-Protection** KHÔNG dismiss (ADR-0011).
