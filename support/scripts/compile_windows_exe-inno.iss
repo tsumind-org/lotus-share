@@ -244,6 +244,7 @@ end;
 function InitializeSetup(): Boolean;
 var
   Prev: String;
+  Shell, Lnk: Variant;
 begin
   AddMachineUninstaller(HKLM32, CurrentAppKey);
   AddMachineUninstaller(HKLM32, LegacyAppKey);
@@ -278,7 +279,9 @@ begin
   OldSendToTarget := '';
   if HadSendTo then
     try
-      OldSendToTarget := CreateOleObject('WScript.Shell').CreateShortcut(ExpandConstant('{usersendto}\' + SendToFile)).TargetPath;
+      Shell := CreateOleObject('WScript.Shell');
+      Lnk := Shell.CreateShortcut(ExpandConstant('{usersendto}\' + SendToFile));
+      OldSendToTarget := Lnk.TargetPath;
     except
       Log('Không đọc được đích lối tắt Gửi tới: ' + GetExceptionMessage);
     end;
