@@ -5082,9 +5082,11 @@ impl SseDecode for crate::api::update::RsUpdateEvent {
             1 => {
                 let mut var_path = <String>::sse_decode(deserializer);
                 let mut var_version = <String>::sse_decode(deserializer);
+                let mut var_sha256 = <String>::sse_decode(deserializer);
                 return crate::api::update::RsUpdateEvent::Ready {
                     path: var_path,
                     version: var_version,
+                    sha256: var_sha256,
                 };
             }
             2 => {
@@ -6609,10 +6611,15 @@ impl flutter_rust_bridge::IntoDart for crate::api::update::RsUpdateEvent {
                 total.into_into_dart().into_dart(),
             ]
             .into_dart(),
-            crate::api::update::RsUpdateEvent::Ready { path, version } => [
+            crate::api::update::RsUpdateEvent::Ready {
+                path,
+                version,
+                sha256,
+            } => [
                 1.into_dart(),
                 path.into_into_dart().into_dart(),
                 version.into_into_dart().into_dart(),
+                sha256.into_into_dart().into_dart(),
             ]
             .into_dart(),
             crate::api::update::RsUpdateEvent::Failed { reason } => {
@@ -8046,10 +8053,15 @@ impl SseEncode for crate::api::update::RsUpdateEvent {
                 <u64>::sse_encode(received, serializer);
                 <u64>::sse_encode(total, serializer);
             }
-            crate::api::update::RsUpdateEvent::Ready { path, version } => {
+            crate::api::update::RsUpdateEvent::Ready {
+                path,
+                version,
+                sha256,
+            } => {
                 <i32>::sse_encode(1, serializer);
                 <String>::sse_encode(path, serializer);
                 <String>::sse_encode(version, serializer);
+                <String>::sse_encode(sha256, serializer);
             }
             crate::api::update::RsUpdateEvent::Failed { reason } => {
                 <i32>::sse_encode(2, serializer);

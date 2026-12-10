@@ -68,6 +68,9 @@ sealed class RsUpdateEvent with _$RsUpdateEvent {
   const factory RsUpdateEvent.ready({
     required String path,
     required String version,
+
+    /// SHA-256 đã kiểm (hex thường) - Android băm lại trên luồng ghi vào phiên cài đặt (ADR-0004 mục 2.6).
+    required String sha256,
   }) = RsUpdateEvent_Ready;
 
   /// Đã dừng, không còn tệp tạm. Luôn là sự kiện cuối.

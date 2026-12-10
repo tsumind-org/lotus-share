@@ -73,6 +73,10 @@
       dữ liệu Windows chuyển `%APPDATA%\TsuMIND\Lotus Share` (chép lần đầu, giữ chỗ cũ tới TM11). Email commit là noreply của
       `nguyentrangtinhsu` (ADR-0032, phiên điều phối xác nhận; dòng `[6.3.1]` đầu phiên là báo nhầm tới khi áp lại hook).
       Bước kế CN2: Android APK, rồi modal cập nhật (Windows + Android).
+      10/12 (nhánh `feat/cn2-apk`): lớp cài APK qua `PackageInstaller` xong (analyze, 188 test, dựng APK debug đạt). Bước kế: PR đồng bộ
+      quy ước v13.76.1+ (LO-0033: bỏ `scripts/cong-cai-dat.sh`, gọi `.standards/scripts/check-install-update.sh`, hạn 23/12; HD-0148 chuẩn
+      giao diện cần 13.77.0), rồi modal cập nhật. `flutter build apk` tự thêm 2 cờ vào `app/android/gradle.properties` - đừng commit.
+      Clippy crate cầu nối còn 12 lỗi cũ, không nằm trong CI.
 - [ ] **Phase kế: TM7b** (`docs/PLAN.md`, phiếu `20261201-DL1`). Đầu TM7b: sync quy ước **v11.2.0** (ADR-0004: chạy
       `.standards/scripts/kiem-tai-khoan-may.sh` trước khi tự gộp; Dependabot vá/minor tự gộp có rào chắn, `qrcode` 0.15 vẫn MAJOR). TK1 đóng 02/12 (👤 đã xoá `lotus-share-cloudflare.env`);
       NN1 xong 02/12 (quy ước **v11.1.0**, `docs/ARCHITECTURE.md`). Sau đó: NN1b (THREAT_MODEL trước C1, forbid unsafe, fuzz,
