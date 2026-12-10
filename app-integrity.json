@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "product": "lotus-share",
+  "channels": [
+    "github",
+    "winget",
+    "scoop",
+    "apt",
+    "rpm",
+    "homebrew"
+  ],
+  "platforms": [
+    "windows",
+    "android",
+    "linux",
+    "macos"
+  ],
+  "update_gate": {
+    "since": "2.0.0+65",
+    "test": "app/test/unit/util/update_check_test.dart"
+  },
+  "legacy_mechanism": "https://lotus.tsumind.com/phien-ban.json (docs/vi/CAP-NHAT-BAT-BUOC.md; giữ tới khi có bản kê chung - SEC3/INT1)",
+  "install_scope": "per-user",
+  "silent_update": {
+    "na": "Bản đã phát hành chỉ mở trang tải. Cập nhật một chạm đang làm ở Phase CN2 (docs/adr/0004-cn2-cap-nhat-mot-cham.md): đổi thành true + update_gate.silent_test cùng PR modal cập nhật trong app"
+  },
+  "install_scope_ghi_chu": "per-user áp cho Windows (bộ cài Inno, CN2). Linux APT/RPM (/opt, cần sudo) và macOS (/Applications) là kênh cũ giữ nguyên tới Phase Linux sau CN2 (ADR-0004 mục 4); macOS dừng theo ADR-0009"
+}

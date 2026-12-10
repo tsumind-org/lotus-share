@@ -35,11 +35,12 @@ AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 AppUpdatesURL=https://github.com/tsumind-org/lotus-share/releases/latest
-DefaultDirName={autopf}\{#MyAppName}
+; lotus-share: cài theo người dùng, không UAC (INSTALL_LOCATIONS.md mục 2-3, ADR-0004 CN2): chương trình ở
+; %LOCALAPPDATA%\Programs\TsuMIND\Lotus Share, lối tắt trong nhóm Start Menu TsuMIND. Bản cũ cài theo máy
+; ({commonpf}\Lotus Share) hoặc theo người dùng ở {userpf}\Lotus Share được chuyển ở [Code] (một lần hỏi quyền quản trị).
+DefaultDirName={userpf}\TsuMIND\{#MyAppName}
 DisableProgramGroupPage=yes
-; Uncomment the following line to run in non administrative install mode (install for current user only.)
-;PrivilegesRequired=lowest
-PrivilegesRequiredOverridesAllowed=dialog
+PrivilegesRequired=lowest
 OutputDir={#ResultDir}
 OutputBaseFilename=lotus-share-setup
 SetupIconFile={#PayloadDir}\logo.ico
@@ -99,20 +100,23 @@ Name: "chinesesimplified"; MessagesFile: "..\build\windows\inno\ChineseSimplifie
 
 [CustomMessages]
 ; lotus-share: mặc định tiếng Anh cho mọi ngôn ngữ, tiếng Việt ghi đè.
-FirewallTask=Allow Lotus Share through Windows Firewall so phones and other computers can find this PC (recommended)
+FirewallTask=Allow Lotus Share through Windows Firewall so phones and other computers can find this PC (recommended, Windows asks for administrator permission once)
 FirewallGroup=Network:
 FirewallStatus=Configuring Windows Firewall...
 NetDoctorName=Lotus Share - Fix connection problems
-vietnamese.FirewallTask=Cho phép Lotus Share qua Tường lửa Windows để điện thoại và máy khác tìm thấy máy này (khuyến nghị)
+vietnamese.FirewallTask=Cho phép Lotus Share qua Tường lửa Windows để điện thoại và máy khác tìm thấy máy này (khuyến nghị, Windows hỏi quyền quản trị một lần)
 vietnamese.FirewallGroup=Mạng:
 vietnamese.FirewallStatus=Đang cấu hình Tường lửa Windows...
 vietnamese.NetDoctorName=Lotus Share - Sửa lỗi kết nối
+ElevationDeclined=Administrator permission was not granted. Lotus Share is installed, but:%n- a previous version installed for all users (if any) is still there: remove it in Settings > Apps;%n- Windows Firewall was not configured: open "Lotus Share - Fix connection problems" in the Start menu (TsuMIND group) when other devices cannot find this PC.
+vietnamese.ElevationDeclined=Chưa được cấp quyền quản trị. Lotus Share đã cài xong, nhưng:%n- bản cũ cài cho mọi người dùng (nếu có) vẫn còn: gỡ ở Cài đặt > Ứng dụng;%n- Tường lửa Windows chưa được cấu hình: khi thiết bị khác không thấy máy này, mở "Lotus Share - Sửa lỗi kết nối" trong menu Start (nhóm TsuMIND).
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 ; lotus-share: không có quy tắc cho phép, Windows chặn kết nối đến (nhất là mạng đặt "Công cộng") nên điện thoại
-; không thấy máy tính. Chỉ làm được khi cài với quyền quản trị (cài cho mọi người dùng).
-Name: "firewall"; Description: "{cm:FirewallTask}"; GroupDescription: "{cm:FirewallGroup}"; Check: IsAdminInstallMode
+; không thấy máy tính. Bộ cài theo người dùng tạo quy tắc qua một bước nâng quyền riêng ([Code] RunElevatedStep):
+; chỉ hỏi khi cài có giao diện hoặc khi chuyển từ bản cài theo máy - cập nhật ngầm (/VERYSILENT) không bao giờ hỏi UAC.
+Name: "firewall"; Description: "{cm:FirewallTask}"; GroupDescription: "{cm:FirewallGroup}"
 
 [Files]
 Source: "{#PayloadDir}\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
@@ -122,46 +126,275 @@ Source: "{#MyNetDoctor}"; DestDir: "{app}"; Flags: ignoreversion
 ; NOTE: Don't use "Flags: ignoreversion" on any shared system files
 
 [Icons]
-Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}";
+; lotus-share: lối tắt trong nhóm Start Menu TsuMIND (INSTALL_LOCATIONS.md mục 2).
+Name: "{autoprograms}\TsuMIND\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}";
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 ; lotus-share: lối tắt công cụ chẩn đoán + sửa lỗi kết nối (tường lửa, loại mạng, card mạng ảo, cổng 53420).
-Name: "{autoprograms}\{cm:NetDoctorName}"; Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\{#MyNetDoctor}"""; IconFilename: "{app}\{#MyAppExeName}"
+Name: "{autoprograms}\TsuMIND\{cm:NetDoctorName}"; Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\{#MyNetDoctor}"""; IconFilename: "{app}\{#MyAppExeName}"
+
+[InstallDelete]
+; lotus-share: lối tắt ở gốc Start Menu của bản cài theo người dùng cũ (trước nhóm TsuMIND).
+Type: files; Name: "{userprograms}\{#MyAppName}.lnk"
+Type: files; Name: "{userprograms}\{cm:NetDoctorName}.lnk"
 
 [Run]
-; lotus-share: xóa MỌI quy tắc cũ gắn với tệp chương trình trước (kể cả quy tắc "Chặn" Windows tự tạo khi người dùng
-; bấm Hủy ở hộp thoại tường lửa - quy tắc chặn thắng quy tắc cho phép), rồi cho phép vào TCP + UDP ở mọi loại mạng.
-; Cổng không cố định trong quy tắc vì người dùng đổi được cổng trong Cài đặt.
-Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=all program=""{app}\{#MyAppExeName}"""; StatusMsg: "{cm:FirewallStatus}"; Flags: runhidden; Tasks: firewall
-Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall add rule name=""{#MyFirewallRule}"" dir=in action=allow program=""{app}\{#MyAppExeName}"" protocol=TCP profile=any enable=yes"; StatusMsg: "{cm:FirewallStatus}"; Flags: runhidden; Tasks: firewall
-Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall add rule name=""{#MyFirewallRule}"" dir=in action=allow program=""{app}\{#MyAppExeName}"" protocol=UDP profile=any enable=yes"; StatusMsg: "{cm:FirewallStatus}"; Flags: runhidden; Tasks: firewall
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
 
-[UninstallRun]
-; lotus-share: gỡ cài đặt xóa sạch quy tắc tường lửa gắn với tệp chương trình.
-Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=all program=""{app}\{#MyAppExeName}"""; Flags: runhidden; RunOnceId: "LotusShareFirewall"; Check: IsAdminInstallMode
-
 [Code]
-// lotus-share: chuyển từ bản cũ "tsudev-lotus" (đổi tên 12/11/2026, AppId khác nên Inno không tự cài đè). Hai bản
-// cùng chạy thì tranh cổng 53420 và bản mở sau không bật được máy chủ nhận tệp => các thiết bị không thấy nhau.
+// lotus-share: chuyển bản cài cũ sang cài theo người dùng ở {userpf}\TsuMIND\Lotus Share (CN2, ADR-0004).
+// - Bản cài theo máy (HKLM: AppId hiện tại ở {commonpf}\Lotus Share, hoặc bản "tsudev-lotus" trước đổi tên 12/11/2026):
+//   gỡ bằng MỘT bước nâng quyền, gộp với tạo quy tắc tường lửa. Hai bản cùng chạy thì tranh cổng 53420 và bản mở sau
+//   không bật được máy chủ nhận tệp => các thiết bị không thấy nhau.
+// - Bản cài theo người dùng ở chỗ cũ {userpf}\Lotus Share: gỡ ngầm không cần quyền rồi cài vào chỗ mới.
+// Cài đặt + khoá TLS của app ở %APPDATA%\Lotus Share, trình gỡ không chạm => không mất. Khoá tự khởi động (Run) và
+// lối tắt "Gửi tới" do app tự tạo trỏ tới đường dẫn .exe cũ => ghi lại trỏ tới .exe mới.
+// Cập nhật ngầm từ trong app (/VERYSILENT, cùng thư mục) không đi vào nhánh chuyển nào => không bao giờ hỏi UAC.
 const
-  LegacyUninstallKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{E6A866CD-B32E-4718-9EF0-CE04D53F9263}_is1';
+  UninstallRoot = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\';
+  CurrentAppKey = '{21D09887-EE8E-478B-B43F-BD492DE6EFE3}_is1';
+  LegacyAppKey = '{E6A866CD-B32E-4718-9EF0-CE04D53F9263}_is1';
   RunKey = 'Software\Microsoft\Windows\CurrentVersion\Run';
+  RunValue = 'lotus-share';
+  SendToFile = 'lotus-share.lnk';
+  // Đánh dấu bộ cài đã tạo quy tắc tường lửa => trình gỡ mới hỏi quyền để xoá.
+  StateKey = 'Software\TsuMIND\{#MyAppName}\Installer';
 
-procedure RemoveLegacyFrom(RootKey: Integer);
 var
-  Cmd: String;
-  ResultCode: Integer;
+  MachineUninstallers: TArrayOfString;
+  OldUserDir: String;
+  HadRunValue: Boolean;
+  OldRunValue: String;
+  HadSendTo: Boolean;
+  PrevUserDir: String;
+  OldDirs: TArrayOfString;
+  OldSendToTarget: String;
+
+// Nháy đơn PowerShell. PowerShell coi cả ' ' ‚ ‛ (U+2018-U+201B) là nháy đơn => nhân đôi hết, nếu không tên thư mục
+// do người dùng chọn chèn được lệnh vào tiến trình nâng quyền.
+function PsQuote(S: String): String;
 begin
-  if RegQueryStringValue(RootKey, LegacyUninstallKey, 'UninstallString', Cmd) then
+  Result := S;
+  StringChangeEx(Result, '''', '''''', True);
+  StringChangeEx(Result, #$2018, #$2018#$2018, True);
+  StringChangeEx(Result, #$2019, #$2019#$2019, True);
+  StringChangeEx(Result, #$201A, #$201A#$201A, True);
+  StringChangeEx(Result, #$201B, #$201B#$201B, True);
+  Result := '''' + Result + '''';
+end;
+
+procedure AddOldDir(D: String);
+var
+  N: Integer;
+begin
+  if D = '' then
+    exit;
+  N := GetArrayLength(OldDirs);
+  SetArrayLength(OldDirs, N + 1);
+  OldDirs[N] := AddBackslash(D);
+end;
+
+// Chuỗi S (giá trị Run, đích lối tắt) trỏ vào một thư mục của bản cũ đang được chuyển?
+function PointsToOldDir(S: String): Boolean;
+var
+  I: Integer;
+begin
+  Result := False;
+  for I := 0 to GetArrayLength(OldDirs) - 1 do
+    if Pos(Lowercase(OldDirs[I]), Lowercase(S)) > 0 then
+    begin
+      Result := True;
+      exit;
+    end;
+end;
+
+function NewDir(): String;
+begin
+  Result := ExpandConstant('{userpf}\TsuMIND\{#MyAppName}');
+end;
+
+function IsMigrating(): Boolean;
+begin
+  Result := (GetArrayLength(MachineUninstallers) > 0) or (OldUserDir <> '');
+end;
+
+procedure AddMachineUninstaller(RootKey: Integer; SubKey: String);
+var
+  Cmd, Dir: String;
+  N, I: Integer;
+begin
+  if RegQueryStringValue(RootKey, UninstallRoot + SubKey, 'UninstallString', Cmd) then
   begin
     Cmd := RemoveQuotes(Cmd);
-    if FileExists(Cmd) then
-    begin
-      Log('Gỡ bản cũ tsudev-lotus: ' + Cmd);
-      Exec(Cmd, '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
-      Log('Mã kết thúc trình gỡ bản cũ: ' + IntToStr(ResultCode));
-    end;
+    if not FileExists(Cmd) then
+      exit;
+    if RegQueryStringValue(RootKey, UninstallRoot + SubKey, 'Inno Setup: App Path', Dir) then
+      AddOldDir(Dir)
+    else
+      AddOldDir(ExtractFileDir(Cmd));
+    N := GetArrayLength(MachineUninstallers);
+    for I := 0 to N - 1 do
+      if SameText(MachineUninstallers[I], Cmd) then
+        exit;
+    SetArrayLength(MachineUninstallers, N + 1);
+    MachineUninstallers[N] := Cmd;
+    Log('Bản cài theo máy cần gỡ: ' + Cmd);
   end;
+end;
+
+function InitializeSetup(): Boolean;
+var
+  Prev: String;
+begin
+  AddMachineUninstaller(HKLM32, CurrentAppKey);
+  AddMachineUninstaller(HKLM32, LegacyAppKey);
+  if IsWin64 then
+  begin
+    AddMachineUninstaller(HKLM64, CurrentAppKey);
+    AddMachineUninstaller(HKLM64, LegacyAppKey);
+  end;
+  // Bản theo người dùng cũ dùng {autopf} = {userpf}\Lotus Share (cùng AppId, khoá HKCU).
+  OldUserDir := '';
+  PrevUserDir := '';
+  if RegQueryStringValue(HKCU, UninstallRoot + CurrentAppKey, 'Inno Setup: App Path', Prev) then
+  begin
+    if SameText(RemoveBackslashUnlessRoot(Prev), ExpandConstant('{userpf}\{#MyAppName}')) then
+    begin
+      OldUserDir := Prev;
+      AddOldDir(Prev);
+    end
+    else
+      PrevUserDir := Prev;
+  end;
+  // Đã có bản theo người dùng ở chỗ mới mà bản theo máy vẫn còn (lần chuyển trước bị từ chối quyền quản trị): cập nhật
+  // ngầm KHÔNG bao giờ hỏi UAC/tắt app vì nó - chỉ ghi log; lần cài có giao diện kế tiếp sẽ hỏi lại.
+  if WizardSilent and (PrevUserDir <> '') and (GetArrayLength(MachineUninstallers) > 0) then
+  begin
+    Log('[elevate-skip-machine] bỏ qua gỡ bản theo máy khi cập nhật ngầm');
+    SetArrayLength(MachineUninstallers, 0);
+    SetArrayLength(OldDirs, 0);
+  end;
+  HadRunValue := RegQueryStringValue(HKCU, RunKey, RunValue, OldRunValue);
+  HadSendTo := FileExists(ExpandConstant('{usersendto}\' + SendToFile));
+  OldSendToTarget := '';
+  if HadSendTo then
+    try
+      OldSendToTarget := CreateOleObject('WScript.Shell').CreateShortcut(ExpandConstant('{usersendto}\' + SendToFile)).TargetPath;
+    except
+      Log('Không đọc được đích lối tắt Gửi tới: ' + GetExceptionMessage);
+    end;
+  Result := True;
+end;
+
+procedure InitializeWizard();
+begin
+  // UsePreviousAppDir mặc định lấy lại {userpf}\Lotus Share của bản cũ: đưa về chỗ mới (vẫn cho người dùng đổi ở trang thư mục).
+  if (OldUserDir <> '') and SameText(RemoveBackslashUnlessRoot(WizardForm.DirEdit.Text), RemoveBackslashUnlessRoot(OldUserDir)) then
+    WizardForm.DirEdit.Text := NewDir();
+end;
+
+procedure RunUninstaller(Cmd: String);
+var
+  ResultCode: Integer;
+begin
+  if FileExists(Cmd) then
+  begin
+    Log('Gỡ bản cũ theo người dùng: ' + Cmd);
+    Exec(Cmd, '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+    Log('Mã kết thúc trình gỡ bản cũ: ' + IntToStr(ResultCode));
+  end;
+end;
+
+procedure RemoveUserInstalls();
+var
+  Cmd: String;
+begin
+  if RegQueryStringValue(HKCU, UninstallRoot + LegacyAppKey, 'UninstallString', Cmd) then
+    RunUninstaller(RemoveQuotes(Cmd));
+  if (OldUserDir <> '') and not SameText(RemoveBackslashUnlessRoot(OldUserDir), RemoveBackslashUnlessRoot(WizardDirValue)) then
+    if RegQueryStringValue(HKCU, UninstallRoot + CurrentAppKey, 'UninstallString', Cmd) then
+      RunUninstaller(RemoveQuotes(Cmd));
+end;
+
+// Một tiến trình PowerShell nâng quyền: gỡ bản cài theo máy + tạo quy tắc tường lửa cho .exe mới. Lệnh nằm trọn trong
+// tham số (không ghi tệp tạm nào để tiến trình nâng quyền đọc lại). Dấu " trong tham số viết \" (quy tắc tách tham số
+// của powershell.exe), đường dẫn bọc nháy đơn PowerShell.
+procedure RunElevatedStep();
+var
+  Cmd: String;
+  I, ResultCode: Integer;
+  DoFirewall: Boolean;
+  Flag: Cardinal;
+begin
+  DoFirewall := WizardIsTaskSelected('firewall') and ((not WizardSilent) or (GetArrayLength(MachineUninstallers) > 0));
+  // Quy tắc đã tạo cho đúng thư mục này ở lần cài trước => không hỏi lại mỗi lần tự cài bản mới.
+  if DoFirewall and (GetArrayLength(MachineUninstallers) = 0) and (PrevUserDir <> '') and
+     SameText(RemoveBackslashUnlessRoot(PrevUserDir), RemoveBackslashUnlessRoot(WizardDirValue)) and
+     RegQueryDWordValue(HKCU, StateKey, 'FirewallRule', Flag) and (Flag = 1) then
+    DoFirewall := False;
+  if (GetArrayLength(MachineUninstallers) = 0) and not DoFirewall then
+    exit;
+  Cmd := '$ErrorActionPreference=''Continue''; $n=Join-Path $env:SystemRoot ''System32\netsh.exe''';
+  for I := 0 to GetArrayLength(MachineUninstallers) - 1 do
+    Cmd := Cmd + '; Start-Process -FilePath ' + PsQuote(MachineUninstallers[I]) +
+      ' -ArgumentList ''/VERYSILENT /SUPPRESSMSGBOXES /NORESTART'' -WindowStyle Hidden -Wait';
+  if DoFirewall then
+  begin
+    Cmd := Cmd + '; $e=' + PsQuote(ExpandConstant('{app}\{#MyAppExeName}'));
+    // Xoá MỌI quy tắc cũ gắn với tệp chương trình trước (kể cả quy tắc "Chặn" Windows tự tạo khi người dùng bấm Huỷ ở
+    // hộp thoại tường lửa - quy tắc chặn thắng quy tắc cho phép), rồi cho phép vào TCP + UDP ở mọi loại mạng. Cổng không
+    // cố định trong quy tắc vì người dùng đổi được cổng trong Cài đặt.
+    Cmd := Cmd + '; Start-Process -FilePath $n -ArgumentList ' +
+      '(''advfirewall firewall delete rule name=all program=\"''+$e+''\"'') -WindowStyle Hidden -Wait';
+    Cmd := Cmd + '; foreach($p in ''TCP'',''UDP''){ Start-Process -FilePath $n -ArgumentList ' +
+      '(''advfirewall firewall add rule name=\"{#MyFirewallRule}\" dir=in action=allow program=\"''+$e+''\" protocol=''+$p+'' profile=any enable=yes'')' +
+      ' -WindowStyle Hidden -Wait }';
+  end;
+  Log('[elevate-run] ' + Cmd);
+  if ShellExec('runas', ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
+    '-NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -Command "' + Cmd + '"',
+    '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
+  begin
+    Log('Bước nâng quyền xong, mã ' + IntToStr(ResultCode));
+    if DoFirewall then
+      RegWriteDWordValue(HKCU, StateKey, 'FirewallRule', 1);
+  end
+  else
+  begin
+    Log('Không được nâng quyền: ' + SysErrorMessage(ResultCode));
+    SuppressibleMsgBox(CustomMessage('ElevationDeclined'), mbInformation, MB_OK, IDOK);
+  end;
+end;
+
+// Khoá Run do app ghi dạng "<đường dẫn .exe>" [--hidden]; trình gỡ bản cũ xoá nó => ghi lại trỏ tới .exe mới, giữ phần cờ.
+procedure RestoreUserLinks();
+var
+  NewExe, Suffix: String;
+  P: Integer;
+begin
+  NewExe := ExpandConstant('{app}\{#MyAppExeName}');
+  // Chỉ ghi lại khi giá trị cũ trỏ vào bản đang được chuyển (không đè giá trị của bản ZIP di động/chỗ khác).
+  if HadRunValue and PointsToOldDir(OldRunValue) then
+  begin
+    Suffix := '';
+    if Copy(OldRunValue, 1, 1) = '"' then
+    begin
+      Suffix := Copy(OldRunValue, 2, Length(OldRunValue));
+      P := Pos('"', Suffix);
+      if P > 0 then
+        Suffix := Copy(Suffix, P + 1, Length(Suffix))
+      else
+        Suffix := '';
+    end;
+    RegWriteStringValue(HKCU, RunKey, RunValue, '"' + NewExe + '"' + Suffix);
+    Log('Ghi lại khoá tự khởi động trỏ tới ' + NewExe);
+  end;
+  if HadSendTo and PointsToOldDir(OldSendToTarget) then
+    try
+      CreateShellLink(ExpandConstant('{usersendto}\' + SendToFile), '', NewExe, '', '', '', 0, SW_SHOWNORMAL);
+      Log('Ghi lại lối tắt Gửi tới trỏ tới ' + NewExe);
+    except
+      Log('Không ghi lại được lối tắt Gửi tới: ' + GetExceptionMessage);
+    end;
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
@@ -171,17 +404,40 @@ begin
   if CurStep = ssInstall then
   begin
     Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM tsudev_lotus.exe', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
-    if IsAdminInstallMode then
-      RemoveLegacyFrom(HKLM);
-    RemoveLegacyFrom(HKCU);
+    // Bản cũ ở thư mục khác vẫn chạy thì trình gỡ của nó không xoá được tệp đang dùng.
+    if IsMigrating() then
+      Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM {#MyAppExeName}', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+    RemoveUserInstalls();
     // Tự khởi động của bản cũ (trình gỡ của nó không xóa).
     RegDeleteValue(HKCU, RunKey, 'tsudev-lotus');
+  end;
+  if CurStep = ssPostInstall then
+  begin
+    RunElevatedStep();
+    if IsMigrating() then
+      RestoreUserLinks();
   end;
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+var
+  ResultCode: Integer;
+  Flag: Cardinal;
 begin
+  if CurUninstallStep = usUninstall then
+  begin
+    // Quy tắc tường lửa do bước nâng quyền của bộ cài tạo: gỡ có giao diện thì hỏi quyền để xoá; gỡ ngầm thì để lại
+    // (quy tắc chỉ cho phép đúng tệp chương trình, tệp đã bị xoá) - không bao giờ bật UAC khi người dùng không nhìn thấy.
+    if (not UninstallSilent) and RegQueryDWordValue(HKCU, StateKey, 'FirewallRule', Flag) and (Flag = 1) then
+      ShellExec('runas', ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
+        '-NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -Command "Start-Process -FilePath (Join-Path $env:SystemRoot ''System32\netsh.exe'') -ArgumentList (''advfirewall firewall delete rule name=all program=\"''+' +
+        PsQuote(ExpandConstant('{app}\{#MyAppExeName}')) + '+''\"'') -WindowStyle Hidden -Wait"',
+        '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  end;
   // Ứng dụng tự ghi khóa tự khởi động (Cài đặt > Tự khởi động); gỡ cài đặt thì xóa để không còn lối tắt chết.
   if CurUninstallStep = usPostUninstall then
+  begin
     RegDeleteValue(HKCU, RunKey, 'lotus-share');
+    RegDeleteKeyIncludingSubkeys(HKCU, StateKey);
+  end;
 end;

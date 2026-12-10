@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0068
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối, KN-0049) - **Đến**: `tsumind-org/lotus-share`
 - **Thời điểm**: 22:30 09/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (10/12/2026, chờ gộp PR nhánh `feat/cn2-inno-theo-nguoi-dung`)
 - **Ưu tiên / hạn**: chặn phát hành - trước bản phát hành kế tiếp; `check-standards.sh` 5e TRƯỢT từ 23/12/2026
 - **AKB**: LES-20261209-1912-9adf (lotus-share)
 
@@ -48,6 +48,9 @@ và tự cài đúng bản cho hệ điều hành/kiến trúc; cài/lưu/cập 
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: sync 13.74.0; Inno `PrivilegesRequired=lowest`, `{userpf}\TsuMIND\Lotus Share`, lối tắt `{autoprograms}\TsuMIND\`, bước chuyển bản
+  cài theo máy/theo người dùng cũ (kiểm cài thật trên runner, job CI `inno`); `app-integrity.json` (`silent_update` = `na` tới khi modal CN2 xong);
+  `release-lotus.yml` job `prepare` gọi cổng qua `scripts/cong-cai-dat.sh`. Cổng thoát 0.
+- **Ngày**: 10/12/2026
+- **Ghi chú cho phiên gửi**: gói đồng bộ thiếu `check-install-update.sh` (không có trong `sync-scripts.list`) ⇒ phiếu LO-0033; 5e vẫn LƯU Ý
+  "thiếu" tới khi sửa. Đổi thư mục cài chạm hợp đồng TsuFiles ⇒ phiếu HD-0135 ở tsufiles.

@@ -1,5 +1,5 @@
 // SINH TỰ ĐỘNG bởi tools/gen_product_tokens.py - KHÔNG SỬA TAY.
-// Nguồn: .standards/tokens/products/lotus.json + products.css (tsumind-standards 13.62.0).
+// Nguồn: .standards/tokens/products/lotus.json + products.css (tsumind-standards 13.74.0).
 // Bản sắc: bố cục trinh-dien | bo góc tron | hoạ tiết canh-sen | tiêu đề Quicksand.
 // ignore_for_file: constant_identifier_names
 

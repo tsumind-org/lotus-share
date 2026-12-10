@@ -34,7 +34,7 @@ bằng `open -b com.tsudev.lotusshare <tệp…>` bền hơn đường dẫn.
 
 | Nền tảng | Vị trí | Ghi chú |
 | --- | --- | --- |
-| Windows | Giá trị `InstallLocation` của khóa gỡ cài đặt `{21D09887-EE8E-478B-B43F-BD492DE6EFE3}_is1` (HKLM 64-bit, HKLM 32-bit, HKCU), tệp `lotus_share.exe` | AppId + tên tệp: `support/scripts/compile_windows_exe-inno.iss`. Dự phòng `%ProgramFiles%\Lotus Share\`, `%LOCALAPPDATA%\Programs\Lotus Share\` (cài cho một người dùng). Bản ZIP di động/Scoop: không có khóa cố định |
+| Windows | Giá trị `InstallLocation` của khóa gỡ cài đặt `{21D09887-EE8E-478B-B43F-BD492DE6EFE3}_is1` (HKLM 64-bit, HKLM 32-bit, HKCU), tệp `lotus_share.exe` | AppId + tên tệp: `support/scripts/compile_windows_exe-inno.iss`. Từ bản phát hành có CN2 bộ cài chỉ cài theo người dùng (khoá ở HKCU) vào `%LOCALAPPDATA%\Programs\TsuMIND\Lotus Share\` và tự gỡ bản cũ; dự phòng theo thứ tự: chỗ mới đó, rồi chỗ của bản cũ `%ProgramFiles%\Lotus Share\`, `%LOCALAPPDATA%\Programs\Lotus Share\`. Luôn đọc `InstallLocation` trước (người dùng có thể đổi thư mục). Bản ZIP di động/Scoop: không có khóa cố định |
 | Linux | `/usr/bin/lotus-share` (lệnh), `/opt/lotus-share/lotus_share` | Gói APT/RPM ở `pkg.tsudev.com` (dựng ở `tsumind-org/linux-packages`). AppImage/tar.gz không có vị trí cố định |
 | macOS | `/Applications/Lotus Share.app`, bundle id `com.tsudev.lotusshare` | DMG + Homebrew cask |
 | Android, iOS | Không áp dụng (dùng trình chia sẻ của hệ điều hành) | |

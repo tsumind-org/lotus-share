@@ -62,6 +62,10 @@
       Phiếu HD-0080 (CI nâng bản kê, 13.71.0) MỞ: làm cùng HD-0068 trước bản phát hành kế.
       10/12 (nhánh `feat/cn2-ky-mo-ta-goi`): job `ky-mo-ta-goi` (Environment `release`) + `tools/ky_mo_ta_goi.py` + test; đích chung
       `data/updater/dich.json`; mẫu chéo Python↔Rust (`packages/core/src/update/mau/`). Bước kế CN2: Windows Inno theo người dùng + HD-0068.
+      10/12 (nhánh `feat/cn2-inno-theo-nguoi-dung`): Inno theo người dùng `{userpf}\TsuMIND\Lotus Share` + bước chuyển bản cũ (job CI `inno`
+      cài thật 4 ca), `app-integrity.json`, cổng `scripts/cong-cai-dat.sh` trong `release-lotus.yml`, sync 13.74.0; HD-0068 ĐÓNG; phiếu gửi
+      LO-0033 (bộ quy ước: thiếu `check-install-update.sh` trong gói đồng bộ), HD-0135 (tsufiles: thư mục cài mới). #170 vá css-what (RQ).
+      Bước kế CN2: dữ liệu `%APPDATA%\TsuMIND\Lotus Share` (chép lần đầu) hoặc Android APK.
       Đo 10/12: chưa có biến SignPath/`APPLE_TEAM_ID` (gh variable list rỗng); winget #478033 vẫn MỞ (cập nhật cuối 21/11); bản mới nhất
       v26.11.1901; không còn upstream (B.5). Apple/macOS/iOS DỪNG theo ADR-0009 ⇒ không làm phần B kế hoạch ký mã.
 - [ ] **Phase kế: TM7b** (`docs/PLAN.md`, phiếu `20261201-DL1`). Đầu TM7b: sync quy ước **v11.2.0** (ADR-0004: chạy
