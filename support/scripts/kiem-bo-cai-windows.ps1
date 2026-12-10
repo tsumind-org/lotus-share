@@ -53,6 +53,13 @@ function CaiMoi() {
 
 function CoNangQuyen([string]$log) { [bool](Select-String -Path $log -SimpleMatch '[elevate-run]' -Quiet) }
 
+function GiaTriRun() { (Get-ItemProperty $RunKey -Name 'lotus-share' -ErrorAction SilentlyContinue).'lotus-share' }
+
+function KiemRun([string]$mong, [string]$m) {
+  $co = GiaTriRun
+  Dat ($co -eq $mong) "$m (có: '$co')"
+}
+
 function DichLoiTat([string]$lnk) {
   if (-not (Test-Path $lnk)) { return '' }
   return (New-Object -ComObject WScript.Shell).CreateShortcut($lnk).TargetPath
@@ -79,7 +86,7 @@ Dat ($k -and $k.'Inno Setup: App Path' -eq $NewDir) 'khoá gỡ cài đặt HKCU
 Dat (-not (Test-Path "HKLM:\$AppKey")) 'không có khoá gỡ cài đặt HKLM'
 Dat (Test-Path (Join-Path $Programs 'TsuMIND\Lotus Share.lnk')) 'lối tắt trong nhóm Start Menu TsuMIND'
 Dat (-not (Test-Path (Join-Path $Programs 'Lotus Share.lnk'))) 'không còn lối tắt ở gốc Start Menu'
-Dat ((Get-ItemProperty $RunKey -Name 'lotus-share' -ErrorAction SilentlyContinue).'lotus-share' -eq "`"$NewExe`" --hidden") 'khoá tự khởi động trỏ .exe mới, giữ cờ --hidden'
+KiemRun "`"$NewExe`" --hidden" 'khoá tự khởi động trỏ .exe mới, giữ cờ --hidden'
 Dat ((DichLoiTat $SendTo) -eq $NewExe) 'lối tắt Gửi tới trỏ .exe mới'
 Dat ((QuyTacTuongLua $NewExe).Count -eq 0) 'cài ngầm không chuyển từ bản theo máy => không bước nâng quyền, không quy tắc tường lửa'
 
@@ -88,7 +95,7 @@ $log = CaiMoi
 Dat (Test-Path $NewExe) 'vẫn ở thư mục mới'
 Dat (-not (CoNangQuyen $log)) 'log không có bước nâng quyền'
 Dat ((QuyTacTuongLua $NewExe).Count -eq 0) 'không bước nâng quyền khi cập nhật ngầm'
-Dat ((Get-ItemProperty $RunKey -Name 'lotus-share' -ErrorAction SilentlyContinue).'lotus-share' -eq "`"$NewExe`" --hidden") 'khoá tự khởi động giữ nguyên'
+KiemRun "`"$NewExe`" --hidden" 'khoá tự khởi động giữ nguyên'
 
 Write-Host '== Ca 3: gỡ ngầm'
 Chay (Join-Path $NewDir 'unins000.exe') @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART')
@@ -109,7 +116,7 @@ Set-ItemProperty $RunKey -Name 'lotus-share' -Value "`"$diDong`""
 $log = CaiMoi
 Dat (CoNangQuyen $log) 'có đúng một bước nâng quyền'
 Dat (Test-Path $NewExe) "chương trình ở $NewDir"
-Dat ((Get-ItemProperty $RunKey -Name 'lotus-share').'lotus-share' -eq "`"$diDong`"") 'khoá tự khởi động trỏ chỗ khác (bản di động) giữ nguyên'
+KiemRun "`"$diDong`"" 'khoá tự khởi động trỏ chỗ khác (bản di động) giữ nguyên'
 Dat (-not (Test-Path $machineExe)) 'bản theo máy đã gỡ'
 Dat (-not (Test-Path "HKLM:\$AppKey")) 'đã xoá khoá gỡ cài đặt HKLM'
 Dat ((QuyTacTuongLua $machineExe).Count -eq 0) 'đã xoá quy tắc tường lửa của bản theo máy'
@@ -123,5 +130,10 @@ Dat (-not (CoNangQuyen $log)) 'cập nhật ngầm không hỏi UAC dù còn b�
 Dat ([bool](Select-String -Path $log -SimpleMatch '[elevate-skip-machine]' -Quiet)) 'log ghi bỏ qua gỡ bản theo máy'
 Dat (Test-Path $machineExe) 'bản theo máy chưa bị đụng'
 
+if ($script:loi -gt 0) {
+  Get-ChildItem $LogDir -Filter *.log | ForEach-Object {
+    Write-Host "--- $($_.Name)"; Select-String -Path $_.FullName -Pattern 'elevate|Run|khởi động|Gửi tới|Gỡ|gỡ' | ForEach-Object { $_.Line }
+  }
+}
 if ($script:loi -gt 0) { Write-Host "$script:loi ca TRƯỢT" -ForegroundColor Red; exit 1 }
 Write-Host 'Bộ cài: mọi ca ĐẠT'

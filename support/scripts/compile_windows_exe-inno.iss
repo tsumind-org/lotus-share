@@ -297,13 +297,21 @@ end;
 
 procedure RunUninstaller(Cmd: String);
 var
-  ResultCode: Integer;
+  ResultCode, I: Integer;
 begin
   if FileExists(Cmd) then
   begin
     Log('Gỡ bản cũ theo người dùng: ' + Cmd);
     Exec(Cmd, '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
     Log('Mã kết thúc trình gỡ bản cũ: ' + IntToStr(ResultCode));
+    // unins000.exe chép mình sang %TEMP%, chạy bản chép rồi thoát ngay: chờ tới khi bản chép xoá xong unins000.exe
+    // (tối đa 60 s), nếu không nó xoá khoá Run SAU khi bộ cài đã ghi lại.
+    for I := 1 to 120 do
+    begin
+      if not FileExists(Cmd) then
+        break;
+      Sleep(500);
+    end;
   end;
 end;
 
@@ -338,8 +346,10 @@ begin
     exit;
   Cmd := '$ErrorActionPreference=''Continue''; $n=Join-Path $env:SystemRoot ''System32\netsh.exe''';
   for I := 0 to GetArrayLength(MachineUninstallers) - 1 do
-    Cmd := Cmd + '; Start-Process -FilePath ' + PsQuote(MachineUninstallers[I]) +
-      ' -ArgumentList ''/VERYSILENT /SUPPRESSMSGBOXES /NORESTART'' -WindowStyle Hidden -Wait';
+    // Như RunUninstaller: chờ bản chép trong %TEMP% xoá xong unins000.exe (tối đa 60 s).
+    Cmd := Cmd + '; $u=' + PsQuote(MachineUninstallers[I]) +
+      '; Start-Process -FilePath $u -ArgumentList ''/VERYSILENT /SUPPRESSMSGBOXES /NORESTART'' -WindowStyle Hidden -Wait' +
+      '; $t=0; while ((Test-Path -LiteralPath $u) -and ($t -lt 120)) { Start-Sleep -Milliseconds 500; $t++ }';
   if DoFirewall then
   begin
     Cmd := Cmd + '; $e=' + PsQuote(ExpandConstant('{app}\{#MyAppExeName}'));
@@ -375,7 +385,13 @@ var
   P: Integer;
 begin
   NewExe := ExpandConstant('{app}\{#MyAppExeName}');
-  // Chỉ ghi lại khi giá trị cũ trỏ vào bản đang được chuyển (không đè giá trị của bản ZIP di động/chỗ khác).
+  // Trình gỡ bản cũ xoá khoá Run vô điều kiện: giá trị trỏ chỗ khác (bản ZIP di động...) thì ghi lại nguyên văn.
+  if HadRunValue and not PointsToOldDir(OldRunValue) then
+  begin
+    RegWriteStringValue(HKCU, RunKey, RunValue, OldRunValue);
+    Log('Giữ nguyên khoá tự khởi động trỏ chỗ khác');
+  end;
+  // Giá trị trỏ vào bản đang được chuyển => trỏ sang .exe mới, giữ phần cờ.
   if HadRunValue and PointsToOldDir(OldRunValue) then
   begin
     Suffix := '';
