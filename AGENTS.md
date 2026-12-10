@@ -113,7 +113,8 @@ Sau `dart run slang`, chạy `python3 -I tools/fix_slang_format.py` (dấu `;` c
   nguồn); NOTICE + LICENSE hiện trong ứng dụng ở Giới thiệu > Giấy phép và bản quyền (`app/assets/legal/`, test
   `legal_assets_test.dart` chặn lệch). Ghi công bổ sung DUY NHẤT ở trang `/ban-quyen/` website (phiếu BQ1, chủ dự án chốt
   10/12/2026): tác giả TsuMIND, đồng tác giả = tác giả repo gốc `localsend/localsend`, người đóng góp cả hai repo, các phiên bản -
-  bản chụp `website/src/data/ban-quyen.json` do `website/scripts/ban-quyen-github.mjs` sinh, workflow `ban-quyen.yml` mở PR hằng tuần.
+  bản chụp `website/src/data/ban-quyen.json` do `website/scripts/ban-quyen-github.mjs` sinh, workflow `ban-quyen.yml` kiểm hằng tuần, lệch thì mở issue nhãn
+  `ban-quyen` - agent chụp lại trên máy (`npm run chup:ban-quyen`) và mở PR bằng danh tính máy.
   Không thêm ghi công ở chỗ khác.
 - Hướng dẫn kỹ thuật (isolate, lõi Rust, FOSS build): `docs/KIEN-TRUC-KY-THUAT.md`.
 - Định danh cài đặt (`com.tsudev.lotusshare`, `lotus_share`, AppId Inno) và quy trình phát hành, khóa ký: `docs/vi/PHAT-HANH.md`.
