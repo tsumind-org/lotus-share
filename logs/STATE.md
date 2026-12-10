@@ -69,6 +69,10 @@
       Bước kế CN2: dữ liệu `%APPDATA%\TsuMIND\Lotus Share` (chép lần đầu) hoặc Android APK.
       Đo 10/12: chưa có biến SignPath/`APPLE_TEAM_ID` (gh variable list rỗng); winget #478033 vẫn MỞ (cập nhật cuối 21/11); bản mới nhất
       v26.11.1901; không còn upstream (B.5). Apple/macOS/iOS DỪNG theo ADR-0009 ⇒ không làm phần B kế hoạch ký mã.
+      10/12 (#173 + nhánh `feat/cn2-du-lieu-tsumind`): rà sâu còn 1 vi phạm (lượt Dependabot Updates cũ, lý do ở THREAT_MODEL mục 3);
+      dữ liệu Windows chuyển `%APPDATA%\TsuMIND\Lotus Share` (chép lần đầu, giữ chỗ cũ tới TM11). Email commit là noreply của
+      `nguyentrangtinhsu` (ADR-0032, phiên điều phối xác nhận; dòng `[6.3.1]` đầu phiên là báo nhầm tới khi áp lại hook).
+      Bước kế CN2: Android APK, rồi modal cập nhật (Windows + Android).
 - [ ] **Phase kế: TM7b** (`docs/PLAN.md`, phiếu `20261201-DL1`). Đầu TM7b: sync quy ước **v11.2.0** (ADR-0004: chạy
       `.standards/scripts/kiem-tai-khoan-may.sh` trước khi tự gộp; Dependabot vá/minor tự gộp có rào chắn, `qrcode` 0.15 vẫn MAJOR). TK1 đóng 02/12 (👤 đã xoá `lotus-share-cloudflare.env`);
       NN1 xong 02/12 (quy ước **v11.1.0**, `docs/ARCHITECTURE.md`). Sau đó: NN1b (THREAT_MODEL trước C1, forbid unsafe, fuzz,

@@ -90,7 +90,7 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "TsuMIND" "\0" // DL1: settings live in %APPDATA%\Lotus Share, not %APPDATA%\<CompanyName> (test dinh_danh_cai_dat_test.dart)
+            VALUE "CompanyName", "TsuMIND" "\0" // DL1: settings live in %APPDATA%\TsuMIND\Lotus Share, built by the app, not from CompanyName (test dinh_danh_cai_dat_test.dart)
             VALUE "FileDescription", "Lotus Share" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "lotus_share" "\0"

@@ -146,9 +146,10 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 - [x] Phiếu HD-0068 (10/12/2026): sync 13.74.0; cổng thoát 0; `app-integrity.json` (`silent_update` = `na` tới khi modal xong - đổi `true` +
       `update_gate.silent_test` cùng PR modal); `release-lotus.yml` job `prepare` gọi `scripts/cong-cai-dat.sh` (tải cổng theo commit ghim, kiểm
       SHA-256 với MANIFEST - bộ quy ước chưa đồng bộ tệp, phiếu LO-0033)
-- [ ] Dữ liệu Windows `%APPDATA%\Lotus Share` -> `%APPDATA%\TsuMIND\Lotus Share` (chép lần chạy đầu, giữ chỗ cũ tới TM11,
+- [x] Dữ liệu Windows `%APPDATA%\Lotus Share` -> `%APPDATA%\TsuMIND\Lotus Share` (chép lần chạy đầu, giữ chỗ cũ tới TM11,
       `INSTALL_LOCATIONS.md` mục 6) + test nâng cấp; mở rộng `dinh_danh_cai_dat_test.dart` (cấm `SharedPreferencesAsync`/`WithCache`, quét
-      `packages/localsend_isolates/lib` - góp ý rà #160)
+      `packages/localsend_isolates/lib` - góp ý rà #160) (10/12/2026: `windows_settings_path.dart`, tệp dấu `da-chuyen`, chép lỗi thì
+      dùng tiếp chỗ cũ; xoá bản cũ ở TM11)
 - [ ] Android APK: tải đúng ABI, kiểm SHA-256 + chứng thư APK trùng vân tay ghim TRƯỚC khi giao `PackageInstaller` (session API)
 - [ ] Modal trong app (2.2/2.7): tiến trình %, Huỷ, Thử lại, Tải thủ công; không mở trình duyệt ở luồng chuẩn; CLI `lotus-share-cli update`
       (rà #164: FRB không huỷ future Rust khi Dart chỉ bỏ Stream ⇒ rời modal LUÔN `cancel()` token; mỗi lần Thử lại tạo token mới;
