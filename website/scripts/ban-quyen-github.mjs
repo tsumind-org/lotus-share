@@ -2,11 +2,11 @@
 // localsend/localsend + repo lotus-share, danh sách phiên bản (Release). Mẫu: tsutramon `website/scripts/ban-quyen-github.mjs`.
 //
 //   node scripts/ban-quyen-github.mjs           # tải, ghi src/data/ban-quyen.json + ảnh đại diện public/ban-quyen/anh/
-//   node scripts/ban-quyen-github.mjs --check   # chỉ báo bản chụp có lệch GitHub không (exit 1 nếu lệch)
+//   node scripts/ban-quyen-github.mjs --check   # chỉ báo bản chụp có lệch GitHub không (exit 3 nếu lệch, 1 nếu lỗi)
 //
 // Vì sao BẢN CHỤP đã commit: trang là tệp tĩnh, CSP `img-src 'self'`, người xem KHÔNG gọi GitHub (không lộ IP cho bên
 // thứ ba), build không phụ thuộc mạng. Ảnh đại diện tải về 80 px (`?s=80`) và tự host. Workflow
-// `.github/workflows/ban-quyen.yml` chạy hằng tuần, đổi thì đẩy nhánh + mở PR.
+// `.github/workflows/ban-quyen.yml` chạy `--check` hằng tuần, lệch thì mở issue; chụp lại trên máy rồi mở PR.
 //
 // Repo lotus-share trên GitHub MANG CẢ LỊCH SỬ của repo gốc (tách từ đó), nên contributors API của nó đếm cả commit
 // thừa hưởng. Phần "của Lotus Share" của mỗi người = số commit ở lotus-share TRỪ số commit ở repo gốc (âm thì 0):
@@ -206,7 +206,11 @@ async function main() {
   console.log(`Riêng ${REPO}: ${dongGopLotus.map((c) => `${c.login} (${c.commit})`).join(', ') || '(không ai)'}`);
   console.log(`Contributors: ${[...hoSo.keys()].join(', ')}`);
   if (check) {
-    if (!giongCu) loi('bản chụp src/data/ban-quyen.json lệch GitHub - chạy lại không có --check');
+    if (!giongCu) {
+      // Mã 3 riêng cho "lệch" (workflow mở issue); lỗi mạng/API vẫn là mã 1 (job đỏ, không mở issue nhầm).
+      console.error('[ban-quyen-github] LỆCH: bản chụp src/data/ban-quyen.json khác GitHub - chạy lại không có --check');
+      process.exit(3);
+    }
     console.log('Bản chụp khớp GitHub.');
     return;
   }

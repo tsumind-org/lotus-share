@@ -4,16 +4,16 @@
   "tacGia": {
     "ten": "TsuMIND",
     "repo": "tsumind-org/lotus-share",
-    "commit": 328
+    "commit": 331
   },
   "dongTacGia": {
     "repo": "localsend/localsend",
     "login": "Tienisto",
     "ten": "Tien Nam Do",
-    "commit": 1465,
+    "commit": 1466,
     "anh": "38380847.jpg"
   },
-  "soContributors": 250,
+  "soContributors": 252,
   "contributors": [
     {
       "repo": "localsend/localsend",
@@ -395,6 +395,12 @@
           "ten": "Jiale Zhu",
           "commit": 2,
           "anh": "57910033.jpg"
+        },
+        {
+          "login": "jepharaujo",
+          "ten": "Jeferson Araujo",
+          "commit": 2,
+          "anh": "63349553.jpg"
         },
         {
           "login": "jessemoe",
@@ -901,6 +907,18 @@
           "anh": "199657909.jpg"
         },
         {
+          "login": "irfankarabacak",
+          "ten": "İrfan",
+          "commit": 1,
+          "anh": "86896870.jpg"
+        },
+        {
+          "login": "IZ1IVA",
+          "ten": "",
+          "commit": 1,
+          "anh": "75425638.jpg"
+        },
+        {
           "login": "jakob30061",
           "ten": "Jakob",
           "commit": 1,
@@ -917,12 +935,6 @@
           "ten": "Jan van den Berg",
           "commit": 1,
           "anh": "13764557.jpg"
-        },
-        {
-          "login": "jepharaujo",
-          "ten": "Jeferson Araujo",
-          "commit": 1,
-          "anh": "63349553.jpg"
         },
         {
           "login": "jooapa",

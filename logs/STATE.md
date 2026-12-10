@@ -34,8 +34,9 @@
       `Tác giả: TsuMIND + N người đóng góp`; sửa AGENTS.md B.4/B.5 cùng PR. Chi tiết trong phiếu mục Kết quả.
       10/12: làm xong trên nhánh `feat/bq1-ban-quyen` (N = 250; script `website/scripts/ban-quyen-github.mjs`, workflow `ban-quyen.yml`).
       Chạy lại cục bộ: `cd website && GITHUB_TOKEN=$(gh auth token --user tsumind-tsudev) npm run chup:ban-quyen`.
-      Gộp #166, deploy ĐẠT; phiếu ĐÓNG. Lệch số tsumind.com 240 ≠ 250 ⇒ phiếu LO-0032 (repo tsudev). Workflow `ban-quyen.yml` mở PR
-      bằng GITHUB_TOKEN nên CI không tự chạy: đóng/mở lại PR trước khi gộp.
+      Gộp #166, deploy ĐẠT; phiếu ĐÓNG. Lệch số tsumind.com 240 ≠ 250 ⇒ phiếu LO-0032 (repo tsudev). Workflow `ban-quyen.yml` CHỈ KIỂM
+      (10/12: commit của github-actions[bot] bị `duyet-pr.py` chặn, PR #168 đóng): lệch ⇒ issue nhãn `ban-quyen`; agent thấy issue mở ⇒
+      `cd website && GITHUB_TOKEN=$(gh auth token --user tsumind-tsudev) npm run chup:ban-quyen` + PR, gộp xong đóng issue.
 - [ ] **Phiếu HD-0101** (10/12, bộ quy ước 13.73.0, ADR-0030): gỡ hẳn TsuMIND Pro + modal xác nhận trước khi mở liên kết ra ngoài app;
       gộp vào lần phát hành kế (cùng HD-0068, HD-0080). Chi tiết `logs/handover/20261210_HD-0101_go-pro-va-modal-ngoai-app.md`.
 - [ ] 👤 `forkPrivacyUrl` (`app/lib/config/fork_config.dart`, vùng chủ dự án) đang mở `tsumind.com/privacy`; đề xuất trỏ
