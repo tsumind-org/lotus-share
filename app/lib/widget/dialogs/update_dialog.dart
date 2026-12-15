@@ -9,6 +9,7 @@ import 'package:localsend_app/provider/network/send_provider.dart';
 import 'package:localsend_app/provider/network/server/server_provider.dart';
 import 'package:localsend_app/provider/persistence_provider.dart';
 import 'package:localsend_app/provider/version_provider.dart';
+import 'package:localsend_app/util/native/android_installer.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
 import 'package:localsend_app/util/update_channel.dart';
 import 'package:localsend_app/util/update_check.dart';
@@ -40,13 +41,13 @@ Future<void> runUpdateCheck(BuildContext context, Ref ref) async {
   }
   final currentBuild = releaseBuild(int.tryParse(version.buildNumber));
 
-  await _afterUpdate(ref, currentBuild);
+  final incomplete = await _afterUpdate(ref, currentBuild);
   if (!context.mounted) {
     return;
   }
 
   if (decideUpdate(currentBuild: currentBuild, minimumBuild: persistence.getUpdateMinimumBuild(), latestBuild: null) == UpdateDecision.required) {
-    await _block(context, ref, version.version, null);
+    await _block(context, ref, version.version, null, incomplete: incomplete);
     return;
   }
 
@@ -61,12 +62,12 @@ Future<void> runUpdateCheck(BuildContext context, Ref ref) async {
 
   switch (decideUpdate(currentBuild: currentBuild, minimumBuild: manifest.minimumBuild, latestBuild: manifest.latestBuild)) {
     case UpdateDecision.required:
-      await _block(context, ref, version.version, manifest);
+      await _block(context, ref, version.version, manifest, incomplete: incomplete);
     case UpdateDecision.optional:
       if (persistence.getUpdateDismissedBuild() == manifest.latestBuild) {
         return;
       }
-      final later = await _showUpdateDialog(context, ref, current: version.version, manifest: manifest, required: false);
+      final later = await _showUpdateDialog(context, ref, current: version.version, manifest: manifest, required: false, incomplete: incomplete);
       if (later == true) {
         await persistence.setUpdateDismissedBuild(manifest.latestBuild);
       }
@@ -75,7 +76,8 @@ Future<void> runUpdateCheck(BuildContext context, Ref ref) async {
   }
 }
 
-Future<void> _afterUpdate(Ref ref, int? currentBuild) async {
+/// Trả `true` khi lần cập nhật trước chưa hoàn tất (vẫn là bản cũ).
+Future<bool> _afterUpdate(Ref ref, int? currentBuild) async {
   try {
     final dir = await updateCacheDir();
     if (dir != null) {
@@ -84,7 +86,8 @@ Future<void> _afterUpdate(Ref ref, int? currentBuild) async {
   } catch (e) {
     _logger.warning('Could not clean update cache', e);
   }
-  final tabName = decodeUpdateResume(await ref.read(persistenceProvider).takeUpdateResume(), currentBuild: currentBuild);
+  final resume = await ref.read(persistenceProvider).takeUpdateResume();
+  final tabName = decodeUpdateResume(resume, currentBuild: currentBuild);
   final tab = HomeTab.values.where((t) => t.name == tabName).firstOrNull;
   if (tab != null && tab != HomeTab.receive) {
     try {
@@ -93,9 +96,10 @@ Future<void> _afterUpdate(Ref ref, int? currentBuild) async {
       _logger.warning('Could not restore tab after update', e);
     }
   }
+  return isUpdateIncomplete(resume, currentBuild: currentBuild);
 }
 
-Future<void> _block(BuildContext context, Ref ref, String current, UpdateManifest? manifest) async {
+Future<void> _block(BuildContext context, Ref ref, String current, UpdateManifest? manifest, {required bool incomplete}) async {
   _logger.warning('App version $current is below the minimum supported version, blocking.');
   try {
     // Bản quá cũ không còn nói cùng giao thức: không nhận tệp nữa.
@@ -106,7 +110,7 @@ Future<void> _block(BuildContext context, Ref ref, String current, UpdateManifes
   if (!context.mounted) {
     return;
   }
-  await _showUpdateDialog(context, ref, current: current, manifest: manifest, required: true);
+  await _showUpdateDialog(context, ref, current: current, manifest: manifest, required: true, incomplete: incomplete);
 }
 
 /// Trả `true` khi người dùng bấm Để sau.
@@ -116,6 +120,7 @@ Future<bool?> _showUpdateDialog(
   required String current,
   required UpdateManifest? manifest,
   required bool required,
+  required bool incomplete,
 }) async {
   // Không biết bản mới nhất (chặn theo mức tối thiểu đã lưu, đang ngoại tuyến) thì không tự tải được.
   final env = manifest == null ? UpdateEnvironment.manual : await detectUpdateEnvironment();
@@ -129,6 +134,7 @@ Future<bool?> _showUpdateDialog(
       required: required,
       current: current,
       latest: manifest?.latestVersion,
+      previousIncomplete: incomplete,
       channel: env.channel,
       createFlow: !env.channel.isAutomatic || manifest == null
           ? null
@@ -183,7 +189,8 @@ Future<bool> _beforeInstall(BuildContext context, Ref ref, int targetBuild) asyn
 /// Windows: bộ cài/Scoop đã nhận việc ⇒ dừng máy chủ nhận tệp rồi thoát để tệp chương trình được thay; bộ cài mở lại app.
 Future<void> _exitForUpdate(Ref ref) async {
   try {
-    await ref.notifier(serverProvider).stopServer();
+    // Có hạn: bộ cài đã chạy, app không được treo lại vì máy chủ chậm dừng.
+    await ref.notifier(serverProvider).stopServer().timeout(const Duration(seconds: 3));
   } catch (e) {
     _logger.warning('Could not stop server before update', e);
   }
@@ -205,12 +212,16 @@ class UpdateDialog extends StatefulWidget {
   final UpdateChannel channel;
   final UpdateFlow Function()? createFlow;
 
+  /// Lần cập nhật trước chưa hoàn tất: báo một câu.
+  final bool previousIncomplete;
+
   const UpdateDialog({
     required this.required,
     required this.current,
     required this.latest,
     required this.channel,
     required this.createFlow,
+    this.previousIncomplete = false,
     super.key,
   });
 
@@ -314,7 +325,7 @@ class _UpdateDialogState extends State<UpdateDialog> {
       canPop: !widget.required && !busy,
       onPopInvokedWithResult: (didPop, _) async {
         if (!didPop && widget.required && checkPlatform([TargetPlatform.android])) {
-          await SystemNavigator.pop();
+          await moveAppToBackAndroid();
         }
       },
       child: AlertDialog(
@@ -327,6 +338,10 @@ class _UpdateDialogState extends State<UpdateDialog> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(body),
+              if (phase == UpdatePhase.idle && widget.previousIncomplete) ...[
+                const SizedBox(height: 16),
+                Text(strings.previousIncomplete),
+              ],
               if (phase == UpdatePhase.downloading) ...[
                 const SizedBox(height: 16),
                 LinearProgressIndicator(value: flow!.fraction),

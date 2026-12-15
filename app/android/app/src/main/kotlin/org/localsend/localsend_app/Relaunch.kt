@@ -1,6 +1,10 @@
 package org.localsend.localsend_app
 
 import android.annotation.SuppressLint
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -17,6 +21,8 @@ object Relaunch {
     private const val PREFS = "lotus_share_update"
     private const val KEY_EXPECTED = "expected_version_code"
     private const val KEY_HANDLED = "handled_update_time"
+    private const val CHANNEL = "lotus_share_update"
+    private const val NOTIFICATION_ID = 53421
 
     /// Cửa sổ thời gian sau khi cài xong mà app còn được tự mở lại.
     private const val WINDOW_MS = 5 * 60 * 1000L
@@ -47,12 +53,9 @@ object Relaunch {
         prefs(context).edit().remove(KEY_EXPECTED).apply()
     }
 
-    /// Gọi từ [UpdateStatusActivity] (đang ở trên cùng, được phép mở activity). Lỗi chỉ ghi nhật ký cục bộ.
-    fun openIfSelfUpdated(context: Context, source: String) {
-        val app = context.applicationContext
-        val state = installState(app) ?: return
+    private fun isPending(app: Context, state: InstallState): Boolean {
         val prefs = prefs(app)
-        val ok = shouldRelaunch(
+        return shouldRelaunch(
             installer = state.installer,
             ownPackage = app.packageName,
             versionCode = state.versionCode,
@@ -61,9 +64,15 @@ object Relaunch {
             now = System.currentTimeMillis(),
             handledUpdateTime = prefs.getLong(KEY_HANDLED, 0),
         )
-        if (!ok) return
-        // Đánh dấu TRƯỚC khi mở: không bao giờ mở hai lần cho cùng một lần cập nhật.
-        prefs.edit().putLong(KEY_HANDLED, state.lastUpdateTime).remove(KEY_EXPECTED).apply()
+    }
+
+    /// Gọi từ [UpdateStatusActivity] (đang ở trên cùng, được phép mở activity). Lỗi chỉ ghi nhật ký cục bộ.
+    fun openIfSelfUpdated(context: Context, source: String) {
+        val app = context.applicationContext
+        val state = installState(app) ?: return
+        if (!isPending(app, state)) return
+        // Không đánh dấu ở đây: lệnh mở có thể bị chặn im lặng, khi đó thông báo dự phòng vẫn phải hiện. `MainActivity` mở thật mới
+        // gọi [markHandled]; activity này là `singleTask` nên gọi hai lần cũng chỉ có một màn hình.
         try {
             context.startActivity(
                 Intent(app, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
@@ -74,9 +83,47 @@ object Relaunch {
         }
     }
 
+    /// Dự phòng khi Android chặn mở màn hình từ nền: thông báo "đã cập nhật, chạm để mở". Cùng luật [shouldRelaunch]; app mở được
+    /// bằng đường nào thì [markHandled] cũng gỡ thông báo. Không tự `startActivity` ở đây (từ nền, Android 10+ chặn im lặng).
+    fun notifyIfSelfUpdated(context: Context) {
+        val app = context.applicationContext
+        val state = installState(app) ?: return
+        if (!isPending(app, state)) return
+        val manager = app.getSystemService(NotificationManager::class.java) ?: return
+        val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            manager.createNotificationChannel(
+                NotificationChannel(CHANNEL, app.getString(R.string.update_channel), NotificationManager.IMPORTANCE_HIGH),
+            )
+            Notification.Builder(app, CHANNEL)
+        } else {
+            @Suppress("DEPRECATION")
+            Notification.Builder(app).setPriority(Notification.PRIORITY_HIGH)
+        }
+        val open = PendingIntent.getActivity(
+            app,
+            0,
+            Intent(app, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        try {
+            manager.notify(
+                NOTIFICATION_ID,
+                builder.setSmallIcon(R.drawable.ic_update_done)
+                    .setContentTitle(app.getString(R.string.update_done_title))
+                    .setContentText(app.getString(R.string.update_done_text))
+                    .setContentIntent(open)
+                    .setAutoCancel(true)
+                    .build(),
+            )
+        } catch (e: Exception) {
+            Log.w(TAG, "không hiện được thông báo đã cập nhật: ${e.javaClass.simpleName}")
+        }
+    }
+
     /// Gọi khi `MainActivity` tạo xong: lần cập nhật hiện tại coi như đã mở (kể cả khi người dùng tự bấm biểu tượng).
     fun markHandled(context: Context) {
         val app = context.applicationContext
+        app.getSystemService(NotificationManager::class.java)?.cancel(NOTIFICATION_ID)
         val state = installState(app) ?: return
         val prefs = prefs(app)
         if (prefs.getLong(KEY_HANDLED, 0) != state.lastUpdateTime) {

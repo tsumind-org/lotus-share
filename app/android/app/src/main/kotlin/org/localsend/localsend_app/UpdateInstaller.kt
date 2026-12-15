@@ -1,5 +1,6 @@
 package org.localsend.localsend_app
 
+import android.app.ActivityOptions
 import android.app.PendingIntent
 import android.content.ComponentName
 import android.content.Context
@@ -9,6 +10,7 @@ import android.content.pm.PackageInfo
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import java.io.File
@@ -176,20 +178,29 @@ object UpdateInstaller {
         }
         try {
             Relaunch.expect(context, nextVersionCode)
-            // Kết quả về activity trung chuyển (không xuất ra ngoài) chứ không về receiver động: cài đè chính app thì tiến trình
-            // cũ bị dừng, hệ điều hành mở activity này trong tiến trình của bản MỚI để tự mở lại app (APP_INTEGRITY.md 2.7.2).
+            // Kết quả về activity trung chuyển (không xuất ra ngoài): cài đè chính app thì receiver động chết theo tiến trình cũ.
             // Hệ điều hành điền thêm extra nên PendingIntent phải "mutable"; intent chỉ đích danh activity của chính gói này.
             val intent = Intent(context, UpdateStatusActivity::class.java)
             var flags = PendingIntent.FLAG_UPDATE_CURRENT
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) flags = flags or PendingIntent.FLAG_MUTABLE
             installer.openSession(sessionId).use {
-                it.commit(PendingIntent.getActivity(context, sessionId, intent, flags).intentSender)
+                it.commit(PendingIntent.getActivity(context, sessionId, intent, flags, creatorOptions()).intentSender)
             }
             attempt.sessionId = sessionId
         } catch (e: Exception) {
             runCatching { installer.abandonSession(sessionId) }
             complete(attempt, ERROR_FAILED)
         }
+    }
+
+    /// Hệ điều hành gửi PendingIntent mà KHÔNG cho mượn quyền mở màn hình; app nhắm Android 15+ mặc định cũng không cho ⇒ phải
+    /// cho phép rõ ràng, nếu không màn xác nhận cài bị chặn im lặng kể cả khi app đang mở. Intent chỉ đích danh activity nội bộ.
+    private fun creatorOptions(): Bundle? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return null
+        @Suppress("DEPRECATION")
+        return ActivityOptions.makeBasic()
+            .setPendingIntentCreatorBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
+            .toBundle()
     }
 
     /// Kết quả phiên cài, do [UpdateStatusActivity] chuyển tới (luồng chính). [activity] đang ở trên cùng nên mở được màn xác

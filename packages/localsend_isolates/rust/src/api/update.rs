@@ -224,12 +224,13 @@ fn spawn_inno(_installer: &Path) -> std::io::Result<()> {
 }
 
 /// Lệnh PowerShell cố định (không ghép chuỗi nào từ ngoài): chờ app thoát, `scoop update lotus-share`, rồi mở lại app đúng
-/// một lần từ thư mục Scoop (APP_INTEGRITY.md 2.7 bảng kênh "Windows - winget / Scoop", 2.7.2). PID lấy từ biến môi trường.
+/// một lần từ thư mục Scoop (APP_INTEGRITY.md 2.7 bảng kênh "Windows - winget / Scoop", 2.7.2). PID và đường dẫn tệp chạy lấy từ biến môi trường.
 pub(crate) const SCOOP_SCRIPT: &str = "$ErrorActionPreference = 'Continue'; \
 Wait-Process -Id ([int]$env:LOTUS_SHARE_PID) -Timeout 120 -ErrorAction SilentlyContinue; \
 scoop update lotus-share *> $null; \
 $p = scoop prefix lotus-share; \
-if ($p) { Start-Process -FilePath (Join-Path $p 'lotus_share.exe') }";
+$exe = if ($p) { Join-Path $p 'lotus_share.exe' } else { $env:LOTUS_SHARE_EXE }; \
+Start-Process -FilePath $exe";
 
 /// Windows - bản cài qua Scoop: chạy ngầm trình quản lý gói (không tự ghi đè tệp do Scoop quản lý) rồi để Dart thoát app.
 /// Trả `None` khi đã giao việc cho tiến trình nền.
@@ -260,6 +261,8 @@ fn spawn_scoop() -> std::io::Result<()> {
             SCOOP_SCRIPT,
         ])
         .env("LOTUS_SHARE_PID", std::process::id().to_string())
+        // Không gọi được Scoop thì mở lại chính bản đang chạy.
+        .env("LOTUS_SHARE_EXE", std::env::current_exe()?)
         .creation_flags(CREATE_NO_WINDOW)
         .spawn()
         .map(|_| ())

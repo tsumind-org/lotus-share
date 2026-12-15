@@ -121,10 +121,11 @@ Chay $HigherSetup @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART')
 $cao = (Get-ItemProperty "HKCU:\$AppKey").DisplayVersion
 $script:soLog++
 $log = Join-Path $LogDir "moi-$script:soLog.log"
-$p = Start-Process -FilePath $NewSetup -ArgumentList @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/LOG=`"$log`"") -Wait -PassThru
+$p = Start-Process -FilePath $NewSetup -ArgumentList @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/MOLAI=1', "/LOG=`"$log`"") -Wait -PassThru
 Dat ($p.ExitCode -eq 1) "bộ cài cũ hơn thoát mã 1 (được $($p.ExitCode))"
 Dat ((Get-ItemProperty "HKCU:\$AppKey").DisplayVersion -eq $cao) "phiên bản đã cài giữ nguyên $cao"
 Dat ([bool](Select-String -Path $log -SimpleMatch '[ha-cap]' -Quiet)) 'log ghi lý do dừng'
+Dat ([bool](Select-String -Path $log -SimpleMatch '[mo-lai-ban-cu]' -Quiet)) 'cài bị dừng => mở lại bản đang có, app không biến mất'
 
 Write-Host '== Ca 3: gỡ ngầm'
 Chay (Join-Path $NewDir 'unins000.exe') @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART')

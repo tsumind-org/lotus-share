@@ -2006,6 +2006,9 @@ class Translations$lotus$updateFlow$en {
 
   /// en: 'Update anyway'
   String get transferUpdate => 'Update anyway';
+
+  /// en: 'The previous update did not finish. You are still using the old version; try again or download manually.'
+  String get previousIncomplete => 'The previous update did not finish. You are still using the old version; try again or download manually.';
 }
 
 // Path: lotus.backup

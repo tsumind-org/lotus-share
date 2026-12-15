@@ -86,6 +86,13 @@
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
+        <!-- lotus-share: thông báo "đã cập nhật, chạm để mở" khi Android chặn tự mở lại app (Relaunch). -->
+        <receiver android:name=".UpdateReplacedReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
         <!-- Quick tile to launch the app -->
         <service
             android:name=".QuickTileService"

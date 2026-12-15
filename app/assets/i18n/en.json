@@ -626,7 +626,8 @@
       "transferTitle": "Sending or receiving files",
       "transferBody": "Updating will stop the file transfer in progress. Do you want to wait until it finishes?",
       "transferWait": "Wait",
-      "transferUpdate": "Update anyway"
+      "transferUpdate": "Update anyway",
+      "previousIncomplete": "The previous update did not finish. You are still using the old version; try again or download manually."
     },
     "backup": {
       "title": "Back up to a file (free)",

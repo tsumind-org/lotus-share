@@ -176,6 +176,9 @@ class MainActivity : FlutterActivity() {
                     }
                 }
 
+                // Back ở modal cập nhật bắt buộc: đưa app về nền, không huỷ activity (lượt tải còn chạy).
+                "moveToBack" -> result.success(moveTaskToBack(true))
+
                 "getUpdateArch" -> result.success(UpdateInstaller.arch())
 
                 "installUpdate" -> {

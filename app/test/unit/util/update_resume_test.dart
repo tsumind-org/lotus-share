@@ -18,6 +18,13 @@ void main() {
     expect(decodeUpdateResume(v, currentBuild: 26111901), isNull);
   });
 
+  test('bấm cập nhật mà vẫn là bản cũ ⇒ báo chưa hoàn tất; đã lên bản đích hoặc không có dấu ⇒ không báo', () {
+    final v = encodeUpdateResume(tabName: 'send', targetBuild: 26121501);
+    expect(isUpdateIncomplete(v, currentBuild: 26111901), isTrue);
+    expect(isUpdateIncomplete(v, currentBuild: 26121501), isFalse);
+    expect(isUpdateIncomplete(null, currentBuild: 26111901), isFalse);
+  });
+
   test('giá trị hỏng hoặc không đọc được số build ⇒ bỏ qua', () {
     expect(decodeUpdateResume(null, currentBuild: 1), isNull);
     expect(decodeUpdateResume('send', currentBuild: 1), isNull);

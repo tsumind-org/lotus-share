@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- lotus-share: thông báo dự phòng sau cập nhật (Relaunch.kt). -->
+    <string name="update_channel">Cập nhật ứng dụng</string>
+    <string name="update_done_title">Đã cập nhật Lotus Share</string>
+    <string name="update_done_text">Chạm để mở lại ứng dụng.</string>
+</resources>

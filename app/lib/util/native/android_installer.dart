@@ -20,6 +20,9 @@ enum AndroidInstallResult {
   failed,
 }
 
+/// Đưa app về nền, giữ nguyên màn hình đang mở.
+Future<void> moveAppToBackAndroid() => _methodChannel.invokeMethod<void>('moveToBack');
+
 /// Kiến trúc của gói cập nhật cho máy này (`arm64`/`armv7`/`x64`); `null` ⇒ không tự cài được.
 Future<String?> getUpdateArchAndroid() => _methodChannel.invokeMethod<String>('getUpdateArch');
 

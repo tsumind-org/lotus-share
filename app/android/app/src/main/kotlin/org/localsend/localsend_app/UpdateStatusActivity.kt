@@ -6,7 +6,7 @@ import android.os.Bundle
 
 /// lotus-share: activity trung chuyển trong suốt, nhận kết quả phiên `PackageInstaller` (ADR-0004 mục 2.6, APP_INTEGRITY.md
 /// 2.7.2). Không xuất ra ngoài (`exported="false"`): chỉ PendingIntent do chính app tạo, hệ điều hành gửi, mở được nó.
-/// Hệ điều hành gửi intent nên activity mở được cả khi app ở nền (receiver động thì Android 10+ chặn mở màn hình im lặng).
+/// Sau khi cài đè, app không còn cửa sổ nào nên Android có thể chặn mở activity này - đường dự phòng: [UpdateReplacedReceiver].
 class UpdateStatusActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

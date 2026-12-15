@@ -100,6 +100,8 @@
       quyền `UPDATE_STATUS`); HD-0203 + HD-0214 xong, `silent_update: true`. 👤 thử máy thật Windows + Android (cập nhật từ N-1) ⇒ điền
       `update_gate.relaunch.device_check`. Còn trong CN2: CLI `update`, HD-0211 (modal không chính thức), HD-0148, `network-egress.json` (NB1R,
       19 vi phạm cũ), bảng 3 thư mục ARCHITECTURE, bản kê chung (XD-0067).
+      15/12 XD-0067: Environment `versions` + `TSU_VERSIONS_TOKEN` đã có, máy chủ bản kê đã nhận mục lotus-share. CHỜ phiên điều phối báo
+      `dat-versions-env.sh --kiem` ĐẠT ⇒ đặt biến `PHAT_HANH_SAN_SANG=true`, chạy tay `Kenh phat hanh` `version=26.11.1901`, rồi `--kiem-da-noi`.
       (cũ) 10/12 (nhánh `feat/cn2-apk`): lớp cài APK qua `PackageInstaller` xong (analyze, 188 test, dựng APK debug đạt). Bước kế: PR đồng bộ
       quy ước v13.76.1+ (LO-0033: bỏ `scripts/cong-cai-dat.sh`, gọi `.standards/scripts/check-install-update.sh`, hạn 23/12; HD-0148 chuẩn
       giao diện cần 13.77.0), rồi modal cập nhật. `flutter build apk` tự thêm 2 cờ vào `app/android/gradle.properties` - đừng commit.

@@ -50,9 +50,13 @@ String normalizeWindowsPath(String path) {
 /// Kênh của bản Windows theo thư mục tệp chạy [exeDir] và `InstallLocation` của khoá gỡ cài đặt HKCU [userInstallLocation].
 /// Bản theo máy (chỉ khoá HKLM) và bản di động rơi vào [UpdateChannel.manual]: luồng ngầm không bao giờ chạm bản theo máy.
 @visibleForTesting
-UpdateChannel detectWindowsChannel({required String exeDir, required String? userInstallLocation}) {
+UpdateChannel detectWindowsChannel({required String exeDir, required String? userInstallLocation, String? programData}) {
   final dir = normalizeWindowsPath(exeDir);
   if (dir.contains(r'\scoop\apps\lotus-share\')) {
+    // `scoop install -g` nằm ở %ProgramData%: nâng cấp cần quyền quản trị ⇒ không tự làm.
+    if (programData != null && programData.isNotEmpty && dir.startsWith('${normalizeWindowsPath(programData)}\\')) {
+      return UpdateChannel.manual;
+    }
     return UpdateChannel.scoop;
   }
   if (userInstallLocation != null && userInstallLocation.trim().isNotEmpty && normalizeWindowsPath(userInstallLocation) == dir) {
@@ -126,6 +130,7 @@ Future<UpdateEnvironment> detectUpdateEnvironment() async {
       final channel = detectWindowsChannel(
         exeDir: File(Platform.resolvedExecutable).parent.path,
         userInstallLocation: _readUserInstallLocation(),
+        programData: Platform.environment['ProgramData'],
       );
       final target = windowsTarget(Abi.current());
       if (channel == UpdateChannel.innoUser) {

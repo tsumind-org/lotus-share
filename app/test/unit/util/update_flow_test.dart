@@ -54,6 +54,7 @@ void main() {
   UpdateFlow flowFor(UpdateChannel channel) => UpdateFlow(
     backend: backend,
     channel: channel,
+    retryInstallDelay: Duration.zero,
     beforeInstall: () async {
       asked++;
       return allow;
@@ -150,6 +151,7 @@ void main() {
       await flow.start();
       backend.last.add(_ready);
       await _settle();
+      await _settle();
       expect(flow.canRetryInstall, isTrue);
       backend.installResult.complete(UpdateInstallOutcome.cancelled);
       await _settle();
@@ -178,6 +180,7 @@ void main() {
       await flow.start();
       backend.last.add(_ready);
       await _settle();
+      await _settle();
       final stale = backend.installResult;
       backend.installResult = Completer();
       await flow.start();
@@ -195,6 +198,17 @@ void main() {
       await _settle();
       expect(backend.downloads, isEmpty);
       expect(backend.installs, [null]);
+    });
+
+    test('Android còn đang chép gói ⇒ chưa cho Thử lại', () async {
+      final flow = UpdateFlow(backend: backend, channel: UpdateChannel.androidApk, beforeInstall: () async => true);
+      await flow.start();
+      backend.last.add(_ready);
+      await _settle();
+      await _settle();
+      expect(flow.phase, UpdatePhase.installing);
+      expect(flow.canRetryInstall, isFalse);
+      flow.dispose();
     });
 
     test('rời modal ⇒ huỷ + thả gói', () async {

@@ -41,5 +41,5 @@
     }
   },
   "version_raise_ghi_chu": "Release tạo ở dạng nháp và chủ dự án bấm Publish bằng tay ⇒ sự kiện release: published kích hoạt kenh-phat-hanh.yml (nâng github); release-lotus.yml không có job nang-latest vì không có job xuất bản tự động. Cổng --kiem-da-noi chạy ở job prepare khi đẩy nhãn.",
-  "silent_update_ghi_chu": "Windows: bộ cài Inno theo người dùng chạy ngầm từ lõi Rust (/VERYSILENT, /MOLAI=1 tự mở lại) - kiểm cài thật ở CI `inno` (support/scripts/kiem-bo-cai-windows.ps1 ca 2, 6, 7); Scoop: scoop update ngầm; Android: PackageInstaller + UpdateStatusActivity/Relaunch.kt. relaunch.device_check còn trống tới đợt thử máy thật CN2 (👤 Windows + Android, cập nhật từ bản N-1) - điền trước bản phát hành có CN2."
+  "silent_update_ghi_chu": "Windows: bộ cài Inno theo người dùng chạy ngầm từ lõi Rust (/VERYSILENT, /MOLAI=1 tự mở lại) - kiểm cài thật ở CI `inno` (support/scripts/kiem-bo-cai-windows.ps1 ca 2, 6, 7); Scoop: scoop update ngầm; Android: PackageInstaller + UpdateStatusActivity/Relaunch.kt. relaunch.device_check còn trống tới đợt thử máy thật CN2 (👤 Windows + Android, cập nhật từ bản N-1) - điền trước bản phát hành có CN2. Android 15+: hệ điều hành chặn tự mở lại sau khi cài (đo máy ảo Android 16, 15/12/2026) ⇒ thông báo \"chạm để mở lại\" (giới hạn nền tảng, ADR-0004 mục 2.6)."
 }

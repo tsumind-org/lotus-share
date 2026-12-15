@@ -35,6 +35,17 @@ void main() {
       );
     });
 
+    test('Scoop cài toàn máy (-g) cần quyền quản trị ⇒ chỉ Tải thủ công', () {
+      expect(
+        detectWindowsChannel(
+          exeDir: r'C:\ProgramData\scoop\apps\lotus-share\current',
+          userInstallLocation: null,
+          programData: r'C:\ProgramData',
+        ),
+        UpdateChannel.manual,
+      );
+    });
+
     test('bản theo máy (không có khoá HKCU trùng) ⇒ chỉ Tải thủ công', () {
       expect(detectWindowsChannel(exeDir: r'C:\Program Files\Lotus Share', userInstallLocation: null), UpdateChannel.manual);
       expect(detectWindowsChannel(exeDir: r'C:\Program Files\Lotus Share', userInstallLocation: newDir), UpdateChannel.manual);

@@ -105,7 +105,13 @@ Updates `IMMEDIATE`, bản dựng Play bỏ quyền `REQUEST_INSTALL_PACKAGES` v
 Bổ sung (10-15/12/2026, rà #175): ~~kết quả phiên cài về qua receiver đòi quyền `protectionLevel="signature"` của chính app~~ - từ modal
 (15/12/2026, HD-0214) kết quả về activity trung chuyển `UpdateStatusActivity` (`exported="false"`, PendingIntent đích danh): cài đè chính app thì
 tiến trình cũ bị dừng, hệ điều hành mở activity này trong tiến trình bản MỚI ⇒ `Relaunch.kt` mở lại app đúng một lần (APP_INTEGRITY.md 2.7.2);
-receiver động chết theo tiến trình cũ nên không làm được việc này. Chỉ mở màn xác nhận khi nó thuộc ứng dụng hệ thống, bỏ mọi cờ cấp quyền URI. `versionCode` mọi APK = build × 10
+receiver động chết theo tiến trình cũ nên không làm được việc này. **Đo 15/12/2026 trên máy ảo Android 16 (targetSdk 37, app thử dùng
+nguyên các tệp Kotlin này)**: (1) hệ điều hành gửi PendingIntent mà không cho mượn quyền mở màn hình, app nhắm 35+ mặc định cũng không ⇒
+phải đặt `setPendingIntentCreatorBackgroundActivityStartMode(ALLOWED)` (API 34+) thì màn xác nhận mới hiện - thiếu là kẹt ở "Đang cài";
+(2) sau khi cài đè, tiến trình mới không có cửa sổ nên `UpdateStatusActivity` bị chặn (`BAL_BLOCK`) - **Android 15+ KHÔNG tự mở lại được**;
+dự phòng: receiver `MY_PACKAGE_REPLACED` hiện thông báo "Đã cập nhật Lotus Share - chạm để mở lại" (cùng luật `Relaunch.shouldRelaunch`,
+đã thấy hiện ở lần đo). Người dùng tắt quyền thông báo (Android 13+) thì chỉ còn mở tay. Đây là giới hạn nền tảng (APP_INTEGRITY.md 2.7.2
+cuối bảng); bảng 2.7.2 ghi "được mở activity trong tiến trình bản MỚI" là sai - phiếu gửi bộ quy ước. Chỉ mở màn xác nhận khi nó thuộc ứng dụng hệ thống, bỏ mọi cờ cấp quyền URI. `versionCode` mọi APK = build × 10
 + mã ABI (phổ thông = 0) cho cùng một thang; `releaseBuild` bỏ chữ số cuối trước khi so với `phien-ban.json` ⇒ **số build phát hành luôn đúng 8
 chữ số** (`YYMMDDNN`), đổi khuôn này phải sửa `releaseBuild` cùng lúc.
 

@@ -90,7 +90,15 @@ class UpdateFlow extends ChangeNotifier {
   /// Gọi ngay trước bước cài: hỏi khi đang gửi/nhận tệp, lưu màn hình để mở lại. `false` ⇒ dừng, về trạng thái đầu.
   final Future<bool> Function() beforeInstall;
 
-  UpdateFlow({required this.backend, required this.channel, required this.beforeInstall});
+  /// Android: chờ chừng này mới hiện Thử lại khi đang cài - sớm hơn thì lớp cài còn chép APK và chỉ trả "bận".
+  final Duration retryInstallDelay;
+
+  UpdateFlow({
+    required this.backend,
+    required this.channel,
+    required this.beforeInstall,
+    this.retryInstallDelay = const Duration(seconds: 10),
+  });
 
   UpdatePhase _phase = UpdatePhase.idle;
   int _received = 0;
@@ -99,6 +107,8 @@ class UpdateFlow extends ChangeNotifier {
   int _attempt = 0;
   StreamSubscription<RsUpdateEvent>? _sub;
   RsUpdateEvent_Ready? _ready;
+  Timer? _retryTimer;
+  bool _retryInstallAllowed = false;
   bool _disposed = false;
 
   UpdatePhase get phase => _phase;
@@ -119,7 +129,7 @@ class UpdateFlow extends ChangeNotifier {
   }
 
   /// Có nút Thử lại khi đang cài: Android chặn im lặng màn xác nhận khi app ở nền, lượt cài treo tới khi thử lại (rà #175).
-  bool get canRetryInstall => _phase == UpdatePhase.installing && channel == UpdateChannel.androidApk && _ready != null;
+  bool get canRetryInstall => _phase == UpdatePhase.installing && _retryInstallAllowed && _ready != null;
 
   /// Cập nhật ngay / Thử lại.
   Future<void> start() async {
@@ -128,6 +138,9 @@ class UpdateFlow extends ChangeNotifier {
     }
     final attempt = ++_attempt;
     await _sub?.cancel();
+    if (_disposed || attempt != _attempt) {
+      return;
+    }
     _sub = null;
     final ready = _ready;
     // Android huỷ/treo màn xác nhận: gói đã kiểm vẫn dùng được. Bị từ chối ở phép kiểm lần hai thì tải lại từ đầu.
@@ -175,6 +188,8 @@ class UpdateFlow extends ChangeNotifier {
   }
 
   Future<void> _install(int attempt, RsUpdateEvent_Ready? ready) async {
+    _retryTimer?.cancel();
+    _retryInstallAllowed = false;
     _set(UpdatePhase.installing);
     final go = await beforeInstall();
     if (attempt != _attempt) {
@@ -183,6 +198,14 @@ class UpdateFlow extends ChangeNotifier {
     if (!go) {
       _set(UpdatePhase.idle);
       return;
+    }
+    if (channel == UpdateChannel.androidApk) {
+      _retryTimer = Timer(retryInstallDelay, () {
+        if (_phase == UpdatePhase.installing) {
+          _retryInstallAllowed = true;
+          _set(UpdatePhase.installing);
+        }
+      });
     }
     final outcome = await backend.install(ready);
     if (attempt != _attempt) {
@@ -211,6 +234,7 @@ class UpdateFlow extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _attempt++;
+    _retryTimer?.cancel();
     unawaited(_sub?.cancel());
     backend.dispose();
     super.dispose();

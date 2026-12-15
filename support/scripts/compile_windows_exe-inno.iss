@@ -174,6 +174,7 @@ var
   PrevUserDir: String;
   OldDirs: TArrayOfString;
   OldSendToTarget: String;
+  DaMoLai: Boolean;
 
 // Nháy đơn PowerShell. PowerShell coi cả ' ' ‚ ‛ (U+2018-U+201B) là nháy đơn => nhân đôi hết, nếu không tên thư mục
 // do người dùng chọn chèn được lệnh vào tiến trình nâng quyền.
@@ -286,9 +287,36 @@ begin
   end;
 end;
 
-function MoLaiSauCapNhat(): Boolean;
+function AppYeuCauMoLai(): Boolean;
 begin
   Result := ExpandConstant('{param:MOLAI|0}') = '1';
+end;
+
+// Check của mục [Run]: chỉ được hỏi khi đã cài xong.
+function MoLaiSauCapNhat(): Boolean;
+begin
+  Result := AppYeuCauMoLai();
+  if Result then
+    DaMoLai := True;
+end;
+
+// App đã tự thoát để nhường bộ cài: cài lỗi/bị dừng thì mở lại bản đang có, không để app biến mất im lặng.
+procedure DeinitializeSetup();
+var
+  Dir, Exe: String;
+  ResultCode: Integer;
+begin
+  if not AppYeuCauMoLai() or DaMoLai then
+    exit;
+  if RegQueryStringValue(HKCU, UninstallRoot + CurrentAppKey, 'InstallLocation', Dir) then
+  begin
+    Exe := AddBackslash(Dir) + '{#MyAppExeName}';
+    if FileExists(Exe) then
+    begin
+      Log('[mo-lai-ban-cu] ' + Exe);
+      Exec(Exe, '', Dir, SW_SHOWNORMAL, ewNoWait, ResultCode);
+    end;
+  end;
 end;
 
 function InitializeSetup(): Boolean;

@@ -633,7 +633,8 @@
       "transferTitle": "Đang gửi hoặc nhận tệp",
       "transferBody": "Cập nhật sẽ dừng việc gửi hoặc nhận tệp đang chạy. Bạn muốn đợi xong rồi cập nhật?",
       "transferWait": "Đợi xong",
-      "transferUpdate": "Vẫn cập nhật"
+      "transferUpdate": "Vẫn cập nhật",
+      "previousIncomplete": "Lần cập nhật trước chưa hoàn tất. Bạn vẫn đang dùng bản cũ; hãy thử lại hoặc tải thủ công."
     },
     "backup": {
       "title": "Sao lưu ra tệp (miễn phí)",

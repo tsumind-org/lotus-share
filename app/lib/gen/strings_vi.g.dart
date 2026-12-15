@@ -1717,6 +1717,8 @@ class _Translations$lotus$updateFlow$vi extends Translations$lotus$updateFlow$en
   String get transferWait => 'Đợi xong';
   @override
   String get transferUpdate => 'Vẫn cập nhật';
+  @override
+  String get previousIncomplete => 'Lần cập nhật trước chưa hoàn tất. Bạn vẫn đang dùng bản cũ; hãy thử lại hoặc tải thủ công.';
 }
 
 // Path: lotus.backup
