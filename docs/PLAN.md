@@ -171,6 +171,9 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
       `cli/src/update_check.rs` dùng chung - PR riêng, trước khi gộp Dependabot rustls >= 0.23.48
 - [ ] KN-0061: `support/scripts/chan-doan-mang.ps1` tự chạy lại chính tệp với `-Verb RunAs` từ thư mục cài theo người dùng (ghi được) ⇒
       chuyển phần sửa sang lệnh nội dòng hoặc chép vào thư mục chỉ quản trị ghi (`INSTALL_LOCATIONS.md` 1B điểm 5)
+- [x] Logo tab Nhận đứng yên (BRAND_ASSETS mục 8 cấm xoay dấu hiệu), chuyển động ở lớp ngoài `app/lib/widget/lotus_logo_halo.dart`: quầng
+      sáng tĩnh, sóng lan, hai cung quỹ đạo màu thương hiệu; tắt khi ngoại tuyến/tắt Hiệu ứng/tab khác/giảm chuyển động (15/12/2026, chủ
+      dự án yêu cầu; nhánh `feat/logo-co-dinh-hieu-ung`). 👤 Ảnh chụp thật trên Windows/Android ở đợt thử máy CN2
 - [ ] 👤 HD-0158: ảnh gốc logo `support/brand/lotus-share/logo-source.png` chỉ 466×476 (bản 1024 đang phóng to) - cần ảnh >= 1024 px hoặc SVG
 - [ ] Test 2.7 (a)-(f) + 👤 kiểm tay Windows thật (không UAC, không cửa sổ cài) và Android thật
       (rà #171 lượt 2: thêm ca cho `kiem-bo-cai-windows.ps1` - thư mục cài có `'`/`’` qua `/DIR=`, khoá Run trỏ thư mục bản theo máy,
