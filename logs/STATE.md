@@ -73,7 +73,15 @@
       dữ liệu Windows chuyển `%APPDATA%\TsuMIND\Lotus Share` (chép lần đầu, giữ chỗ cũ tới TM11). Email commit là noreply của
       `nguyentrangtinhsu` (ADR-0032, phiên điều phối xác nhận; dòng `[6.3.1]` đầu phiên là báo nhầm tới khi áp lại hook).
       Bước kế CN2: Android APK, rồi modal cập nhật (Windows + Android).
-      10/12 (nhánh `feat/cn2-apk`): lớp cài APK qua `PackageInstaller` xong (analyze, 188 test, dựng APK debug đạt). Bước kế: PR đồng bộ
+      15/12: #175 ĐÃ GỘP (cài APK qua `PackageInstaller`; rà opus 2 lượt - lượt 1 bắt receiver lộ dưới Android 13, đua luồng, versionCode
+      APK phổ thông; lượt 2 ĐẠT). `versionCode` = build×10 + ABI cho MỌI APK; máy cài APK tách ABI 26.11.1901 (261119013) KHÔNG bao giờ thấy
+      bản mới/bị khoá bởi `toiThieu` (mã cũ so build 9 chữ số) ⇒ ghi chú phát hành + website phải dặn tải tay bản kế. Rà sâu 15/12: 1 vi phạm cũ
+      (Dependabot 48475129598, đã có lý do THREAT_MODEL mục 3).
+      **Bước kế (phiên sau): MỘT PR đồng bộ quy ước bản mới nhất (>= v13.95.0)** gom phiếu MỞ: LO-0033 (bỏ `scripts/cong-cai-dat.sh`, gọi
+      `.standards/scripts/check-install-update.sh`, hạn 23/12), HD-0148 (giao diện kính nhẹ), HD-0158 (logo trọn vẹn), HD-0180 (ẩn nền tảng
+      đã dừng, `check-nen-tang-dung.py --cho-phep linux`), HD-0203 (modal không che phần mềm khác), HD-0211 (cổng `--kiem-da-noi`), HD-0214
+      (tự mở lại sau cập nhật), KN-0059 (rustls `aws-lc-rs` - trước khi gộp Dependabot rustls >= 0.23.48), KN-0061 (ghi nhận). Rồi modal CN2.
+      (cũ) 10/12 (nhánh `feat/cn2-apk`): lớp cài APK qua `PackageInstaller` xong (analyze, 188 test, dựng APK debug đạt). Bước kế: PR đồng bộ
       quy ước v13.76.1+ (LO-0033: bỏ `scripts/cong-cai-dat.sh`, gọi `.standards/scripts/check-install-update.sh`, hạn 23/12; HD-0148 chuẩn
       giao diện cần 13.77.0), rồi modal cập nhật. `flutter build apk` tự thêm 2 cờ vào `app/android/gradle.properties` - đừng commit.
       Clippy crate cầu nối còn 12 lỗi cũ, không nằm trong CI.
