@@ -39,7 +39,11 @@ void main() {
     final kotlin = File(_kotlin).readAsStringSync();
     for (final entry in expected.entries) {
       mock((call) async => throw PlatformException(code: entry.key));
-      expect(await installUpdateAndroid(path: 'p', sha256: 's'), entry.value, reason: entry.key);
+      expect(
+        await installUpdateAndroid(path: 'p', sha256: 's'),
+        entry.value,
+        reason: entry.key,
+      );
       if (entry.key.startsWith('UPDATE_')) {
         expect(kotlin, contains('"${entry.key}"'));
       }
