@@ -1,5 +1,5 @@
 // SINH TỰ ĐỘNG bởi tools/gen_product_tokens.py - KHÔNG SỬA TAY.
-// Nguồn: .standards/tokens/products/lotus.json + products.css (tsumind-standards 13.74.0).
+// Nguồn: .standards/tokens/products/lotus.json + products.css (tsumind-standards 13.95.2).
 // Bản sắc: bố cục trinh-dien | bo góc tron | hoạ tiết canh-sen | tiêu đề Quicksand.
 // ignore_for_file: constant_identifier_names
 
@@ -17,6 +17,10 @@ class ProductAccent {
   final Color glow;
   final Color iconInfo;
   final Color iconNav;
+  final Color primaryFrom;
+  final Color primaryTo;
+  final Color primaryShadow;
+  final Color highlight;
 
   const ProductAccent({
     required this.textLink,
@@ -29,6 +33,10 @@ class ProductAccent {
     required this.glow,
     required this.iconInfo,
     required this.iconNav,
+    required this.primaryFrom,
+    required this.primaryTo,
+    required this.primaryShadow,
+    required this.highlight,
   });
 }
 
@@ -46,6 +54,10 @@ abstract final class ProductTokens {
     glow: Color(0x1AA03BB6),
     iconInfo: Color(0xFFA03BB6),
     iconNav: Color(0xFF8D25A3),
+    primaryFrom: Color(0xFFA03BB6),
+    primaryTo: Color(0xFF7A0690),
+    primaryShadow: Color(0x42A03BB6),
+    highlight: Color(0xFF811396),
   );
   static const dark = ProductAccent(
     textLink: Color(0xFFEC98FF),
@@ -58,6 +70,10 @@ abstract final class ProductTokens {
     glow: Color(0x24E47DFB),
     iconInfo: Color(0xFFE47DFB),
     iconNav: Color(0xFFEC98FF),
+    primaryFrom: Color(0xFFEC9EFE),
+    primaryTo: Color(0xFFE47DFB),
+    primaryShadow: Color(0x42E47DFB),
+    highlight: Color(0xFFF1B7FF),
   );
   static const double radiusSm = 8;
   static const double radiusMd = 14;

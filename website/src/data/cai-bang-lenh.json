@@ -1,8 +1,7 @@
 {
   "nguon": {
     "pkg": "https://pkg.tsudev.com/catalog.json",
-    "scoop": "https://raw.githubusercontent.com/tsumind-org/scoop-bucket/main/catalog.json",
-    "brew": "https://raw.githubusercontent.com/tsumind-org/homebrew-tap/main/catalog.json"
+    "scoop": "https://raw.githubusercontent.com/tsumind-org/scoop-bucket/main/catalog.json"
   },
   "nhom": [
     {
@@ -17,19 +16,6 @@
           ],
           "lenhTao": [],
           "nguon": "https://github.com/tsumind-org/scoop-bucket"
-        }
-      ]
-    },
-    {
-      "heDieuHanh": "macOS",
-      "kenh": [
-        {
-          "kenh": "Homebrew",
-          "ghiChu": "macOS",
-          "lenh": [
-            "brew install --cask tsumind-org/tap/lotus-share"
-          ],
-          "nguon": "https://github.com/tsumind-org/homebrew-tap"
         }
       ]
     },

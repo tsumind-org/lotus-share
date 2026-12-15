@@ -24,7 +24,6 @@ const nhanhPhu = nhanh.slice(4);
         <li><a href="#chon-goi">Chọn gói</a></li>
         <li><a href="#kiem-tra">Kiểm tra tệp</a></li>
         <li><a href="#windows">Cài trên Windows</a></li>
-        <li><a href="#macos">Cài trên macOS</a></li>
         <li><a href="#linux">Cài trên Linux</a></li>
         <li><a href="#android">Cài trên Android</a></li>
         <li><a href="#khong-thay-nhau">Không thấy thiết bị?</a></li>
@@ -84,7 +83,7 @@ const nhanhPhu = nhanh.slice(4);
         </section>
       ))}
       <p>Kho APT/RPM ký GPG, vân tay khóa <code>3883 10F4 7FA8 224D 76C0  A9C7 9745 B6AF 3EA3 3C74</code> (đối chiếu tại <a href="https://tsumind.com/apps" target="_blank" rel="noopener noreferrer">tsumind.com/apps</a>); apt và dnf tự từ chối gói không khớp chữ ký. Gói cài vào <code>/opt/lotus-share</code>, lệnh <code>lotus-share</code>, gỡ sạch bằng <code>sudo apt remove lotus-share</code> / <code>sudo dnf remove lotus-share</code>.</p>
-      <p>Mã nguồn gói: <a href="https://github.com/tsumind-org/scoop-bucket" target="_blank" rel="noopener noreferrer">tsumind-org/scoop-bucket</a>, <a href="https://github.com/tsumind-org/homebrew-tap" target="_blank" rel="noopener noreferrer">tsumind-org/homebrew-tap</a>, <a href="https://github.com/tsumind-org/linux-packages" target="_blank" rel="noopener noreferrer">tsumind-org/linux-packages</a>.{!caiBangLenh.nhom.some((n) => n.kenh.some((k) => k.kenh === 'winget')) && ' Gói winget đang chờ Microsoft duyệt.'}</p>
+      <p>Mã nguồn gói: <a href="https://github.com/tsumind-org/scoop-bucket" target="_blank" rel="noopener noreferrer">tsumind-org/scoop-bucket</a>, <a href="https://github.com/tsumind-org/linux-packages" target="_blank" rel="noopener noreferrer">tsumind-org/linux-packages</a>.{!caiBangLenh.nhom.some((n) => n.kenh.some((k) => k.kenh === 'winget')) && ' Gói winget đang chờ Microsoft duyệt.'}</p>
 
       <h2 id="chon-goi">Chọn gói</h2>
       {theoNenTang.length > 0 ? (
@@ -112,7 +111,6 @@ const nhanhPhu = nhanh.slice(4);
             <tbody>
               <tr><td>Windows 10/11 x64</td><td><code>-windows-x86-64-setup.exe</code> (bộ cài) hoặc <code>.zip</code> (di động)</td></tr>
               <tr><td>Windows 11 ARM64</td><td><code>-windows-arm-64.zip</code></td></tr>
-              <tr><td>macOS 12+</td><td><code>.dmg</code> (chip Apple và Intel)</td></tr>
               <tr><td>Linux x64</td><td><code>.AppImage</code>, <code>.tar.gz</code> - hoặc cài <code>.deb</code> / <code>.rpm</code> từ kho APT/RPM (mục <a href="#cai-bang-lenh">Cài bằng lệnh</a>)</td></tr>
               <tr><td>Android 7.0+</td><td><code>.apk</code></td></tr>
             </tbody>
@@ -126,8 +124,8 @@ const nhanhPhu = nhanh.slice(4);
       <p>Cách bản phát hành được build và ký: <a href="/chinh-sach-ky-ma/">Chính sách ký mã (Code signing policy)</a>.</p>
       <p>Windows (PowerShell):</p>
       <pre tabindex="0"><code>{`Get-FileHash .\\${vd} -Algorithm SHA256`}</code></pre>
-      <p>macOS, Linux:</p>
-      <pre tabindex="0"><code>sha256sum lotus-share-*.AppImage     # macOS: shasum -a 256 lotus-share-*.dmg</code></pre>
+      <p>Linux:</p>
+      <pre tabindex="0"><code>sha256sum lotus-share-*.AppImage</code></pre>
       <div class="chu-y">
         <p><strong>Chỉ tải từ trang này hoặc từ <a href={`${REPO_URL}/releases`} target="_blank" rel="noopener noreferrer">github.com/{REPO}</a>.</strong> Mọi trang khác tự xưng "bản chính thức" đều không liên quan tới TsuMIND.</p>
         <p>Bản Windows hiện chưa có chứng thư ký mã nên SmartScreen có thể cảnh báo ở lần chạy đầu: chọn <em>Thông tin thêm</em>, rồi <em>Vẫn chạy</em> sau khi đã kiểm SHA-256.</p>
@@ -138,13 +136,6 @@ const nhanhPhu = nhanh.slice(4);
         <li>Chạy bộ cài <code>-setup.exe</code> và giữ dấu chọn <strong>Cho phép Lotus Share qua Tường lửa Windows</strong> (mặc định): bộ cài tự tạo quy tắc cho phép, xóa quy tắc chặn cũ, và tự gỡ bản <em>tsudev-lotus</em> cũ nếu có. Gỡ cài đặt sẽ xóa sạch các quy tắc này.</li>
         <li>Bản di động <code>.zip</code>: giải nén vào một thư mục cố định rồi chạy <code>lotus_share.exe</code>. Lần chạy đầu, Tường lửa Windows hỏi quyền: đánh dấu <strong>cả hai</strong> loại mạng rồi bấm Cho phép. Lỡ bấm Hủy thì chạy công cụ chẩn đoán bên dưới để sửa.</li>
         <li>Không thấy thiết bị khác: mở menu Start, chạy <strong>Lotus Share - Sửa lỗi kết nối</strong> (bản .zip: nhấp phải <code>chan-doan-mang.ps1</code>, chọn <em>Run with PowerShell</em>). Công cụ kiểm tường lửa, loại mạng, card mạng ảo/VPN, quét mạng tìm thiết bị đang mở Lotus Share, rồi đề nghị sửa.</li>
-      </ol>
-
-      <h2 id="macos">Cài trên macOS 12 trở lên</h2>
-      <ol>
-        <li>Mở tệp <code>.dmg</code>, kéo ứng dụng vào thư mục Applications.</li>
-        <li>Bản build chưa được Apple công chứng (notarize). Lần mở đầu, vào <strong>Cài đặt hệ thống, Quyền riêng tư và bảo mật</strong>, chọn <strong>Vẫn mở</strong>.</li>
-        <li>Khi được hỏi quyền <em>Mạng cục bộ</em>, chọn Cho phép.</li>
       </ol>
 
       <h2 id="linux">Cài trên Linux</h2>
@@ -178,8 +169,8 @@ const nhanhPhu = nhanh.slice(4);
       <p>Từ ngày 11/11/2026 ứng dụng đổi tên thành <strong>Lotus Share</strong> với định danh mới (<code>com.tsudev.lotusshare</code>), nên hệ điều hành coi đây là một ứng dụng khác: bản cũ <strong>không tự cập nhật</strong> sang Lotus Share.</p>
       <ol>
         <li>Cài Lotus Share theo hướng dẫn ở trên.</li>
-        <li>Gỡ bản cũ tên <em>tsudev-lotus</em> (Windows: bộ cài Lotus Share từ bản sau 1.18.2-lotus.4 tự gỡ, hoặc Cài đặt &gt; Ứng dụng; Android: giữ biểu tượng &gt; Gỡ cài đặt; macOS: kéo vào Thùng rác; Linux: xóa tệp AppImage cũ).</li>
-        <li>Đã cài bằng lệnh: APT, DNF và Homebrew tự chuyển sang Lotus Share khi cập nhật (<code>sudo apt upgrade</code>, <code>sudo dnf upgrade</code>, <code>brew upgrade</code>); sau đó gỡ gói chuyển tiếp nếu muốn (<code>sudo apt remove tsudev-lotus</code>). Scoop: <code>scoop uninstall tsudev-lotus</code> rồi <code>scoop install tsudev/lotus-share</code>.</li>
+        <li>Gỡ bản cũ tên <em>tsudev-lotus</em> (Windows: bộ cài Lotus Share từ bản sau 1.18.2-lotus.4 tự gỡ, hoặc Cài đặt &gt; Ứng dụng; Android: giữ biểu tượng &gt; Gỡ cài đặt; Linux: xóa tệp AppImage cũ).</li>
+        <li>Đã cài bằng lệnh: APT và DNF tự chuyển sang Lotus Share khi cập nhật (<code>sudo apt upgrade</code>, <code>sudo dnf upgrade</code>); sau đó gỡ gói chuyển tiếp nếu muốn (<code>sudo apt remove tsudev-lotus</code>). Scoop: <code>scoop uninstall tsudev-lotus</code> rồi <code>scoop install tsudev/lotus-share</code>.</li>
         <li>Thiết bị yêu thích và cài đặt không chuyển sang được: thêm lại thiết bị yêu thích và so dấu vân tay trên hai máy.</li>
       </ol>
     </article>

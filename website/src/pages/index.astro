@@ -28,13 +28,12 @@ const baoMat = [
   { t: 'Chống dò mã PIN', d: 'Tối đa 3 lần sai rồi chặn; Lotus Share đếm theo cả khối địa chỉ IPv6 nên đổi địa chỉ không lách được.' },
   { t: 'Kiểm tra liên tục', d: 'Mỗi thay đổi đi qua CodeQL, gitleaks, soát lỗ hổng thư viện Rust và Dart, kiểm bản dịch tiếng Việt.' },
 ];
-// Trạng thái nền tảng theo ADR-0009 bộ quy ước (Lotus Share là ngoại lệ làm Linux song song); PRODUCT_POLICY 5.1 điểm 4.
+// MỘT mảng nền tảng đang phát triển (ADR-0009 mục 2.4 điểm 2a; Lotus Share là ngoại lệ làm Linux song song); PRODUCT_POLICY 5.1 điểm 4a:
+// nền tảng đã dừng không hiện ở đây - chỉ thêm phần tử khi nền tảng bắt đầu được làm.
 const nenTang: { ten: string; trangThai: string; co: boolean; ghiChu: string }[] = [
   { ten: 'Windows', trangThai: 'Có', co: true, ghiChu: 'Windows 10, 11 (x64, ARM64): bộ cài .exe, bản di động .zip hoặc Scoop.' },
   { ten: 'Android', trangThai: 'Có', co: true, ghiChu: 'Android 7.0 trở lên: tệp .apk ký bằng khóa riêng của Lotus Share.' },
   { ten: 'Linux', trangThai: 'Có', co: true, ghiChu: 'AppImage, .tar.gz, hoặc kho APT/RPM có chữ ký.' },
-  { ten: 'macOS', trangThai: 'Tạm dừng phát triển', co: false, ghiChu: 'Bản đã phát hành vẫn tải và dùng được; chưa có bản mới.' },
-  { ten: 'iOS', trangThai: 'Tạm dừng phát triển', co: false, ghiChu: 'Chưa phát hành trên App Store.' },
 ];
 const lenhWindows = caiBangLenh.nhom.find((n) => n.heDieuHanh === 'Windows')?.kenh ?? [];
 const hoiDap: { h: string; d: string }[] = [

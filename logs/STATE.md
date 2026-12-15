@@ -81,6 +81,11 @@
       `.standards/scripts/check-install-update.sh`, hạn 23/12), HD-0148 (giao diện kính nhẹ), HD-0158 (logo trọn vẹn), HD-0180 (ẩn nền tảng
       đã dừng, `check-nen-tang-dung.py --cho-phep linux`), HD-0203 (modal không che phần mềm khác), HD-0211 (cổng `--kiem-da-noi`), HD-0214
       (tự mở lại sau cập nhật), KN-0059 (rustls `aws-lc-rs` - trước khi gộp Dependabot rustls >= 0.23.48), KN-0061 (ghi nhận). Rồi modal CN2.
+      15/12 (nhánh `chore/sync-quy-uoc-13.95`): đồng bộ 13.95.2 + LO-0033, HD-0211 phần CI, HD-0180, HD-0158 cổng, HD-0148 token; KN-0061 ĐÓNG
+      (phát hiện `chan-doan-mang.ps1` RunAs tệp người dùng ghi được - việc riêng trong PLAN). Gửi XD-0067 (bản kê chung: Environment
+      `versions` + bí mật + mục `lotus-share`; `--kiem-da-noi` TRƯỢT tới khi xong ⇒ CHẶN phát hành) + WEB-0040 ở `~/projects/tsudev/logs/handover/`.
+      Còn MỞ chờ modal CN2: HD-0148 (giao diện), HD-0203, HD-0211 (modal không chính thức + thử máy), HD-0214. HD-0180 chờ ảnh chụp sau deploy.
+      **Bước kế**: PR KN-0059 (rustls `aws-lc-rs`), rồi modal CN2. 👤 ảnh gốc logo >= 1024 px (HD-0158).
       (cũ) 10/12 (nhánh `feat/cn2-apk`): lớp cài APK qua `PackageInstaller` xong (analyze, 188 test, dựng APK debug đạt). Bước kế: PR đồng bộ
       quy ước v13.76.1+ (LO-0033: bỏ `scripts/cong-cai-dat.sh`, gọi `.standards/scripts/check-install-update.sh`, hạn 23/12; HD-0148 chuẩn
       giao diện cần 13.77.0), rồi modal cập nhật. `flutter build apk` tự thêm 2 cờ vào `app/android/gradle.properties` - đừng commit.

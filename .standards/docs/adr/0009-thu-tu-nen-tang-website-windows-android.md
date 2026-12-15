@@ -1,6 +1,6 @@
 # ADR-0009: Thứ tự nền tảng tuyệt đối - Website → Windows → Android; Linux/macOS/iOS dừng, chờ chủ dự án ấn định
 
-- **Trạng thái**: ĐÃ CHẤP NHẬN - 02/12/2026, chủ dự án yêu cầu trực tiếp (phiên "tiếp NB1", phiếu `20261202-UT1`). Bộ quy ước `v12.0.0`; bổ sung `v12.1.0` (mục 2.4.1 WSL, mục 4 TsuFiles macOS), `v13.10.0` (mục 2.2.1 một target x64, phiếu `KN5`)
+- **Trạng thái**: ĐÃ CHẤP NHẬN - 02/12/2026, chủ dự án yêu cầu trực tiếp (phiên "tiếp NB1", phiếu `20261202-UT1`). Bộ quy ước `v12.0.0`; bổ sung `v12.1.0` (mục 2.4.1 WSL, mục 4 TsuFiles macOS), `v13.10.0` (mục 2.2.1 một target x64, phiếu `KN5`), `v13.79.0` (mục 2.4 điểm 2a - giao diện không hiện nền tảng đã dừng, phiếu `HD-0151`, chủ dự án yêu cầu trực tiếp 10/12/2026), `v13.93.0` (mục 2.1 + 4: TsuScan chỉ Android, bỏ Windows; lối ra "sản phẩm chỉ điện thoại" - phiếu `XD-0064`, chủ dự án quyết 14/12/2026)
 - **Ngày**: 02/12/2026
 - **Thay thế**: `LANGUAGE_SELECTION.md` v3.0.0 mục 5.3 (GĐ1 Web/Windows/Android → GĐ2 Linux → GĐ3 macOS/iOS) và điểm 3-4 của mục đó
   ("giữ job CI đã có", "sản phẩm đã có bản GĐ sau giữ nguyên"); `PRODUCT_POLICY.md` v4.0.0 mục 2, 2.1
@@ -29,8 +29,14 @@ mọi dự án đang có định hướng macOS/iOS **dừng ngay** để tiết
 | Công cụ dòng lệnh | Website (hoặc trang trong website hệ) → Windows | Bản Linux theo mục 2.4 |
 | Thư viện nội bộ, hạ tầng, kho gói | Không áp dụng | - |
 
-Ngoại lệ duy nhất đã duyệt: **Lotus Share** (`tsumind-org/lotus-share`) làm **Linux song song** với Windows/Android. Ngoại lệ khác ⇒ chủ
-dự án quyết, ghi vào mục 4 của ADR này (sửa ADR, không ghi riêng ở repo).
+Ngoại lệ đã duyệt: **Lotus Share** (`tsumind-org/lotus-share`) làm **Linux song song** với Windows/Android; **TsuScan** là sản phẩm **chỉ Android**,
+bỏ hẳn Windows (mục 4). Ngoại lệ khác ⇒ chủ dự án quyết, ghi vào mục 4 của ADR này (sửa ADR, không ghi riêng ở repo).
+
+**Sản phẩm chỉ điện thoại** (từ `v13.93.0`, phiếu `XD-0064`): sản phẩm có luồng cốt lõi chỉ làm được trên điện thoại (camera, cảm biến,
+NFC, vị trí khi di chuyển) được bỏ Windows và đi thẳng Website → Android, khi đủ ba điều kiện: (1) chủ dự án duyệt và dòng của sản phẩm có
+trong bảng mục 4; (2) ADR của repo nêu luồng cốt lõi và vì sao bản máy tính không phục vụ nó; (3) `app-integrity.json` khai
+`platforms: ["android"]`, website và `tsumind.com/apps` chỉ ghi Android. Không có dòng ở mục 4 ⇒ vẫn theo thứ tự Windows → Android. Bản
+Windows đã phát hành (nếu có) giữ, bản kê `paused: true`; mã Windows trong repo được giữ nhưng không dựng, không phát hành.
 
 ### 2.2. "Phần mềm Windows hoàn thiện" nghĩa là
 
@@ -87,8 +93,16 @@ cổng (trừ khi chủ dự án ấn định khác ở mục 4).
    hoặc tắt** job CI macOS/iOS/Linux-đóng-gói (runner `macos-*` tính phút ×10). Job Linux chỉ dùng để chạy test/lint (runner mặc định của
    CI) KHÔNG phải nền tảng - giữ.
 2. **Không gỡ** bản đã phát hành, không xoá Release/gói trong kho APT/RPM/Homebrew; bản kê phiên bản đặt `paused: true` cho nền tảng đó
-   (`APP_INTEGRITY.md` 2.1.1) để người dùng hiện có không bị khoá vì nền tảng khác ra bản. Website ghi "Tạm dừng phát triển" thay vì "Sắp có".
+   (`APP_INTEGRITY.md` 2.1.1) để người dùng hiện có không bị khoá vì nền tảng khác ra bản. Bản đã phát hành chỉ còn ở trang Releases
+   GitHub và kho gói - giao diện không dẫn tới (điểm 2a).
    Lỗi bảo mật mức cao ở bản đã phát hành của nền tảng đang dừng ⇒ báo chủ dự án quyết bản vá riêng (không tự dựng lại pipeline).
+2a. **Giao diện không hiện nền tảng đã dừng** (bổ sung `v13.79.0`, phiếu `HD-0151`; thay câu cũ "Website ghi 'Tạm dừng phát triển' thay
+   vì 'Sắp có'" và phương án A của phiếu `XD-0046`): website chính (danh bạ `tsumind.com`, `/apps`), website sản phẩm, giao diện app,
+   README, hồ sơ cửa hàng `MUST` chỉ liệt kê nền tảng **đang phát triển hoặc đã có bản đang bảo trì**; `MUST NOT` hiển thị thẻ, bảng,
+   biểu tượng, modal, ghi chú, câu hỏi thường gặp hay nút tải của Linux/macOS/iOS đã dừng - kể cả dòng "Tạm dừng phát triển", "Sắp có",
+   "Coming soon". Lý do: giao diện gọn, sạch, không nhắc tới thứ người dùng không dùng được. Chi tiết và cổng `check-nen-tang-dung.py`:
+   `PRODUCT_POLICY.md` mục 5.1 điểm 4a. Giữ nguyên: bản kê `paused: true` (dữ liệu máy đọc, không phải giao diện), Release/gói cũ,
+   nhật ký phiên bản đã viết (lịch sử). Lotus Share làm Linux song song nên Linux của Lotus Share là nền tảng đang phát triển.
 3. Giữ **khả năng chuyển**: lõi không phụ thuộc nền tảng, định danh (`com.tsumind.<x>`, bundle id) chốt sẵn; mã `ios/`, `macos/`, `linux/`
    đã có `MAY` giữ trong repo nhưng không dựng.
 4. Khi tới lúc cần (Windows + Android đã đạt cổng, hoặc người dùng thật đề nghị) ⇒ agent **dừng và hỏi chủ dự án** (`AskUserQuestion`)
@@ -132,6 +146,7 @@ repo (`cargo clean` là mất, agent sửa repo là sửa luôn mã đang canh n
 | Sản phẩm | Nền tảng | Từ ngày | Ghi chú |
 | --- | --- | --- | --- |
 | Lotus Share | Linux | 02/12/2026 (song song) | Ngoại lệ trong yêu cầu gốc |
+| TsuScan | **Chỉ Android** (bỏ Windows) | 14/12/2026 (chủ dự án quyết, phiếu `XD-0064`; thay dòng "chỉ bản thử nghiệm" 09/12/2026, `XD-0043`) | Sản phẩm chỉ điện thoại: bản ổn định Android + Google Play không chờ Windows. Luồng cốt lõi là camera điện thoại. ADR repo `tsuscan` `docs/adr/0017-chi-android-dung-windows.md`, `app-integrity.json` `platforms: ["android"]` |
 | TsuFiles | Linux | **DỪNG** (chủ dự án chốt 02/12/2026, thay MAC0 26/11) | Tắt dựng Linux trong `portable.yml`; giữ bản 2.4.x đã phát hành, bản kê `paused: true` |
 | TsuFiles | macOS | **DỪNG - chưa ấn định** (chủ dự án chốt 02/12/2026, bỏ mốc "quý 1/2027" của ADR-0005 repo tsufiles) | Giữ bản 2.4.1 đã phát hành, bản kê `paused`; website ghi "tạm dừng phát triển" |
 | (mọi sản phẩm khác) | Linux, macOS, iOS | chưa ấn định | Hỏi chủ dự án khi Windows + Android đạt cổng |

@@ -68,7 +68,15 @@ jobs:
           echo "Phiên bản $version, nhãn '${tag:-(build thử)}'"
       # Chặn phát hành trước mọi bước dựng (HD-0068): bộ cài theo người dùng vào TsuMIND, app-integrity.json hợp lệ.
       - name: Cổng cài đặt + cập nhật một chạm (check-install-update.sh, APP_INTEGRITY.md 8.1)
-        run: ./scripts/cong-cai-dat.sh
+        run: bash .standards/scripts/check-install-update.sh --root .
+      # Cổng "đã nối" (APP_INTEGRITY.md 8.1, HD-0211): bản kê tsumind.com phải có latest kênh github >= Release chính thức trước,
+      # không thì cổng cập nhật chưa từng hoạt động ⇒ dừng trước khi dựng/ký. Chỉ khi đẩy nhãn (build thử chạy tay không phát hành).
+      - name: Cổng đã nối - bản kê phiên bản thấy bản trước (nang-ban-ke.py --kiem-da-noi)
+        if: ${{ steps.v.outputs.tag != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.v.outputs.version }}
+        run: python3 -I .standards/scripts/nang-ban-ke.py --kiem-da-noi --version "$VERSION"
 
   windows:
     name: Windows x64

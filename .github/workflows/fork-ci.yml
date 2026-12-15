@@ -85,6 +85,19 @@ jobs:
         run: ./scripts/check-standards.sh
       - name: Cổng đặt tên TsuMIND (chế độ nghiêm, quét mọi dạng tên cũ - phiếu TM7 B7)
         run: NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh
+      # HD-0180 (PRODUCT_POLICY 5.1 điểm 4a): không hiện nền tảng đã dừng; Lotus Share làm Linux song song (ADR-0009 mục 2.4 điểm 1).
+      - name: Cổng nền tảng đã dừng (website, chuỗi app, README)
+        run: python3 -I .standards/scripts/check-nen-tang-dung.py --cho-phep linux website/src website/public website/scripts app/assets/i18n/vi.json app/assets/i18n/en.json app/lib README.md
+      # HD-0158 (BRAND_ASSETS 15.2): logo trọn hình, không chạm mép; icon có mặt nạ trong vùng an toàn; CSS không cắt logo.
+      # Chỉ tệp PNG (thư viện chuẩn, không cần Pillow); support/brand/lotus-share/logo-source.png là ảnh gốc thô còn nền -
+      # đầu vào của tools/prepare_brand.py, không phải logo giao diện (AGENTS.md B.5) nên không quét.
+      - name: Cổng logo trọn vẹn (check-logo-nen.py)
+        run: |
+          set -euo pipefail
+          mapfile -t mat_na < <(find app/android/app/src/main/res -name 'ic_launcher_*foreground*.png' -o -name 'ic_launcher_monochrome*.png')
+          python3 -I .standards/scripts/check-logo-nen.py support/brand/lotus-share/logo-1024.png app/assets/img/logo-512.png \
+            website/public/android-chrome-maskable-512x512.png website/public/android-chrome-maskable-192x192.png "${mat_na[@]}" \
+            --css website/src
 
   website:
     name: Website # tên check bắt buộc của ruleset (trung tính, TSUMIND_MIGRATION 0.6.3) - đổi tên = sửa ruleset cùng lúc
