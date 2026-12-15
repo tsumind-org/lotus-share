@@ -188,6 +188,9 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 - [ ] Test 2.7 (a)-(f) + 👤 kiểm tay Windows thật (không UAC, không cửa sổ cài) và Android thật
       (rà #171 lượt 2: thêm ca cho `kiem-bo-cai-windows.ps1` - thư mục cài có `'`/`’` qua `/DIR=`, khoá Run trỏ thư mục bản theo máy,
       lối tắt Gửi tới trỏ chỗ khác giữ nguyên; ca 3 chờ `unins000.exe` biến mất thay `Start-Sleep 3`)
+- Trước khi nộp Google Play (nếu có): Play App Signing ký lại APK bằng khoá khác ⇒ modal "Phiên bản không chính thức" (HD-0211) sẽ chặn nhầm mọi
+  người dùng Play. PHẢI đổi `selfSignature` (`UpdateInstaller.kt`) sang danh sách vân tay chấp nhận (thêm chứng thư ký ứng dụng của Play) cùng PR
+  nộp Play; `acceptedVersionCode` (kênh APK) giữ một vân tay (rà #185)
 - Cổng phát hành: bản có CN2 KHÔNG phát hành trước cổng phiên bản mục 2 (bản kê chung + modal khoá, SEC3/INT1) - ADR-0004 mục 3
 - Sau CN2 (ADR-0004 mục 4): Phase Linux (AppImage `rename` nguyên tử, APT/RPM in lệnh) - ngoại lệ ADR-0009 làm Linux song song
 

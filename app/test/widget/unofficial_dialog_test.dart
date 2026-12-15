@@ -81,7 +81,8 @@ void main() {
         expect(kotlin, contains(v));
       }
       final activity = File('android/app/src/main/kotlin/org/localsend/localsend_app/MainActivity.kt').readAsStringSync();
-      expect(activity, contains('"getSelfSignature" -> result.success(UpdateInstaller.selfSignature(this))'));
+      expect(activity, contains('"getSelfSignature"'));
+      expect(activity, contains('UpdateInstaller.selfSignature('));
     });
   });
 
