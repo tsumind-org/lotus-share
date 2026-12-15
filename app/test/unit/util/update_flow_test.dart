@@ -163,6 +163,23 @@ void main() {
       expect(backend.installs, [_ready, _ready]);
     });
 
+    test('cài bị huỷ/lỗi khi app vẫn chạy ⇒ bỏ dấu mở lại', () async {
+      var aborted = 0;
+      final flow = UpdateFlow(
+        backend: backend,
+        channel: UpdateChannel.androidApk,
+        beforeInstall: () async => true,
+        onInstallAborted: () async => aborted++,
+      );
+      await flow.start();
+      backend.last.add(_ready);
+      await _settle();
+      backend.installResult.complete(UpdateInstallOutcome.cancelled);
+      await _settle();
+      expect(aborted, 1);
+      flow.dispose();
+    });
+
     test('Android: gói bị từ chối ở phép kiểm lần hai ⇒ Thử lại tải lại từ đầu', () async {
       final flow = flowFor(UpdateChannel.androidApk);
       await flow.start();

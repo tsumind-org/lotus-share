@@ -98,7 +98,11 @@ class UpdateFlow extends ChangeNotifier {
     required this.channel,
     required this.beforeInstall,
     this.retryInstallDelay = const Duration(seconds: 10),
+    this.onInstallAborted,
   });
+
+  /// Bước cài trả lỗi/huỷ khi app vẫn đang chạy (dấu mở lại đã lưu trong [beforeInstall] không còn đúng).
+  final Future<void> Function()? onInstallAborted;
 
   UpdatePhase _phase = UpdatePhase.idle;
   int _received = 0;
@@ -213,6 +217,7 @@ class UpdateFlow extends ChangeNotifier {
     }
     final failure = failureOfInstall(outcome);
     if (failure != null) {
+      await onInstallAborted?.call();
       _set(UpdatePhase.failed, failure: failure);
     }
     // started: Windows thoát app ngay sau đó; Android chờ hệ điều hành cài và dừng tiến trình - giữ "Đang cài".

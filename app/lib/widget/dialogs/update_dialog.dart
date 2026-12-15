@@ -18,6 +18,7 @@ import 'package:localsend_isolates/model/session_status.dart';
 import 'package:localsend_isolates/rust/api/update.dart' show cleanUpdateCache;
 import 'package:localsend_isolates/util/file_size_helper.dart';
 import 'package:logging/logging.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:refena_flutter/refena_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -147,6 +148,8 @@ Future<bool?> _showUpdateDialog(
                 exitApp: () => _exitForUpdate(ref),
               ),
               beforeInstall: () => _beforeInstall(context, ref, manifest.latestBuild),
+              // App còn chạy mà cài không xong (huỷ, lỗi): bỏ dấu, lần mở sau không báo "chưa hoàn tất" sai.
+              onInstallAborted: () => ref.read(persistenceProvider).takeUpdateResume(),
             ),
     ),
   );
@@ -175,6 +178,14 @@ Future<bool> _beforeInstall(BuildContext context, Ref ref, int targetBuild) asyn
     );
     if (go != true) {
       return false;
+    }
+  }
+  if (checkPlatform([TargetPlatform.android])) {
+    // Android 15+ chặn tự mở lại app sau khi cài: thông báo "chạm để mở lại" là đường duy nhất - xin quyền khi app còn ở trên cùng.
+    try {
+      await Permission.notification.request();
+    } catch (e) {
+      _logger.warning('Could not request notification permission', e);
     }
   }
   try {

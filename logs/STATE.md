@@ -102,6 +102,10 @@
       19 vi phạm cũ), bảng 3 thư mục ARCHITECTURE, bản kê chung (XD-0067).
       15/12 XD-0067: Environment `versions` + `TSU_VERSIONS_TOKEN` đã có, máy chủ bản kê đã nhận mục lotus-share. CHỜ phiên điều phối báo
       `dat-versions-env.sh --kiem` ĐẠT ⇒ đặt biến `PHAT_HANH_SAN_SANG=true`, chạy tay `Kenh phat hanh` `version=26.11.1901`, rồi `--kiem-da-noi`.
+      15/12 XD-0067 XONG: biến đặt, `Kenh phat hanh` 26.11.1901 xanh (run 49532846135), `--kiem-da-noi` ĐẠT; winget còn LƯU Ý (#478033).
+      15/12 PR #182: rà opus lượt 1 CHƯA ĐẠT (A1 BAL phía bên tạo, A2 tự mở lại) ⇒ sửa + đo máy ảo Android 16 (màn xác nhận hiện, tự mở lại
+      bị `BAL_BLOCK` ⇒ thông báo "chạm để mở lại", xin quyền thông báo trước khi cài); lượt 2 ĐẠT; dựng mọi đích run 49541779820 xanh.
+      Phiếu gửi LO-0041 (bộ quy ước + tsuscan: bảng 2.7.2 dòng Android sai). AKB ISS-20261215-1937-336c, LES-20261215-1743-d8a7.
       (cũ) 10/12 (nhánh `feat/cn2-apk`): lớp cài APK qua `PackageInstaller` xong (analyze, 188 test, dựng APK debug đạt). Bước kế: PR đồng bộ
       quy ước v13.76.1+ (LO-0033: bỏ `scripts/cong-cai-dat.sh`, gọi `.standards/scripts/check-install-update.sh`, hạn 23/12; HD-0148 chuẩn
       giao diện cần 13.77.0), rồi modal cập nhật. `flutter build apk` tự thêm 2 cờ vào `app/android/gradle.properties` - đừng commit.
