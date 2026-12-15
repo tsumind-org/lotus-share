@@ -106,6 +106,10 @@
       15/12 PR #182: rà opus lượt 1 CHƯA ĐẠT (A1 BAL phía bên tạo, A2 tự mở lại) ⇒ sửa + đo máy ảo Android 16 (màn xác nhận hiện, tự mở lại
       bị `BAL_BLOCK` ⇒ thông báo "chạm để mở lại", xin quyền thông báo trước khi cài); lượt 2 ĐẠT; dựng mọi đích run 49541779820 xanh.
       Phiếu gửi LO-0041 (bộ quy ước + tsuscan: bảng 2.7.2 dòng Android sai). AKB ISS-20261215-1937-336c, LES-20261215-1743-d8a7.
+      #182 ĐÃ GỘP 15/12 (16/16 xanh, rà opus lượt 2 ĐẠT). LO-0041 ĐÓNG phía bộ quy ước (v13.96.1, APP_INTEGRITY 2.12.1 mục 2.7.2).
+      **Bước kế CN2**: HD-0211 (modal "Phiên bản không chính thức" Android so chứng thư APK + `unofficial_test`), CLI `lotus-share-cli update`,
+      `network-egress.json` (NB1R, 19 vi phạm), HD-0148, bảng 3 thư mục ARCHITECTURE; đồng bộ quy ước >= 13.96.1 (KN-0062). 👤 thử máy thật
+      Windows + Android (cập nhật từ N-1; Android chưa cấp quyền thông báo) ⇒ điền `update_gate.relaunch.device_check`.
       (cũ) 10/12 (nhánh `feat/cn2-apk`): lớp cài APK qua `PackageInstaller` xong (analyze, 188 test, dựng APK debug đạt). Bước kế: PR đồng bộ
       quy ước v13.76.1+ (LO-0033: bỏ `scripts/cong-cai-dat.sh`, gọi `.standards/scripts/check-install-update.sh`, hạn 23/12; HD-0148 chuẩn
       giao diện cần 13.77.0), rồi modal cập nhật. `flutter build apk` tự thêm 2 cờ vào `app/android/gradle.properties` - đừng commit.
