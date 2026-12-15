@@ -1,11 +1,9 @@
 package org.localsend.localsend_app
 
 import android.app.PendingIntent
-import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.content.IntentFilter
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageInstaller
@@ -24,10 +22,6 @@ import java.security.MessageDigest
 
 /// SHA-256 chứng thư ký APK phát hành - cùng giá trị `ANDROID_CERT_SHA256` của `release-lotus.yml` (test Dart chặn lệch).
 private const val PINNED_CERT_SHA256 = "ad1be603b39b0c211c3ac4c4f890e1c85509209807a029380738089399be1f45"
-private const val ACTION_INSTALL_STATUS = "org.localsend.localsend_app.UPDATE_INSTALL_STATUS"
-
-/// Khai ở `AndroidManifest.xml` (`protectionLevel="signature"`).
-private const val STATUS_PERMISSION_SUFFIX = ".permission.UPDATE_STATUS"
 
 /// Mã lỗi trả về Dart (khớp `AndroidInstallResult`).
 private const val ERROR_BUSY = "UPDATE_BUSY"
@@ -42,7 +36,6 @@ object UpdateInstaller {
     private class Attempt(val context: Context, val onDone: (String?) -> Unit) {
         /// Khác `null` sau khi phiên đã `commit`, đang chờ hệ điều hành/người dùng.
         var sessionId: Int? = null
-        var receiver: BroadcastReceiver? = null
     }
 
     private val main = Handler(Looper.getMainLooper())
@@ -75,10 +68,11 @@ object UpdateInstaller {
                 abandonLeftovers(attempt.context)
                 val apk = File(path).canonicalFile
                 val updateDir = File(attempt.context.cacheDir, "update").canonicalFile
-                if (apk.parentFile != updateDir || !isAcceptable(attempt.context, apk)) {
+                val next = if (apk.parentFile == updateDir) acceptedVersionCode(attempt.context, apk) else null
+                if (next == null) {
                     finish(attempt, ERROR_REJECTED)
                 } else {
-                    writeSession(attempt, apk, sha256)
+                    writeSession(attempt, apk, sha256, next)
                 }
             } catch (e: IOException) {
                 finish(attempt, ERROR_STORAGE)
@@ -104,13 +98,12 @@ object UpdateInstaller {
     private fun complete(attempt: Attempt, error: String?) {
         if (current !== attempt) return
         current = null
-        attempt.receiver?.let { attempt.context.unregisterReceiver(it) }
-        attempt.receiver = null
         attempt.onDone(error)
     }
 
     /// Đúng gói của chính app, `versionCode` lớn hơn bản đang chạy, người ký duy nhất là chứng thư đã ghim.
-    private fun isAcceptable(context: Context, apk: File): Boolean {
+    /// Trả `versionCode` của gói (để [Relaunch] nhận ra đúng lần cập nhật này), `null` = từ chối.
+    private fun acceptedVersionCode(context: Context, apk: File): Long? {
         val pm = context.packageManager
         @Suppress("DEPRECATION")
         val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -118,25 +111,26 @@ object UpdateInstaller {
         } else {
             PackageManager.GET_SIGNATURES
         }
-        val next = pm.getPackageArchiveInfo(apk.path, flags) ?: return false
+        val next = pm.getPackageArchiveInfo(apk.path, flags) ?: return null
         val current = pm.getPackageInfo(context.packageName, 0)
         if (next.packageName != context.packageName || versionCode(next) <= versionCode(current)) {
-            return false
+            return null
         }
         // Một số bản Android trả `signingInfo` rỗng cho tệp APK chưa cài - khi đó đọc `signatures`; cả hai rỗng thì từ chối.
         @Suppress("DEPRECATION")
         val signers = (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) next.signingInfo?.apkContentsSigners else null)
             ?: next.signatures
-        val signer = signers?.singleOrNull() ?: return false
-        return hex(MessageDigest.getInstance("SHA-256").digest(signer.toByteArray())) == PINNED_CERT_SHA256
+        val signer = signers?.singleOrNull() ?: return null
+        val pinned = hex(MessageDigest.getInstance("SHA-256").digest(signer.toByteArray())) == PINNED_CERT_SHA256
+        return if (pinned) versionCode(next) else null
     }
 
-    private fun versionCode(info: PackageInfo): Long {
+    internal fun versionCode(info: PackageInfo): Long {
         @Suppress("DEPRECATION")
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) info.longVersionCode else info.versionCode.toLong()
     }
 
-    private fun writeSession(attempt: Attempt, apk: File, sha256: String) {
+    private fun writeSession(attempt: Attempt, apk: File, sha256: String, nextVersionCode: Long) {
         val context = attempt.context
         val installer = context.packageManager.packageInstaller
         val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
@@ -167,13 +161,13 @@ object UpdateInstaller {
             }
         }
         if (written) {
-            main.post { commit(attempt, sessionId) }
+            main.post { commit(attempt, sessionId, nextVersionCode) }
         } else {
             finish(attempt, ERROR_REJECTED)
         }
     }
 
-    private fun commit(attempt: Attempt, sessionId: Int) {
+    private fun commit(attempt: Attempt, sessionId: Int, nextVersionCode: Long) {
         val context = attempt.context
         val installer = context.packageManager.packageInstaller
         if (current !== attempt) {
@@ -181,13 +175,15 @@ object UpdateInstaller {
             return
         }
         try {
-            registerReceiver(attempt, sessionId)
-            // Hệ điều hành điền thêm extra vào PendingIntent nên phải "mutable"; intent chỉ gửi trong chính gói này.
-            val intent = Intent(ACTION_INSTALL_STATUS).setPackage(context.packageName)
+            Relaunch.expect(context, nextVersionCode)
+            // Kết quả về activity trung chuyển (không xuất ra ngoài) chứ không về receiver động: cài đè chính app thì tiến trình
+            // cũ bị dừng, hệ điều hành mở activity này trong tiến trình của bản MỚI để tự mở lại app (APP_INTEGRITY.md 2.7.2).
+            // Hệ điều hành điền thêm extra nên PendingIntent phải "mutable"; intent chỉ đích danh activity của chính gói này.
+            val intent = Intent(context, UpdateStatusActivity::class.java)
             var flags = PendingIntent.FLAG_UPDATE_CURRENT
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) flags = flags or PendingIntent.FLAG_MUTABLE
             installer.openSession(sessionId).use {
-                it.commit(PendingIntent.getBroadcast(context, sessionId, intent, flags).intentSender)
+                it.commit(PendingIntent.getActivity(context, sessionId, intent, flags).intentSender)
             }
             attempt.sessionId = sessionId
         } catch (e: Exception) {
@@ -196,34 +192,32 @@ object UpdateInstaller {
         }
     }
 
-    private fun registerReceiver(attempt: Attempt, sessionId: Int) {
-        val context = attempt.context
-        val statusReceiver = object : BroadcastReceiver() {
-            override fun onReceive(ctx: Context, intent: Intent) {
-                if (intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1) != sessionId) return
-                when (intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)) {
-                    // Màn xác nhận bắt buộc của Android; kết quả cuối về sau qua chính receiver này.
-                    PackageInstaller.STATUS_PENDING_USER_ACTION -> confirm(attempt, intent)
-                    PackageInstaller.STATUS_SUCCESS -> complete(attempt, null)
-                    PackageInstaller.STATUS_FAILURE_ABORTED -> complete(attempt, ERROR_CANCELLED)
-                    PackageInstaller.STATUS_FAILURE_STORAGE -> complete(attempt, ERROR_STORAGE)
-                    else -> complete(attempt, ERROR_FAILED)
-                }
-            }
+    /// Kết quả phiên cài, do [UpdateStatusActivity] chuyển tới (luồng chính). [activity] đang ở trên cùng nên mở được màn xác
+    /// nhận của Android và mở lại app.
+    fun onStatus(activity: Context, intent: Intent) {
+        val sessionId = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1)
+        val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
+        val attempt = current
+        if (attempt == null || attempt.sessionId != sessionId) {
+            // Tiến trình mới sau khi cài đè chính mình: không còn lượt nào đang chờ.
+            if (status == PackageInstaller.STATUS_SUCCESS) Relaunch.openIfSelfUpdated(activity, "install-status")
+            return
         }
-        val filter = IntentFilter(ACTION_INSTALL_STATUS)
-        // Dưới Android 13 receiver đăng ký động mở cho mọi app: chỉ nhận người gửi giữ quyền chữ ký của chính app.
-        val permission = context.packageName + STATUS_PERMISSION_SUFFIX
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            context.registerReceiver(statusReceiver, filter, permission, main, Context.RECEIVER_NOT_EXPORTED)
-        } else {
-            context.registerReceiver(statusReceiver, filter, permission, main)
+        when (status) {
+            // Màn xác nhận bắt buộc của Android; kết quả cuối về sau qua chính activity này.
+            PackageInstaller.STATUS_PENDING_USER_ACTION -> confirm(activity, attempt, intent)
+            PackageInstaller.STATUS_SUCCESS -> complete(attempt, null)
+            PackageInstaller.STATUS_FAILURE_ABORTED -> complete(attempt, ERROR_CANCELLED)
+            PackageInstaller.STATUS_FAILURE_STORAGE -> complete(attempt, ERROR_STORAGE)
+            else -> complete(attempt, ERROR_FAILED)
         }
-        attempt.receiver = statusReceiver
+        if (status != PackageInstaller.STATUS_PENDING_USER_ACTION && status != PackageInstaller.STATUS_SUCCESS) {
+            Relaunch.clearExpected(activity)
+        }
     }
 
     /// Chỉ mở màn xác nhận của ứng dụng hệ thống, không kèm quyền đọc/ghi URI nào của Lotus Share.
-    private fun confirm(attempt: Attempt, status: Intent) {
+    private fun confirm(activity: Context, attempt: Attempt, status: Intent) {
         @Suppress("DEPRECATION")
         val confirmation = status.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
         val target = confirmation?.let { attempt.context.packageManager.resolveActivity(it, 0)?.activityInfo }
@@ -234,7 +228,7 @@ object UpdateInstaller {
         confirmation.component = ComponentName(target.packageName, target.name)
         confirmation.flags = Intent.FLAG_ACTIVITY_NEW_TASK
         try {
-            attempt.context.startActivity(confirmation)
+            activity.startActivity(confirmation)
         } catch (e: Exception) {
             complete(attempt, ERROR_FAILED)
         }

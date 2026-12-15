@@ -606,6 +606,28 @@
       "download": "Download",
       "later": "Later"
     },
+    "updateFlow": {
+      "updateNow": "Update now",
+      "manual": "Download manually",
+      "retry": "Retry",
+      "downloading": "Downloading {percent}% ({received} / {total})",
+      "preparing": "Preparing the update download…",
+      "installingWindows": "Installing. Lotus Share will close and reopen.",
+      "installingScoop": "Updating via Scoop. Lotus Share will close and reopen.",
+      "installingAndroid": "Confirm the installation on the Android screen. Lotus Share will reopen afterwards.",
+      "errorNetwork": "Could not download the update. Check your Internet connection and try again.",
+      "errorIntegrity": "The downloaded package failed the security check and was deleted. Your current version is unchanged.",
+      "errorNotNewer": "No update newer than your version was found yet. Try again later.",
+      "errorUnsupported": "This installation cannot update itself. Please download the new version manually.",
+      "errorStorage": "Could not write the update file (not enough space or the file is locked).",
+      "errorBusy": "Another update is in progress. Try again in a moment.",
+      "errorInstallCancelled": "You cancelled the installation. Your current version is unchanged.",
+      "errorInstallFailed": "The installation did not succeed. Your current version is unchanged.",
+      "transferTitle": "Sending or receiving files",
+      "transferBody": "Updating will stop the file transfer in progress. Do you want to wait until it finishes?",
+      "transferWait": "Wait",
+      "transferUpdate": "Update anyway"
+    },
     "backup": {
       "title": "Back up to a file (free)",
       "description": "Save your favorite devices and settings that are not tied to this device to a JSON file you keep yourself, or restore them from such a file. Device names, keys, PIN, folders and receive history are never included. Nothing is sent to the internet.",

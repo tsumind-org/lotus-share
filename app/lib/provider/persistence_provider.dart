@@ -99,6 +99,9 @@ const _whatsNewKey = 'ls_whats_new';
 // người dùng đã bấm "Để sau".
 const _updateMinBuildKey = 'ls_update_min_build';
 const _updateDismissedBuildKey = 'ls_update_dismissed_build';
+// lotus-share: màn hình đang mở lúc bấm Cập nhật ngay, dạng "<tab>|<build đích>" - lần mở đầu của bản mới mở lại đúng chỗ
+// (APP_INTEGRITY.md 2.7.2), rồi xoá.
+const _updateResumeKey = 'ls_update_resume';
 
 final persistenceProvider = Provider<PersistenceService>((ref) {
   throw Exception('persistenceProvider not initialized');
@@ -303,6 +306,19 @@ class PersistenceService {
 
   Future<void> setUpdateDismissedBuild(int build) async {
     await _prefs.setInt(_updateDismissedBuildKey, build);
+  }
+
+  Future<void> setUpdateResume(String value) async {
+    await _prefs.setString(_updateResumeKey, value);
+  }
+
+  /// Đọc rồi xoá (đúng một lần).
+  Future<String?> takeUpdateResume() async {
+    final value = _prefs.getString(_updateResumeKey);
+    if (value != null) {
+      await _prefs.remove(_updateResumeKey);
+    }
+    return value;
   }
 
   Future<void> setAlias(String alias) async {

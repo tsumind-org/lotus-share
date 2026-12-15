@@ -154,6 +154,28 @@ impl RsUpdater {
         let _ = sink.add(event);
     }
 
+    /// Windows: chạy ngầm bộ cài Inno đã kiểm (ADR-0004 mục 2.4) rồi để Dart thoát app; bộ cài tự mở lại app (`/MOLAI=1`,
+    /// APP_INTEGRITY.md 2.7.2). Tiến trình bộ cài được tạo trong lúc lõi còn giữ handle chỉ-chia-sẻ-đọc đã băm (chống tráo tệp);
+    /// đường dẫn lấy từ gói đã kiểm, Dart không đưa vào được. Trả `None` khi bộ cài đã chạy.
+    #[frb(sync)]
+    pub fn install_windows(&self) -> Option<RsUpdateError> {
+        let guard = self.package.lock().unwrap_or_else(|e| e.into_inner());
+        let Some(package) = guard.as_ref() else {
+            return Some(RsUpdateError::Unsupported);
+        };
+        // Tên gói đã kiểm khớp khuôn của đích (lõi `Target::asset_name`): chỉ bộ cài Windows mang đuôi `-setup.exe`.
+        if !package.package.asset.ends_with("-setup.exe") {
+            return Some(RsUpdateError::Unsupported);
+        }
+        match spawn_inno(&package.path) {
+            Ok(()) => None,
+            Err(e) => {
+                tracing::warn!("Không chạy được bộ cài: {e}");
+                Some(RsUpdateError::Io)
+            }
+        }
+    }
+
     /// Thả gói đang giữ (đóng handle); không xoá tệp - dùng [clean_update_cache].
     #[frb(sync)]
     pub fn release(&self) {
@@ -168,5 +190,119 @@ impl RsUpdater {
 pub fn clean_update_cache(dir: String) {
     if is_update_dir(Path::new(&dir)) {
         localsend::update::clean(Path::new(&dir));
+    }
+}
+
+/// Tham số cài ngầm (ADR-0004 mục 2.4): không giao diện, không hộp thoại, tự đóng app nếu còn chạy, mở lại sau khi cài.
+pub(crate) const INNO_ARGS: [&str; 5] = [
+    "/VERYSILENT",
+    "/SUPPRESSMSGBOXES",
+    "/NORESTART",
+    "/CLOSEAPPLICATIONS",
+    "/MOLAI=1",
+];
+
+/// Nhật ký của bộ cài cạnh thư mục `update` (không nằm trong đó: [clean_update_cache] không xoá nó), để tra khi mở lại lỗi.
+fn inno_log_arg(installer: &Path) -> Option<String> {
+    let cache = installer.parent()?.parent()?;
+    Some(format!("/LOG={}", cache.join("cap-nhat.log").display()))
+}
+
+#[cfg(windows)]
+fn spawn_inno(installer: &Path) -> std::io::Result<()> {
+    let mut cmd = std::process::Command::new(installer);
+    cmd.args(INNO_ARGS);
+    if let Some(log) = inno_log_arg(installer) {
+        cmd.arg(log);
+    }
+    cmd.spawn().map(|_| ())
+}
+
+#[cfg(not(windows))]
+fn spawn_inno(_installer: &Path) -> std::io::Result<()> {
+    Err(std::io::Error::from(std::io::ErrorKind::Unsupported))
+}
+
+/// Lệnh PowerShell cố định (không ghép chuỗi nào từ ngoài): chờ app thoát, `scoop update lotus-share`, rồi mở lại app đúng
+/// một lần từ thư mục Scoop (APP_INTEGRITY.md 2.7 bảng kênh "Windows - winget / Scoop", 2.7.2). PID lấy từ biến môi trường.
+pub(crate) const SCOOP_SCRIPT: &str = "$ErrorActionPreference = 'Continue'; \
+Wait-Process -Id ([int]$env:LOTUS_SHARE_PID) -Timeout 120 -ErrorAction SilentlyContinue; \
+scoop update lotus-share *> $null; \
+$p = scoop prefix lotus-share; \
+if ($p) { Start-Process -FilePath (Join-Path $p 'lotus_share.exe') }";
+
+/// Windows - bản cài qua Scoop: chạy ngầm trình quản lý gói (không tự ghi đè tệp do Scoop quản lý) rồi để Dart thoát app.
+/// Trả `None` khi đã giao việc cho tiến trình nền.
+#[frb(sync)]
+pub fn run_scoop_update() -> Option<RsUpdateError> {
+    match spawn_scoop() {
+        Ok(()) => None,
+        Err(e) => {
+            tracing::warn!("Không chạy được scoop update: {e}");
+            Some(RsUpdateError::Unsupported)
+        }
+    }
+}
+
+#[cfg(windows)]
+fn spawn_scoop() -> std::io::Result<()> {
+    use std::os::windows::process::CommandExt;
+    const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+    let root = std::env::var_os("SystemRoot").ok_or(std::io::ErrorKind::NotFound)?;
+    let ps = Path::new(&root).join(r"System32\WindowsPowerShell\v1.0\powershell.exe");
+    std::process::Command::new(ps)
+        .args([
+            "-NoProfile",
+            "-NonInteractive",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-Command",
+            SCOOP_SCRIPT,
+        ])
+        .env("LOTUS_SHARE_PID", std::process::id().to_string())
+        .creation_flags(CREATE_NO_WINDOW)
+        .spawn()
+        .map(|_| ())
+}
+
+#[cfg(not(windows))]
+fn spawn_scoop() -> std::io::Result<()> {
+    Err(std::io::Error::from(std::io::ErrorKind::Unsupported))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn inno_log_nam_canh_thu_muc_update() {
+        let p = Path::new("/tmp/Cache/update/lotus-share_26.12.0101_windows-x64-setup.exe");
+        assert_eq!(
+            inno_log_arg(p).as_deref(),
+            Some("/LOG=/tmp/Cache/cap-nhat.log")
+        );
+    }
+
+    #[test]
+    fn inno_tu_mo_lai_va_khong_giao_dien() {
+        for a in ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/MOLAI=1"] {
+            assert!(INNO_ARGS.contains(&a));
+        }
+    }
+
+    #[test]
+    fn lenh_scoop_khong_ghep_chuoi_ngoai() {
+        // Giá trị ngoài duy nhất (PID) đi qua biến môi trường; không có chỗ định dạng nào trong lệnh.
+        assert!(SCOOP_SCRIPT.contains("$env:LOTUS_SHARE_PID"));
+        assert!(SCOOP_SCRIPT.contains("scoop update lotus-share"));
+    }
+
+    #[test]
+    fn khong_co_goi_thi_khong_cai() {
+        let u = create_updater();
+        assert!(matches!(
+            u.install_windows(),
+            Some(RsUpdateError::Unsupported)
+        ));
     }
 }

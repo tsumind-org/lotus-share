@@ -2,9 +2,6 @@
 
     <uses-permission android:name="android.permission.INTERNET"/>
 
-    <!-- lotus-share: chỉ chính app (cùng chữ ký) gửi được kết quả cài bản cập nhật (UpdateInstaller). -->
-    <permission android:name="${applicationId}.permission.UPDATE_STATUS" android:protectionLevel="signature" />
-    <uses-permission android:name="${applicationId}.permission.UPDATE_STATUS" />
     <!-- lotus-share: MulticastLock (MainActivity) - nhận gói khám phá thiết bị trên Wi-Fi. Quyền thường, không hỏi người dùng. -->
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
 
@@ -79,6 +76,15 @@
             </intent-filter>
 
         </activity>
+
+        <!-- lotus-share: nhận kết quả cài bản cập nhật và tự mở lại app (UpdateInstaller, Relaunch). Không xuất ra ngoài. -->
+        <activity
+            android:name=".UpdateStatusActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
         <!-- Quick tile to launch the app -->
         <service

@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Kiểm bộ cài Inno theo người dùng + bước chuyển từ bản cài cũ (CN2, ADR-0004) trên máy Windows dùng một lần (runner CI).
 
@@ -11,11 +11,15 @@
   Ca 4: bản cũ cài theo máy ({commonpf}\Lotus Share, có quy tắc tường lửa) => bản mới cài ngầm gỡ bản theo máy và tạo quy
         tắc tường lửa cho .exe mới trong MỘT bước nâng quyền (runner không bật hộp thoại UAC).
   Ca 5: còn bản theo máy (lần trước từ chối UAC) + đã có bản ở chỗ mới => cập nhật ngầm không bước nâng quyền.
+  Ca 6: cập nhật ngầm có /MOLAI=1 (app gọi) => chạy lại lotus_share.exe; không có cờ (ca 2) => không chạy.
+  Ca 7: đã cài bản mới hơn => bộ cài cũ hơn chạy ngầm thoát mã 1, không đè (chống hạ cấp lần hai).
 #>
 [CmdletBinding()]
 param(
   [Parameter(Mandatory)] [string]$OldSetup,
-  [Parameter(Mandatory)] [string]$NewSetup
+  [Parameter(Mandatory)] [string]$NewSetup,
+  # Bộ cài cùng mã, phiên bản cao hơn (iscc /DMyAppVersion=...), cho ca 7.
+  [Parameter(Mandatory)] [string]$HigherSetup
 )
 
 $ErrorActionPreference = 'Stop'
@@ -52,6 +56,13 @@ function CaiMoi() {
 }
 
 function CoNangQuyen([string]$log) { [bool](Select-String -Path $log -SimpleMatch '[elevate-run]' -Quiet) }
+
+# Log Inno có mục [Run] chạy lotus_share.exe (tải giả không phải .exe thật nên chỉ kiểm bộ cài có chạy hay không).
+function CoMoLai([string]$log) {
+  # Phân biệt hoa/thường: dòng chép tệp "Dest filename: ..." cũng chứa đường dẫn này.
+  [bool](Select-String -Path $log -SimpleMatch '-- Run entry --' -CaseSensitive -Quiet) -and
+    [bool](Select-String -Path $log -SimpleMatch "Filename: $NewExe" -CaseSensitive -Quiet)
+}
 
 function GiaTriRun() { (Get-ItemProperty $RunKey -Name 'lotus-share' -ErrorAction SilentlyContinue).'lotus-share' }
 
@@ -96,6 +107,24 @@ Dat (Test-Path $NewExe) 'vẫn ở thư mục mới'
 Dat (-not (CoNangQuyen $log)) 'log không có bước nâng quyền'
 Dat ((QuyTacTuongLua $NewExe).Count -eq 0) 'không bước nâng quyền khi cập nhật ngầm'
 KiemRun "`"$NewExe`" --hidden" 'khoá tự khởi động giữ nguyên'
+Dat (-not (CoMoLai $log)) 'không có /MOLAI=1 => không tự mở app'
+
+Write-Host '== Ca 6: cập nhật một chạm từ app (/MOLAI=1) tự mở lại'
+$script:soLog++
+$log = Join-Path $LogDir "moi-$script:soLog.log"
+# Tải giả không chạy được => bộ cài báo lỗi mục [Run] (đã chặn hộp thoại); mã thoát không phải điều cần kiểm ở đây.
+Start-Process -FilePath $NewSetup -ArgumentList @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/MOLAI=1', "/LOG=`"$log`"") -Wait | Out-Null
+Dat (CoMoLai $log) 'có /MOLAI=1 => chạy lại lotus_share.exe sau khi cài'
+
+Write-Host '== Ca 7: không hạ cấp khi cập nhật ngầm'
+Chay $HigherSetup @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART')
+$cao = (Get-ItemProperty "HKCU:\$AppKey").DisplayVersion
+$script:soLog++
+$log = Join-Path $LogDir "moi-$script:soLog.log"
+$p = Start-Process -FilePath $NewSetup -ArgumentList @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/LOG=`"$log`"") -Wait -PassThru
+Dat ($p.ExitCode -eq 1) "bộ cài cũ hơn thoát mã 1 (được $($p.ExitCode))"
+Dat ((Get-ItemProperty "HKCU:\$AppKey").DisplayVersion -eq $cao) "phiên bản đã cài giữ nguyên $cao"
+Dat ([bool](Select-String -Path $log -SimpleMatch '[ha-cap]' -Quiet)) 'log ghi lý do dừng'
 
 Write-Host '== Ca 3: gỡ ngầm'
 Chay (Join-Path $NewDir 'unins000.exe') @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART')

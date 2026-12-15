@@ -20,13 +20,16 @@
     "test": "app/test/unit/util/update_check_test.dart",
     "unofficial_test": {
       "na": "Android: modal so chứng thư APK (PackageManager) với vân tay ghim làm ở Phase CN2 mục Modal (docs/PLAN.md), đổi thành đường dẫn test cùng PR đó; Windows: bản chưa ký Authenticode (SignPath đang chờ, docs/PLAN.md)"
+    },
+    "silent_test": "app/test/unit/util/update_flow_test.dart",
+    "relaunch": {
+      "test": "app/test/unit/util/update_resume_test.dart",
+      "device_check": ""
     }
   },
   "legacy_mechanism": "https://lotus.tsumind.com/phien-ban.json (docs/vi/CAP-NHAT-BAT-BUOC.md; giữ tới khi có bản kê chung - SEC3/INT1)",
   "install_scope": "per-user",
-  "silent_update": {
-    "na": "Bản đã phát hành chỉ mở trang tải. Cập nhật một chạm đang làm ở Phase CN2 (docs/adr/0004-cn2-cap-nhat-mot-cham.md): đổi thành true + update_gate.silent_test cùng PR modal cập nhật trong app"
-  },
+  "silent_update": true,
   "install_scope_ghi_chu": "per-user áp cho Windows (bộ cài Inno, CN2). Linux APT/RPM (/opt, cần sudo) và macOS (/Applications) là kênh cũ giữ nguyên tới Phase Linux sau CN2 (ADR-0004 mục 4); macOS dừng theo ADR-0009",
   "version_raise": {
     "environment": "versions",
@@ -37,5 +40,6 @@
       "asset": "lotus-share_{version}_windows-x64.zip"
     }
   },
-  "version_raise_ghi_chu": "Release tạo ở dạng nháp và chủ dự án bấm Publish bằng tay ⇒ sự kiện release: published kích hoạt kenh-phat-hanh.yml (nâng github); release-lotus.yml không có job nang-latest vì không có job xuất bản tự động. Cổng --kiem-da-noi chạy ở job prepare khi đẩy nhãn."
+  "version_raise_ghi_chu": "Release tạo ở dạng nháp và chủ dự án bấm Publish bằng tay ⇒ sự kiện release: published kích hoạt kenh-phat-hanh.yml (nâng github); release-lotus.yml không có job nang-latest vì không có job xuất bản tự động. Cổng --kiem-da-noi chạy ở job prepare khi đẩy nhãn.",
+  "silent_update_ghi_chu": "Windows: bộ cài Inno theo người dùng chạy ngầm từ lõi Rust (/VERYSILENT, /MOLAI=1 tự mở lại) - kiểm cài thật ở CI `inno` (support/scripts/kiem-bo-cai-windows.ps1 ca 2, 6, 7); Scoop: scoop update ngầm; Android: PackageInstaller + UpdateStatusActivity/Relaunch.kt. relaunch.device_check còn trống tới đợt thử máy thật CN2 (👤 Windows + Android, cập nhật từ bản N-1) - điền trước bản phát hành có CN2."
 }

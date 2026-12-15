@@ -1,0 +1,295 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:localsend_app/util/native/android_installer.dart';
+import 'package:localsend_app/util/update_channel.dart';
+import 'package:localsend_isolates/rust/api/cancel.dart';
+import 'package:localsend_isolates/rust/api/update.dart';
+import 'package:logging/logging.dart';
+
+final _logger = Logger('UpdateFlow');
+
+/// Kết quả bước cài.
+enum UpdateInstallOutcome {
+  /// Đã giao trình cài/trình quản lý gói; app sắp thoát (Windows) hoặc hệ điều hành đang cài (Android).
+  started,
+
+  /// Người dùng bấm huỷ ở màn xác nhận của Android.
+  cancelled,
+
+  /// Gói không qua phép kiểm lần hai (Android: tên gói, phiên bản, chứng thư, SHA-256).
+  rejected,
+
+  /// Thiếu dung lượng / không ghi được.
+  storage,
+  busy,
+  unsupported,
+  failed,
+}
+
+/// Lý do dừng, hiện cho người dùng một câu (APP_INTEGRITY.md 2.7 bước 5).
+enum UpdateFailure {
+  network,
+
+  /// Chữ ký, mô tả gói, băm, kích thước sai: gói đã bị xoá.
+  integrity,
+  notNewer,
+  unsupported,
+  storage,
+  busy,
+  installCancelled,
+  installFailed,
+}
+
+/// Phần việc chạm hệ thống của luồng cập nhật, tách ra để test giao diện không cần lõi Rust.
+abstract class UpdateBackend {
+  /// Tải + kiểm gói (chỉ kênh có bước tải). Sự kiện cuối luôn là `ready` hoặc `failed`.
+  Stream<RsUpdateEvent> download();
+
+  /// Huỷ lượt tải đang chạy (lõi xoá tệp tạm).
+  void cancel();
+
+  /// Giao gói đã kiểm ([ready] = `null` với Scoop) cho trình cài của nền tảng.
+  Future<UpdateInstallOutcome> install(RsUpdateEvent_Ready? ready);
+
+  /// Rời modal: huỷ lượt tải còn chạy, thả gói đang giữ.
+  void dispose();
+}
+
+UpdateFailure failureOf(RsUpdateError e) => switch (e) {
+  RsUpdateError.network => UpdateFailure.network,
+  RsUpdateError.tooLarge ||
+  RsUpdateError.badSignature ||
+  RsUpdateError.mismatch ||
+  RsUpdateError.hashMismatch => UpdateFailure.integrity,
+  RsUpdateError.notNewer => UpdateFailure.notNewer,
+  RsUpdateError.unsupported => UpdateFailure.unsupported,
+  RsUpdateError.busy => UpdateFailure.busy,
+  RsUpdateError.io => UpdateFailure.storage,
+  // Huỷ do chính người dùng bấm: modal về trạng thái đầu, không coi là lỗi (xử lý ở [UpdateFlow]).
+  RsUpdateError.cancelled => UpdateFailure.installCancelled,
+};
+
+UpdateFailure? failureOfInstall(UpdateInstallOutcome o) => switch (o) {
+  UpdateInstallOutcome.started => null,
+  UpdateInstallOutcome.cancelled => UpdateFailure.installCancelled,
+  UpdateInstallOutcome.rejected => UpdateFailure.integrity,
+  UpdateInstallOutcome.storage => UpdateFailure.storage,
+  UpdateInstallOutcome.busy => UpdateFailure.busy,
+  UpdateInstallOutcome.unsupported => UpdateFailure.unsupported,
+  UpdateInstallOutcome.failed => UpdateFailure.installFailed,
+};
+
+enum UpdatePhase { idle, downloading, installing, failed }
+
+/// Máy trạng thái của modal (ADR-0004 mục 2.7): Cập nhật ngay ⇒ tải (%, Huỷ) ⇒ cài; lỗi ⇒ một câu + Thử lại + Tải thủ công.
+///
+/// Mỗi lần bấm (kể cả Thử lại) là một lượt mới với số lượt riêng: sự kiện/kết quả muộn của lượt cũ (vd. Android trả
+/// `cancelled` cho lượt bị bỏ) không đè trạng thái lượt mới (rà #164, #175).
+class UpdateFlow extends ChangeNotifier {
+  final UpdateBackend backend;
+  final UpdateChannel channel;
+
+  /// Gọi ngay trước bước cài: hỏi khi đang gửi/nhận tệp, lưu màn hình để mở lại. `false` ⇒ dừng, về trạng thái đầu.
+  final Future<bool> Function() beforeInstall;
+
+  UpdateFlow({required this.backend, required this.channel, required this.beforeInstall});
+
+  UpdatePhase _phase = UpdatePhase.idle;
+  int _received = 0;
+  int _total = 0;
+  UpdateFailure? _failure;
+  int _attempt = 0;
+  StreamSubscription<RsUpdateEvent>? _sub;
+  RsUpdateEvent_Ready? _ready;
+  bool _disposed = false;
+
+  UpdatePhase get phase => _phase;
+  int get received => _received;
+  int get total => _total;
+  UpdateFailure? get failure => _failure;
+
+  /// Tỉ lệ đã tải (0..1), `null` khi chưa biết tổng.
+  double? get fraction => _total > 0 ? (_received / _total).clamp(0.0, 1.0) : null;
+
+  void _set(UpdatePhase phase, {UpdateFailure? failure}) {
+    if (_disposed) {
+      return;
+    }
+    _phase = phase;
+    _failure = failure;
+    notifyListeners();
+  }
+
+  /// Có nút Thử lại khi đang cài: Android chặn im lặng màn xác nhận khi app ở nền, lượt cài treo tới khi thử lại (rà #175).
+  bool get canRetryInstall => _phase == UpdatePhase.installing && channel == UpdateChannel.androidApk && _ready != null;
+
+  /// Cập nhật ngay / Thử lại.
+  Future<void> start() async {
+    if (_phase == UpdatePhase.downloading || _phase == UpdatePhase.installing && !canRetryInstall) {
+      return;
+    }
+    final attempt = ++_attempt;
+    await _sub?.cancel();
+    _sub = null;
+    final ready = _ready;
+    // Android huỷ/treo màn xác nhận: gói đã kiểm vẫn dùng được. Bị từ chối ở phép kiểm lần hai thì tải lại từ đầu.
+    if (ready != null && channel == UpdateChannel.androidApk && _failure != UpdateFailure.integrity) {
+      // Gói đã kiểm vẫn nằm trong thư mục đệm (lõi còn giữ handle): giao lại, không tải lại.
+      unawaited(_install(attempt, ready));
+      return;
+    }
+    _ready = null;
+    if (!channel.downloads) {
+      unawaited(_install(attempt, null));
+      return;
+    }
+    _received = 0;
+    _total = 0;
+    _set(UpdatePhase.downloading);
+    _sub = backend.download().listen(
+      (event) {
+        if (attempt != _attempt) {
+          return;
+        }
+        switch (event) {
+          case RsUpdateEvent_Progress(:final received, :final total):
+            _received = received.toInt();
+            _total = total.toInt();
+            _set(UpdatePhase.downloading);
+          case RsUpdateEvent_Ready():
+            _ready = event;
+            unawaited(_install(attempt, event));
+          case RsUpdateEvent_Failed(:final reason):
+            if (reason == RsUpdateError.cancelled) {
+              _set(UpdatePhase.idle);
+            } else {
+              _set(UpdatePhase.failed, failure: failureOf(reason));
+            }
+        }
+      },
+      onError: (Object e) {
+        _logger.warning('Update download error', e);
+        if (attempt == _attempt) {
+          _set(UpdatePhase.failed, failure: UpdateFailure.network);
+        }
+      },
+    );
+  }
+
+  Future<void> _install(int attempt, RsUpdateEvent_Ready? ready) async {
+    _set(UpdatePhase.installing);
+    final go = await beforeInstall();
+    if (attempt != _attempt) {
+      return;
+    }
+    if (!go) {
+      _set(UpdatePhase.idle);
+      return;
+    }
+    final outcome = await backend.install(ready);
+    if (attempt != _attempt) {
+      return;
+    }
+    final failure = failureOfInstall(outcome);
+    if (failure != null) {
+      _set(UpdatePhase.failed, failure: failure);
+    }
+    // started: Windows thoát app ngay sau đó; Android chờ hệ điều hành cài và dừng tiến trình - giữ "Đang cài".
+  }
+
+  /// Huỷ khi đang tải: về trạng thái đầu (lõi xoá tệp tạm).
+  void cancel() {
+    if (_phase != UpdatePhase.downloading) {
+      return;
+    }
+    _attempt++;
+    backend.cancel();
+    unawaited(_sub?.cancel());
+    _sub = null;
+    _set(UpdatePhase.idle);
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    _attempt++;
+    unawaited(_sub?.cancel());
+    backend.dispose();
+    super.dispose();
+  }
+}
+
+/// Backend thật: lõi Rust (`RsUpdater`) + trình cài của nền tảng.
+class RustUpdateBackend implements UpdateBackend {
+  final UpdateEnvironment env;
+  final String latest;
+  final String current;
+
+  /// Windows: thoát app sau khi bộ cài/Scoop đã nhận việc (để bộ cài thay tệp và mở lại app).
+  final Future<void> Function() exitApp;
+
+  RustUpdateBackend({required this.env, required this.latest, required this.current, required this.exitApp});
+
+  RsUpdater? _updater;
+  RsCancellationToken? _token;
+
+  @override
+  Stream<RsUpdateEvent> download() {
+    final target = env.target;
+    final dir = env.cacheDir;
+    if (target == null || dir == null) {
+      return Stream.value(const RsUpdateEvent.failed(reason: RsUpdateError.unsupported));
+    }
+    // FRB không huỷ future Rust khi Dart chỉ bỏ Stream: mỗi lượt một token mới, rời/huỷ luôn `cancel()` (rà #164).
+    _token?.cancel();
+    final token = createCancellationToken();
+    _token = token;
+    final updater = _updater ??= createUpdater();
+    return updater.fetch(dir: dir, platform: target.platform, arch: target.arch, latest: latest, current: current, cancelToken: token);
+  }
+
+  @override
+  void cancel() => _token?.cancel();
+
+  @override
+  Future<UpdateInstallOutcome> install(RsUpdateEvent_Ready? ready) async {
+    switch (env.channel) {
+      case UpdateChannel.innoUser:
+        final error = _updater?.installWindows();
+        if (ready == null || error != null) {
+          _logger.warning('Windows installer not started: $error');
+          return error == RsUpdateError.unsupported ? UpdateInstallOutcome.unsupported : UpdateInstallOutcome.failed;
+        }
+        await exitApp();
+        return UpdateInstallOutcome.started;
+      case UpdateChannel.scoop:
+        final error = runScoopUpdate();
+        if (error != null) {
+          return UpdateInstallOutcome.unsupported;
+        }
+        await exitApp();
+        return UpdateInstallOutcome.started;
+      case UpdateChannel.androidApk:
+        if (ready == null) {
+          return UpdateInstallOutcome.failed;
+        }
+        return switch (await installUpdateAndroid(path: ready.path, sha256: ready.sha256)) {
+          AndroidInstallResult.installed => UpdateInstallOutcome.started,
+          AndroidInstallResult.busy => UpdateInstallOutcome.busy,
+          AndroidInstallResult.rejected => UpdateInstallOutcome.rejected,
+          AndroidInstallResult.cancelled => UpdateInstallOutcome.cancelled,
+          AndroidInstallResult.storage => UpdateInstallOutcome.storage,
+          AndroidInstallResult.failed => UpdateInstallOutcome.failed,
+        };
+      case UpdateChannel.manual:
+        return UpdateInstallOutcome.unsupported;
+    }
+  }
+
+  @override
+  void dispose() {
+    _token?.cancel();
+    _updater?.release();
+  }
+}

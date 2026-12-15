@@ -13,7 +13,10 @@
 #endif
 
 #define MyAppName "Lotus Share"
+; CI dựng bộ cài phiên bản khác để thử chống hạ cấp: iscc /DMyAppVersion=...
+#ifndef MyAppVersion
 #define MyAppVersion "26.11.1901"
+#endif
 #define MyAppPublisher "TsuMIND"
 #define MyAppURL "https://lotus.tsumind.com"
 #define MyAppExeName "lotus_share.exe"
@@ -139,6 +142,9 @@ Type: files; Name: "{userprograms}\{cm:NetDoctorName}.lnk"
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
+; lotus-share: tự mở lại app đúng một lần sau cập nhật một chạm (APP_INTEGRITY.md 2.7.2, HD-0214). Chỉ app truyền /MOLAI=1;
+; winget, Scoop, người dùng tự chạy bộ cài không truyền => không tự bật app.
+Filename: "{app}\{#MyAppExeName}"; Flags: nowait; Check: MoLaiSauCapNhat
 
 [Code]
 // lotus-share: chuyển bản cài cũ sang cài theo người dùng ở {userpf}\TsuMIND\Lotus Share (CN2, ADR-0004).
@@ -241,11 +247,64 @@ begin
   end;
 end;
 
+// Một phần của phiên bản "YY.M.DDNN" theo số (thiếu/sai => -1).
+function VersionPart(V: String; Index: Integer): Integer;
+var
+  I, P: Integer;
+begin
+  for I := 1 to Index do
+  begin
+    P := Pos('.', V);
+    if P = 0 then
+    begin
+      Result := -1;
+      exit;
+    end;
+    V := Copy(V, P + 1, Length(V));
+  end;
+  P := Pos('.', V);
+  if P > 0 then
+    V := Copy(V, 1, P - 1);
+  Result := StrToIntDef(V, -1);
+end;
+
+// A > B theo số từng phần (không so chuỗi: 26.12.0101 > 26.9.3001).
+function VersionGreater(A, B: String): Boolean;
+var
+  I, X, Y: Integer;
+begin
+  Result := False;
+  for I := 0 to 2 do
+  begin
+    X := VersionPart(A, I);
+    Y := VersionPart(B, I);
+    if X <> Y then
+    begin
+      Result := X > Y;
+      exit;
+    end;
+  end;
+end;
+
+function MoLaiSauCapNhat(): Boolean;
+begin
+  Result := ExpandConstant('{param:MOLAI|0}') = '1';
+end;
+
 function InitializeSetup(): Boolean;
 var
-  Prev: String;
+  Prev, Installed: String;
   Shell, Lnk: Variant;
 begin
+  // Chống hạ cấp lần hai (lần một ở lõi Rust, ADR-0004 mục 2.4): cài ngầm đè bản MỚI HƠN thì thoát mã 1. Cùng phiên bản
+  // (sửa cài đặt) vẫn cho; cài có giao diện là người dùng tự chọn.
+  if WizardSilent and RegQueryStringValue(HKCU, UninstallRoot + CurrentAppKey, 'DisplayVersion', Installed) and
+    VersionGreater(Installed, '{#MyAppVersion}') then
+  begin
+    Log('[ha-cap] bản đã cài ' + Installed + ' mới hơn {#MyAppVersion}: dừng');
+    Result := False;
+    exit;
+  end;
   AddMachineUninstaller(HKLM32, CurrentAppKey);
   AddMachineUninstaller(HKLM32, LegacyAppKey);
   if IsWin64 then

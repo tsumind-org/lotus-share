@@ -890,6 +890,8 @@ class _Translations$lotus$vi extends Translations$lotus$en {
   @override
   late final _Translations$lotus$updateAvailable$vi updateAvailable = _Translations$lotus$updateAvailable$vi._(_root);
   @override
+  late final _Translations$lotus$updateFlow$vi updateFlow = _Translations$lotus$updateFlow$vi._(_root);
+  @override
   late final _Translations$lotus$backup$vi backup = _Translations$lotus$backup$vi._(_root);
   @override
   late final _Translations$lotus$messageInput$vi messageInput = _Translations$lotus$messageInput$vi._(_root);
@@ -1666,6 +1668,55 @@ class _Translations$lotus$updateAvailable$vi extends Translations$lotus$updateAv
   String get download => 'Tải bản mới';
   @override
   String get later => 'Để sau';
+}
+
+// Path: lotus.updateFlow
+class _Translations$lotus$updateFlow$vi extends Translations$lotus$updateFlow$en {
+  _Translations$lotus$updateFlow$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+  final TranslationsVi _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get updateNow => 'Cập nhật ngay';
+  @override
+  String get manual => 'Tải thủ công';
+  @override
+  String get retry => 'Thử lại';
+  @override
+  String downloading({required Object percent, required Object received, required Object total}) => 'Đang tải ${percent}% (${received} / ${total})';
+  @override
+  String get preparing => 'Đang chuẩn bị tải bản cập nhật…';
+  @override
+  String get installingWindows => 'Đang cài đặt. Lotus Share sẽ tự đóng và mở lại.';
+  @override
+  String get installingScoop => 'Đang cập nhật qua Scoop. Lotus Share sẽ tự đóng và mở lại.';
+  @override
+  String get installingAndroid => 'Hãy xác nhận cài đặt trên màn hình của Android. Lotus Share sẽ tự mở lại sau khi cài.';
+  @override
+  String get errorNetwork => 'Không tải được bản cập nhật. Hãy kiểm tra kết nối Internet rồi thử lại.';
+  @override
+  String get errorIntegrity => 'Gói tải về không qua được phép kiểm an toàn nên đã bị xoá. Bản đang dùng vẫn nguyên vẹn.';
+  @override
+  String get errorNotNewer => 'Chưa tìm thấy gói cập nhật mới hơn bản đang dùng. Hãy thử lại sau.';
+  @override
+  String get errorUnsupported => 'Bản cài này chưa tự cập nhật được. Hãy tải thủ công bản mới.';
+  @override
+  String get errorStorage => 'Không ghi được tệp cập nhật (thiếu dung lượng hoặc tệp đang bị khoá).';
+  @override
+  String get errorBusy => 'Đang có một lượt cập nhật khác. Hãy thử lại sau giây lát.';
+  @override
+  String get errorInstallCancelled => 'Bạn đã huỷ cài đặt. Bản đang dùng vẫn giữ nguyên.';
+  @override
+  String get errorInstallFailed => 'Cài đặt không thành công. Bản đang dùng vẫn giữ nguyên.';
+  @override
+  String get transferTitle => 'Đang gửi hoặc nhận tệp';
+  @override
+  String get transferBody => 'Cập nhật sẽ dừng việc gửi hoặc nhận tệp đang chạy. Bạn muốn đợi xong rồi cập nhật?';
+  @override
+  String get transferWait => 'Đợi xong';
+  @override
+  String get transferUpdate => 'Vẫn cập nhật';
 }
 
 // Path: lotus.backup
