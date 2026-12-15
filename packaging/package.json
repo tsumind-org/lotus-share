@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "lotus-share",
-  "winget": "tsudev.LotusShare",
+  "winget": "tsumind.LotusShare",
   "homepage": "https://lotus.tsumind.com",
   "license": "Apache-2.0",
   "description": {

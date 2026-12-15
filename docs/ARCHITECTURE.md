@@ -40,7 +40,7 @@ Loại sản phẩm: **đa nền tảng (máy tính + điện thoại)** - bản
 
 **Cổng sang GĐ2** (quy tắc 2 - đạt đủ mới coi Linux là việc ưu tiên):
 
-- [ ] Phát hành ổn định trên kênh chính GĐ1: winget `tsudev.LotusShare` được gộp (PR microsoft/winget-pkgs#478033) **và**
+- [ ] Phát hành ổn định trên kênh chính GĐ1: winget `tsumind.LotusShare` được gộp (HD-0217 thay PR cũ microsoft/winget-pkgs#478033) **và**
       Google Play bản chính thức (hoặc Microsoft Store)
 - [ ] 0 lỗi mức cao đang mở (issue nhãn mức cao + `security.yml`/OSV)
 - [ ] Đạt ngân sách tốc độ `LANGUAGE_SELECTION.md` 5.1 và cổng `APP_INTEGRITY.md` (phiếu `20261125-INT1`, Phase SEC3)

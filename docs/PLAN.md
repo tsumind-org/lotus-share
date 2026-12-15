@@ -116,9 +116,10 @@ Nghiệm thu: website build + a11y + theme 0 lỗi; `check-hosts.sh lotus` đạ
       Cài đặt; test widget + parse
 - [ ] Android B - đổi `applicationId` `com.tsumind.lotusshare` (cùng keystore, `ANDROID_CERT_SHA256` không đổi) ở bản phát hành
       SAU bản cầu nối; app mới thấy gói cũ (`<queries>`) ⇒ nhắc một lần nhập Sao lưu + gỡ bản cũ; bật trường ở `phien-ban.json`
-- [ ] B10: winget `tsumind.LotusShare`, bucket Scoop `tsumind`, APT/RPM theo cầu nối `PACKAGING.md`; bản cầu nối kênh cũ
+- [x] B10: winget `tsumind.LotusShare` (winget-pkgs#507314 chờ duyệt, thay #478033), bucket Scoop `tsumind`, `pkg.tsumind.com` (15/12/2026,
+      HD-0217; gói chuyển tiếp `tsudev-lotus` giữ; không cần bản cầu nối winget - mã cũ chưa từng được duyệt)
 - [ ] 👤 Cửa hàng: listing mới nếu đổi `applicationId` (không tự gỡ listing cũ)
-- [ ] Gỡ mẫu nhóm 5 khỏi `allowlist-legacy.txt`; nhóm 4 thu về đúng tệp Linux/macOS/iOS giữ vĩnh viễn sau Android B
+- [ ] (nhóm 5 đã gỡ khỏi `allowlist-legacy.txt` 15/12) nhóm 4 thu về đúng tệp Linux/macOS/iOS giữ vĩnh viễn sau Android B
 
 ## Phase CN2 - Cập nhật một chạm + vị trí cài/dữ liệu `TsuMIND` (`APP_INTEGRITY.md` 2.2/2.7/2.7.1, `INSTALL_LOCATIONS.md`, phiếu KN-0049)
 
@@ -170,6 +171,7 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
       đọc bản kê chung tsumind.com), HD-0148 (nút gradient, kính mờ thanh đầu/menu/hộp thoại - token đã sinh trong `product_tokens.g.dart`)
 - [ ] `app-integrity.json` (`install_scope: per-user`, `silent_update`), `docs/ARCHITECTURE.md` bảng 3 thư mục (15/12/2026: `silent_update: true`
       + `silent_test` + `relaunch` đã khai; còn bảng 3 thư mục)
+- [ ] Huy hiệu bản cũ vàng/đỏ `update_gate.badge` (APP_INTEGRITY 2.6, cổng nhắc từ 13.98.0) TRƯỚC bản phát hành có CN2
 - [ ] `network-egress.json` (NB1R, ADR-0004 mục 2.8) TRƯỚC bản phát hành có CN2: đo 15/12 cổng `check-network-egress.sh` còn 19 vi phạm cũ
       (máy chủ tín hiệu WebRTC `signal.*` ghép chuỗi, `allowBackup`, `usesCleartextTraffic`, tệp macOS, script website) - PR riêng
 - [x] Đồng bộ quy ước 13.95.2 (15/12/2026, nhánh `chore/sync-quy-uoc-13.95`): LO-0033 (gọi `.standards/scripts/check-install-update.sh`,

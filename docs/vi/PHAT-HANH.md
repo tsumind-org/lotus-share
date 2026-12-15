@@ -66,7 +66,7 @@ bản thẻ chỉ có Windows x64. Job ARM64 (`linux-arm64` trên `ubuntu-22.04-
 `continue-on-error`: lỗi ở đó không chặn bản x64, nhưng bản phát hành sẽ THIẾU gói đó - kiểm danh sách tệp trước khi
 Publish. AppImage Linux ARM64 dựng bằng appimage-builder chạy thẳng trên máy ARM (ảnh Docker của action chỉ có
 amd64), phụ thuộc Python ghim hash ở `support/build/appimage/requirements-arm64.txt`; gói `.deb`/`.rpm` arm64 do kho
-`pkg.tsudev.com` dựng từ tar.gz.
+`pkg.tsumind.com` dựng từ tar.gz.
 
 ## 3. Khóa và chứng thư
 
