@@ -20,11 +20,11 @@ hyper-util = { version = "0.1.20", features = ["server"], optional = true }
 lru = "0.19.0"
 pem = { version = "4.0.0", optional = true }
 percent-encoding = { version = "2.3.2", optional = true }
-rcgen = { version = "0.14.8", default-features = false, features = ["crypto", "pem", "ring"], optional = true }
+rcgen = { version = "0.14.8", default-features = false, features = ["crypto", "pem", "aws_lc_rs"], optional = true }
 reqwest = { version = "0.13.4", features = ["charset", "http2", "json", "rustls-no-provider", "stream"], default-features = false, optional = true }
 rand = "0.10.2"
 rsa = { version = "0.9.10", features = ["sha2"], optional = true }
-rustls = { version = "0.23.43", default-features = false, features = ["ring", "tls12", "std"], optional = true }
+rustls = { version = "0.23.43", default-features = false, features = ["aws_lc_rs", "prefer-post-quantum", "tls12", "std"], optional = true }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.151"
 sha2 = { version = "0.11.0", optional = true }
@@ -32,7 +32,7 @@ socket2 = { version = "0.6.5", optional = true }
 thiserror = "2.0.19"
 time = { version = "0.3.54", features = ["formatting", "parsing"], optional = true }
 tokio = { version = "1.53.1", features = ["full"] }
-tokio-rustls = { version = "0.26.4", default-features = false, features = ["ring", "tls12"], optional = true }
+tokio-rustls = { version = "0.26.4", default-features = false, features = ["aws_lc_rs", "tls12"], optional = true }
 tokio-stream = "0.1.19"
 tokio-tungstenite = { version = "0.30.0", features = ["rustls-tls-webpki-roots"], optional = true }
 tokio-util = { version = "0.7.19", features = ["rt"], optional = true }

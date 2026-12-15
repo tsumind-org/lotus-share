@@ -46,7 +46,7 @@ Ký hiệu: S giả mạo, T sửa đổi, R chối bỏ, I lộ thông tin, D t
 | | Mối đe dọa | Biện pháp | Còn lại |
 | --- | --- | --- | --- |
 | S | Giả máy gửi/nhận | Chứng thư TLS tự sinh, danh tính = SHA-256 DER; client ghim vân tay trong bắt tay, server bắt mTLS và bỏ gói đăng ký vân tay lệch chứng thư | Lần gặp đầu tin theo kiểu TOFU (so vân tay bằng mắt khi thêm yêu thích) |
-| T | Sửa dữ liệu trên đường | TLS 1.2/1.3 (rustls + ring); tùy chọn checksum tệp nhận | Chế độ HTTP (người dùng tự tắt mã hóa) không có toàn vẹn - cảnh báo trong Cài đặt |
+| T | Sửa dữ liệu trên đường | TLS 1.2/1.3 (rustls + aws-lc-rs, ưu tiên trao đổi khoá hậu lượng tử `X25519MLKEM768` - ADR-0005); tùy chọn checksum tệp nhận | Chế độ HTTP (người dùng tự tắt mã hóa) không có toàn vẹn - cảnh báo trong Cài đặt |
 | R | Máy gửi chối đã gửi | Lịch sử nhận lưu cục bộ kèm vân tay | Không có bằng chứng mật mã gửi bên thứ ba (chủ ý: không máy chủ) |
 | I | Nghe lén nội dung | TLS; không proxy hệ thống, không theo chuyển hướng | HTTP khi người dùng tắt mã hóa |
 | D | Lũ kết nối, phiên treo, tệp khổng lồ | 64 kết nối đồng thời, 8 mỗi IP, một phiên tải lên; PIN sai 3 lần ⇒ 429 (theo khối /64 IPv6) | Chưa fuzz DTO JSON ⇒ mục 4 |

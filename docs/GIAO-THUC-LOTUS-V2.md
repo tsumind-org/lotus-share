@@ -133,6 +133,8 @@ Phục vụ trang web "Chia sẻ qua liên kết" cho trình duyệt; client ứ
   trường `fingerprint`.
 - Client phải **ghim** vân tay máy chủ đã biết từ gói chào/`register`, bỏ qua tên máy (thiết bị gọi nhau bằng IP) -
   xem `packages/core/tests/v2_tls_pinning.rs` (chứng thư lạ bị từ chối).
+- TLS 1.2/1.3. Từ bản có ADR-0005, Lotus Share đề xuất nhóm trao đổi khoá hậu lượng tử lai `X25519MLKEM768` trước, vẫn nhận
+  X25519/secp256r1 cổ điển: client khác KHÔNG bắt buộc hỗ trợ (bắt tay tự thương lượng lại), nhưng nên bật nếu thư viện TLS có.
 - Không có lớp mã hóa nào ngoài TLS. "Mã hóa đầu-cuối" nghĩa là kênh TLS đi **thẳng** giữa hai thiết bị trong mạng
   nội bộ, không qua máy chủ trung gian; vân tay ghim là thứ chống người đứng giữa.
 
