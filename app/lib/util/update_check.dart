@@ -139,3 +139,28 @@ Future<UpdateManifest?> _fetchManifestFrom(Uri uri, Duration timeout) async {
     client.close(force: true);
   }
 }
+
+/// Màn hình đang mở lúc bấm Cập nhật ngay, lưu để bản mới mở lại đúng chỗ (APP_INTEGRITY.md 2.7.2).
+String encodeUpdateResume({required String tabName, required int targetBuild}) => '$tabName|$targetBuild';
+
+/// Đã bấm Cập nhật ngay nhưng lần mở này vẫn là bản cũ (bộ cài lỗi sau khi app thoát, Scoop chưa có bản mới, người dùng huỷ).
+bool isUpdateIncomplete(String? value, {required int? currentBuild}) {
+  final target = int.tryParse(value?.split('|').last ?? '');
+  return target != null && currentBuild != null && currentBuild < target;
+}
+
+/// Tên tab cần mở lại, chỉ khi bản đang chạy đã lên tới bản đích (cài lỗi/huỷ rồi mở lại bản cũ ⇒ không đổi tab).
+String? decodeUpdateResume(String? value, {required int? currentBuild}) {
+  if (value == null || currentBuild == null) {
+    return null;
+  }
+  final parts = value.split('|');
+  if (parts.length != 2) {
+    return null;
+  }
+  final target = int.tryParse(parts[1]);
+  if (target == null || currentBuild < target || parts[0].isEmpty) {
+    return null;
+  }
+  return parts[0];
+}

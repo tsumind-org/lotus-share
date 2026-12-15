@@ -141,8 +141,10 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
       bản cài cũ (theo máy: một bước nâng quyền gỡ + tường lửa; theo người dùng `{userpf}\Lotus Share`: gỡ ngầm) không mất cài đặt, ghi lại khoá
       Run + lối tắt Gửi tới; cập nhật ngầm không bao giờ hỏi UAC. Kiểm cài thật trên runner: job CI `inno` + `support/scripts/kiem-bo-cai-windows.ps1`
       (10/12/2026)
-- [ ] Windows phía app: cập nhật ngầm `/VERYSILENT /SUPPRESSMSGBOXES` rồi tự mở lại; bản cài qua winget/Scoop ⇒ gọi ngầm trình quản lý gói;
-      bản portable ⇒ chỉ báo + Tải thủ công (làm cùng mục Modal)
+- [x] Windows phía app: cập nhật ngầm `/VERYSILENT /SUPPRESSMSGBOXES` rồi tự mở lại; bản cài qua winget/Scoop ⇒ gọi ngầm trình quản lý gói;
+      bản portable ⇒ chỉ báo + Tải thủ công (làm cùng mục Modal) (15/12/2026, nhánh `feat/cn2-modal-cap-nhat`: lõi tự chạy bộ cài khi còn giữ
+      handle `RsUpdater.install_windows`, Scoop `run_scoop_update` lệnh hằng; nhận biết kênh `app/lib/util/update_channel.dart`; Inno `[Run]`
+      `Check: MoLaiSauCapNhat` + chống hạ cấp lần hai - CI `inno` ca 6, 7)
 - [x] Phiếu HD-0068 (10/12/2026): sync 13.74.0; cổng thoát 0; `app-integrity.json` (`silent_update` = `na` tới khi modal xong - đổi `true` +
       `update_gate.silent_test` cùng PR modal); `release-lotus.yml` job `prepare` gọi `scripts/cong-cai-dat.sh` (tải cổng theo commit ghim, kiểm
       SHA-256 với MANIFEST - bộ quy ước chưa đồng bộ tệp, phiếu LO-0033)
@@ -153,15 +155,21 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 - [x] Android APK: tải đúng ABI, kiểm SHA-256 + chứng thư APK trùng vân tay ghim TRƯỚC khi giao `PackageInstaller` (session API)
       (10/12/2026: `UpdateInstaller.kt` + `util/native/android_installer.dart`; `RsUpdateEvent.ready` thêm `sha256`; chưa chỗ nào trong
       app gọi - nối ở mục Modal, thư mục tải phải là `cacheDir/update`; chưa thử trên máy Android thật)
-- [ ] Modal trong app (2.2/2.7): tiến trình %, Huỷ, Thử lại, Tải thủ công; không mở trình duyệt ở luồng chuẩn; CLI `lotus-share-cli update`
+- [x] Modal trong app (2.2/2.7): tiến trình %, Huỷ, Thử lại, Tải thủ công; không mở trình duyệt ở luồng chuẩn (15/12/2026: `update_flow.dart`
+      + `update_dialog.dart`, test `update_flow_test.dart`; trước khi cài hỏi khi đang gửi/nhận tệp, lưu tab để mở lại)
+- [ ] CLI `lotus-share-cli update` (ADR-0004 mục 2.7: cùng luồng 2.3 cho tệp CLI; Scoop in lệnh; bản rời đổi tên nguyên tử) - PR riêng
       (rà #164: FRB không huỷ future Rust khi Dart chỉ bỏ Stream ⇒ rời modal LUÔN `cancel()` token; mỗi lần Thử lại tạo token mới;
       `RsUpdater.fetch` báo `busy` khi lượt trước chưa xong; thư mục đệm phải tên `update`; rà #175: Android 10+ chặn im lặng màn xác nhận
       khi app ở nền ⇒ `installUpdateAndroid` treo tới khi Thử lại - modal luôn có Thử lại, kết quả `cancelled` của lượt cũ không hiện cho lượt mới)
-- [ ] Modal - yêu cầu bổ sung từ bộ quy ước 13.95.2: HD-0203 (chỉ khoá vùng của app: không toàn màn, không luôn-trên-cùng, thu nhỏ/ẩn
+- [ ] Modal - yêu cầu bổ sung từ bộ quy ước 13.95.2 (15/12/2026: HD-0203 + HD-0214 XONG trong PR modal - activity trung chuyển
+      `UpdateStatusActivity` + `Relaunch.kt`, `update_gate.relaunch` khai, `device_check` chờ 👤 thử máy; còn HD-0211, HD-0148): HD-0203 (chỉ khoá vùng của app: không toàn màn, không luôn-trên-cùng, thu nhỏ/ẩn
       được, X/Back ẩn vào khay), HD-0214 (tự mở lại đúng một lần sau cập nhật, khai `update_gate.relaunch` cùng PR `silent_update: true`),
       HD-0211 (modal "Phiên bản không chính thức" Android so chứng thư APK + test, đổi `update_gate.unofficial_test` từ na sang tệp test;
       đọc bản kê chung tsumind.com), HD-0148 (nút gradient, kính mờ thanh đầu/menu/hộp thoại - token đã sinh trong `product_tokens.g.dart`)
-- [ ] `app-integrity.json` (`install_scope: per-user`, `silent_update`), `docs/ARCHITECTURE.md` bảng 3 thư mục
+- [ ] `app-integrity.json` (`install_scope: per-user`, `silent_update`), `docs/ARCHITECTURE.md` bảng 3 thư mục (15/12/2026: `silent_update: true`
+      + `silent_test` + `relaunch` đã khai; còn bảng 3 thư mục)
+- [ ] `network-egress.json` (NB1R, ADR-0004 mục 2.8) TRƯỚC bản phát hành có CN2: đo 15/12 cổng `check-network-egress.sh` còn 19 vi phạm cũ
+      (máy chủ tín hiệu WebRTC `signal.*` ghép chuỗi, `allowBackup`, `usesCleartextTraffic`, tệp macOS, script website) - PR riêng
 - [x] Đồng bộ quy ước 13.95.2 (15/12/2026, nhánh `chore/sync-quy-uoc-13.95`): LO-0033 (gọi `.standards/scripts/check-install-update.sh`,
       bỏ `scripts/cong-cai-dat.sh`), HD-0211 phần CI (`version_raise`, `kenh-phat-hanh.yml`, `--kiem-da-noi` ở job `prepare`), HD-0180
       (website/README gỡ macOS/iOS + cổng `check-nen-tang-dung.py`), HD-0158 (cổng `check-logo-nen.py`), HD-0148 (4 vai trò token mới)

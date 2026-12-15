@@ -10,7 +10,7 @@ import 'package:localsend_isolates/rust/frb_generated.dart';
 
 part 'update.freezed.dart';
 
-// These functions are ignored because they are not marked as `pub`: `is_update_dir`
+// These functions are ignored because they are not marked as `pub`: `inno_log_arg`, `is_update_dir`, `spawn_inno`, `spawn_scoop`
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `BusyGuard`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `drop`, `from`
 
@@ -18,6 +18,10 @@ RsUpdater createUpdater() => RustLib.instance.api.crateApiUpdateCreateUpdater();
 
 /// Xoá gói cập nhật còn sót trong [dir] (lần mở đầu tiên sau khi cập nhật).
 Future<void> cleanUpdateCache({required String dir}) => RustLib.instance.api.crateApiUpdateCleanUpdateCache(dir: dir);
+
+/// Windows - bản cài qua Scoop: chạy ngầm trình quản lý gói (không tự ghi đè tệp do Scoop quản lý) rồi để Dart thoát app.
+/// Trả `None` khi đã giao việc cho tiến trình nền.
+RsUpdateError? runScoopUpdate() => RustLib.instance.api.crateApiUpdateRunScoopUpdate();
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<RsUpdater>>
 abstract class RsUpdater implements RustOpaqueInterface {
@@ -32,6 +36,11 @@ abstract class RsUpdater implements RustOpaqueInterface {
     required String current,
     required RsCancellationToken cancelToken,
   });
+
+  /// Windows: chạy ngầm bộ cài Inno đã kiểm (ADR-0004 mục 2.4) rồi để Dart thoát app; bộ cài tự mở lại app (`/MOLAI=1`,
+  /// APP_INTEGRITY.md 2.7.2). Tiến trình bộ cài được tạo trong lúc lõi còn giữ handle chỉ-chia-sẻ-đọc đã băm (chống tráo tệp);
+  /// đường dẫn lấy từ gói đã kiểm, Dart không đưa vào được. Trả `None` khi bộ cài đã chạy.
+  RsUpdateError? installWindows();
 
   /// Thả gói đang giữ (đóng handle); không xoá tệp - dùng [clean_update_cache].
   void release();

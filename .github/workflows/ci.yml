@@ -217,6 +217,10 @@ jobs:
           iscc /DSkipSignTool "/DPayloadDir=$payload" "/DResultDir=$result" support\scripts\compile_windows_exe-inno.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Move-Item "$result\lotus-share-setup.exe" "$result\moi.exe" -Force
+          # Cùng mã, phiên bản cao hơn: ca chống hạ cấp lần hai của bộ cài (ca 7).
+          iscc /DSkipSignTool /DMyAppVersion=99.12.3101 "/DPayloadDir=$payload" "/DResultDir=$result" support\scripts\compile_windows_exe-inno.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Move-Item "$result\lotus-share-setup.exe" "$result\cao.exe" -Force
           iscc /DArm64 /DSkipSignTool "/DPayloadDir=$payload" "/DResultDir=$env:RUNNER_TEMP\inno-arm64" support\scripts\compile_windows_exe-inno.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           # Bộ cài cũ (cài theo máy/theo người dùng, trước CN2) ghim theo commit để kiểm bước chuyển; đặt cạnh tệp .iss
@@ -229,4 +233,4 @@ jobs:
           "INNO_RESULT=$result" >> $env:GITHUB_ENV
       - name: Cài thật + bước chuyển từ bản cũ (runner dùng một lần)
         shell: pwsh
-        run: ./support/scripts/kiem-bo-cai-windows.ps1 -OldSetup "$env:INNO_RESULT\cu.exe" -NewSetup "$env:INNO_RESULT\moi.exe"
+        run: ./support/scripts/kiem-bo-cai-windows.ps1 -OldSetup "$env:INNO_RESULT\cu.exe" -NewSetup "$env:INNO_RESULT\moi.exe" -HigherSetup "$env:INNO_RESULT\cao.exe"

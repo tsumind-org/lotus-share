@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0203
 - **Từ**: tsumind-org/tsufiles (phiên TsuFiles) - **Đến**: lotus-share
 - **Thời điểm**: 12/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (15/12/2026)
 - **Ưu tiên / hạn**: cao
 - **AKB**: LES-20261212-0113-7ddd (tsufiles)
 
@@ -41,3 +41,6 @@ Modal/thẻ cập nhật không toàn màn, không luôn-trên-cùng, thu nhỏ/
 - **Đã làm**: Đồng bộ 13.95.2 xong (nhánh `chore/sync-quy-uoc-13.95`). Lotus Share chưa có modal khoá cập nhật mới (bản đã phát hành chỉ mở trang tải) - modal CN2 sẽ làm thẳng theo mục 2.2 v2.8.0: cửa sổ/màn trong app, không toàn màn, không luôn-trên-cùng, thu nhỏ/ẩn được, X/Back ẩn vào khay.
 - **Ngày**: 15/12/2026
 - **Ghi chú cho phiên gửi**: Ghi vào `docs/PLAN.md` Phase CN2 mục Modal.
+- **Cập nhật 15/12/2026 (nhánh `feat/cn2-modal-cap-nhat`)**: modal CN2 là `AlertDialog` trong cửa sổ app (`app/lib/widget/dialogs/update_dialog.dart`):
+  không toàn màn, không luôn-trên-cùng, cửa sổ vẫn thu nhỏ/đóng vào khay theo cài đặt sẵn có; Android Back khi bản đã ngừng hỗ trợ ⇒ đưa app về
+  nền; vẫn dừng máy chủ nhận tệp. Test `app/test/unit/util/update_flow_test.dart` (nhóm `UpdateDialog`). Docs không còn câu "toàn màn".

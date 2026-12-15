@@ -997,6 +997,7 @@ class Translations$lotus$en {
 
   late final Translations$lotus$updateRequired$en updateRequired = Translations$lotus$updateRequired$en.internal(_root);
   late final Translations$lotus$updateAvailable$en updateAvailable = Translations$lotus$updateAvailable$en.internal(_root);
+  late final Translations$lotus$updateFlow$en updateFlow = Translations$lotus$updateFlow$en.internal(_root);
   late final Translations$lotus$backup$en backup = Translations$lotus$backup$en.internal(_root);
   late final Translations$lotus$messageInput$en messageInput = Translations$lotus$messageInput$en.internal(_root);
 }
@@ -1935,6 +1936,79 @@ class Translations$lotus$updateAvailable$en {
 
   /// en: 'Later'
   String get later => 'Later';
+}
+
+// Path: lotus.updateFlow
+class Translations$lotus$updateFlow$en {
+  Translations$lotus$updateFlow$en.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// en: 'Update now'
+  String get updateNow => 'Update now';
+
+  /// en: 'Download manually'
+  String get manual => 'Download manually';
+
+  /// en: 'Retry'
+  String get retry => 'Retry';
+
+  /// en: 'Downloading {percent}% ({received} / {total})'
+  String downloading({required Object percent, required Object received, required Object total}) =>
+      'Downloading ${percent}% (${received} / ${total})';
+
+  /// en: 'Preparing the update download…'
+  String get preparing => 'Preparing the update download…';
+
+  /// en: 'Installing. Lotus Share will close and reopen.'
+  String get installingWindows => 'Installing. Lotus Share will close and reopen.';
+
+  /// en: 'Updating via Scoop. Lotus Share will close and reopen.'
+  String get installingScoop => 'Updating via Scoop. Lotus Share will close and reopen.';
+
+  /// en: 'Confirm the installation on the Android screen. Lotus Share will reopen afterwards.'
+  String get installingAndroid => 'Confirm the installation on the Android screen. Lotus Share will reopen afterwards.';
+
+  /// en: 'Could not download the update. Check your Internet connection and try again.'
+  String get errorNetwork => 'Could not download the update. Check your Internet connection and try again.';
+
+  /// en: 'The downloaded package failed the security check and was deleted. Your current version is unchanged.'
+  String get errorIntegrity => 'The downloaded package failed the security check and was deleted. Your current version is unchanged.';
+
+  /// en: 'No update newer than your version was found yet. Try again later.'
+  String get errorNotNewer => 'No update newer than your version was found yet. Try again later.';
+
+  /// en: 'This installation cannot update itself. Please download the new version manually.'
+  String get errorUnsupported => 'This installation cannot update itself. Please download the new version manually.';
+
+  /// en: 'Could not write the update file (not enough space or the file is locked).'
+  String get errorStorage => 'Could not write the update file (not enough space or the file is locked).';
+
+  /// en: 'Another update is in progress. Try again in a moment.'
+  String get errorBusy => 'Another update is in progress. Try again in a moment.';
+
+  /// en: 'You cancelled the installation. Your current version is unchanged.'
+  String get errorInstallCancelled => 'You cancelled the installation. Your current version is unchanged.';
+
+  /// en: 'The installation did not succeed. Your current version is unchanged.'
+  String get errorInstallFailed => 'The installation did not succeed. Your current version is unchanged.';
+
+  /// en: 'Sending or receiving files'
+  String get transferTitle => 'Sending or receiving files';
+
+  /// en: 'Updating will stop the file transfer in progress. Do you want to wait until it finishes?'
+  String get transferBody => 'Updating will stop the file transfer in progress. Do you want to wait until it finishes?';
+
+  /// en: 'Wait'
+  String get transferWait => 'Wait';
+
+  /// en: 'Update anyway'
+  String get transferUpdate => 'Update anyway';
+
+  /// en: 'The previous update did not finish. You are still using the old version; try again or download manually.'
+  String get previousIncomplete => 'The previous update did not finish. You are still using the old version; try again or download manually.';
 }
 
 // Path: lotus.backup

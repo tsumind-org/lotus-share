@@ -70,8 +70,8 @@ trình cài của nền tảng; KHÔNG có đường Dart nào tự đọc mô t
   với quyền cao, `PrivilegesRequired=lowest` sẽ cài vào hồ sơ tài khoản quản trị).
 - **Cập nhật ngầm**: app chạy bộ cài đã kiểm bằng `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /MOLAI=1` rồi thoát; mục
   `[Run]` có `Check` đọc `{param:MOLAI}` mở lại app sau khi cài. Inno cài nguyên tử theo tệp và có nhật ký gỡ, bản cũ hỏng khi cài dở thì
-  vẫn có bộ cài trong `Cache\update` để Thử lại. Bộ cài chống hạ cấp lần hai: `DisplayVersion` (HKCU) so THEO SỐ từng phần ≥ phiên bản
-  của mình ⇒ thoát (mã 1) khi chạy im lặng.
+  vẫn có bộ cài trong `Cache\update` để Thử lại. Bộ cài chống hạ cấp lần hai: `DisplayVersion` (HKCU) so THEO SỐ từng phần LỚN HƠN
+  phiên bản của mình ⇒ thoát (mã 1) khi chạy im lặng (cùng phiên bản = sửa cài đặt, vẫn cho; sửa 15/12/2026 từ "≥" khi làm modal).
 - **Chống tráo tệp (TOCTOU)**: lõi Rust mở bộ cài đã tải chỉ cho chia sẻ ĐỌC (`share_mode` = `FILE_SHARE_READ`, cấm ghi/xoá/đổi tên), băm
   trên đúng handle đó, giữ handle tới khi tự `CreateProcess` bộ cài (`std::process::Command` trong lõi, không qua Dart).
 - **Nhận biết kênh lúc chạy** (đường dẫn chuẩn hoá, so không phân biệt hoa/thường; KHÔNG so đường dẫn cứng cho Inno):
@@ -102,8 +102,16 @@ phiên `PackageInstaller` (luồng ghi, không cần FileProvider), tính lại 
 được phép). Cầu nối đổi `applicationId` (TM7b Android A) mở rộng phép kiểm `packageName` sau. Bản Google Play (khi nộp, DP-0010) dùng In-App
 Updates `IMMEDIATE`, bản dựng Play bỏ quyền `REQUEST_INSTALL_PACKAGES` và mã tự cài (chính sách Play cấm tự cập nhật ngoài Play).
 
-Bổ sung (10-15/12/2026, rà #175): kết quả phiên cài về qua receiver đòi quyền `protectionLevel="signature"` của chính app (dưới Android 13
-receiver động mở cho mọi app); chỉ mở màn xác nhận khi nó thuộc ứng dụng hệ thống, bỏ mọi cờ cấp quyền URI. `versionCode` mọi APK = build × 10
+Bổ sung (10-15/12/2026, rà #175): ~~kết quả phiên cài về qua receiver đòi quyền `protectionLevel="signature"` của chính app~~ - từ modal
+(15/12/2026, HD-0214) kết quả về activity trung chuyển `UpdateStatusActivity` (`exported="false"`, PendingIntent đích danh): cài đè chính app thì
+tiến trình cũ bị dừng, hệ điều hành mở activity này trong tiến trình bản MỚI ⇒ `Relaunch.kt` mở lại app đúng một lần (APP_INTEGRITY.md 2.7.2);
+receiver động chết theo tiến trình cũ nên không làm được việc này. **Đo 15/12/2026 trên máy ảo Android 16 (targetSdk 37, app thử dùng
+nguyên các tệp Kotlin này)**: (1) hệ điều hành gửi PendingIntent mà không cho mượn quyền mở màn hình, app nhắm 35+ mặc định cũng không ⇒
+phải đặt `setPendingIntentCreatorBackgroundActivityStartMode(ALLOWED)` (API 34+) thì màn xác nhận mới hiện - thiếu là kẹt ở "Đang cài";
+(2) sau khi cài đè, tiến trình mới không có cửa sổ nên `UpdateStatusActivity` bị chặn (`BAL_BLOCK`) - **Android 15+ KHÔNG tự mở lại được**;
+dự phòng: receiver `MY_PACKAGE_REPLACED` hiện thông báo "Đã cập nhật Lotus Share - chạm để mở lại" (cùng luật `Relaunch.shouldRelaunch`,
+đã thấy hiện ở lần đo). Người dùng tắt quyền thông báo (Android 13+) thì chỉ còn mở tay. Đây là giới hạn nền tảng (APP_INTEGRITY.md 2.7.2
+cuối bảng); bảng 2.7.2 ghi "được mở activity trong tiến trình bản MỚI" là sai - phiếu gửi bộ quy ước. Chỉ mở màn xác nhận khi nó thuộc ứng dụng hệ thống, bỏ mọi cờ cấp quyền URI. `versionCode` mọi APK = build × 10
 + mã ABI (phổ thông = 0) cho cùng một thang; `releaseBuild` bỏ chữ số cuối trước khi so với `phien-ban.json` ⇒ **số build phát hành luôn đúng 8
 chữ số** (`YYMMDDNN`), đổi khuôn này phải sửa `releaseBuild` cùng lúc.
 

@@ -11,6 +11,7 @@ import android.media.MediaScannerConnection
 import android.net.Uri
 import android.net.wifi.WifiManager
 import android.os.Build
+import android.os.Bundle
 import android.os.Environment
 import android.provider.DocumentsContract
 import android.provider.Settings
@@ -53,6 +54,12 @@ class MainActivity : FlutterActivity() {
     // Held only while the app is visible to limit battery use; in the background the phone
     // stays discoverable through its own announcements and the HTTP subnet scan of the peers.
     private var multicastLock: WifiManager.MulticastLock? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // lotus-share: đã mở ⇒ lần cập nhật hiện tại không tự mở lại nữa (APP_INTEGRITY.md 2.7.2, Relaunch).
+        Relaunch.markHandled(this)
+    }
 
     override fun onStart() {
         super.onStart()
@@ -168,6 +175,9 @@ class MainActivity : FlutterActivity() {
                         requestPermissions(arrayOf(PERMISSION_ACCESS_LOCAL_NETWORK), REQUEST_CODE_LOCAL_NETWORK)
                     }
                 }
+
+                // Back ở modal cập nhật bắt buộc: đưa app về nền, không huỷ activity (lượt tải còn chạy).
+                "moveToBack" -> result.success(moveTaskToBack(true))
 
                 "getUpdateArch" -> result.success(UpdateInstaller.arch())
 
