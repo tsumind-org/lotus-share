@@ -162,7 +162,9 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
       `RsUpdater.fetch` báo `busy` khi lượt trước chưa xong; thư mục đệm phải tên `update`; rà #175: Android 10+ chặn im lặng màn xác nhận
       khi app ở nền ⇒ `installUpdateAndroid` treo tới khi Thử lại - modal luôn có Thử lại, kết quả `cancelled` của lượt cũ không hiện cho lượt mới)
 - [ ] Modal - yêu cầu bổ sung từ bộ quy ước 13.95.2 (15/12/2026: HD-0203 + HD-0214 XONG trong PR modal - activity trung chuyển
-      `UpdateStatusActivity` + `Relaunch.kt`, `update_gate.relaunch` khai, `device_check` chờ 👤 thử máy; còn HD-0211, HD-0148): HD-0203 (chỉ khoá vùng của app: không toàn màn, không luôn-trên-cùng, thu nhỏ/ẩn
+      `UpdateStatusActivity` + `Relaunch.kt`, `update_gate.relaunch` khai, `device_check` chờ 👤 thử máy; HD-0211 Android XONG 15/12 nhánh `feat/cn2-ban-khong-chinh-thuc`:
+      `UpdateInstaller.selfSignature` + `unofficial_dialog.dart`, test `test/widget/unofficial_dialog_test.dart`, modal khoá thêm Xuất dữ liệu (I6);
+      còn HD-0148): HD-0203 (chỉ khoá vùng của app: không toàn màn, không luôn-trên-cùng, thu nhỏ/ẩn
       được, X/Back ẩn vào khay), HD-0214 (tự mở lại đúng một lần sau cập nhật, khai `update_gate.relaunch` cùng PR `silent_update: true`),
       HD-0211 (modal "Phiên bản không chính thức" Android so chứng thư APK + test, đổi `update_gate.unofficial_test` từ na sang tệp test;
       đọc bản kê chung tsumind.com), HD-0148 (nút gradient, kính mờ thanh đầu/menu/hộp thoại - token đã sinh trong `product_tokens.g.dart`)
@@ -186,6 +188,9 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 - [ ] Test 2.7 (a)-(f) + 👤 kiểm tay Windows thật (không UAC, không cửa sổ cài) và Android thật
       (rà #171 lượt 2: thêm ca cho `kiem-bo-cai-windows.ps1` - thư mục cài có `'`/`’` qua `/DIR=`, khoá Run trỏ thư mục bản theo máy,
       lối tắt Gửi tới trỏ chỗ khác giữ nguyên; ca 3 chờ `unins000.exe` biến mất thay `Start-Sleep 3`)
+- Trước khi nộp Google Play (nếu có): Play App Signing ký lại APK bằng khoá khác ⇒ modal "Phiên bản không chính thức" (HD-0211) sẽ chặn nhầm mọi
+  người dùng Play. PHẢI đổi `selfSignature` (`UpdateInstaller.kt`) sang danh sách vân tay chấp nhận (thêm chứng thư ký ứng dụng của Play) cùng PR
+  nộp Play; `acceptedVersionCode` (kênh APK) giữ một vân tay (rà #185)
 - Cổng phát hành: bản có CN2 KHÔNG phát hành trước cổng phiên bản mục 2 (bản kê chung + modal khoá, SEC3/INT1) - ADR-0004 mục 3
 - Sau CN2 (ADR-0004 mục 4): Phase Linux (AppImage `rename` nguyên tử, APT/RPM in lệnh) - ngoại lệ ADR-0009 làm Linux song song
 

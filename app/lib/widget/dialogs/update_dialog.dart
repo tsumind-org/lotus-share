@@ -1,19 +1,23 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:localsend_app/gen/strings.g.dart';
 import 'package:localsend_app/pages/home_page.dart';
 import 'package:localsend_app/pages/home_page_controller.dart';
+import 'package:localsend_app/pages/settings_backup_page.dart';
 import 'package:localsend_app/provider/network/send_provider.dart';
 import 'package:localsend_app/provider/network/server/server_provider.dart';
 import 'package:localsend_app/provider/persistence_provider.dart';
 import 'package:localsend_app/provider/version_provider.dart';
 import 'package:localsend_app/util/native/android_installer.dart';
+import 'package:localsend_app/util/native/app_signature.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
 import 'package:localsend_app/util/update_channel.dart';
 import 'package:localsend_app/util/update_check.dart';
 import 'package:localsend_app/util/update_flow.dart';
+import 'package:localsend_app/widget/dialogs/unofficial_dialog.dart';
 import 'package:localsend_isolates/model/session_status.dart';
 import 'package:localsend_isolates/rust/api/update.dart' show cleanUpdateCache;
 import 'package:localsend_isolates/util/file_size_helper.dart';
@@ -31,7 +35,19 @@ final _logger = Logger('UpdateDialog');
 /// 3. Tải `phien-ban.json` ở nền: thấp hơn mức tối thiểu thì dừng máy chủ nhận tệp và hiện modal không bỏ qua được;
 ///    chỉ có bản mới hơn thì hiện modal bỏ qua được (mỗi bản mới một lần).
 /// Không tải được tệp: ứng dụng chạy bình thường.
+/// Trước cả bốn bước: bản Android phát hành ký bằng chứng thư khác chứng thư ghim ⇒ modal "Phiên bản không chính thức" (HD-0211).
 Future<void> runUpdateCheck(BuildContext context, Ref ref) async {
+  // Bản debug/profile ký bằng khoá gỡ lỗi: không phải bản phát hành nên không kiểm.
+  if (kReleaseMode && checkPlatform([TargetPlatform.android])) {
+    final blocked = await blockIfUnofficial(
+      context,
+      read: readAppSignatureAndroid,
+      onUnofficial: () => _stopServer(ref),
+    );
+    if (blocked || !context.mounted) {
+      return;
+    }
+  }
   final persistence = ref.read(persistenceProvider);
   final VersionData version;
   try {
@@ -102,12 +118,8 @@ Future<bool> _afterUpdate(Ref ref, int? currentBuild) async {
 
 Future<void> _block(BuildContext context, Ref ref, String current, UpdateManifest? manifest, {required bool incomplete}) async {
   _logger.warning('App version $current is below the minimum supported version, blocking.');
-  try {
-    // Bản quá cũ không còn nói cùng giao thức: không nhận tệp nữa.
-    await ref.notifier(serverProvider).stopServer();
-  } catch (e) {
-    _logger.warning('Could not stop server', e);
-  }
+  // Bản quá cũ không còn nói cùng giao thức: không nhận tệp nữa.
+  await _stopServer(ref);
   if (!context.mounted) {
     return;
   }
@@ -153,6 +165,14 @@ Future<bool?> _showUpdateDialog(
             ),
     ),
   );
+}
+
+Future<void> _stopServer(Ref ref) async {
+  try {
+    await ref.notifier(serverProvider).stopServer();
+  } catch (e) {
+    _logger.warning('Could not stop server', e);
+  }
 }
 
 bool _transferActive(Ref ref) {
@@ -301,11 +321,14 @@ class _UpdateDialogState extends State<UpdateDialog> {
     }
 
     final manualButton = TextButton(onPressed: _openManualDownload, child: Text(strings.manual));
+    // Modal khoá không giam dữ liệu (APP_INTEGRITY I6).
+    final exportButton = TextButton(onPressed: () async => exportSettingsBackup(context), child: Text(t.lotus.updateRequired.export));
     final List<Widget> actions;
     switch (phase) {
       case UpdatePhase.idle:
         actions = [
           if (widget.required && !checkPlatform([TargetPlatform.iOS])) TextButton(onPressed: _exitApp, child: Text(t.lotus.updateRequired.exit)),
+          if (widget.required) exportButton,
           if (!widget.required) TextButton(onPressed: () => Navigator.of(context).pop(true), child: Text(t.lotus.updateAvailable.later)),
           if (flow != null) ...[
             manualButton,
@@ -325,6 +348,7 @@ class _UpdateDialogState extends State<UpdateDialog> {
       case UpdatePhase.failed:
         actions = [
           if (!widget.required) TextButton(onPressed: () => Navigator.of(context).pop(true), child: Text(t.lotus.updateAvailable.later)),
+          if (widget.required) exportButton,
           manualButton,
           FilledButton(onPressed: flow!.start, child: Text(strings.retry)),
         ];

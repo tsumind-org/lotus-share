@@ -892,6 +892,8 @@ class _Translations$lotus$vi extends Translations$lotus$en {
   @override
   late final _Translations$lotus$updateFlow$vi updateFlow = _Translations$lotus$updateFlow$vi._(_root);
   @override
+  late final _Translations$lotus$unofficial$vi unofficial = _Translations$lotus$unofficial$vi._(_root);
+  @override
   late final _Translations$lotus$backup$vi backup = _Translations$lotus$backup$vi._(_root);
   @override
   late final _Translations$lotus$messageInput$vi messageInput = _Translations$lotus$messageInput$vi._(_root);
@@ -1651,6 +1653,8 @@ class _Translations$lotus$updateRequired$vi extends Translations$lotus$updateReq
   String get download => 'Tải bản mới';
   @override
   String get exit => 'Thoát';
+  @override
+  String get export => 'Xuất dữ liệu';
 }
 
 // Path: lotus.updateAvailable
@@ -1719,6 +1723,24 @@ class _Translations$lotus$updateFlow$vi extends Translations$lotus$updateFlow$en
   String get transferUpdate => 'Vẫn cập nhật';
   @override
   String get previousIncomplete => 'Lần cập nhật trước chưa hoàn tất. Bạn vẫn đang dùng bản cũ; hãy thử lại hoặc tải thủ công.';
+}
+
+// Path: lotus.unofficial
+class _Translations$lotus$unofficial$vi extends Translations$lotus$unofficial$en {
+  _Translations$lotus$unofficial$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+  final TranslationsVi _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Phiên bản không chính thức';
+  @override
+  String get body =>
+      'Ứng dụng này đã bị sửa đổi hoặc không được tải từ nguồn chính thức nên không thể kết nối với hệ thống TsuMIND. Hãy tải bản chính thức tại tsumind.com.';
+  @override
+  String get download => 'Tải bản chính thức';
+  @override
+  String get export => 'Xuất dữ liệu';
 }
 
 // Path: lotus.backup

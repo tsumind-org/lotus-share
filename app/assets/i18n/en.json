@@ -598,7 +598,8 @@
       "body": "Version {current} is no longer supported and cannot connect to other devices. Install Lotus Share {latest} to continue.",
       "bodyLatest": "Version {current} is no longer supported and cannot connect to other devices. Install the latest Lotus Share to continue.",
       "download": "Download",
-      "exit": "Quit"
+      "exit": "Quit",
+      "export": "Export data"
     },
     "updateAvailable": {
       "title": "Lotus Share {latest} is available",
@@ -628,6 +629,12 @@
       "transferWait": "Wait",
       "transferUpdate": "Update anyway",
       "previousIncomplete": "The previous update did not finish. You are still using the old version; try again or download manually."
+    },
+    "unofficial": {
+      "title": "Unofficial version",
+      "body": "This app has been modified or was not downloaded from an official source, so it cannot connect to TsuMIND. Please download the official version from tsumind.com.",
+      "download": "Download official version",
+      "export": "Export data"
     },
     "backup": {
       "title": "Back up to a file (free)",
