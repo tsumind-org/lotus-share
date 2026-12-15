@@ -29,7 +29,7 @@ Future<void> runUpdateCheck(BuildContext context, Ref ref) async {
     _logger.warning('Could not read app version', e);
     return;
   }
-  final currentBuild = int.tryParse(version.buildNumber);
+  final currentBuild = releaseBuild(int.tryParse(version.buildNumber));
 
   if (decideUpdate(currentBuild: currentBuild, minimumBuild: persistence.getUpdateMinimumBuild(), latestBuild: null) == UpdateDecision.required) {
     if (context.mounted) {

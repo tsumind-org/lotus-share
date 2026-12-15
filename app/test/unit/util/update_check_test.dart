@@ -110,4 +110,12 @@ void main() {
       expect(await fetchUpdateManifest(uris: [closed], timeout: const Duration(seconds: 2)), isNull);
     });
   });
+
+  test('APK Android mang build * 10 + mã ABI: vẫn so được với phien-ban.json', () {
+    expect(releaseBuild(261119013), 26111901);
+    expect(releaseBuild(261119010), 26111901);
+    expect(releaseBuild(26111901), 26111901);
+    expect(releaseBuild(null), isNull);
+    expect(decideUpdate(currentBuild: releaseBuild(261119013), minimumBuild: 26111902, latestBuild: 26111902), UpdateDecision.required);
+  });
 }
