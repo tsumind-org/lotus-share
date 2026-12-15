@@ -283,8 +283,7 @@ class _UpdateDialogState extends State<UpdateDialog> {
     switch (phase) {
       case UpdatePhase.idle:
         actions = [
-          if (widget.required && !checkPlatform([TargetPlatform.iOS]))
-            TextButton(onPressed: _exitApp, child: Text(t.lotus.updateRequired.exit)),
+          if (widget.required && !checkPlatform([TargetPlatform.iOS])) TextButton(onPressed: _exitApp, child: Text(t.lotus.updateRequired.exit)),
           if (!widget.required) TextButton(onPressed: () => Navigator.of(context).pop(true), child: Text(t.lotus.updateAvailable.later)),
           if (flow != null) ...[
             manualButton,

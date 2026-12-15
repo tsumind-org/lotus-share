@@ -39,7 +39,8 @@ class _FakeBackend implements UpdateBackend {
   void dispose() => disposed = true;
 }
 
-const _ready = RsUpdateEvent.ready(path: '/c/update/lotus-share_26.12.1501_android-arm64.apk', version: '26.12.1501', sha256: 'ab') as RsUpdateEvent_Ready;
+const _ready =
+    RsUpdateEvent.ready(path: '/c/update/lotus-share_26.12.1501_android-arm64.apk', version: '26.12.1501', sha256: 'ab') as RsUpdateEvent_Ready;
 
 RsUpdateEvent _progress(int r, int t) => RsUpdateEvent.progress(received: BigInt.from(r), total: BigInt.from(t));
 

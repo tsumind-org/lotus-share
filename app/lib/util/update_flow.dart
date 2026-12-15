@@ -58,10 +58,7 @@ abstract class UpdateBackend {
 
 UpdateFailure failureOf(RsUpdateError e) => switch (e) {
   RsUpdateError.network => UpdateFailure.network,
-  RsUpdateError.tooLarge ||
-  RsUpdateError.badSignature ||
-  RsUpdateError.mismatch ||
-  RsUpdateError.hashMismatch => UpdateFailure.integrity,
+  RsUpdateError.tooLarge || RsUpdateError.badSignature || RsUpdateError.mismatch || RsUpdateError.hashMismatch => UpdateFailure.integrity,
   RsUpdateError.notNewer => UpdateFailure.notNewer,
   RsUpdateError.unsupported => UpdateFailure.unsupported,
   RsUpdateError.busy => UpdateFailure.busy,
