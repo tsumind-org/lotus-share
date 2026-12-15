@@ -3475,6 +3475,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         return RsUpdateEvent_Ready(
           path: dco_decode_String(raw[1]),
           version: dco_decode_String(raw[2]),
+          sha256: dco_decode_String(raw[3]),
         );
       case 2:
         return RsUpdateEvent_Failed(
@@ -4900,7 +4901,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       case 1:
         var var_path = sse_decode_String(deserializer);
         var var_version = sse_decode_String(deserializer);
-        return RsUpdateEvent_Ready(path: var_path, version: var_version);
+        var var_sha256 = sse_decode_String(deserializer);
+        return RsUpdateEvent_Ready(path: var_path, version: var_version, sha256: var_sha256);
       case 2:
         var var_reason = sse_decode_rs_update_error(deserializer);
         return RsUpdateEvent_Failed(reason: var_reason);
@@ -6317,10 +6319,11 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         sse_encode_i_32(0, serializer);
         sse_encode_u_64(received, serializer);
         sse_encode_u_64(total, serializer);
-      case RsUpdateEvent_Ready(path: final path, version: final version):
+      case RsUpdateEvent_Ready(path: final path, version: final version, sha256: final sha256):
         sse_encode_i_32(1, serializer);
         sse_encode_String(path, serializer);
         sse_encode_String(version, serializer);
+        sse_encode_String(sha256, serializer);
       case RsUpdateEvent_Failed(reason: final reason):
         sse_encode_i_32(2, serializer);
         sse_encode_rs_update_error(reason, serializer);

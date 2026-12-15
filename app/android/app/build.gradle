@@ -95,8 +95,8 @@ import com.android.build.OutputFile
 android.applicationVariants.all { variant ->
     variant.outputs.each { output ->
         def abiVersionCode = project.ext.abiCodes.get(output.getFilter(OutputFile.ABI))
-        if (abiVersionCode != null) {
-            output.versionCodeOverride = variant.versionCode * 10 + abiVersionCode
-        }
+        // lotus-share: APK phổ thông cùng thang số (đuôi 0), nếu không cài đè lên bản tách ABI bị coi là hạ cấp.
+        // `releaseBuild` (update_check.dart) bỏ chữ số cuối trước khi so với phien-ban.json.
+        output.versionCodeOverride = variant.versionCode * 10 + (abiVersionCode ?: 0)
     }
 }

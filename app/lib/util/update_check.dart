@@ -56,6 +56,15 @@ class UpdateManifest {
   }
 }
 
+/// Số build phát hành (8 chữ số, vd. 26111901) từ số mà nền tảng báo. APK Android mang `build * 10 + mã ABI`
+/// (`android/app/build.gradle`); không bỏ chữ số cuối thì máy đó không bao giờ thấy bản mới.
+int? releaseBuild(int? installed) {
+  if (installed == null || installed < 100000000) {
+    return installed;
+  }
+  return installed ~/ 10;
+}
+
 enum UpdateDecision {
   /// Đang dùng bản mới nhất (hoặc không có thông tin).
   upToDate,

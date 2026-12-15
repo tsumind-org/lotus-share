@@ -169,6 +169,20 @@ class MainActivity : FlutterActivity() {
                     }
                 }
 
+                "getUpdateArch" -> result.success(UpdateInstaller.arch())
+
+                "installUpdate" -> {
+                    val path = call.argument<String>("path")
+                    val sha256 = call.argument<String>("sha256")
+                    if (path == null || sha256 == null) {
+                        result.error("INVALID_ARGUMENT", "Missing path or sha256", null)
+                    } else {
+                        UpdateInstaller.install(this, path, sha256) { error ->
+                            if (error == null) result.success(null) else result.error(error, null, null)
+                        }
+                    }
+                }
+
                 else -> result.notImplemented()
             }
         }

@@ -123,11 +123,11 @@ return failed(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( BigInt received,  BigInt total)?  progress,TResult Function( String path,  String version)?  ready,TResult Function( RsUpdateError reason)?  failed,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( BigInt received,  BigInt total)?  progress,TResult Function( String path,  String version,  String sha256)?  ready,TResult Function( RsUpdateError reason)?  failed,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case RsUpdateEvent_Progress() when progress != null:
 return progress(_that.received,_that.total);case RsUpdateEvent_Ready() when ready != null:
-return ready(_that.path,_that.version);case RsUpdateEvent_Failed() when failed != null:
+return ready(_that.path,_that.version,_that.sha256);case RsUpdateEvent_Failed() when failed != null:
 return failed(_that.reason);case _:
   return orElse();
 
@@ -146,11 +146,11 @@ return failed(_that.reason);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( BigInt received,  BigInt total)  progress,required TResult Function( String path,  String version)  ready,required TResult Function( RsUpdateError reason)  failed,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( BigInt received,  BigInt total)  progress,required TResult Function( String path,  String version,  String sha256)  ready,required TResult Function( RsUpdateError reason)  failed,}) {final _that = this;
 switch (_that) {
 case RsUpdateEvent_Progress():
 return progress(_that.received,_that.total);case RsUpdateEvent_Ready():
-return ready(_that.path,_that.version);case RsUpdateEvent_Failed():
+return ready(_that.path,_that.version,_that.sha256);case RsUpdateEvent_Failed():
 return failed(_that.reason);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -165,11 +165,11 @@ return failed(_that.reason);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( BigInt received,  BigInt total)?  progress,TResult? Function( String path,  String version)?  ready,TResult? Function( RsUpdateError reason)?  failed,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( BigInt received,  BigInt total)?  progress,TResult? Function( String path,  String version,  String sha256)?  ready,TResult? Function( RsUpdateError reason)?  failed,}) {final _that = this;
 switch (_that) {
 case RsUpdateEvent_Progress() when progress != null:
 return progress(_that.received,_that.total);case RsUpdateEvent_Ready() when ready != null:
-return ready(_that.path,_that.version);case RsUpdateEvent_Failed() when failed != null:
+return ready(_that.path,_that.version,_that.sha256);case RsUpdateEvent_Failed() when failed != null:
 return failed(_that.reason);case _:
   return null;
 
@@ -252,11 +252,13 @@ as BigInt,
 
 
 class RsUpdateEvent_Ready extends RsUpdateEvent {
-  const RsUpdateEvent_Ready({required this.path, required this.version}): super._();
+  const RsUpdateEvent_Ready({required this.path, required this.version, required this.sha256}): super._();
   
 
  final  String path;
  final  String version;
+/// SHA-256 đã kiểm (hex thường) - Android băm lại trên luồng ghi vào phiên cài đặt (ADR-0004 mục 2.6).
+ final  String sha256;
 
 /// Create a copy of RsUpdateEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -268,18 +270,18 @@ $RsUpdateEvent_ReadyCopyWith<RsUpdateEvent_Ready> get copyWith => _$RsUpdateEven
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is RsUpdateEvent_Ready&&(identical(other.path, path) || other.path == path)&&(identical(other.version, version) || other.version == version));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is RsUpdateEvent_Ready&&(identical(other.path, path) || other.path == path)&&(identical(other.version, version) || other.version == version)&&(identical(other.sha256, sha256) || other.sha256 == sha256));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,path,version);
+    return Object.hash(runtimeType,path,version,sha256);
 }
 
 @override
 String toString() {
-    return 'RsUpdateEvent.ready(path: $path, version: $version)';
+    return 'RsUpdateEvent.ready(path: $path, version: $version, sha256: $sha256)';
 }
 
 
@@ -290,7 +292,7 @@ abstract mixin class $RsUpdateEvent_ReadyCopyWith<$Res> implements $RsUpdateEven
   factory $RsUpdateEvent_ReadyCopyWith(RsUpdateEvent_Ready value, $Res Function(RsUpdateEvent_Ready) _then) = _$RsUpdateEvent_ReadyCopyWithImpl;
 @useResult
 $Res call({
- String path, String version
+ String path, String version, String sha256
 });
 
 
@@ -307,10 +309,11 @@ class _$RsUpdateEvent_ReadyCopyWithImpl<$Res>
 
 /// Create a copy of RsUpdateEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? path = null,Object? version = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? path = null,Object? version = null,Object? sha256 = null,}) {
   return _then(RsUpdateEvent_Ready(
 path: null == path ? _self.path : path // ignore: cast_nullable_to_non_nullable
 as String,version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
+as String,sha256: null == sha256 ? _self.sha256 : sha256 // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }

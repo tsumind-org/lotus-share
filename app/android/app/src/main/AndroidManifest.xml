@@ -1,6 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" package="org.localsend.localsend_app">
 
     <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- lotus-share: chỉ chính app (cùng chữ ký) gửi được kết quả cài bản cập nhật (UpdateInstaller). -->
+    <permission android:name="${applicationId}.permission.UPDATE_STATUS" android:protectionLevel="signature" />
+    <uses-permission android:name="${applicationId}.permission.UPDATE_STATUS" />
     <!-- lotus-share: MulticastLock (MainActivity) - nhận gói khám phá thiết bị trên Wi-Fi. Quyền thường, không hỏi người dùng. -->
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
 

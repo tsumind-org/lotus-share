@@ -102,6 +102,11 @@ phiên `PackageInstaller` (luồng ghi, không cần FileProvider), tính lại 
 được phép). Cầu nối đổi `applicationId` (TM7b Android A) mở rộng phép kiểm `packageName` sau. Bản Google Play (khi nộp, DP-0010) dùng In-App
 Updates `IMMEDIATE`, bản dựng Play bỏ quyền `REQUEST_INSTALL_PACKAGES` và mã tự cài (chính sách Play cấm tự cập nhật ngoài Play).
 
+Bổ sung (10-15/12/2026, rà #175): kết quả phiên cài về qua receiver đòi quyền `protectionLevel="signature"` của chính app (dưới Android 13
+receiver động mở cho mọi app); chỉ mở màn xác nhận khi nó thuộc ứng dụng hệ thống, bỏ mọi cờ cấp quyền URI. `versionCode` mọi APK = build × 10
++ mã ABI (phổ thông = 0) cho cùng một thang; `releaseBuild` bỏ chữ số cuối trước khi so với `phien-ban.json` ⇒ **số build phát hành luôn đúng 8
+chữ số** (`YYMMDDNN`), đổi khuôn này phải sửa `releaseBuild` cùng lúc.
+
 ### 2.7. Giao diện + CLI
 
 - Modal (2.2/2.7): nút **Cập nhật ngay** chạy luồng ngay trong modal - tiến trình % + dung lượng, **Huỷ** (về modal, xoá tệp tạm), lỗi ⇒
