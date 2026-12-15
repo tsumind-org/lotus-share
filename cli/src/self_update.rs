@@ -56,9 +56,15 @@ impl Drop for TempDir {
 /// Linux: đổi tên đè nguyên tử; tiến trình đang chạy giữ inode cũ. Đặt quyền qua handle đã băm.
 #[cfg(unix)]
 fn install(new: VerifiedPackage, exe: &Path) -> anyhow::Result<()> {
-    use std::os::unix::fs::PermissionsExt;
+    use std::os::unix::fs::{MetadataExt, PermissionsExt, fchown};
+    let old = std::fs::metadata(exe)?;
+    let created = new.file.metadata()?;
+    // Chạy bằng sudo: giữ chủ tệp cũ, không thì người dùng mất quyền chạy tệp 0700. Đổi chủ trước, đặt quyền sau.
+    if (old.uid(), old.gid()) != (created.uid(), created.gid()) {
+        fchown(&new.file, Some(old.uid()), Some(old.gid()))?;
+    }
     // Giữ quyền đọc/ghi/chạy của tệp cũ, bỏ setuid/setgid.
-    let mode = (std::fs::metadata(exe)?.permissions().mode() & 0o777) | 0o100;
+    let mode = (old.permissions().mode() & 0o777) | 0o100;
     new.file
         .set_permissions(std::fs::Permissions::from_mode(mode))?;
     std::fs::rename(&new.path, exe)?;
@@ -80,14 +86,18 @@ fn install(new: VerifiedPackage, exe: &Path) -> anyhow::Result<()> {
     })
 }
 
+/// Hậu tố riêng: `.old` là tên người dùng hay tự đặt cho bản sao lưu, `clean_previous` không được xoá nhầm.
+#[cfg(any(windows, test))]
+const OLD_SUFFIX: &str = ".lotus-share-ban-cu";
+
 #[cfg(any(windows, test))]
 fn old_path(exe: &Path) -> PathBuf {
     let mut name = exe.file_name().unwrap_or_default().to_os_string();
-    name.push(".old");
+    name.push(OLD_SUFFIX);
     exe.with_file_name(name)
 }
 
-/// `exe` -> `exe.old`, `new` -> `exe`, rồi kiểm lại; sai bước nào thì trả tệp cũ về chỗ.
+/// `exe` -> [`old_path`], `new` -> `exe`, rồi kiểm lại; sai bước nào thì trả tệp cũ về chỗ.
 #[cfg(any(windows, test))]
 fn swap_via_old(new: &Path, exe: &Path, verify: impl Fn(&Path) -> bool) -> anyhow::Result<()> {
     let old = old_path(exe);
@@ -115,7 +125,7 @@ fn swap_via_old(new: &Path, exe: &Path, verify: impl Fn(&Path) -> bool) -> anyho
     placed
 }
 
-/// Xoá `.old` của lần cập nhật trước (Windows không xoá được tệp của tiến trình đang chạy). Lỗi thì bỏ qua.
+/// Xoá bản cũ của lần cập nhật trước (Windows không xoá được tệp của tiến trình đang chạy). Lỗi thì bỏ qua.
 pub fn clean_previous() {
     #[cfg(windows)]
     if let Ok(exe) = std::env::current_exe().and_then(|p| p.canonicalize()) {
@@ -184,7 +194,6 @@ pub async fn run() -> anyhow::Result<()> {
         &mut progress_printer(),
     )
     .await;
-    listener.abort();
     let package = match fetched {
         Ok(p) => p,
         Err(UpdateError::Cancelled) => bail!("Đã huỷ cập nhật, vẫn giữ bản {CURRENT}."),
@@ -198,6 +207,8 @@ pub async fn run() -> anyhow::Result<()> {
             shown(&exe)
         )
     })?;
+    // Còn nghe Ctrl+C tới đây: trên Windows, ngắt giữa hai lần đổi tên là mất tên tệp chạy.
+    listener.abort();
     println!("Đã cập nhật lên {latest}.");
     Ok(())
 }
@@ -281,6 +292,58 @@ mod tests {
             std::fs::metadata(&exe).unwrap().permissions().mode() & 0o7777,
             0o750
         );
+    }
+
+    /// Băm lại thật sau khi đặt tệp: gói đúng thì thay, gói bị tráo sau khi đóng handle thì trả bản cũ.
+    #[test]
+    fn swap_rehashes_the_placed_file() {
+        let d = workdir();
+        let (exe, new) = (d.0.join("cli.exe"), d.0.join("moi"));
+        let package = update::Package {
+            version: "26.12.0101".into(),
+            asset: "moi".into(),
+            size: 3,
+            // SHA-256 của "abc" (FIPS 180-2).
+            sha256: "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad".into(),
+        };
+        let verify = |p: &Path| update::open_verified(p, &package).is_ok();
+        std::fs::write(&exe, "cu").unwrap();
+        std::fs::write(&new, "abd").unwrap();
+        assert!(swap_via_old(&new, &exe, verify).is_err());
+        assert_eq!(std::fs::read(&exe).unwrap(), b"cu");
+        std::fs::write(&new, "abc").unwrap();
+        let verified = update::open_verified(&new, &package).unwrap();
+        #[cfg(windows)]
+        install(verified, &exe).unwrap();
+        #[cfg(not(windows))]
+        {
+            drop(verified);
+            swap_via_old(&new, &exe, verify).unwrap();
+        }
+        assert_eq!(std::fs::read(&exe).unwrap(), b"abc");
+    }
+
+    /// Đổi tên được chính tệp đang chạy (bản sao của tệp test tự chạy lại) - điều cả cách thay trên Windows dựa vào.
+    #[test]
+    fn swap_works_while_running() {
+        const CHILD: &str = "LOTUS_SHARE_TEST_SWAP_CHILD";
+        if let Some(new) = std::env::var_os(CHILD) {
+            let exe = std::env::current_exe().unwrap().canonicalize().unwrap();
+            swap_via_old(Path::new(&new), &exe, |_| true).unwrap();
+            return;
+        }
+        let d = workdir();
+        let exe = d.0.join(format!("cli{}", std::env::consts::EXE_SUFFIX));
+        let new = d.0.join("moi");
+        std::fs::copy(std::env::current_exe().unwrap(), &exe).unwrap();
+        std::fs::write(&new, "moi").unwrap();
+        let status = std::process::Command::new(&exe)
+            .args(["--exact", "self_update::tests::swap_works_while_running"])
+            .env(CHILD, &new)
+            .status()
+            .unwrap();
+        assert!(status.success());
+        assert_eq!(std::fs::read(&exe).unwrap(), b"moi");
     }
 
     #[test]
