@@ -12,8 +12,8 @@ const _brandBlue = Color(0xFF288CE7);
 ///
 /// `BRAND_ASSETS.md` mục 8 cấm xoay/đổi màu dấu hiệu ⇒ logo không bao giờ nằm trong `Transform`; chỉ lớp vẽ phía sau
 /// chuyển động: quầng sáng tĩnh, ba vòng sóng lan ra (đang sẵn sàng nhận) và hai cung quỹ đạo màu thương hiệu quay ngược
-/// chiều nhau. [active] = máy chủ nhận đang chạy; [animate] = được phép chuyển động (cài đặt Hiệu ứng, tab đang mở, app
-/// không ở nền). Hệ điều hành bật giảm chuyển động ⇒ luôn tĩnh (`ACCESSIBILITY.md`).
+/// chiều nhau. [active] = máy chủ nhận đang chạy; [animate] = được phép chuyển động (cài đặt Hiệu ứng, tab đang mở; app
+/// ở nền thì Flutter tự ngừng khung hình nên ticker cũng ngừng). Hệ điều hành bật giảm chuyển động ⇒ luôn tĩnh (`ACCESSIBILITY.md`).
 class LotusLogoHalo extends StatefulWidget {
   final Widget logo;
 
@@ -50,7 +50,7 @@ class _LotusLogoHaloState extends State<LotusLogoHalo> with SingleTickerProvider
     if (run && !_controller.isAnimating) {
       _controller.repeat();
     } else if (!run && _controller.isAnimating) {
-      _controller.stop();
+      _controller.reset(); // về t = 0 - đúng khung tĩnh painter vẽ, chạy lại không giật
     }
   }
 
@@ -87,15 +87,19 @@ class _LotusLogoHaloState extends State<LotusLogoHalo> with SingleTickerProvider
           Positioned.fill(
             child: IgnorePointer(
               child: ExcludeSemantics(
-                child: RepaintBoundary(
-                  child: CustomPaint(
-                    painter: LotusHaloPainter(
-                      progress: _controller,
-                      logoSize: widget.logoSize,
-                      active: widget.active,
-                      moving: moving,
-                      glow: tokens.glow,
-                      dark: dark,
+                child: CustomPaint(
+                  // Quầng sáng tĩnh: lớp riêng, không nghe controller ⇒ không vẽ lại mỗi khung.
+                  painter: LotusGlowPainter(glow: tokens.glow, active: widget.active, dark: dark),
+                  child: RepaintBoundary(
+                    child: CustomPaint(
+                      painter: LotusHaloPainter(
+                        progress: _controller,
+                        logoSize: widget.logoSize,
+                        active: widget.active,
+                        moving: moving,
+                        dark: dark,
+                      ),
+                      size: Size.infinite,
                     ),
                   ),
                 ),
@@ -112,13 +116,43 @@ class _LotusLogoHaloState extends State<LotusLogoHalo> with SingleTickerProvider
   }
 }
 
+/// Quầng sáng tĩnh sau logo (đậm hơn khi đang sẵn sàng nhận), màu `glow` của bản sắc.
+class LotusGlowPainter extends CustomPainter {
+  final Color glow;
+  final bool active;
+  final bool dark;
+
+  const LotusGlowPainter({required this.glow, required this.active, required this.dark});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    final maxR = size.shortestSide / 2;
+    final strength = (active ? 1.0 : 0.45) * (dark ? 1.4 : 2.2);
+    canvas.drawCircle(
+      c,
+      maxR,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [
+            glow.withValues(alpha: glow.a * strength),
+            glow.withValues(alpha: 0),
+          ],
+          stops: const [0.55, 1],
+        ).createShader(Rect.fromCircle(center: c, radius: maxR)),
+    );
+  }
+
+  @override
+  bool shouldRepaint(LotusGlowPainter old) => old.glow != glow || old.active != active || old.dark != dark;
+}
+
 /// Lớp vẽ quanh logo. Đơn vị bán kính [ring] = vòng tròn ngoài của logo (~0,39 cỡ ảnh, đo trên `logo-512.png`).
 class LotusHaloPainter extends CustomPainter {
   final Animation<double> progress;
   final double logoSize;
   final bool active;
   final bool moving;
-  final Color glow;
   final bool dark;
 
   LotusHaloPainter({
@@ -126,7 +160,6 @@ class LotusHaloPainter extends CustomPainter {
     required this.logoSize,
     required this.active,
     required this.moving,
-    required this.glow,
     required this.dark,
   }) : super(repaint: progress);
 
@@ -140,26 +173,11 @@ class LotusHaloPainter extends CustomPainter {
     final maxR = size.shortestSide / 2;
     final t = moving ? progress.value : 0.0;
 
-    // 1. Quầng sáng tĩnh sau logo (đậm hơn khi đang sẵn sàng nhận).
-    final glowAlpha = active ? 1.0 : 0.45;
-    canvas.drawCircle(
-      c,
-      maxR,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [
-            glow.withValues(alpha: glow.a * glowAlpha * (dark ? 1.4 : 2.2)),
-            glow.withValues(alpha: 0),
-          ],
-          stops: const [0.55, 1],
-        ).createShader(Rect.fromCircle(center: c, radius: maxR)),
-    );
-
     if (!active) {
       return;
     }
 
-    // 2. Sóng lan ra từ vòng logo tới mép ô - chỉ khi chuyển động (tĩnh thì vòng sóng đứng yên trông như viền thừa).
+    // 1. Sóng lan ra từ vòng logo tới mép ô - chỉ khi chuyển động (tĩnh thì vòng sóng đứng yên trông như viền thừa).
     if (moving) {
       final span = maxR - ring;
       for (var i = 0; i < _ripples; i++) {
@@ -178,7 +196,7 @@ class LotusHaloPainter extends CustomPainter {
       }
     }
 
-    // 3. Hai cung quỹ đạo màu thương hiệu, quay ngược chiều nhau, đuôi mờ dần; đầu cung có chấm sáng (gợi nút mạng của logo).
+    // 2. Hai cung quỹ đạo màu thương hiệu, quay ngược chiều nhau, đuôi mờ dần; đầu cung có chấm sáng (gợi nút mạng của logo).
     final gap = maxR - ring;
     _arc(
       canvas,
@@ -213,20 +231,15 @@ class LotusHaloPainter extends CustomPainter {
     final rect = Rect.fromCircle(center: c, radius: radius);
     const segments = 28;
     final step = sweep / segments;
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.butt
+      ..strokeWidth = width;
     for (var k = 0; k < segments; k++) {
       final f = (k + 1) / segments;
       final color = Color.lerp(colors[0], colors[1], f)!.withValues(alpha: f * f);
-      canvas.drawArc(
-        rect,
-        start + step * k,
-        step * 1.08, // chồng nhẹ để không hở khe giữa các đoạn
-        false,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeCap = k == segments - 1 ? StrokeCap.round : StrokeCap.butt
-          ..strokeWidth = width
-          ..color = color,
-      );
+      // Đoạn liền kề không chồng nhau (chồng thì alpha cộng dồn thành vạch sáng); đầu tròn là chấm vẽ riêng bên dưới.
+      canvas.drawArc(rect, start + step * k, step, false, paint..color = color);
     }
     final head = start + sweep;
     final dot = c + Offset(math.cos(head), math.sin(head)) * radius;
@@ -235,5 +248,5 @@ class LotusHaloPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(LotusHaloPainter old) => old.logoSize != logoSize || old.active != active || old.moving != moving || old.glow != glow || old.dark != dark;
+  bool shouldRepaint(LotusHaloPainter old) => old.logoSize != logoSize || old.active != active || old.moving != moving || old.dark != dark;
 }
