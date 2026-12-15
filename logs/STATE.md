@@ -85,7 +85,13 @@
       (phát hiện `chan-doan-mang.ps1` RunAs tệp người dùng ghi được - việc riêng trong PLAN). Gửi XD-0067 (bản kê chung: Environment
       `versions` + bí mật + mục `lotus-share`; `--kiem-da-noi` TRƯỢT tới khi xong ⇒ CHẶN phát hành) + WEB-0040 ở `~/projects/tsudev/logs/handover/`.
       Còn MỞ chờ modal CN2: HD-0148 (giao diện), HD-0203, HD-0211 (modal không chính thức + thử máy), HD-0214. HD-0180 chờ ảnh chụp sau deploy.
-      **Bước kế**: PR KN-0059 (rustls `aws-lc-rs`), rồi modal CN2. 👤 ảnh gốc logo >= 1024 px (HD-0158).
+      #178 ĐÃ GỘP 15/12 (16/16 xanh, rà opus ĐẠT), deploy website ĐẠT; HD-0180 ĐÓNG (ảnh chụp ở `~/.cache/lotus-tmp/anh-hd0180/`).
+      Đã nhắn phiên website chính (tsudev) về XD-0067 + WEB-0040; phiên điều phối bộ quy ước không đang chạy - nhắc khi gặp.
+      **Bước kế**: PR KN-0059 - khảo sát xong: 6 chỗ gọi `rustls::crypto::ring::default_provider()` (`packages/core/src/http/client/mod.rs:208`,
+      `client/v2.rs:52`, `client/server_cert_verifier.rs:169`, `http/server/mod.rs:228`, `update/mod.rs:514`, `cli/src/update_check.rs:104`);
+      Cargo: rustls/tokio-rustls feature `ring`, rcgen `ring`. Cần: feature `aws_lc_rs` + `prefer-post-quantum`, rcgen `aws_lc_rs`, kiểm
+      `deny.toml` (giấy phép ISC/OpenSSL của aws-lc), dựng thử MỌI đích qua `release-lotus.yml` chạy tay (aws-lc-sys trên Android armv7/x86_64,
+      Windows ARM64), test tương thích TsuFiles (đặc tả `docs/GIAO-THUC-LOTUS-V2.md`), ADR repo. Rồi modal CN2. 👤 ảnh gốc logo >= 1024 px (HD-0158).
       (cũ) 10/12 (nhánh `feat/cn2-apk`): lớp cài APK qua `PackageInstaller` xong (analyze, 188 test, dựng APK debug đạt). Bước kế: PR đồng bộ
       quy ước v13.76.1+ (LO-0033: bỏ `scripts/cong-cai-dat.sh`, gọi `.standards/scripts/check-install-update.sh`, hạn 23/12; HD-0148 chuẩn
       giao diện cần 13.77.0), rồi modal cập nhật. `flutter build apk` tự thêm 2 cờ vào `app/android/gradle.properties` - đừng commit.
