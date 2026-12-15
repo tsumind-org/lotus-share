@@ -111,6 +111,8 @@ Server event `ip`s are `PeerIp` (IP + IPv6 scope): a link-local peer renders as 
 
 TLS uses per-device on-the-fly certificates with **mandatory client certificates** (optional while the web pages are served, so browsers can connect); the peer identity is the uppercase-hex SHA-256 of the client cert DER, and `Register` is simply not emitted when a payload's claimed fingerprint disagrees with the cert. Prefer `event.certFingerprint ?? event.info.fingerprint` - the payload fallback only exists for encryption-off mode.
 
+TLS crypto provider is `aws-lc-rs` with `prefer-post-quantum` (ADR-0005): the file-transfer channel pins it through `crate::http::tls_provider()`; every other entry point that lets a library build its own rustls config (WebRTC signaling, dtls, updater, CLI) must call `localsend::cai_tls_provider_mac_dinh()` first - `ring` is still compiled in (webrtc/dtls), so rustls cannot pick a default and `ClientConfig::builder()` panics without one. Building `aws-lc-sys` on Windows x64 needs NASM on `PATH` (GitHub `windows-*` runners have it) or `AWS_LC_SYS_PREBUILT_NASM=1`; Windows ARM64 needs clang-cl. No cmake/bindgen needed for non-FIPS targets.
+
 Both the receive pin and the web-send pin are fixed at server start, so changing either restarts the server.
 
 Web assets for the browser download page are embedded from `packages/core/assets/web/`.

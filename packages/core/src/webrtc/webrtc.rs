@@ -193,6 +193,7 @@ pub async fn send_offer(
     pair_tx: oneshot::Sender<oneshot::Sender<bool>>,
     mut sending_rx: mpsc::Receiver<RTCFile>,
 ) -> Result<()> {
+    crate::cai_tls_provider_mac_dinh(); // dtls dựng WebPkiServerVerifier::builder() - xem ADR-0005
     let (peer_connection, mut done_rx) = create_peer_connection(stun_servers).await?;
 
     let data_channel = peer_connection
@@ -641,6 +642,7 @@ pub async fn accept_offer(
     receiving_tx: mpsc::Sender<RTCFile>,
     mut user_error_tx: mpsc::Receiver<RTCSendFileResponse>,
 ) -> Result<()> {
+    crate::cai_tls_provider_mac_dinh(); // dtls dựng WebPkiServerVerifier::builder() - xem ADR-0005
     let (peer_connection, mut done_rx) = create_peer_connection(stun_servers).await?;
 
     let (data_channel_tx, mut data_channel_rx) = mpsc::channel::<Arc<RTCDataChannel>>(1);

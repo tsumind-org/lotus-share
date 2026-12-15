@@ -27,7 +27,7 @@ mod tests {
     use rustls::NamedGroup;
 
     /// KN-0059: kênh truyền tệp dùng aws-lc-rs và ƯU TIÊN trao đổi khoá hậu lượng tử lai `X25519MLKEM768`; X25519 cổ điển vẫn
-    /// có để nói chuyện với máy chưa hỗ trợ (TsuFiles, bản Lotus Share cũ - rustls tự thương lượng lại qua HelloRetryRequest).
+    /// có để nói chuyện với máy chưa hỗ trợ (TsuFiles, bản Lotus Share cũ - ClientHello gửi sẵn key share X25519 nên chọn được ngay).
     #[test]
     fn tls_provider_uu_tien_hau_luong_tu() {
         let provider = super::tls_provider();
