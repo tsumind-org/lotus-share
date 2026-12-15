@@ -23,6 +23,9 @@ void main() {
       expect(_hex(accent.onPrimary), c['on-primary'], reason: mode);
       expect(_hex(accent.textLink), c['text-link'], reason: mode);
       expect(_hex(accent.accent), c['accent'], reason: mode);
+      expect(_hex(accent.primaryFrom), c['primary-from'], reason: mode);
+      expect(_hex(accent.primaryTo), c['primary-to'], reason: mode);
+      expect(_hex(accent.highlight), c['highlight'], reason: mode);
     }
     expect(ProductTokens.fontDisplay, source['fontDisplay']);
   });

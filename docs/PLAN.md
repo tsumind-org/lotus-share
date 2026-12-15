@@ -157,7 +157,21 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
       (rà #164: FRB không huỷ future Rust khi Dart chỉ bỏ Stream ⇒ rời modal LUÔN `cancel()` token; mỗi lần Thử lại tạo token mới;
       `RsUpdater.fetch` báo `busy` khi lượt trước chưa xong; thư mục đệm phải tên `update`; rà #175: Android 10+ chặn im lặng màn xác nhận
       khi app ở nền ⇒ `installUpdateAndroid` treo tới khi Thử lại - modal luôn có Thử lại, kết quả `cancelled` của lượt cũ không hiện cho lượt mới)
+- [ ] Modal - yêu cầu bổ sung từ bộ quy ước 13.95.2: HD-0203 (chỉ khoá vùng của app: không toàn màn, không luôn-trên-cùng, thu nhỏ/ẩn
+      được, X/Back ẩn vào khay), HD-0214 (tự mở lại đúng một lần sau cập nhật, khai `update_gate.relaunch` cùng PR `silent_update: true`),
+      HD-0211 (modal "Phiên bản không chính thức" Android so chứng thư APK + test, đổi `update_gate.unofficial_test` từ na sang tệp test;
+      đọc bản kê chung tsumind.com), HD-0148 (nút gradient, kính mờ thanh đầu/menu/hộp thoại - token đã sinh trong `product_tokens.g.dart`)
 - [ ] `app-integrity.json` (`install_scope: per-user`, `silent_update`), `docs/ARCHITECTURE.md` bảng 3 thư mục
+- [x] Đồng bộ quy ước 13.95.2 (15/12/2026, nhánh `chore/sync-quy-uoc-13.95`): LO-0033 (gọi `.standards/scripts/check-install-update.sh`,
+      bỏ `scripts/cong-cai-dat.sh`), HD-0211 phần CI (`version_raise`, `kenh-phat-hanh.yml`, `--kiem-da-noi` ở job `prepare`), HD-0180
+      (website/README gỡ macOS/iOS + cổng `check-nen-tang-dung.py`), HD-0158 (cổng `check-logo-nen.py`), HD-0148 (4 vai trò token mới)
+- [ ] Bản kê chung: chờ XD-0067 (phiên điều phối + tsumind: Environment `versions`, bí mật riêng, mục `lotus-share`); xong ⇒ biến repo
+      `PHAT_HANH_SAN_SANG=true`, chạy tay `Kenh phat hanh` `version=26.11.1901`, `--kiem-da-noi` phải ĐẠT (hiện TRƯỢT đúng - chặn phát hành)
+- [ ] KN-0059: provider rustls kênh truyền tệp (`packages/core/src/http/`) sang `aws-lc-rs` + `prefer-post-quantum`, ADR repo; `update/` +
+      `cli/src/update_check.rs` dùng chung - PR riêng, trước khi gộp Dependabot rustls >= 0.23.48
+- [ ] KN-0061: `support/scripts/chan-doan-mang.ps1` tự chạy lại chính tệp với `-Verb RunAs` từ thư mục cài theo người dùng (ghi được) ⇒
+      chuyển phần sửa sang lệnh nội dòng hoặc chép vào thư mục chỉ quản trị ghi (`INSTALL_LOCATIONS.md` 1B điểm 5)
+- [ ] 👤 HD-0158: ảnh gốc logo `support/brand/lotus-share/logo-source.png` chỉ 466×476 (bản 1024 đang phóng to) - cần ảnh >= 1024 px hoặc SVG
 - [ ] Test 2.7 (a)-(f) + 👤 kiểm tay Windows thật (không UAC, không cửa sổ cài) và Android thật
       (rà #171 lượt 2: thêm ca cho `kiem-bo-cai-windows.ps1` - thư mục cài có `'`/`’` qua `/DIR=`, khoá Run trỏ thư mục bản theo máy,
       lối tắt Gửi tới trỏ chỗ khác giữ nguyên; ca 3 chờ `unins000.exe` biến mất thay `Start-Sleep 3`)

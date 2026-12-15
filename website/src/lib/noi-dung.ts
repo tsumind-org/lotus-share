@@ -129,7 +129,6 @@ export const NEN_TANG: { ma: string; ten: string; mau: RegExp }[] = [
   // Bộ cài `-setup.exe` từ bản sau 1.18.2-lotus.4; bản cũ đặt tên bộ cài `-windows-x86-64.exe`, vẫn nhận.
   { ma: 'windows-x64', ten: 'Windows 10/11 (x64)', mau: /^lotus-share(-\d[^-]*-windows-x86-64|_\d[^_]*_windows-x64)(-setup)?\.(exe|zip|msix)$/ },
   { ma: 'windows-arm64', ten: 'Windows 11 trên ARM (ARM64)', mau: /^lotus-share(-\d[^-]*-windows-arm-64|_\d[^_]*_windows-arm64)(-setup)?\.(exe|zip|msix)$/ },
-  { ma: 'macos', ten: 'macOS 12+ (chip Apple và Intel)', mau: /\.dmg$/ },
   { ma: 'linux-x64', ten: 'Linux x64', mau: /(-linux-x86-64|_linux-x64)\.(AppImage|deb|rpm|tar\.gz)$/ },
   { ma: 'linux-arm64', ten: 'Linux ARM64', mau: /(-linux-arm-64|_linux-arm64)\.(AppImage|deb|rpm|tar\.gz)$/ },
   { ma: 'android', ten: 'Android 7.0+', mau: /\.apk$/ },
@@ -140,7 +139,6 @@ function loaiGoi(ten: string): string {
   if (ten.endsWith('.exe')) return 'Bộ cài Windows';
   if (ten.endsWith('.msix')) return 'Gói MSIX';
   if (ten.endsWith('.zip')) return 'Bản di động (ZIP)';
-  if (ten.endsWith('.dmg')) return 'Ảnh đĩa (DMG)';
   if (ten.endsWith('.AppImage')) return 'AppImage (chạy ngay, không cần cài)';
   if (ten.endsWith('.deb')) return 'Gói .deb (Debian, Ubuntu)';
   if (ten.endsWith('.rpm')) return 'Gói .rpm (Fedora, openSUSE)';
@@ -201,7 +199,6 @@ export interface GoiNhanh { ma: string; nhan: string; moTa: string; goi: GoiTai 
 const NHANH: { ma: string; nhan: string; moTa: string; mau: RegExp }[] = [
   { ma: 'windows', nhan: 'Windows 10/11', moTa: 'Bộ cài .exe (x64), tự mở tường lửa', mau: /^lotus-share(-\d[^-]*-windows-x86-64|_\d[^_]*_windows-x64)(-setup)?\.exe$/ },
   { ma: 'android', nhan: 'Android', moTa: 'APK (arm64, hầu hết điện thoại)', mau: /[-_]android-arm64(-v8a)?\.apk$/ },
-  { ma: 'macos', nhan: 'macOS 12+', moTa: 'Ảnh đĩa .dmg (Apple và Intel)', mau: /[-_]macos(-universal)?\.dmg$/ },
   { ma: 'linux', nhan: 'Linux', moTa: 'AppImage x64, chạy ngay', mau: /-linux-x86-64\.AppImage$/ },
   { ma: 'windows-arm', nhan: 'Windows ARM64', moTa: 'Bộ cài .exe (ARM64)', mau: /^lotus-share(-\d[^-]*-windows-arm-64|_\d[^_]*_windows-arm64)(-setup)?\.exe$/ },
   { ma: 'android-universal', nhan: 'Android (máy cũ)', moTa: 'APK mọi kiến trúc', mau: /[-_]android-universal\.apk$/ },

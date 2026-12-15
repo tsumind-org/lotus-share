@@ -23,7 +23,6 @@ const VAN_TAY_PKG = '388310F47FA8224D76C0A9C79745B6AF3EA33C74';
 const NGUON = {
   pkg: 'https://pkg.tsudev.com/catalog.json',
   scoop: 'https://raw.githubusercontent.com/tsumind-org/scoop-bucket/main/catalog.json',
-  brew: 'https://raw.githubusercontent.com/tsumind-org/homebrew-tap/main/catalog.json',
 };
 
 /** @param {string} msg @returns {never} */
@@ -64,7 +63,7 @@ async function tai(kho, url) {
 const goiCauHinh = JSON.parse(readFileSync(join(GOC, 'packaging', 'package.json'), 'utf8'));
 if (chuan(goiCauHinh.homepage) !== SITE) loi(`packaging/package.json homepage ${goiCauHinh.homepage} khác ${SITE}`);
 
-const [pkg, scoop, brew] = await Promise.all([tai('pkg', NGUON.pkg), tai('scoop', NGUON.scoop), tai('brew', NGUON.brew)]);
+const [pkg, scoop] = await Promise.all([tai('pkg', NGUON.pkg), tai('scoop', NGUON.scoop)]);
 
 /** @typedef {{ kenh: string, ghiChu?: string, lenh: string[], lenhTao?: string[], nguon: string }} KenhCai */
 /** @type {{ heDieuHanh: string, kenh: KenhCai[] }[]} */
@@ -119,8 +118,7 @@ for (const p of scoop.goi) {
 }
 if (windows.length) nhom.push({ heDieuHanh: 'Windows', kenh: windows });
 
-const mac = brew.goi.map((/** @type {any} */ p) => ({ kenh: 'Homebrew', ghiChu: 'macOS', lenh: [p.install], nguon: brew.cat.tap?.url }));
-if (mac.length) nhom.push({ heDieuHanh: 'macOS', kenh: mac });
+// macOS (Homebrew) không hiện: nền tảng đã dừng (ADR-0009 mục 2.4 điểm 2a, PRODUCT_POLICY 5.1 điểm 4a); cask đã phát hành giữ nguyên.
 
 /** @type {KenhCai[]} */
 const linux = [];

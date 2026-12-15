@@ -21,7 +21,9 @@ SRC_JSON = ROOT / ".standards/tokens/products" / f"{PRODUCT}.json"
 SRC_CSS = ROOT / ".standards/tokens/products.css"
 OUT = ROOT / "app/lib/config/product_tokens.g.dart"
 ROLES = ["text-link", "primary", "primary-hover", "primary-active", "on-primary", "focus-ring", "accent", "glow",
-         "icon-info", "icon-nav"]
+         "icon-info", "icon-nav",
+         # 13.77.0 (ADR-0033, DESIGN_SYSTEM 5.1, HD-0148): nút gradient cùng tông + điểm nhấn
+         "primary-from", "primary-to", "primary-shadow", "highlight"]
 
 
 def camel(name: str) -> str:
