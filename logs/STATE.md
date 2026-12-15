@@ -154,7 +154,7 @@
 - [ ] Báo nhầm antivirus 26.11.1801 + 26.11.1901: quét lại 19/11 12:25 UTC - Cylance đã gỡ; còn APEX + DeepInstinct
       (phiếu `20261118-02` mục 7). Quét lại lần nữa từ **22/11** (workflow tạm, cách ở mục 7); theo dõi thư trả lời ở
       dev.nguyentrangtinhsu@gmail.com.
-- [ ] winget `tsumind.LotusShare`: theo dõi winget-pkgs#507314 (check `license/cla`, rồi người duyệt cộng đồng). Khi gộp: chuyển `winget`
+- [ ] winget `tsumind.LotusShare`: theo dõi winget-pkgs#507314 (`license/cla` đã đạt; chờ pipeline rồi người duyệt cộng đồng). Khi gộp: chuyển `winget`
       từ `planned` sang `channels` trong `packaging/package.json`, deploy website (khối "Cài bằng lệnh" tự hiện lệnh), gửi phiếu `WEB` cho
       website chính (HD-0217). Bản phát hành đầu có Inno theo người dùng: manifest thêm `Scope: user` (AGENTS.md B.4).
 - [ ] **Phát hành kế tiếp theo khuôn V1** (`v26.M.DDNN`, phiếu `logs/handover/20261117-V1_*` mục 6 - khảo sát đã xong):
