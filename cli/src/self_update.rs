@@ -60,7 +60,8 @@ fn install(new: VerifiedPackage, exe: &Path) -> anyhow::Result<()> {
     let old = std::fs::metadata(exe)?;
     let created = new.file.metadata()?;
     // Chạy bằng sudo: giữ chủ tệp cũ, không thì người dùng mất quyền chạy tệp 0700. Đổi chủ trước, đặt quyền sau.
-    if (old.uid(), old.gid()) != (created.uid(), created.gid()) {
+    // Người dùng thường không đổi chủ được (EPERM) nên bỏ qua.
+    if created.uid() == 0 && (old.uid(), old.gid()) != (0, created.gid()) {
         fchown(&new.file, Some(old.uid()), Some(old.gid()))?;
     }
     // Giữ quyền đọc/ghi/chạy của tệp cũ, bỏ setuid/setgid.
