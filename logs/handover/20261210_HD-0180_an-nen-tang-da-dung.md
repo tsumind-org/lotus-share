@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0180
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối, 10/12/2026) - **Đến**: repo này
 - **Thời điểm**: 10/12/2026
-- **Trạng thái**: MỞ (chờ ảnh chụp sau deploy)
+- **Trạng thái**: HOÀN THÀNH
 - **Ưu tiên / hạn**: cao - chủ dự án yêu cầu trực tiếp; làm ở lần phát hành/triển khai website kế
 - **AKB**: không
 
@@ -34,4 +34,4 @@ sạch, không có thẻ/modal/nội dung của hệ điều hành đã dừng. 
 
 - **Đã làm**: nhánh `chore/sync-quy-uoc-13.95` (PR đồng bộ quy ước 13.95.2): website gỡ macOS/iOS (mảng `nenTang` duy nhất ở `index.astro`, mục cài macOS + dòng `.dmg` ở `/tai-ve/`, `/tai/macos`, nguồn Homebrew ở `scripts/cai-bang-lenh.mjs`, câu macOS ở `/privacy`), README bỏ macOS/Homebrew. Chuỗi app không có nội dung nền tảng đã dừng. CI job `Quy ước` thêm `check-nen-tang-dung.py --cho-phep linux` - 0 vi phạm. Release/cask đã phát hành giữ nguyên. Phiếu WEB-0040 đã gửi repo website chính.
 - **Ngày**: 15/12/2026
-- **Ghi chú cho phiên gửi**: Ảnh chụp trang Tải về sau khi deploy - ghi bổ sung vào đây.
+- **Ghi chú cho phiên gửi**: PR #178 gộp + deploy 15/12 (run 49484846548 ĐẠT). Ảnh chụp thật lotus.tsumind.com trang chủ 1280 px + /tai-ve/ 1280 và 390 px: chỉ Windows, Android, Linux; `curl` 2 trang không còn macOS/iOS/.dmg/brew.
