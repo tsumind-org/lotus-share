@@ -32,7 +32,7 @@
   "version_raise": {
     "environment": "versions",
     "workflow": ".github/workflows/kenh-phat-hanh.yml",
-    "winget": "tsudev.LotusShare",
+    "winget": "tsumind.LotusShare",
     "scoop": {
       "manifest": "lotus-share",
       "asset": "lotus-share_{version}_windows-x64.zip"

@@ -21,7 +21,7 @@ const CUA_SP = new Set([TEN_MIEN.trangSanPham, TEN_MIEN.trangSanPhamCu]);
 // Khớp FINGERPRINT trong tsumind/scripts/pkg-catalog-sync.js - không tin vân tay tải về.
 const VAN_TAY_PKG = '388310F47FA8224D76C0A9C79745B6AF3EA33C74';
 const NGUON = {
-  pkg: 'https://pkg.tsudev.com/catalog.json',
+  pkg: 'https://pkg.tsumind.com/catalog.json',
   scoop: 'https://raw.githubusercontent.com/tsumind-org/scoop-bucket/main/catalog.json',
 };
 
@@ -128,7 +128,7 @@ for (const p of pkg.goi) {
     linux.push({
       kenh: k === 'apt' ? 'APT (Debian, Ubuntu)' : 'DNF (Fedora, RHEL)',
       lenh: [...(pkg.cat.setup?.[k] || []), p.install[k]],
-      nguon: 'https://pkg.tsudev.com',
+      nguon: 'https://pkg.tsumind.com',
     });
   }
 }

@@ -1,6 +1,6 @@
 {
   "nguon": {
-    "pkg": "https://pkg.tsudev.com/catalog.json",
+    "pkg": "https://pkg.tsumind.com/catalog.json",
     "scoop": "https://raw.githubusercontent.com/tsumind-org/scoop-bucket/main/catalog.json"
   },
   "nhom": [
@@ -30,7 +30,7 @@
             "sudo apt update",
             "sudo apt install lotus-share"
           ],
-          "nguon": "https://pkg.tsudev.com"
+          "nguon": "https://pkg.tsumind.com"
         },
         {
           "kenh": "DNF (Fedora, RHEL)",
@@ -38,7 +38,7 @@
             "sudo curl -fsSLo /etc/yum.repos.d/tsumind.repo https://pkg.tsumind.com/rpm/tsumind.repo",
             "sudo dnf install lotus-share"
           ],
-          "nguon": "https://pkg.tsudev.com"
+          "nguon": "https://pkg.tsumind.com"
         }
       ]
     }

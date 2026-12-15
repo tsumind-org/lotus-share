@@ -16,15 +16,15 @@ built on Apache-2.0 open-source code; the original copyright notices are kept in
 
 - Website: <https://lotus.tsumind.com>
 - Downloads: <https://lotus.tsumind.com/tai-ve/> or [GitHub Releases](https://github.com/tsumind-org/lotus-share/releases/latest)
-- Platforms: Windows (x64, ARM64), Linux (x64, ARM64: AppImage, tar.gz, APT/RPM at `pkg.tsudev.com`), Android,
+- Platforms: Windows (x64, ARM64), Linux (x64, ARM64: AppImage, tar.gz, APT/RPM at `pkg.tsumind.com`), Android,
   plus the command-line tool `lotus-share-cli`
 
 ## Install
 
 | Channel | Command |
 | --- | --- |
-| Scoop (Windows) | `scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket` then `scoop install tsudev/lotus-share` |
-| APT / RPM (Linux) | see <https://lotus.tsumind.com/tai-ve/> (signed repository `pkg.tsudev.com`) |
+| Scoop (Windows) | `scoop bucket add tsumind https://github.com/tsumind-org/scoop-bucket` then `scoop install tsumind/lotus-share` |
+| APT / RPM (Linux) | see <https://lotus.tsumind.com/tai-ve/> (signed repository `pkg.tsumind.com`) |
 
 ## Features
 

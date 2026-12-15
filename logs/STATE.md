@@ -116,10 +116,9 @@
       👤 thử máy: cài APK tự ký khác khoá ⇒ thấy modal. **Bước kế CN2**: CLI `update`, `network-egress.json`, HD-0148, bảng 3 thư mục.
       #185 ĐÃ GỘP 15/12 (16/16 xanh, rà opus ĐẠT; góp ý Play App Signing ghi ở PLAN CN2). **Bước kế CN2**: CLI `lotus-share-cli update`
       (PR riêng), rồi `network-egress.json` (NB1R), HD-0148, bảng 3 thư mục ARCHITECTURE.
-- [ ] **Phiếu HD-0217.lotus-share** (15/12, CAO, bản phát hành kế; cổng `check-ma-goi.py` TRƯỢT từ 01/02/2027): mã gói `tsudev` → `tsumind`
-      (winget `tsudev.LotusShare` ⇒ đóng PR winget-pkgs #478033, nộp `tsumind.LotusShare`; `app-integrity.json` `version_raise.winget`; README +
-      `website/src/pages/tai-ve.astro` lệnh `scoop bucket add tsudev`), đồng bộ quy ước >= 13.98.0, `git grep -nIi tsudev`, phiếu `WEB`.
-      KHÔNG đổi khoá ký/updater, định danh quyết định thư mục dữ liệu (`com.tsudev.lotusshare` Linux/macOS - B.4), `/.well-known/tsudev/`.
+- [x] **Phiếu HD-0217.lotus-share** (15/12, nhánh `feat/hd0217-ma-goi`): đồng bộ 13.98.0, cổng `check-ma-goi.py` ĐẠT; winget
+      `tsumind.LotusShare` 26.11.1901 = winget-pkgs#507314 (chỉ x64), #478033 đã đóng; README/website/`pkg.tsumind.com`; workflow bản kê
+      nâng thêm `latest_pre` (HD-0212). Cổng mới nhắc: thiếu `update_gate.badge` (huy hiệu bản cũ, APP_INTEGRITY 2.6, hạn bản phát hành kế).
       (cũ) 10/12 (nhánh `feat/cn2-apk`): lớp cài APK qua `PackageInstaller` xong (analyze, 188 test, dựng APK debug đạt). Bước kế: PR đồng bộ
       quy ước v13.76.1+ (LO-0033: bỏ `scripts/cong-cai-dat.sh`, gọi `.standards/scripts/check-install-update.sh`, hạn 23/12; HD-0148 chuẩn
       giao diện cần 13.77.0), rồi modal cập nhật. `flutter build apk` tự thêm 2 cờ vào `app/android/gradle.properties` - đừng commit.
@@ -155,11 +154,9 @@
 - [ ] Báo nhầm antivirus 26.11.1801 + 26.11.1901: quét lại 19/11 12:25 UTC - Cylance đã gỡ; còn APEX + DeepInstinct
       (phiếu `20261118-02` mục 7). Quét lại lần nữa từ **22/11** (workflow tạm, cách ở mục 7); theo dõi thư trả lời ở
       dev.nguyentrangtinhsu@gmail.com.
-- [ ] winget: khi PR microsoft/winget-pkgs#478033 (2.0.0) được gộp, gửi PR cập nhật `tsudev.LotusShare` **26.11.1901**
-      (KHÔNG dùng 26.11.1801 - bản lỗi; bộ cài `lotus-share_26.11.1901_windows-{x64,arm64}-setup.exe`, SHA-256 từ SHA256SUMS.txt).
-- [ ] winget `tsudev.LotusShare`: chờ người kiểm duyệt cộng đồng duyệt PR microsoft/winget-pkgs#478033 (18/11 đã nâng
-      manifest lên **2.0.0** + bộ cài arm64; SHA-256 đo trên tệp tải về). Khi merge: chuyển `winget` từ `planned` sang
-      `channels` trong `packaging/package.json`; khối "Cài bằng lệnh" tự hiện lệnh winget ở lần build/deploy kế tiếp.
+- [ ] winget `tsumind.LotusShare`: theo dõi winget-pkgs#507314 (`license/cla` đã đạt; chờ pipeline rồi người duyệt cộng đồng). Khi gộp: chuyển `winget`
+      từ `planned` sang `channels` trong `packaging/package.json`, deploy website (khối "Cài bằng lệnh" tự hiện lệnh), gửi phiếu `WEB` cho
+      website chính (HD-0217). Bản phát hành đầu có Inno theo người dùng: manifest thêm `Scope: user` (AGENTS.md B.4).
 - [ ] **Phát hành kế tiếp theo khuôn V1** (`v26.M.DDNN`, phiếu `logs/handover/20261117-V1_*` mục 6 - khảo sát đã xong):
       số build = `YYMDDNN`; AppImage + `.zsync` GIỮ tên cũ (AppImage đã cài dò `lotus-share-*-linux-x86-64.AppImage.zsync`);
       đổi cùng PR `packaging/package.json` tagRegex/assets, scoop-bucket checkver/autoupdate, homebrew-tap livecheck,
