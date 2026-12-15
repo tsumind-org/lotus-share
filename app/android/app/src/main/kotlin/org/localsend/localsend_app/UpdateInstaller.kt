@@ -118,13 +118,40 @@ object UpdateInstaller {
         if (next.packageName != context.packageName || versionCode(next) <= versionCode(current)) {
             return null
         }
-        // Một số bản Android trả `signingInfo` rỗng cho tệp APK chưa cài - khi đó đọc `signatures`; cả hai rỗng thì từ chối.
+        return if (signedByPinned(next) == true) versionCode(next) else null
+    }
+
+    /// Bản đang chạy có đúng chứng thư phát hành không (APP_INTEGRITY 2.3, HD-0211): `official`, `unofficial`, hoặc
+    /// `unknown` khi không đọc được chữ ký - Dart coi `unknown` như `unofficial` (đóng an toàn).
+    fun selfSignature(context: Context): String {
+        return try {
+            @Suppress("DEPRECATION")
+            val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                PackageManager.GET_SIGNING_CERTIFICATES or PackageManager.GET_SIGNATURES
+            } else {
+                PackageManager.GET_SIGNATURES
+            }
+            val info = context.packageManager.getPackageInfo(context.packageName, flags)
+            when (signedByPinned(info)) {
+                true -> "official"
+                false -> "unofficial"
+                null -> "unknown"
+            }
+        } catch (e: Exception) {
+            "unknown"
+        }
+    }
+
+    /// Người ký duy nhất là chứng thư đã ghim? `null` = không đọc được người ký nào.
+    /// Một số bản Android trả `signingInfo` rỗng cho tệp APK chưa cài - khi đó đọc `signatures`.
+    private fun signedByPinned(info: PackageInfo): Boolean? {
         @Suppress("DEPRECATION")
-        val signers = (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) next.signingInfo?.apkContentsSigners else null)
-            ?: next.signatures
-        val signer = signers?.singleOrNull() ?: return null
-        val pinned = hex(MessageDigest.getInstance("SHA-256").digest(signer.toByteArray())) == PINNED_CERT_SHA256
-        return if (pinned) versionCode(next) else null
+        val signers = (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) info.signingInfo?.apkContentsSigners else null)
+            ?.takeIf { it.isNotEmpty() }
+            ?: info.signatures?.takeIf { it.isNotEmpty() }
+            ?: return null
+        val signer = signers.singleOrNull() ?: return false
+        return hex(MessageDigest.getInstance("SHA-256").digest(signer.toByteArray())) == PINNED_CERT_SHA256
     }
 
     internal fun versionCode(info: PackageInfo): Long {

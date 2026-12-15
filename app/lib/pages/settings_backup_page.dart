@@ -43,7 +43,7 @@ class SettingsBackupPage extends StatelessWidget {
             alignment: WrapAlignment.center,
             children: [
               FilledButton.icon(
-                onPressed: () async => _export(context),
+                onPressed: () async => exportSettingsBackup(context),
                 icon: const Icon(Icons.file_download_outlined),
                 label: Text(t.lotus.backup.export),
               ),
@@ -60,7 +60,8 @@ class SettingsBackupPage extends StatelessWidget {
   }
 }
 
-Future<void> _export(BuildContext context) async {
+/// Xuất dữ liệu ra tệp JSON (LOCAL_SYNC 9) - dùng cả ở modal khoá/không chính thức (APP_INTEGRITY I6).
+Future<void> exportSettingsBackup(BuildContext context) async {
   final ref = context.ref;
   final s = ref.read(settingsProvider);
   final content = encodeSettingsBackup(

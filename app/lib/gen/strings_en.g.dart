@@ -998,6 +998,7 @@ class Translations$lotus$en {
   late final Translations$lotus$updateRequired$en updateRequired = Translations$lotus$updateRequired$en.internal(_root);
   late final Translations$lotus$updateAvailable$en updateAvailable = Translations$lotus$updateAvailable$en.internal(_root);
   late final Translations$lotus$updateFlow$en updateFlow = Translations$lotus$updateFlow$en.internal(_root);
+  late final Translations$lotus$unofficial$en unofficial = Translations$lotus$unofficial$en.internal(_root);
   late final Translations$lotus$backup$en backup = Translations$lotus$backup$en.internal(_root);
   late final Translations$lotus$messageInput$en messageInput = Translations$lotus$messageInput$en.internal(_root);
 }
@@ -1915,6 +1916,9 @@ class Translations$lotus$updateRequired$en {
 
   /// en: 'Quit'
   String get exit => 'Quit';
+
+  /// en: 'Export data'
+  String get export => 'Export data';
 }
 
 // Path: lotus.updateAvailable
@@ -2009,6 +2013,28 @@ class Translations$lotus$updateFlow$en {
 
   /// en: 'The previous update did not finish. You are still using the old version; try again or download manually.'
   String get previousIncomplete => 'The previous update did not finish. You are still using the old version; try again or download manually.';
+}
+
+// Path: lotus.unofficial
+class Translations$lotus$unofficial$en {
+  Translations$lotus$unofficial$en.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// en: 'Unofficial version'
+  String get title => 'Unofficial version';
+
+  /// en: 'This app has been modified or was not downloaded from an official source, so it cannot connect to TsuMIND. Please download the official version from tsumind.com.'
+  String get body =>
+      'This app has been modified or was not downloaded from an official source, so it cannot connect to TsuMIND. Please download the official version from tsumind.com.';
+
+  /// en: 'Download official version'
+  String get download => 'Download official version';
+
+  /// en: 'Export data'
+  String get export => 'Export data';
 }
 
 // Path: lotus.backup

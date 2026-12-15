@@ -181,6 +181,8 @@ class MainActivity : FlutterActivity() {
 
                 "getUpdateArch" -> result.success(UpdateInstaller.arch())
 
+                "getSelfSignature" -> result.success(UpdateInstaller.selfSignature(this))
+
                 "installUpdate" -> {
                     val path = call.argument<String>("path")
                     val sha256 = call.argument<String>("sha256")

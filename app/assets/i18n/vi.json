@@ -605,7 +605,8 @@
       "body": "Phiên bản {current} đã ngừng hỗ trợ và không còn kết nối được với các thiết bị khác. Hãy cài Lotus Share {latest} để tiếp tục sử dụng.",
       "bodyLatest": "Phiên bản {current} đã ngừng hỗ trợ và không còn kết nối được với các thiết bị khác. Hãy cài bản Lotus Share mới nhất để tiếp tục sử dụng.",
       "download": "Tải bản mới",
-      "exit": "Thoát"
+      "exit": "Thoát",
+      "export": "Xuất dữ liệu"
     },
     "updateAvailable": {
       "title": "Đã có Lotus Share {latest}",
@@ -635,6 +636,12 @@
       "transferWait": "Đợi xong",
       "transferUpdate": "Vẫn cập nhật",
       "previousIncomplete": "Lần cập nhật trước chưa hoàn tất. Bạn vẫn đang dùng bản cũ; hãy thử lại hoặc tải thủ công."
+    },
+    "unofficial": {
+      "title": "Phiên bản không chính thức",
+      "body": "Ứng dụng này đã bị sửa đổi hoặc không được tải từ nguồn chính thức nên không thể kết nối với hệ thống TsuMIND. Hãy tải bản chính thức tại tsumind.com.",
+      "download": "Tải bản chính thức",
+      "export": "Xuất dữ liệu"
     },
     "backup": {
       "title": "Sao lưu ra tệp (miễn phí)",

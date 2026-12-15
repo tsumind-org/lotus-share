@@ -110,6 +110,10 @@
       **Bước kế CN2**: HD-0211 (modal "Phiên bản không chính thức" Android so chứng thư APK + `unofficial_test`), CLI `lotus-share-cli update`,
       `network-egress.json` (NB1R, 19 vi phạm), HD-0148, bảng 3 thư mục ARCHITECTURE; đồng bộ quy ước >= 13.96.1 (KN-0062). 👤 thử máy thật
       Windows + Android (cập nhật từ N-1; Android chưa cấp quyền thông báo) ⇒ điền `update_gate.relaunch.device_check`.
+      15/12 (nhánh `feat/cn2-ban-khong-chinh-thuc`): HD-0211 Android - modal "Phiên bản không chính thức" (so chứng thư APK với vân tay ghim,
+      chỉ bản release, không đọc được ⇒ modal, dừng máy chủ nhận tệp; nút Tải bản chính thức + Xuất dữ liệu); modal khoá "Cần cập nhật" thêm
+      Xuất dữ liệu (APP_INTEGRITY I6); `unofficial_test` = `app/test/widget/unofficial_dialog_test.dart`. Windows chờ ký Authenticode.
+      👤 thử máy: cài APK tự ký khác khoá ⇒ thấy modal. **Bước kế CN2**: CLI `update`, `network-egress.json`, HD-0148, bảng 3 thư mục.
 - [ ] **Phiếu HD-0217.lotus-share** (15/12, CAO, bản phát hành kế; cổng `check-ma-goi.py` TRƯỢT từ 01/02/2027): mã gói `tsudev` → `tsumind`
       (winget `tsudev.LotusShare` ⇒ đóng PR winget-pkgs #478033, nộp `tsumind.LotusShare`; `app-integrity.json` `version_raise.winget`; README +
       `website/src/pages/tai-ve.astro` lệnh `scoop bucket add tsudev`), đồng bộ quy ước >= 13.98.0, `git grep -nIi tsudev`, phiếu `WEB`.
