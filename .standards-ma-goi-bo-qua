@@ -1,0 +1,4 @@
+# Miễn trừ cổng check-ma-goi.py (NAMING_CONVENTION.md mục 21.4). Cả ba là lớp cửa sổ, phải trùng APPLICATION_ID ở app/linux/CMakeLists.txt.
+app/linux/packaging/deb/make_config.yaml :: com.tsudev.lotusshare  # định danh vĩnh viễn: đổi là mất cài đặt + khoá TLS ở ~/.local/share/<id> (DL1, TSUMIND_MIGRATION 0.5.1)
+packaging/package.json :: com.tsudev.lotusshare  # định danh vĩnh viễn: wmClass phải trùng APPLICATION_ID Linux (DL1, TSUMIND_MIGRATION 0.5.1)
+support/build/appimage/com.tsudev.lotusshare.desktop :: com.tsudev.lotusshare  # định danh vĩnh viễn: StartupWMClass phải trùng APPLICATION_ID Linux (DL1, TSUMIND_MIGRATION 0.5.1)
