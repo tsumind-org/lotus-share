@@ -101,7 +101,7 @@ async fn fetch() -> Option<Manifest> {
 }
 
 async fn fetch_from(url: &str) -> Option<Manifest> {
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
     let client = reqwest::Client::builder()
         .timeout(TIMEOUT)
         .connect_timeout(TIMEOUT)

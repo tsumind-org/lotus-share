@@ -167,7 +167,7 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
       (website/README gỡ macOS/iOS + cổng `check-nen-tang-dung.py`), HD-0158 (cổng `check-logo-nen.py`), HD-0148 (4 vai trò token mới)
 - [ ] Bản kê chung: chờ XD-0067 (phiên điều phối + tsumind: Environment `versions`, bí mật riêng, mục `lotus-share`); xong ⇒ biến repo
       `PHAT_HANH_SAN_SANG=true`, chạy tay `Kenh phat hanh` `version=26.11.1901`, `--kiem-da-noi` phải ĐẠT (hiện TRƯỢT đúng - chặn phát hành)
-- [ ] KN-0059: provider rustls kênh truyền tệp (`packages/core/src/http/`) sang `aws-lc-rs` + `prefer-post-quantum`, ADR repo; `update/` +
+- [x] KN-0059 (15/12/2026, nhánh `feat/kn0059-aws-lc-rs`, ADR-0005; dựng thử mọi đích trước khi gộp): provider rustls kênh truyền tệp (`packages/core/src/http/`) sang `aws-lc-rs` + `prefer-post-quantum`, ADR repo; `update/` +
       `cli/src/update_check.rs` dùng chung - PR riêng, trước khi gộp Dependabot rustls >= 0.23.48
 - [ ] KN-0061: `support/scripts/chan-doan-mang.ps1` tự chạy lại chính tệp với `-Verb RunAs` từ thư mục cài theo người dùng (ghi được) ⇒
       chuyển phần sửa sang lệnh nội dòng hoặc chép vào thư mục chỉ quản trị ghi (`INSTALL_LOCATIONS.md` 1B điểm 5)

@@ -92,8 +92,9 @@
       Cargo: rustls/tokio-rustls feature `ring`, rcgen `ring`. Cần: feature `aws_lc_rs` + `prefer-post-quantum`, rcgen `aws_lc_rs`, kiểm
       `deny.toml` (giấy phép ISC/OpenSSL của aws-lc), dựng thử MỌI đích qua `release-lotus.yml` chạy tay (aws-lc-sys trên Android armv7/x86_64,
       Windows ARM64), test tương thích TsuFiles (đặc tả `docs/GIAO-THUC-LOTUS-V2.md`), ADR repo. Rồi modal CN2. 👤 ảnh gốc logo >= 1024 px (HD-0158).
-      15/12 (nhánh `feat/logo-co-dinh-hieu-ung`, chủ dự án yêu cầu): logo tab Nhận đứng yên, hiệu ứng ngoài logo (`lotus_logo_halo.dart` +
-      test). Bước kế CN2 không đổi: PR KN-0059 rồi modal.
+      15/12: #180 ĐÃ GỘP (chủ dự án yêu cầu: logo tab Nhận đứng yên, hiệu ứng ngoài logo `lotus_logo_halo.dart`; rà opus ĐẠT, 5 góp ý đã sửa).
+      15/12: PR #181 KN-0059 (aws-lc-rs + hậu lượng tử, ADR-0005; dựng mọi đích run 49501200965 xanh; rà opus ĐẠT, đã sửa: lối vào WebRTC
+      cài provider mặc định, tài liệu `ring` còn sót, fuzz lock). **Bước kế CN2: modal cập nhật** (Windows + Android, HD-0203/0211/0214/0148).
       (cũ) 10/12 (nhánh `feat/cn2-apk`): lớp cài APK qua `PackageInstaller` xong (analyze, 188 test, dựng APK debug đạt). Bước kế: PR đồng bộ
       quy ước v13.76.1+ (LO-0033: bỏ `scripts/cong-cai-dat.sh`, gọi `.standards/scripts/check-install-update.sh`, hạn 23/12; HD-0148 chuẩn
       giao diện cần 13.77.0), rồi modal cập nhật. `flutter build apk` tự thêm 2 cờ vào `app/android/gradle.properties` - đừng commit.

@@ -205,7 +205,7 @@ pub(super) fn create_reqwest_client(
     expected_fingerprint: Option<String>,
     timeout: Option<std::time::Duration>,
 ) -> Result<reqwest::Client, ClientError> {
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
 
     let mut tls_config = {
         let certs =
@@ -213,7 +213,9 @@ pub(super) fn create_reqwest_client(
         let key =
             PrivateKeyDer::from_pem_slice(private_key.as_bytes()).map_err(anyhow::Error::from)?;
 
-        rustls::ClientConfig::builder()
+        rustls::ClientConfig::builder_with_provider(crate::http::tls_provider())
+            .with_safe_default_protocol_versions()
+            .map_err(anyhow::Error::from)?
             .dangerous()
             .with_custom_certificate_verifier(Arc::new(
                 server_cert_verifier::PinnedServerCertVerifier::try_new(

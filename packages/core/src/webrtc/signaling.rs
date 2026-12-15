@@ -191,6 +191,7 @@ impl SignalingConnection {
         uri: S,
         info: &ClientInfoWithoutId,
     ) -> Result<SignalingConnection> {
+        crate::cai_tls_provider_mac_dinh(); // tokio-tungstenite dựng ClientConfig::builder() - xem ADR-0005
         let encoded_info = base64::encode(&serde_json::to_string(info)?);
         let uri = format!("{}?d={}", uri.into(), encoded_info);
 

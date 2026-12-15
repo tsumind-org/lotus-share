@@ -511,7 +511,7 @@ fn redirect_allowed(url: &reqwest::Url) -> bool {
 }
 
 fn client(https_only: bool) -> Result<reqwest::Client, UpdateError> {
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
     let policy = reqwest::redirect::Policy::custom(move |a| {
         if a.previous().len() < 5 && (!https_only || redirect_allowed(a.url())) {
             a.follow()

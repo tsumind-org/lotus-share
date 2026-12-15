@@ -225,7 +225,7 @@ pub async fn start_with_port(
 ) -> anyhow::Result<ServerHandle> {
     // Installed before returning, so that a client built right after (which
     // skips the install when a provider exists) does not race the accept task.
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
 
     let ipv4_socket_addr = SocketAddr::new(Ipv4Addr::UNSPECIFIED.into(), port);
     let info = Arc::new(Mutex::new(info));
@@ -561,7 +561,8 @@ fn create_tls_config(
         let certs = vec![CertificateDer::from_pem_slice(tls_config.cert.as_bytes())?];
         let key = PrivateKeyDer::from_pem_slice(tls_config.private_key.as_bytes())?;
 
-        rustls::ServerConfig::builder()
+        rustls::ServerConfig::builder_with_provider(crate::http::tls_provider())
+            .with_safe_default_protocol_versions()?
             .with_client_cert_verifier(Arc::new(CustomClientCertVerifier::try_new(
                 &tls_config.cert,
                 mandatory_client_auth,

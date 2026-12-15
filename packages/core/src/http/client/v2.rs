@@ -49,7 +49,7 @@ impl LsHttpClientV2 {
     /// and CLI use [`Self::try_new`], which pins the peer fingerprint.
     #[cfg(feature = "test-util")]
     pub fn try_new_without_cert() -> Result<Self, ClientError> {
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
 
         let client = reqwest::Client::builder()
             .use_rustls_tls()

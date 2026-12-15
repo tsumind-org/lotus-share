@@ -28,7 +28,7 @@
 | Lớp | Cơ chế | Mã nguồn |
 | --- | --- | --- |
 | Danh tính | Mỗi máy tự sinh chứng thư TLS (RSA 2048); danh tính = SHA-256 của chứng thư (DER, hex hoa) | `packages/core/src/crypto/cert.rs` |
-| Kênh truyền | HTTPS (TLS 1.2/1.3, rustls + ring), mặc định BẬT (`ls_https`) | `packages/core/src/http/` |
+| Kênh truyền | HTTPS (TLS 1.2/1.3, rustls + aws-lc-rs, ưu tiên trao đổi khoá hậu lượng tử `X25519MLKEM768` - ADR-0005), mặc định BẬT (`ls_https`) | `packages/core/src/http/` |
 | Xác thực hai chiều | Máy khách bắt buộc trình chứng thư (mTLS); máy chủ bỏ qua gói đăng ký có dấu vân tay không khớp chứng thư | `http/server/common/client_cert_verifier.rs` |
 | Ghim chứng thư | Máy khách chỉ chấp nhận chứng thư có đúng dấu vân tay đã biết; kiểm ngay trong bắt tay TLS, trước khi gửi byte dữ liệu nào | `http/client/server_cert_verifier.rs` |
 | Phê duyệt | Mọi phiên nhận tệp cần người dùng bấm Chấp nhận; "Lưu nhanh" mặc định chỉ áp dụng cho thiết bị yêu thích (`QuickSaveMode.paired`), nhận diện bằng dấu vân tay mTLS (không tin dấu vân tay tự khai ở chế độ HTTP) | `app/lib/provider/persistence_provider.dart` |
