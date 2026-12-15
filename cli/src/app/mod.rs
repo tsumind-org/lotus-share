@@ -86,7 +86,8 @@ pub async fn run(args: Args) -> anyhow::Result<()> {
                 to.as_deref().map(TargetSelector::parse).transpose()?,
             )
         }
-        None => (Payload::Files(Vec::new()), None),
+        // `update` đã xử lý ở `main`, không tới đây.
+        None | Some(Command::Update) => (Payload::Files(Vec::new()), None),
     };
     if let Payload::Files(paths) = &payload {
         for path in paths {

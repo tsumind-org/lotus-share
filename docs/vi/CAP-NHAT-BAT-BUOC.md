@@ -50,3 +50,6 @@
   hướng, đọc tối đa 16 KiB): dưới `toiThieu` thì báo lỗi và thoát mã khác 0; dưới `moiNhat` thì in một dòng nhắc rồi
   chạy tiếp; mất mạng hay tệp sai định dạng thì chạy bình thường. Số build lấy từ `app/pubspec.yaml` lúc build. Bỏ
   kiểm (máy không có Internet, kịch bản tự động): `--khong-kiem-cap-nhat` hoặc `LOTUS_SHARE_KHONG_KIEM_CAP_NHAT=1`.
+- `lotus-share-cli update` (có từ bản kế sau 26.11.1901, `cli/src/self_update.rs`, ADR-0004 mục 2.7): đọc cùng tệp, tải gói của đúng nền
+  tảng, kiểm chữ ký mô tả gói + SHA-256 + không hạ cấp (lõi `packages/core/src/update/`) rồi thay tệp đang chạy; lỗi hay huỷ (Ctrl+C) giữ
+  nguyên bản cũ. Lệnh chạy được cả khi bản đang dùng dưới `toiThieu`. Bản cài qua Scoop chỉ in lệnh `scoop update`.

@@ -5,6 +5,7 @@ mod banner;
 mod device_list;
 mod picker;
 mod sanitize;
+mod self_update;
 mod send_task;
 mod slots;
 mod storage;
@@ -35,6 +36,9 @@ pub enum Command {
         #[arg(value_name = "PATH", required_unless_present = "text", num_args = 1..)]
         paths: Vec<PathBuf>,
     },
+    /// Tải, kiểm chữ ký và cài bản mới nhất của lotus-share-cli
+    #[command(help_template = HELP_TEMPLATE, next_help_heading = "Tùy chọn", disable_help_flag = true)]
+    Update,
 }
 
 /// lotus-share CLI - gửi/nhận tệp trong mạng nội bộ
@@ -98,7 +102,12 @@ const HELP_SECTIONS: &str = "Sự kiện:\n  \
 
 fn main() -> anyhow::Result<()> {
     let args = Args::parse();
+    self_update::clean_previous();
     tokio::runtime::Runtime::new()?.block_on(async {
+        // Trước cổng phiên bản: bản dưới mức tối thiểu phải cập nhật được.
+        if matches!(args.command, Some(Command::Update)) {
+            return self_update::run().await;
+        }
         if !args.khong_kiem_cap_nhat {
             update_check::check().await?;
         }
@@ -162,6 +171,13 @@ mod tests {
         };
         assert_eq!(to.as_deref(), Some("192.168.27.26"));
         assert_eq!(paths, vec![PathBuf::from("one.txt")]);
+    }
+
+    #[test]
+    fn accepts_the_update_command() {
+        let args = Args::try_parse_from(["lotus-share-cli", "update"]).unwrap();
+        assert!(matches!(args.command, Some(Command::Update)));
+        assert!(Args::try_parse_from(["lotus-share-cli", "update", "x"]).is_err());
     }
 
     #[test]
