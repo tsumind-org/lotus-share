@@ -158,7 +158,8 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
       app gọi - nối ở mục Modal, thư mục tải phải là `cacheDir/update`; chưa thử trên máy Android thật)
 - [x] Modal trong app (2.2/2.7): tiến trình %, Huỷ, Thử lại, Tải thủ công; không mở trình duyệt ở luồng chuẩn (15/12/2026: `update_flow.dart`
       + `update_dialog.dart`, test `update_flow_test.dart`; trước khi cài hỏi khi đang gửi/nhận tệp, lưu tab để mở lại)
-- [ ] CLI `lotus-share-cli update` (ADR-0004 mục 2.7: cùng luồng 2.3 cho tệp CLI; Scoop in lệnh; bản rời đổi tên nguyên tử) - PR riêng
+- [x] CLI `lotus-share-cli update` (ADR-0004 mục 2.7: cùng luồng 2.3 cho tệp CLI; Scoop in lệnh; bản rời đổi tên nguyên tử) (15/12/2026,
+      `cli/src/self_update.rs`; cập nhật thật N-1 -> N chỉ thử được từ bản phát hành đầu có mô tả gói ký)
       (rà #164: FRB không huỷ future Rust khi Dart chỉ bỏ Stream ⇒ rời modal LUÔN `cancel()` token; mỗi lần Thử lại tạo token mới;
       `RsUpdater.fetch` báo `busy` khi lượt trước chưa xong; thư mục đệm phải tên `update`; rà #175: Android 10+ chặn im lặng màn xác nhận
       khi app ở nền ⇒ `installUpdateAndroid` treo tới khi Thử lại - modal luôn có Thử lại, kết quả `cancelled` của lượt cũ không hiện cho lượt mới)

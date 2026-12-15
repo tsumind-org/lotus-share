@@ -91,7 +91,7 @@ pub fn decide(current: Option<u64>, manifest: Option<&Manifest>) -> Decision {
     }
 }
 
-async fn fetch() -> Option<Manifest> {
+pub async fn fetch() -> Option<Manifest> {
     for url in MANIFEST_URLS {
         if let Some(m) = fetch_from(url).await {
             return Some(m);
@@ -128,7 +128,7 @@ pub async fn check() -> anyhow::Result<()> {
         Decision::Optional => {
             let m = manifest.expect("Optional chỉ có khi đọc được tệp phiên bản");
             eprintln!(
-                "Đã có Lotus Share {} (bạn đang dùng {}). Tải bản mới: {DOWNLOAD_URL}",
+                "Đã có Lotus Share {} (bạn đang dùng {}). Cập nhật: lotus-share-cli update (hoặc tải: {DOWNLOAD_URL})",
                 m.latest_version,
                 env!("LOTUS_SHARE_VERSION")
             );
@@ -138,7 +138,7 @@ pub async fn check() -> anyhow::Result<()> {
             let m = manifest.expect("Required chỉ có khi đọc được tệp phiên bản");
             anyhow::bail!(
                 "Bản {} không còn được hỗ trợ: cần cập nhật lên Lotus Share {} để tiếp tục.\n\
-                 Tải bản mới: {DOWNLOAD_URL}\n\
+                 Cập nhật: lotus-share-cli update (hoặc tải: {DOWNLOAD_URL})\n\
                  (Bỏ qua kiểm tra: --khong-kiem-cap-nhat hoặc LOTUS_SHARE_KHONG_KIEM_CAP_NHAT=1)",
                 env!("LOTUS_SHARE_VERSION"),
                 m.latest_version

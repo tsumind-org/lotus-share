@@ -122,7 +122,8 @@ chữ số** (`YYMMDDNN`), đổi khuôn này phải sửa `releaseBuild` cùng 
   **Tải thủ công**.
 - Trước khi cài: đang gửi/nhận tệp ⇒ hỏi chờ xong (không cắt ngang việc dài); lưu trang đang mở để mở lại đúng chỗ.
 - `lotus-share-cli update`: cùng luồng 2.3 cho tệp CLI; cài qua Scoop ⇒ in `scoop update lotus-share`; bản rời ⇒ tải vào tệp tạm cạnh
-  tệp chạy, kiểm, đổi tên nguyên tử (Windows: đổi tên tệp đang chạy sang `.old` rồi đặt tệp mới, xoá `.old` lần chạy sau).
+  tệp chạy, kiểm, đổi tên nguyên tử (Windows: đổi tên tệp đang chạy sang `<tệp>.lotus-share-ban-cu` rồi đặt tệp mới, băm lại, xoá bản cũ lần chạy sau;
+  hậu tố riêng để không xoá nhầm `.old` người dùng tự đặt).
 
 ### 2.8. Mạng (E1/E2)
 
