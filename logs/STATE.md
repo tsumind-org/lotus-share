@@ -110,6 +110,10 @@
       **Bước kế CN2**: HD-0211 (modal "Phiên bản không chính thức" Android so chứng thư APK + `unofficial_test`), CLI `lotus-share-cli update`,
       `network-egress.json` (NB1R, 19 vi phạm), HD-0148, bảng 3 thư mục ARCHITECTURE; đồng bộ quy ước >= 13.96.1 (KN-0062). 👤 thử máy thật
       Windows + Android (cập nhật từ N-1; Android chưa cấp quyền thông báo) ⇒ điền `update_gate.relaunch.device_check`.
+- [ ] **Phiếu HD-0217.lotus-share** (15/12, CAO, bản phát hành kế; cổng `check-ma-goi.py` TRƯỢT từ 01/02/2027): mã gói `tsudev` → `tsumind`
+      (winget `tsudev.LotusShare` ⇒ đóng PR winget-pkgs #478033, nộp `tsumind.LotusShare`; `app-integrity.json` `version_raise.winget`; README +
+      `website/src/pages/tai-ve.astro` lệnh `scoop bucket add tsudev`), đồng bộ quy ước >= 13.98.0, `git grep -nIi tsudev`, phiếu `WEB`.
+      KHÔNG đổi khoá ký/updater, định danh quyết định thư mục dữ liệu (`com.tsudev.lotusshare` Linux/macOS - B.4), `/.well-known/tsudev/`.
       (cũ) 10/12 (nhánh `feat/cn2-apk`): lớp cài APK qua `PackageInstaller` xong (analyze, 188 test, dựng APK debug đạt). Bước kế: PR đồng bộ
       quy ước v13.76.1+ (LO-0033: bỏ `scripts/cong-cai-dat.sh`, gọi `.standards/scripts/check-install-update.sh`, hạn 23/12; HD-0148 chuẩn
       giao diện cần 13.77.0), rồi modal cập nhật. `flutter build apk` tự thêm 2 cờ vào `app/android/gradle.properties` - đừng commit.
