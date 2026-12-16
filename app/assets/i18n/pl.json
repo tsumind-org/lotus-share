@@ -310,13 +310,6 @@
     "packagers": "Pakujący",
     "translators": "Tłumacze"
   },
-  "donationPage": {
-    "title": "Przekaż darowiznę",
-    "info": "Lotus Share jest darmową, otwartoźródłową aplikacją bez żadnych reklam. Jeśli podoba Ci się aplikacja, możesz wesprzeć jej rozwój darowizną.",
-    "donate": "Przekaż {amount}",
-    "thanks": "Bardzo Ci dziękuję!",
-    "restore": "Przywróć zakup"
-  },
   "changelogPage": {
     "title": "Dziennik zmian"
   },

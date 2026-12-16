@@ -5,7 +5,7 @@ import 'package:localsend_app/util/native/android_installer.dart';
 import 'package:localsend_app/util/native/app_signature.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
 import 'package:localsend_app/util/update_check.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:localsend_app/widget/dialogs/open_external_dialog.dart';
 
 /// lotus-share: modal "Phiên bản không chính thức" (APP_INTEGRITY 2.3, HD-0211).
 ///
@@ -55,7 +55,7 @@ class UnofficialDialog extends StatelessWidget {
         actions: [
           TextButton(onPressed: () async => exportSettingsBackup(context), child: Text(strings.export)),
           FilledButton(
-            onPressed: () async => launchUrl(Uri.parse(updateDownloadUrl), mode: LaunchMode.externalApplication),
+            onPressed: () async => openExternal(context, updateDownloadUrl, destination: t.lotus.openExternal.download),
             child: Text(strings.download),
           ),
         ],

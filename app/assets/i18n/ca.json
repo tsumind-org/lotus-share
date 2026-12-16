@@ -310,13 +310,6 @@
     "packagers": "Empaquetadors",
     "translators": "Traductors"
   },
-  "donationPage": {
-    "title": "Donació",
-    "info": "El Lotus Share és gratuït, de codi obert i sense anuncis. Si us agrada l'aplicació, podeu donar suport al desenvolupament amb una donació.",
-    "donate": "Donació: {amount}",
-    "thanks": "Moltes gràcies!",
-    "restore": "Restaura la compra"
-  },
   "changelogPage": {
     "title": "Registre de canvis"
   },

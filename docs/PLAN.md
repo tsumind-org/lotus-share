@@ -208,6 +208,9 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
       trong System32 + `/d` (không chạy AutoRun của HKCU). `powershell` chưa nâng quyền giữ tên trần: không thêm quyền cho kẻ tấn công
 - [x] Nâng quyền (rà #194, 16/12/2026, nhánh `fix/cn2-inno-nang-quyen-ca-thu`): bộ cài Inno khoá `PSModulePath` + `netsh.exe` theo thư mục hệ thống ở đầu
       mọi khối lệnh nâng quyền; nút mở tường lửa gọi `System32\mmc.exe` thay `wf` (liên kết `.msc` trong HKCU)
+- [x] HD-0101 TRƯỚC bản phát hành có CN2 (16/12/2026, nhánh `feat/hd0101-modal-ngoai-app`, ADR-0006): modal xác nhận + danh sách trắng cho mọi
+      lối ra ngoài app (`link_policy.dart`, `open_external_dialog.dart`), modal "Ủng hộ tính năng mới" thay trang Ủng hộ, bỏ nút ở bản
+      `TSU_KENH=play|appstore`; liên kết do thiết bị khác gửi: chỉ `https`, hỏi trước khi mở (trước đây mở mọi scheme). Pro: repo không có mã Pro
 - [ ] Rủi ro còn lại, mức thấp, mới suy luận: `HKCU\Environment` (`COR_PROFILER_PATH`) có thể làm `powershell.exe` nâng quyền nạp DLL lạ - bộ cài và
       `chan-doan-mang.ps1` cần PowerShell (chờ trình gỡ, đổi loại mạng); muốn bỏ phải có tệp chạy nâng quyền riêng đã ký ở Program Files
 - [ ] Bộ cài Inno `RunUninstaller` coi `unins000.exe` biến mất là gỡ xong; nếu khoá Run bị xoá SAU đó (`usPostUninstall`) thì mất khoá vừa ghi lại (rà #196,

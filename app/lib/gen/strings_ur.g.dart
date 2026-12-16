@@ -79,8 +79,6 @@ class TranslationsUr extends Translations with BaseTranslations<AppLocale, Trans
   @override
   late final _Translations$aboutPage$ur aboutPage = _Translations$aboutPage$ur._(_root);
   @override
-  late final _Translations$donationPage$ur donationPage = _Translations$donationPage$ur._(_root);
-  @override
   late final _Translations$changelogPage$ur changelogPage = _Translations$changelogPage$ur._(_root);
   @override
   late final _Translations$whatsNewPage$ur whatsNewPage = _Translations$whatsNewPage$ur._(_root);
@@ -532,26 +530,6 @@ class _Translations$aboutPage$ur extends Translations$aboutPage$en {
   String get packagers => 'پیکجرز';
   @override
   String get translators => 'مترجمین';
-}
-
-// Path: donationPage
-class _Translations$donationPage$ur extends Translations$donationPage$en {
-  _Translations$donationPage$ur._(TranslationsUr root) : this._root = root, super.internal(root);
-
-  final TranslationsUr _root; // ignore: unused_field
-
-  // Translations
-  @override
-  String get title => 'عطیہ کریں';
-  @override
-  String get info =>
-      'Lotus Share مفت، اوپن سورس ہے اور اس میں کوئی اشتہارات نہیں ہیں۔ اگر آپ کو ایپ پسند ہے، تو آپ عطیہ کے ذریعے ترقی کی حمایت کر سکتے ہیں۔';
-  @override
-  String donate({required Object amount}) => 'عطیہ کریں ${amount}';
-  @override
-  String get thanks => 'آپ کا بہت بہت شکریہ!';
-  @override
-  String get restore => 'خریداری بحال کریں';
 }
 
 // Path: changelogPage

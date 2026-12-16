@@ -79,8 +79,6 @@ class TranslationsEsEs extends Translations with BaseTranslations<AppLocale, Tra
   @override
   late final _Translations$aboutPage$es_ES aboutPage = _Translations$aboutPage$es_ES._(_root);
   @override
-  late final _Translations$donationPage$es_ES donationPage = _Translations$donationPage$es_ES._(_root);
-  @override
   late final _Translations$changelogPage$es_ES changelogPage = _Translations$changelogPage$es_ES._(_root);
   @override
   late final _Translations$whatsNewPage$es_ES whatsNewPage = _Translations$whatsNewPage$es_ES._(_root);
@@ -532,26 +530,6 @@ class _Translations$aboutPage$es_ES extends Translations$aboutPage$en {
   String get packagers => 'Empaquetadores';
   @override
   String get translators => 'Traductores';
-}
-
-// Path: donationPage
-class _Translations$donationPage$es_ES extends Translations$donationPage$en {
-  _Translations$donationPage$es_ES._(TranslationsEsEs root) : this._root = root, super.internal(root);
-
-  final TranslationsEsEs _root; // ignore: unused_field
-
-  // Translations
-  @override
-  String get title => 'Donar';
-  @override
-  String get info =>
-      'Lotus Share es libre, open source y no contiene anuncios. Si te gusta la aplicación puedes ayudar al desarrollo con una donación.';
-  @override
-  String donate({required Object amount}) => 'Donar ${amount}';
-  @override
-  String get thanks => '¡Muchas gracias!';
-  @override
-  String get restore => 'Restablecer compra';
 }
 
 // Path: changelogPage

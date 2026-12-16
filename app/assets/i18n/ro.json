@@ -310,13 +310,6 @@
     "packagers": "Pachetari",
     "translators": "Traducători"
   },
-  "donationPage": {
-    "title": "Donează",
-    "info": "Lotus Share este gratuit, open-source și fără reclame. Dacă îți place aplicația, poți susține dezvoltarea cu o donație.",
-    "donate": "Donează {amount}",
-    "thanks": "Îți mulțumim foarte mult!",
-    "restore": "Restabilește achiziția"
-  },
   "changelogPage": {
     "title": "Schimbări"
   },

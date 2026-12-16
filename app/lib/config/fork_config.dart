@@ -44,15 +44,12 @@ const forkDefaultSignalingServers = <String>[];
 /// Máy chủ STUN mặc định: KHÔNG có (cùng lý do với máy chủ tín hiệu).
 const forkDefaultStunServers = <String>[];
 
-/// Trang Ủng hộ chính thức (kênh duy nhất, nguồn dữ liệu website/src/data/ung-ho.json). App chỉ MỞ trang này,
-/// không tự hiển thị số tài khoản/QR (phiếu ~/projects/logs/handover/20261112-01 mục 3).
-const forkSupportPageUrl = '$forkHomepageUrl/ung-ho/';
+/// Trang Ủng hộ chung của hệ sinh thái - kênh duy nhất (PRODUCT_POLICY 3.7, HD-0101). App chỉ MỞ trang này qua modal xác nhận,
+/// không hiển thị số tài khoản/QR, không kèm tham số nào ngoài `app`.
+const forkSupportPageUrl = '$forkEcosystemUrl/ung-ho?app=lotus';
 
-/// Kênh ủng hộ hiển thị ở trang "Ủng hộ" - nguồn DUY NHẤT. Chỉ chứa địa chỉ thuộc hệ TsuMIND
-/// (`tsumind.com`, `*.tsumind.com`; không GitHub - PRODUCT_POLICY 3.10); kiểm thử chặn địa chỉ ngoài hệ.
-/// Danh sách trống thì trang Ủng hộ bị ẩn khỏi Cài đặt.
-const forkSupportLinks = <({String label, String url})>[
-  (label: '$forkHomepageHost/ung-ho', url: forkSupportPageUrl),
-  (label: forkEcosystemHost, url: forkEcosystemUrl),
-  (label: forkHomepageHost, url: forkHomepageUrl),
-];
+/// Kênh cửa hàng của bản dựng (`--dart-define=TSU_KENH=play|appstore`); để trống ở mọi bản tải trực tiếp, winget, Scoop.
+const _storeChannel = String.fromEnvironment('TSU_KENH');
+
+/// Bản Google Play/App Store không có nút Ủng hộ (ADR-0030 mục 3.3). Hằng lúc biên dịch nên mã nút bị bỏ hẳn khỏi bản đó.
+const forkSupportEnabled = _storeChannel != 'play' && _storeChannel != 'appstore';

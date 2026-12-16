@@ -310,13 +310,6 @@
     "packagers": "Distributeurs",
     "translators": "Traducteurs"
   },
-  "donationPage": {
-    "title": "Faire une donation",
-    "info": "Lotus Share est gratuit, open-source et sans aucune pub. Si vous aimez ce logiciel, vous pouvez faire un don pour soutenir son développement.",
-    "donate": "Donner {amount}",
-    "thanks": "Merci beaucoup !",
-    "restore": "Restaurer les achats"
-  },
   "changelogPage": {
     "title": "Historique des mises à jour"
   },

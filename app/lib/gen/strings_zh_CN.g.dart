@@ -79,8 +79,6 @@ class TranslationsZhCn extends Translations with BaseTranslations<AppLocale, Tra
   @override
   late final Translations$aboutPage$zh_CN aboutPage = Translations$aboutPage$zh_CN.internal(_root);
   @override
-  late final Translations$donationPage$zh_CN donationPage = Translations$donationPage$zh_CN.internal(_root);
-  @override
   late final Translations$changelogPage$zh_CN changelogPage = Translations$changelogPage$zh_CN.internal(_root);
   @override
   late final Translations$whatsNewPage$zh_CN whatsNewPage = Translations$whatsNewPage$zh_CN.internal(_root);
@@ -533,25 +531,6 @@ class Translations$aboutPage$zh_CN extends Translations$aboutPage$en {
   String get packagers => '打包者';
   @override
   String get translators => '翻译者';
-}
-
-// Path: donationPage
-class Translations$donationPage$zh_CN extends Translations$donationPage$en {
-  Translations$donationPage$zh_CN.internal(TranslationsZhCn root) : this._root = root, super.internal(root);
-
-  final TranslationsZhCn _root; // ignore: unused_field
-
-  // Translations
-  @override
-  String get title => '捐赠';
-  @override
-  String get info => 'Lotus Share 免费、开源、无广告。如果您喜欢这款应用程序，可以捐款支持开发。';
-  @override
-  String donate({required Object amount}) => '捐款 ${amount}';
-  @override
-  String get thanks => '非常感谢您的支持！';
-  @override
-  String get restore => '恢复购买';
 }
 
 // Path: changelogPage

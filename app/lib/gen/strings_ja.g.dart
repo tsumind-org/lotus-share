@@ -79,8 +79,6 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
   @override
   late final _Translations$aboutPage$ja aboutPage = _Translations$aboutPage$ja._(_root);
   @override
-  late final _Translations$donationPage$ja donationPage = _Translations$donationPage$ja._(_root);
-  @override
   late final _Translations$changelogPage$ja changelogPage = _Translations$changelogPage$ja._(_root);
   @override
   late final _Translations$whatsNewPage$ja whatsNewPage = _Translations$whatsNewPage$ja._(_root);
@@ -531,25 +529,6 @@ class _Translations$aboutPage$ja extends Translations$aboutPage$en {
   String get packagers => 'パッケージ協力者';
   @override
   String get translators => '翻訳者';
-}
-
-// Path: donationPage
-class _Translations$donationPage$ja extends Translations$donationPage$en {
-  _Translations$donationPage$ja._(TranslationsJa root) : this._root = root, super.internal(root);
-
-  final TranslationsJa _root; // ignore: unused_field
-
-  // Translations
-  @override
-  String get title => '寄付';
-  @override
-  String get info => 'Lotus Shareは無料かつオープンソースで、広告を一切含みません。もしアプリを気に入っていただけたら、寄付で開発を支援することができます。';
-  @override
-  String donate({required Object amount}) => '${amount} 寄付する';
-  @override
-  String get thanks => 'ありがとうございます！';
-  @override
-  String get restore => '購入を復元する';
 }
 
 // Path: changelogPage

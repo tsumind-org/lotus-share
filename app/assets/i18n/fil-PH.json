@@ -310,13 +310,6 @@
     "packagers": "Mga Packagers",
     "translators": "Mga Translator"
   },
-  "donationPage": {
-    "title": "Mag-donate",
-    "info": "Ang Lotus Share ay libre, open-source, at walang anumang mga ad. Kung iyong nagustuhan ang app, maaari mong suportahan ang development sa pamamagitan ng donasyon.",
-    "donate": "Mag-donate ng {amount}",
-    "thanks": "Maraming salamat!",
-    "restore": "Restore purchase"
-  },
   "changelogPage": {
     "title": "Changelog"
   },

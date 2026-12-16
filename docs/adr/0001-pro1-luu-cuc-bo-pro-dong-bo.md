@@ -1,6 +1,8 @@
 # ADR-0001: PRO1 - lưu cục bộ mặc định, TsuMIND Pro chỉ thêm đồng bộ danh sách thiết bị và cài đặt
 
-- **Trạng thái**: ĐÃ CHẤP NHẬN (20/11/2026) - phần mã chờ thành phần dùng chung (mục 5)
+- **Trạng thái**: BỊ THAY (16/12/2026) - TsuMIND Pro đã gỡ khỏi toàn hệ (ADR-0030 bộ quy ước, phiếu HD-0101); phần mã chưa từng làm. Phần
+  kiểm kê mục 1 vẫn đúng. Mở ra ngoài app + Ủng hộ: ADR-0006.
+- **Trạng thái cũ**: ĐÃ CHẤP NHẬN (20/11/2026) - phần mã chờ thành phần dùng chung (mục 5)
 - **Bối cảnh quyết định**: phiếu `logs/handover/20261119-PRO1_luu-cuc-bo-pro-dong-bo.md` (mục 5 "Đã chốt"), phiếu gốc
   `~/projects/logs/handover/20261119-PRO1_ke-hoach-luu-cuc-bo-pro-dong-bo-toan-he.md`, chuẩn `.standards/docs/PRODUCT_POLICY.md`
   mục 7 (v3.9.1). Chủ dự án xác nhận 19/11/2026: chưa có người dùng thật.

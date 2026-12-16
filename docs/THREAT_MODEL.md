@@ -66,7 +66,8 @@ Ký hiệu: S giả mạo, T sửa đổi, R chối bỏ, I lộ thông tin, D t
 | | Mối đe dọa | Biện pháp | Còn lại |
 | --- | --- | --- | --- |
 | I | App đọc lén bộ nhớ tạm | Nút Dán chỉ đọc khi người dùng bấm (Phase LS1-A); không tự đọc nền | - |
-| T | Văn bản nhận chứa liên kết độc | Hiển thị dạng văn bản thuần, người dùng tự chép/mở | Người dùng có thể bấm liên kết lừa đảo |
+| T | Văn bản nhận chứa liên kết độc | Hiển thị dạng văn bản thuần; nút Mở chỉ cho `https` qua kiểm cú pháp (`link_policy.dart`) và luôn hỏi lại kèm địa chỉ đầy đủ (ADR-0006) | Người dùng có thể đồng ý mở liên kết lừa đảo `https` |
+| S/T | App bị lợi dụng mở URL ngoài danh sách trắng (scheme lạ, tên miền đồng hình, chuyển hướng) | Mọi lối ra của app qua `allowedAppLink`: chỉ `https` tới `tsumind.com`/`*.tsumind.com`, modal xác nhận, mở chuỗi tuần tự hoá lại (ADR-0006, PRODUCT_POLICY 3.9) | Chuyển hướng mở trên host `*.tsumind.com` (trách nhiệm repo website) |
 
 ### 2.5. Bắt buộc cập nhật + cập nhật một chạm (`app/lib/util/update_check.dart`, `website/public/phien-ban.json`, ADR-0004)
 

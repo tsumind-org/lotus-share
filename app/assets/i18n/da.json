@@ -310,13 +310,6 @@
     "packagers": "Pakkere",
     "translators": "Oversættere"
   },
-  "donationPage": {
-    "title": "Donér",
-    "info": "Lotus Share er gratis, open source og uden annoncer. Hvis du kan lide appen, kan du støtte udviklingen med en donation.",
-    "donate": "Donér {amount}",
-    "thanks": "Tusind tak for din støtte!",
-    "restore": "Gendan køb"
-  },
   "changelogPage": {
     "title": "Ændringslog"
   },

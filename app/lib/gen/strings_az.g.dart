@@ -79,8 +79,6 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
   @override
   late final _Translations$aboutPage$az aboutPage = _Translations$aboutPage$az._(_root);
   @override
-  late final _Translations$donationPage$az donationPage = _Translations$donationPage$az._(_root);
-  @override
   late final _Translations$changelogPage$az changelogPage = _Translations$changelogPage$az._(_root);
   @override
   late final _Translations$whatsNewPage$az whatsNewPage = _Translations$whatsNewPage$az._(_root);
@@ -532,26 +530,6 @@ class _Translations$aboutPage$az extends Translations$aboutPage$en {
   String get packagers => 'Paketləyənlər';
   @override
   String get translators => 'Tərcüməçilər';
-}
-
-// Path: donationPage
-class _Translations$donationPage$az extends Translations$donationPage$en {
-  _Translations$donationPage$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-  final TranslationsAz _root; // ignore: unused_field
-
-  // Translations
-  @override
-  String get title => 'İanə et';
-  @override
-  String get info =>
-      'Lotus Share pulsuz, açıq mənbəlidir və heç bir reklam yoxdur. Proqramı bəyənirsinizsə, ianə ilə inkişafını dəstəkləyə bilərsiniz.';
-  @override
-  String donate({required Object amount}) => '${amount} ianə et';
-  @override
-  String get thanks => 'Çox təşəkkür edirəm!';
-  @override
-  String get restore => 'Satın almaları bərpa et';
 }
 
 // Path: changelogPage

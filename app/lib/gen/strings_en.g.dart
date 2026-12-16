@@ -65,7 +65,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   late final Translations$webSharePage$en webSharePage = Translations$webSharePage$en.internal(_root);
   late final Translations$webReceivePage$en webReceivePage = Translations$webReceivePage$en.internal(_root);
   late final Translations$aboutPage$en aboutPage = Translations$aboutPage$en.internal(_root);
-  late final Translations$donationPage$en donationPage = Translations$donationPage$en.internal(_root);
   late final Translations$changelogPage$en changelogPage = Translations$changelogPage$en.internal(_root);
   late final Translations$whatsNewPage$en whatsNewPage = Translations$whatsNewPage$en.internal(_root);
   late final Translations$aliasGenerator$en aliasGenerator = Translations$aliasGenerator$en.internal(_root);
@@ -618,31 +617,6 @@ class Translations$aboutPage$en {
   String get translators => 'Translators';
 }
 
-// Path: donationPage
-class Translations$donationPage$en {
-  Translations$donationPage$en.internal(this._root);
-
-  final Translations _root; // ignore: unused_field
-
-  // Translations
-
-  /// en: 'Donate'
-  String get title => 'Donate';
-
-  /// en: 'Lotus Share is free, open-source and without any ads. If you like the app, follow and support the project on the TsuMIND pages below.'
-  String get info =>
-      'Lotus Share is free, open-source and without any ads. If you like the app, follow and support the project on the TsuMIND pages below.';
-
-  /// en: 'Donate {amount}'
-  String donate({required Object amount}) => 'Donate ${amount}';
-
-  /// en: 'Thank you very much!'
-  String get thanks => 'Thank you very much!';
-
-  /// en: 'Restore purchase'
-  String get restore => 'Restore purchase';
-}
-
 // Path: changelogPage
 class Translations$changelogPage$en {
   Translations$changelogPage$en.internal(this._root);
@@ -982,9 +956,6 @@ class Translations$lotus$en {
   /// en: 'PIN must be at least {n} characters'
   String pinTooShort({required Object n}) => 'PIN must be at least ${n} characters';
 
-  /// en: 'Donations are voluntary, go 100% to the developer and do not unlock any features.'
-  String get donationVoluntary => 'Donations are voluntary, go 100% to the developer and do not unlock any features.';
-
   /// en: '(one) {Add {n} app} (other) {Add {n} apps}'
   String addApps({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
     n,
@@ -999,6 +970,8 @@ class Translations$lotus$en {
   late final Translations$lotus$unofficial$en unofficial = Translations$lotus$unofficial$en.internal(_root);
   late final Translations$lotus$backup$en backup = Translations$lotus$backup$en.internal(_root);
   late final Translations$lotus$messageInput$en messageInput = Translations$lotus$messageInput$en.internal(_root);
+  late final Translations$lotus$openExternal$en openExternal = Translations$lotus$openExternal$en.internal(_root);
+  late final Translations$lotus$support$en support = Translations$lotus$support$en.internal(_root);
 }
 
 // Path: receiveTab.infoBox
@@ -2110,6 +2083,73 @@ class Translations$lotus$messageInput$en {
     one: '${n} character',
     other: '${n} characters',
   );
+}
+
+// Path: lotus.openExternal
+class Translations$lotus$openExternal$en {
+  Translations$lotus$openExternal$en.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// en: 'Open the {destination} on {host}?'
+  String title({required Object destination, required Object host}) => 'Open the ${destination} on ${host}?';
+
+  /// en: 'Lotus Share will open your browser at the address below. You can return to Lotus Share at any time.'
+  String get body => 'Lotus Share will open your browser at the address below. You can return to Lotus Share at any time.';
+
+  /// en: 'This link was sent by another device. Open it only if you trust the sender and recognise the address below.'
+  String get bodyReceived => 'This link was sent by another device. Open it only if you trust the sender and recognise the address below.';
+
+  /// en: 'Open the {destination}'
+  String open({required Object destination}) => 'Open the ${destination}';
+
+  /// en: 'homepage'
+  String get homepage => 'homepage';
+
+  /// en: 'product page'
+  String get product => 'product page';
+
+  /// en: 'privacy policy'
+  String get privacy => 'privacy policy';
+
+  /// en: 'terms of use'
+  String get terms => 'terms of use';
+
+  /// en: 'download page'
+  String get download => 'download page';
+
+  /// en: 'support page'
+  String get support => 'support page';
+
+  /// en: 'link'
+  String get link => 'link';
+}
+
+// Path: lotus.support
+class Translations$lotus$support$en {
+  Translations$lotus$support$en.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// en: 'Support new features'
+  String get title => 'Support new features';
+
+  /// en: 'Lotus Share is built from real everyday needs and released for free, with no ads and no data collection.'
+  String get intro => 'Lotus Share is built from real everyday needs and released for free, with no ads and no data collection.';
+
+  /// en: 'If Lotus Share is useful to you, your support gives the author more time to develop new features for it. Support is voluntary and unlocks nothing: every feature stays free for everyone.'
+  String get reason =>
+      'If Lotus Share is useful to you, your support gives the author more time to develop new features for it. Support is voluntary and unlocks nothing: every feature stays free for everyone.';
+
+  /// en: 'Support channels are only published at tsumind.com.'
+  String get channel => 'Support channels are only published at tsumind.com.';
+
+  /// en: 'Open the support page'
+  String get open => 'Open the support page';
 }
 
 // Path: settingsTab.general.brightnessOptions

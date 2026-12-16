@@ -310,13 +310,6 @@
     "packagers": "Paketniki",
     "translators": "Prevajalci"
   },
-  "donationPage": {
-    "title": "Doniraj",
-    "info": "Lotus Share je brezplačna, odprtokodna in brez oglasov. Če vam je aplikacija všeč, lahko podprete razvoj z donacijo.",
-    "donate": "Doniraj {amount}",
-    "thanks": "Najlepša hvala!",
-    "restore": "Obnovi nakup"
-  },
   "changelogPage": {
     "title": "Dnevnik sprememb"
   },

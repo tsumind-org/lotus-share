@@ -310,13 +310,6 @@
     "packagers": "Paketierende",
     "translators": "Übersetzende"
   },
-  "donationPage": {
-    "title": "Spenden",
-    "info": "Lotus Share ist kostenlos, quelloffen und frei von Werbung. Wenn dir diese App gefällt, kannst du die Entwicklung mit einer Spende unterstützen.",
-    "donate": "Spende {amount}",
-    "thanks": "Vielen Dank für deine Unterstützung!",
-    "restore": "Käufe wiederherstellen"
-  },
   "changelogPage": {
     "title": "Änderungsprotokoll"
   },

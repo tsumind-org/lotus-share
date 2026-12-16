@@ -73,8 +73,6 @@ class TranslationsGa extends Translations with BaseTranslations<AppLocale, Trans
   @override
   late final _Translations$aboutPage$ga aboutPage = _Translations$aboutPage$ga._(_root);
   @override
-  late final _Translations$donationPage$ga donationPage = _Translations$donationPage$ga._(_root);
-  @override
   late final _Translations$changelogPage$ga changelogPage = _Translations$changelogPage$ga._(_root);
   @override
   late final _Translations$aliasGenerator$ga aliasGenerator = _Translations$aliasGenerator$ga._(_root);
@@ -475,26 +473,6 @@ class _Translations$aboutPage$ga extends Translations$aboutPage$en {
   String get packagers => 'Pacálaithe';
   @override
   String get translators => 'Aistritheoirí';
-}
-
-// Path: donationPage
-class _Translations$donationPage$ga extends Translations$donationPage$en {
-  _Translations$donationPage$ga._(TranslationsGa root) : this._root = root, super.internal(root);
-
-  final TranslationsGa _root; // ignore: unused_field
-
-  // Translations
-  @override
-  String get title => 'Tabhair Síntiús';
-  @override
-  String get info =>
-      'Tá Lotus Share saor in aisce, foinse oscailte agus gan aon fhógraí. Más maith leat an aip, is féidir leat tacú leis an bhforbairt le síntiús.';
-  @override
-  String donate({required Object amount}) => 'Tabhair síntiús ${amount}';
-  @override
-  String get thanks => 'Go raibh míle maith agat!';
-  @override
-  String get restore => 'Athchóirigh an ceannachán';
 }
 
 // Path: changelogPage
