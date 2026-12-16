@@ -1,3 +1,4 @@
+use crate::sanitize;
 use localsend::discovery::{HttpChannel, StatefulDevice};
 use localsend::model::discovery::ProtocolType;
 use localsend::multicast::DEFAULT_PORT;
@@ -41,7 +42,8 @@ impl TargetSelector {
             return Ok(());
         };
         let owners: Vec<&str> = paired
-            .filter(|(_, name)| name == alias)
+            // Stored names are sanitized, so both sides are compared that way.
+            .filter(|(_, name)| sanitize::single_line(name) == sanitize::single_line(alias))
             .map(|(owner, _)| owner)
             .collect();
         if owners.is_empty() || owners.contains(&fingerprint) {
