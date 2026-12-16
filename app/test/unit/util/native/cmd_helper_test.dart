@@ -7,9 +7,14 @@ void main() {
     expect(script, contains(r'-FilePath "$s\cmd.exe" -WorkingDirectory $s'));
     expect(script, contains("'netsh a name=\"Lotus Share\" & netsh b & echo. & pause'"));
     expect(script, isNot(contains(' cmd.exe')));
+    // Thiếu /d thì cmd.exe chạy lệnh AutoRun của HKCU với quyền quản trị.
+    expect(script, contains("-ArgumentList '/d', '/c', "));
   });
 
   test('nháy đơn trong lệnh không thoát khỏi chuỗi PowerShell', () {
     expect(adminCommandScript(["echo a'b"]), contains("'echo a''b & echo."));
+    for (final quote in ['\u2018', '\u2019', '\u201A', '\u201B']) {
+      expect(adminCommandScript(['echo a${quote}b']), contains("'echo a$quote${quote}b & echo."));
+    }
   });
 }

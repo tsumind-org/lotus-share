@@ -67,16 +67,16 @@ Dữ liệu người dùng chỉ đi trong mạng nội bộ (E4: khám phá mul
 
 ## Vị trí cài đặt và dữ liệu (`INSTALL_LOCATIONS.md`, `app-integrity.json` `install_scope: per-user`)
 
-Ba loại thư mục thật theo mã hiện tại (chương trình thay được khi cập nhật; dữ liệu giữ qua mọi bản, gỡ cài đặt không xoá; bộ đệm xoá
+Ba loại thư mục thật theo mã hiện tại (chương trình thay được khi cập nhật; dữ liệu giữ qua mọi bản, gỡ cài đặt trên Windows không xoá (Android: hệ điều hành xoá hộp cát); bộ đệm xoá
 được bất cứ lúc nào). Ứng dụng không ghi tệp nhật ký (nhật ký chỉ ra stdout khi chạy từ dòng lệnh).
 
 | Nền tảng / kênh | Chương trình | Dữ liệu người dùng | Bộ đệm | Công cụ đóng gói |
 | --- | --- | --- | --- | --- |
 | Windows - bộ cài, winget (chạy chính bộ cài) | `%LOCALAPPDATA%\Programs\TsuMIND\Lotus Share` (`{userpf}`, Start Menu `TsuMIND`) | `%APPDATA%\TsuMIND\Lotus Share\settings.json` (khoá TLS, thiết bị tin cậy; `windows_settings_path.dart`, chép từ `%APPDATA%\Lotus Share` lần chạy đầu, chỗ cũ xoá ở TM11) | `%LOCALAPPDATA%\TsuMIND\Lotus Share\Cache\update` (gói cập nhật, `update_channel.dart`); tệp tạm khi truyền ở `%TEMP%` (`path_provider`) | Inno Setup theo người dùng (`support/scripts/compile_windows_exe-inno.iss`, `PrivilegesRequired=lowest`) |
-| Windows - Scoop | `~\scoop\apps\lotus-share\<ver>` (Scoop tự đặt - ngoại lệ luật 5, mục 3: không vá công cụ) | như dòng trên | như dòng trên | Scoop manifest |
-| Windows/Linux - bản di động (`.zip` / `.tar.gz`) | thư mục người dùng giải nén | `settings.json` cạnh tệp chạy (chỉ khi tệp này có sẵn - người dùng chọn chế độ di động, `shared_preferences_portable.dart`) | như bản cài | `release-lotus.yml` nén thư mục dựng |
+| Windows - Scoop | `~\scoop\apps\lotus-share\<ver>` (Scoop tự đặt - ngoại lệ luật 5, mục 3: không vá công cụ) | như dòng trên | chỉ tệp tạm ở `%TEMP%` (Scoop tự tải bản mới) | Scoop manifest |
+| Windows/Linux - bản di động (`.zip` / `.tar.gz`) | thư mục người dùng giải nén | `settings.json` cạnh tệp chạy (chỉ khi tệp này có sẵn - người dùng chọn chế độ di động, `shared_preferences_portable.dart`) | chỉ tệp tạm của hệ điều hành (không tự tải bản mới) | `release-lotus.yml` nén thư mục dựng |
 | Android | hộp cát (`com.tsudev.lotusshare`, đổi ID ở TM7b) | hộp cát `shared_preferences` (`allowBackup="false"`) | `getCacheDir()`, gói cập nhật ở `cacheDir/update` (`UpdateInstaller.kt` chỉ nhận thư mục này) | Gradle APK |
-| Linux (làm song song, ADR-0009) | AppImage do người dùng đặt; deb/rpm `/opt/lotus-share` (trình quản lý gói hệ thống) | `~/.local/share/com.tsudev.lotusshare/` (`shared_preferences_linux` theo `APPLICATION_ID`) - **lệch** bảng mục 2 (`$XDG_DATA_HOME/tsumind/lotus-share`), chuyển cùng đổi ID ở TM7b/Phase Linux | `$XDG_CACHE_HOME` (`path_provider`) | appimage-builder; deb/rpm từ repo `linux-packages` |
+| Linux (làm song song, ADR-0009) | AppImage do người dùng đặt; deb/rpm `/opt/lotus-share` (trình quản lý gói hệ thống) | `~/.local/share/com.tsudev.lotusshare/` (`shared_preferences_linux` theo `APPLICATION_ID`) - **lệch** bảng mục 2 (`$XDG_DATA_HOME/tsumind/lotus-share`), chuyển cùng đổi ID ở TM7b/Phase Linux | tệp tạm ở `$TMPDIR`, không có thì `/tmp` (`path_provider`) - **lệch** bảng mục 2 (`$XDG_CACHE_HOME/tsumind/lotus-share`), chuyển cùng lúc | appimage-builder; deb/rpm từ repo `linux-packages` |
 | macOS (đã phát hành, dừng theo ADR-0009) | `/Applications/Lotus Share.app` | container hộp cát của Bundle ID | `Caches` của hộp cát | DMG |
 
 - Thư mục cập nhật Windows tự dựng từ `%LOCALAPPDATA%`, không theo `CompanyName` của `path_provider` (test `dinh_danh_cai_dat_test.dart`).

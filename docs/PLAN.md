@@ -199,8 +199,11 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 - [x] KN-0061 (16/12/2026, nhánh `fix/kn0061-chan-doan-mang-noi-dong`: phần sửa qua `-EncodedCommand`, `PSModulePath` chỉ của hệ thống, test CI
       `kiem-chan-doan-mang.ps1`): `support/scripts/chan-doan-mang.ps1` tự chạy lại chính tệp với `-Verb RunAs` từ thư mục cài theo người dùng (ghi được) ⇒
       chuyển phần sửa sang lệnh nội dòng hoặc chép vào thư mục chỉ quản trị ghi (`INSTALL_LOCATIONS.md` 1B điểm 5)
-- [x] (16/12/2026, cùng nhánh KN-0061) `app/lib/util/native/cmd_helper.dart` (trang Khắc phục sự cố): nâng quyền `cmd.exe`/`powershell` bằng tên trần - đổi sang đường dẫn đầy đủ trong
-      System32 (thấy khi làm KN-0061; mức thấp)
+- [x] (16/12/2026, cùng nhánh KN-0061) `app/lib/util/native/cmd_helper.dart` (trang Khắc phục sự cố): `cmd.exe` nâng quyền bằng đường dẫn đầy đủ
+      trong System32 + `/d` (không chạy AutoRun của HKCU). `powershell` chưa nâng quyền giữ tên trần: không thêm quyền cho kẻ tấn công
+- [ ] Rủi ro còn lại khi nâng quyền (rà #194, mức thấp, mới suy luận): `HKCU\Environment` (`COR_PROFILER_PATH`) có thể làm `powershell.exe` nâng quyền nạp
+      DLL lạ - cân nhắc nâng quyền thẳng `netsh.exe` (gồm cả bộ cài Inno); lệnh `wf` ở trang Khắc phục sự cố ⇒ `System32\mmc.exe wf.msc`
+- [ ] 👤 Thử máy KN-0061: tài khoản thường chạy "Chẩn đoán mạng" ⇒ đồng ý sửa ⇒ UAC ⇒ có quy tắc tường lửa; bấm Không ở UAC ⇒ báo chưa sửa gì
 - [x] Logo tab Nhận đứng yên (BRAND_ASSETS mục 8 cấm xoay dấu hiệu), chuyển động ở lớp ngoài `app/lib/widget/lotus_logo_halo.dart`: quầng
       sáng tĩnh, sóng lan, hai cung quỹ đạo màu thương hiệu; tắt khi ngoại tuyến/tắt Hiệu ứng/tab khác/giảm chuyển động (15/12/2026, chủ
       dự án yêu cầu; nhánh `feat/logo-co-dinh-hieu-ung`). 👤 Ảnh chụp thật trên Windows/Android ở đợt thử máy CN2

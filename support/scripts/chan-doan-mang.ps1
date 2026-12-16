@@ -36,7 +36,7 @@
   Không chờ bấm phím khi kết thúc (dùng trong kịch bản tự động).
 
 .PARAMETER TuDongSua
-  Tự sửa lỗi tường lửa không hỏi (dùng cho kiểm thử tự động, đi đúng luồng nâng quyền).
+  Tự sửa lỗi tường lửa không hỏi (dùng cho kiểm thử tự động; cùng khối lệnh sửa, tự xin quyền nếu cần).
 #>
 [CmdletBinding()]
 param(
