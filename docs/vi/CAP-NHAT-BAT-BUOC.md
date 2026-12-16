@@ -9,8 +9,13 @@
    (quá giờ 8 giây, không theo chuyển hướng, tối đa 16 KB):
 
    ```json
-   { "schema": 1, "phienBan": "2.0.0", "moiNhat": 65, "toiThieu": 65 }
+   { "schema": 1, "phienBan": "26.11.1901", "moiNhat": 26111901, "toiThieu": 65, "ganDay": [26111901, 26111801, 65] }
    ```
+
+   `ganDay` (tuỳ chọn, từ CN2): số build các bản đã phát hành tải được, giảm dần, `[0]` = `moiNhat`, tối đa 10 - dùng
+   đếm số bản chậm cho **huy hiệu bản cũ** (APP_INTEGRITY.md 2.6): chậm 1 bản ⇒ chấm than vàng, >= 2 ⇒ đỏ, thiếu
+   `ganDay` mà đang cũ ⇒ vàng. Huy hiệu hiện ở góc logo (Cài đặt, Giới thiệu) và trên Windows ở biểu tượng khay + nút
+   thanh tác vụ (`app/lib/util/native/update_badge.dart`). Bản cũ không biết trường này thì bỏ qua.
 
    Tên miền (phiếu `20261201-TMD1`, nguồn `ten-mien.json`): bản phát hành sau TMD1 đọc host mới trước, lỗi thì đọc
    host cũ (`trangSanPhamCu`); **mọi bản đã cài trước đó chỉ biết host cũ** (CLI cũng vậy, `cli/src/update_check.rs`).
@@ -37,8 +42,9 @@
 
 1. Tăng số build trong `app/pubspec.yaml` (mỗi bản phát hành một số mới, không dùng lại).
 2. Gắn nhãn, chờ bản phát hành Publish xong (`docs/vi/PHAT-HANH.md`).
-3. Sửa `website/public/phien-ban.json`: `phienBan` + `moiNhat` = bản vừa phát hành; nâng `toiThieu` nếu cần (mục 2,
-   cần chủ dự án duyệt). Build website kiểm `toiThieu <= moiNhat <= số build pubspec`.
+3. Sửa `website/public/phien-ban.json`: `phienBan` + `moiNhat` = bản vừa phát hành, thêm số build đó vào ĐẦU `ganDay`
+   (bỏ mục thứ 11); nâng `toiThieu` nếu cần (mục 2, cần chủ dự án duyệt). Build website kiểm `toiThieu <= moiNhat <=
+   số build pubspec` và khuôn `ganDay`.
 4. Deploy website **sau** khi bản phát hành đã công khai - tránh chặn người dùng khi chưa có bản để tải.
 
 ## 4. Giới hạn

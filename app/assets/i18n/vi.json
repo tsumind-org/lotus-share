@@ -608,6 +608,10 @@
       "exit": "Thoát",
       "export": "Xuất dữ liệu"
     },
+    "updateBadge": {
+      "warning": "Có phiên bản mới - cần cập nhật",
+      "critical": "Đã cũ nhiều phiên bản - cần cập nhật ngay"
+    },
     "updateAvailable": {
       "title": "Đã có Lotus Share {latest}",
       "body": "Bạn đang dùng phiên bản {current}. Bản mới có sửa lỗi và cải tiến.",

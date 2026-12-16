@@ -596,7 +596,7 @@ class SettingsTab extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 20),
-            const LotusShareLogo(withText: true),
+            const LotusShareLogo(withText: true, updateBadge: true),
             const SizedBox(height: 5),
             ref
                 .watch(versionProvider)

@@ -14,6 +14,7 @@ import 'package:localsend_app/provider/version_provider.dart';
 import 'package:localsend_app/util/native/android_installer.dart';
 import 'package:localsend_app/util/native/app_signature.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
+import 'package:localsend_app/util/native/update_badge.dart';
 import 'package:localsend_app/util/update_channel.dart';
 import 'package:localsend_app/util/update_check.dart';
 import 'package:localsend_app/util/update_flow.dart';
@@ -64,6 +65,11 @@ Future<void> runUpdateCheck(BuildContext context, Ref ref) async {
   }
 
   if (decideUpdate(currentBuild: currentBuild, minimumBuild: persistence.getUpdateMinimumBuild(), latestBuild: null) == UpdateDecision.required) {
+    // Ngoại tuyến nhưng mức tối thiểu đã lưu cho biết chắc có bản mới hơn; không biết chậm mấy bản ⇒ vàng.
+    await applyUpdateBadge(ref, UpdateBadgeLevel.warning);
+    if (!context.mounted) {
+      return;
+    }
     await _block(context, ref, version.version, null, incomplete: incomplete);
     return;
   }
@@ -73,6 +79,8 @@ Future<void> runUpdateCheck(BuildContext context, Ref ref) async {
     return;
   }
   await persistence.raiseUpdateMinimumBuild(manifest.minimumBuild);
+  // Huy hiệu dùng đúng lượt tải này (không thêm lượt mạng); k = 0 gỡ huy hiệu sau khi đã cập nhật.
+  await applyUpdateBadge(ref, updateBadgeLevel(currentBuild: currentBuild, manifest: manifest));
   if (!context.mounted) {
     return;
   }

@@ -105,6 +105,7 @@ flutter:
 
   assets:
     - assets/img/
+    - assets/badge/
     - assets/CHANGELOG.md
     - assets/legal/
     - assets/fonts/OFL-Quicksand.txt

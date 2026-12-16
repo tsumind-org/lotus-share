@@ -131,6 +131,27 @@ Future<void> showFromTray() async {
   }
 }
 
+/// lotus-share: đổi biểu tượng khay Windows sang bản đã ghép huy hiệu "bản cũ" ([asset] `null` ⇒ biểu tượng thường) và
+/// tooltip ([tooltip] `null` ⇒ tên ứng dụng) - APP_INTEGRITY.md 2.6. Khay chưa tạo (nền tảng khác, lỗi) thì bỏ qua.
+void setTrayUpdateBadge({required String? asset, required String? tooltip}) {
+  final tray = _tray;
+  if (tray == null || !checkPlatform([TargetPlatform.windows])) {
+    return;
+  }
+  try {
+    final icon = tm.ImageAsset.fromAsset(asset ?? Assets.img.logo);
+    if (icon == null) {
+      _logger.warning('Tray badge icon "$asset" not found');
+      return;
+    }
+    tray.icon
+      ..icon = icon
+      ..setTooltip(tooltip ?? t.appName);
+  } catch (e) {
+    _logger.warning('Failed to set tray badge', e);
+  }
+}
+
 Future<void> destroyTray() async {
   _tray?.icon.dispose();
   _tray = null;

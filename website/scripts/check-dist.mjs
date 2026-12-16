@@ -82,6 +82,14 @@ for (const [ten, duong] of lienKet) {
       loi.push('phien-ban.json: cần số nguyên 1 <= toiThieu <= moiNhat');
     if (!build || pb.moiNhat > Number(build)) loi.push(`phien-ban.json: moiNhat ${pb.moiNhat} lớn hơn số build pubspec ${build}`);
     if (pb.moiNhat === Number(build) && pb.phienBan !== ver) loi.push(`phien-ban.json: phienBan ${pb.phienBan} khác pubspec ${ver}`);
+    // ganDay (huy hiệu bản cũ, APP_INTEGRITY 2.6 trường `recent`): tuỳ chọn; có thì giảm dần, không trùng, [0] == moiNhat,
+    // tối đa 10 - sai thì ứng dụng bỏ qua trường và chỉ hiện vàng, nên chặn ở đây.
+    if (pb.ganDay !== undefined) {
+      const g = pb.ganDay;
+      const ok = Array.isArray(g) && g.length >= 1 && g.length <= 10 && g[0] === pb.moiNhat
+        && g.every((b, i) => Number.isInteger(b) && b >= 1 && (i === 0 || b < g[i - 1]));
+      if (!ok) loi.push('phien-ban.json: ganDay phải giảm dần, không trùng, phần tử đầu = moiNhat, 1-10 mục');
+    }
   }
 }
 // Bản sắc tsumind-standards v5.0.0 (DESIGN_SYSTEM mục 1.2.1): CSS build phải mang khối data-product=lotus từ

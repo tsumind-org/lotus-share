@@ -390,6 +390,23 @@ jobs:
           git clone --depth 1 -b "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$FLUTTER_COMMIT"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      # APP_INTEGRITY.md 8.1: test update_gate.* (kể cả huy hiệu bản cũ, mục 2.6) chạy TRƯỚC khi dựng/tạo Release.
+      # tray_manager dựng lõi C++ qua build hook cả khi `flutter test` ⇒ cần thư viện hệ thống như ci.yml.
+      - name: Test cổng phiên bản (update_gate trong app-integrity.json)
+        working-directory: app
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y clang libgtk-3-dev libx11-dev libxi-dev
+          flutter config --no-analytics
+          flutter pub get
+          mapfile -t tests < <(python3 -I -c '
+          import json
+          g = json.load(open("../app-integrity.json"))["update_gate"]
+          for p in (g["test"], g["unofficial_test"], g["silent_test"], g["relaunch"]["test"], g["badge"]["test"]):
+              print(p.removeprefix("app/"))
+          ')
+          flutter test "${tests[@]}"
       - name: Build APK
         working-directory: app
         run: |
