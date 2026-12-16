@@ -108,6 +108,7 @@ Dat (-not (Test-Path "HKLM:\$AppKey")) 'không có khoá gỡ cài đặt HKLM'
 Dat (Test-Path (Join-Path $Programs 'TsuMIND\Lotus Share.lnk')) 'lối tắt trong nhóm Start Menu TsuMIND'
 Dat (-not (Test-Path (Join-Path $Programs 'Lotus Share.lnk'))) 'không còn lối tắt ở gốc Start Menu'
 KiemRun "`"$NewExe`" --hidden" 'khoá tự khởi động trỏ .exe mới, giữ cờ --hidden'
+Dat (-not (Select-String -Path $log -SimpleMatch 'Khoá tự khởi động vẫn còn' -Quiet)) 'bộ cài chờ trình gỡ bản cũ xoá xong khoá Run rồi mới ghi lại'
 Dat ((DichLoiTat $SendTo) -eq $NewExe) 'lối tắt Gửi tới trỏ .exe mới'
 Dat ((QuyTacTuongLua $NewExe).Count -eq 0) 'cài ngầm không chuyển từ bản theo máy => không bước nâng quyền, không quy tắc tường lửa'
 
