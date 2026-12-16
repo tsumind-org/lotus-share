@@ -130,7 +130,8 @@
       `check-lien-ket-github.py` ĐẠT). Bước kế CN2: HD-0148 (nút gradient, kính mờ), KN-0061, bảng 3 thư mục ARCHITECTURE; 👤 thử máy.
       16/12: KN-0061 + bảng 3 thư mục XONG (nhánh `fix/kn0061-chan-doan-mang-noi-dong`, #194 ĐÃ GỘP, gồm `cmd_helper.dart`). HD-0148 CHỜ phiếu XD-0073/XD-0074
       (`tsumind-ui-flutter`: widget HD-0138 + PR #40 gỡ `http`). Nâng quyền bộ cài + `wf` + ca 8 bộ cài: nhánh
-      `fix/cn2-inno-nang-quyen-ca-thu`. Bước kế CN2 làm được ngay: test chế độ máy bay/proxy NB1R. Chờ: XD-0067 (bản kê chung); 👤 thử máy, ảnh gốc logo >= 1024 px.
+      `fix/cn2-inno-nang-quyen-ca-thu`. NB1R phần CLI xong
+      (`tools/do_mang_ngoai.py`, nhánh `test/cn2-che-do-may-bay`). CN2 hết việc agent tự làm được, còn lại đều chờ. Chờ: XD-0067 (bản kê chung); 👤 thử máy, ảnh gốc logo >= 1024 px.
 - [x] **Phiếu HD-0217.lotus-share** (15/12, nhánh `feat/hd0217-ma-goi`): đồng bộ 13.98.0, cổng `check-ma-goi.py` ĐẠT; winget
       `tsumind.LotusShare` 26.11.1901 = winget-pkgs#507314 (chỉ x64), #478033 đã đóng; README/website/`pkg.tsumind.com`; workflow bản kê
       nâng thêm `latest_pre` (HD-0212). Cổng mới nhắc: thiếu `update_gate.badge` (huy hiệu bản cũ, APP_INTEGRITY 2.6, hạn bản phát hành kế).

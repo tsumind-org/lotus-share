@@ -14,7 +14,7 @@
 
 ## 2. Vòng lặp nhanh (Debug, tiến trình x64)
 
-Flutter ghim ở `.fvmrc` (3.47.9). Máy WSL: `export PATH=$HOME/.local/share/flutter-sdk/3.47.9/bin:$PATH`.
+Flutter ghim ở `.fvmrc` (3.47.9). Máy WSL: `export PATH=$HOME/.local/share/flutter-sdk/bin:$PATH`.
 
 | Việc | Lệnh |
 | --- | --- |
