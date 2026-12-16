@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0101
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối, HD-0090 + HD-0091) - **Đến**: `tsumind-org/lotus-share`
 - **Thời điểm**: 02:30 10/12/2026
-- **Trạng thái**: ĐANG LÀM (PR #199)
+- **Trạng thái**: MỞ (một phần: app xong ở #199; còn trang `/ung-ho/` của website sản phẩm)
 - **Ưu tiên / hạn**: cao - gộp vào lần phát hành kế tiếp
 - **Phiếu liên quan**: HD-0090, HD-0091 (repo website chính gửi bộ quy ước), ADR-0030
 

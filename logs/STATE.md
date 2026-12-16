@@ -13,6 +13,9 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] **ƯU TIÊN CAO - phiếu HD-0222** (nhận 16/12/2026, chưa bắt đầu): rà 10 advisory đã công bố của LocalSend với mã còn giữ (vá hoặc ghi
+      "không ảnh hưởng: <lý do>"; mức cao chạm mã còn giữ ⇒ vá + phát hành theo `SECURITY.md`), rồi áp workflow theo dõi advisory (cần đồng bộ
+      quy ước >= 13.100.0). Làm TRƯỚC trang Ủng hộ website và TRƯỚC bản phát hành kế. `logs/handover/20261216_HD-0222_*.md`.
 - [x] **Phiên 09/12/2026**: XD-0035 - chủ dự án chốt danh tính commit agent `Tsu MIND <291851597+tsumind-tsudev@users.noreply.github.com>`
       (đặt trong `.git/config` repo) + cho phép `rebase --exec 'git commit --amend --reset-author'` + `push --force-with-lease` trên NHÁNH
       TÍNH NĂNG (không `main`). Đã gộp #142 → #140 → #141. Phiếu CT0, UT1, KN5R, RQ1, HD-0041 ĐÓNG. RQ1: dismiss có lý do Scorecard
@@ -132,6 +135,11 @@
       (`tsumind-ui-flutter`: widget HD-0138 + PR #40 gỡ `http`). Nâng quyền bộ cài + `wf` + ca 8 bộ cài: nhánh
       `fix/cn2-inno-nang-quyen-ca-thu`. NB1R phần CLI xong
       (`tools/do_mang_ngoai.py`, nhánh `test/cn2-che-do-may-bay`). CN2 hết việc agent tự làm được, còn lại đều chờ. Chờ: XD-0067 (bản kê chung); 👤 thử máy, ảnh gốc logo >= 1024 px.
+      16/12 (phiên 3): #198 ĐÃ GỘP (bộ cài chờ trình gỡ bản cũ xoá xong khoá Run - đóng rủi ro rà #196; đồng bộ 13.99.2; bản chụp bản quyền,
+      issue #176 đóng). XD-0067 đã xong từ 15/12 (`--kiem-da-noi` ĐẠT). HD-0101 (modal ngoài app + Ủng hộ, ADR-0006): #199 ĐÃ GỘP (rà opus ĐẠT,
+      5 điểm thấp đã sửa). **Bước kế**: trang `/ung-ho/` website sản phẩm đang tự hiện VietQR/số tài khoản ⇒ đổi thành liên kết
+      `tsumind.com/ung-ho?app=lotus` (HD-0101 mục website; vùng CODEOWNERS chủ dự án: `ung-ho.json`, `lib/ung-ho.ts`, `public/ung-ho/`,
+      `tools/ung-ho/`, `.github/FUNDING.yml`) + phiếu WEB. Còn chờ: XD-0073/0074 (HD-0148), 👤 thử máy, ảnh logo >= 1024 px.
 - [x] **Phiếu HD-0217.lotus-share** (15/12, nhánh `feat/hd0217-ma-goi`): đồng bộ 13.98.0, cổng `check-ma-goi.py` ĐẠT; winget
       `tsumind.LotusShare` 26.11.1901 = winget-pkgs#507314 (chỉ x64), #478033 đã đóng; README/website/`pkg.tsumind.com`; workflow bản kê
       nâng thêm `latest_pre` (HD-0212). Cổng mới nhắc: thiếu `update_gate.badge` (huy hiệu bản cũ, APP_INTEGRITY 2.6, hạn bản phát hành kế).
