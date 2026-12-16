@@ -21,6 +21,12 @@ const _malformed = [
   'https:tsumind.com',
   'https://',
   'https://tsumind.com:abc/',
+  'https://x.tsumind.com:99999999999999999999/',
+  'https://x.tsumind.com:65536/',
+  'https://evil;.tsumind.com/',
+  'https://a_b.tsumind.com/',
+  'https://[::1]/',
+  'https://[v1.x]/',
   '//tsumind.com/',
   'javascript:alert(1)',
   'intent://tsumind.com/#Intent;scheme=https;end',
@@ -41,6 +47,7 @@ const _outside = [
   'https://github.com.evil.vn/tsumind-org/',
   'https://play.google.com/store/apps/details?id=com.tsudev.lotusshare',
   'https://example.com/?next=https://tsumind.com/',
+  'https://192.168.1.1:8443/',
 ];
 
 void main() {

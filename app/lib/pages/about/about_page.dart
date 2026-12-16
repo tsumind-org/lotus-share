@@ -48,9 +48,10 @@ class AboutPage extends StatelessWidget {
                 child: const Text(forkEcosystemHost),
               ),
               if (forkSupportEnabled && !checkPlatform([TargetPlatform.iOS]))
-                TextButton(
+                TextButton.icon(
                   onPressed: () async => showSupportDialog(context),
-                  child: Text(t.settingsTab.other.donate),
+                  icon: const Icon(Icons.favorite_border),
+                  label: Text(t.settingsTab.other.donate),
                 ),
               // Giấy phép Apache 2.0 + thông báo NOTICE (nghĩa vụ giấy phép, đăng ký ở config/init.dart).
               TextButton(

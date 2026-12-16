@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0101
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối, HD-0090 + HD-0091) - **Đến**: `tsumind-org/lotus-share`
 - **Thời điểm**: 02:30 10/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐANG LÀM (PR #199)
 - **Ưu tiên / hạn**: cao - gộp vào lần phát hành kế tiếp
 - **Phiếu liên quan**: HD-0090, HD-0091 (repo website chính gửi bộ quy ước), ADR-0030
 
@@ -55,6 +55,11 @@ app khác) qua modal xác nhận + danh sách trắng URL ghim trong mã. Không
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: đồng bộ quy ước đã ở 13.99.2 (#198). A: repo không có mã Pro (`git grep` tiêu chí mục 6 chỉ còn ADR-0001, nay đánh dấu
+  BỊ THAY). B: bỏ trang Ủng hộ cũ; nút Ủng hộ ở Cài đặt + Giới thiệu mở modal nguyên văn mẫu mục 2 ⇒ `tsumind.com/ung-ho?app=lotus`;
+  `TSU_KENH=play|appstore` bỏ nút lúc biên dịch (CI chạy lại test với `play`). C: `app/lib/util/link_policy.dart` +
+  `app/lib/widget/dialogs/open_external_dialog.dart` (nơi duy nhất gọi `url_launcher`, có test), bảng ca mục 3 điểm 9; liên kết trong tin
+  nhắn do thiết bị khác gửi dùng ngoại lệ 3.9 điểm 5 nhưng VẪN hỏi (ADR-0006). THREAT_MODEL 2.4 thêm "URL ngoài danh sách trắng".
+  Cửa hàng: chưa lên Play/Store - không có tờ khai. Website: không có khối Pro; CÒN trang `/ung-ho/` tự hiện VietQR/số tài khoản ⇒ đổi thành liên kết `tsumind.com/ung-ho?app=lotus` (PR riêng sau #199).
+- **Ngày**: 16/12/2026
+- **Ghi chú cho phiên gửi**: khi `tsumind_ui` có `showTsuOpenExternal`/`TsuSupportDialog` (XD-0073/XD-0074) repo sẽ chuyển sang, giữ test.

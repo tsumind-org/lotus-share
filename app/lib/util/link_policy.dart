@@ -5,6 +5,9 @@ const _ecosystemHost = 'tsumind.com';
 
 final _authority = RegExp(r'^https://([^/?#]+)', caseSensitive: false);
 
+/// Nhãn tên miền: chữ thường, số, gạch ngang (host đã được Uri chuẩn hoá về chữ thường).
+final _label = RegExp(r'^[a-z0-9-]+$');
+
 /// Kiểm cú pháp trên chuỗi gốc rồi mới phân tích: chỉ `https`, không ký tự ngoài ASCII in được, không `\`, phần máy chủ không `%`,
 /// không thông tin đăng nhập (kể cả `@` rỗng), không dấu chấm cuối, không nhãn `xn--`. Trượt ⇒ `null`.
 Uri? _parseStrict(String raw) {
@@ -21,8 +24,16 @@ Uri? _parseStrict(String raw) {
   if (uri == null || uri.scheme != 'https' || uri.host.isEmpty) {
     return null;
   }
-  final labels = uri.host.split('.');
-  if (!uri.host.contains(':') && labels.any((l) => l.isEmpty || l.startsWith('xn--'))) {
+  // Tên miền thường hoặc IPv4 (liên kết trong mạng nội bộ); không IPv6/IPvFuture literal, không ký tự lạ trong nhãn, không nhãn rỗng (dấu chấm cuối), không IDN.
+  if (uri.host.split('.').any((l) => !_label.hasMatch(l) || l.startsWith('xn--'))) {
+    return null;
+  }
+  // `Uri.port` văng FormatException khi cổng quá lớn.
+  try {
+    if (uri.port < 1 || uri.port > 65535) {
+      return null;
+    }
+  } on FormatException {
     return null;
   }
   return uri;
