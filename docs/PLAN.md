@@ -197,7 +197,7 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 - [x] Đồng bộ quy ước 13.95.2 (15/12/2026, nhánh `chore/sync-quy-uoc-13.95`): LO-0033 (gọi `.standards/scripts/check-install-update.sh`,
       bỏ `scripts/cong-cai-dat.sh`), HD-0211 phần CI (`version_raise`, `kenh-phat-hanh.yml`, `--kiem-da-noi` ở job `prepare`), HD-0180
       (website/README gỡ macOS/iOS + cổng `check-nen-tang-dung.py`), HD-0158 (cổng `check-logo-nen.py`), HD-0148 (4 vai trò token mới)
-- [ ] Bản kê chung: chờ XD-0067 (phiên điều phối + tsumind: Environment `versions`, bí mật riêng, mục `lotus-share`); xong ⇒ biến repo
+- [x] (16/12/2026 đo lại `--kiem-da-noi` ĐẠT, XD-0067 đóng, biến repo `true`; winget LƯU Ý tới khi winget-pkgs#507314 gộp) Bản kê chung: chờ XD-0067 (phiên điều phối + tsumind: Environment `versions`, bí mật riêng, mục `lotus-share`); xong ⇒ biến repo
       `PHAT_HANH_SAN_SANG=true`, chạy tay `Kenh phat hanh` `version=26.11.1901`, `--kiem-da-noi` phải ĐẠT (hiện TRƯỢT đúng - chặn phát hành)
 - [x] KN-0059 (15/12/2026, nhánh `feat/kn0059-aws-lc-rs`, ADR-0005; dựng thử mọi đích trước khi gộp): provider rustls kênh truyền tệp (`packages/core/src/http/`) sang `aws-lc-rs` + `prefer-post-quantum`, ADR repo; `update/` +
       `cli/src/update_check.rs` dùng chung - PR riêng, trước khi gộp Dependabot rustls >= 0.23.48
@@ -213,8 +213,11 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
       `TSU_KENH=play|appstore`; liên kết do thiết bị khác gửi: chỉ `https`, hỏi trước khi mở (trước đây mở mọi scheme). Pro: repo không có mã Pro
 - [ ] Rủi ro còn lại, mức thấp, mới suy luận: `HKCU\Environment` (`COR_PROFILER_PATH`) có thể làm `powershell.exe` nâng quyền nạp DLL lạ - bộ cài và
       `chan-doan-mang.ps1` cần PowerShell (chờ trình gỡ, đổi loại mạng); muốn bỏ phải có tệp chạy nâng quyền riêng đã ký ở Program Files
-- [ ] Bộ cài Inno `RunUninstaller` coi `unins000.exe` biến mất là gỡ xong; nếu khoá Run bị xoá SAU đó (`usPostUninstall`) thì mất khoá vừa ghi lại (rà #196,
-      mức thấp, mới suy luận; ca 1 CI đạt) - dựng thử trước khi sửa
+- [x] (16/12/2026, nhánh `fix/cn2-inno-khoa-run-sau-go`: mã nguồn Inno xác nhận `DeleteUninstallDataFiles` chạy trước `usPostUninstall`; bộ cài chờ
+      khoá Run mất hẳn tối đa 10 giây rồi mới ghi lại, trình gỡ từ bản này xoá khoá ở `usUninstall`) Bộ cài Inno `RunUninstaller` coi `unins000.exe`
+      biến mất là gỡ xong; nếu khoá Run bị xoá SAU đó (`usPostUninstall`) thì mất khoá vừa ghi lại (rà #196)
+- [ ] HD-0101 TRƯỚC bản phát hành có CN2: modal xác nhận + danh sách trắng cho mọi lối ra ngoài app, modal "Ủng hộ tính năng mới", bỏ nút ở bản
+      `TSU_KENH=play|appstore`; liên kết do thiết bị khác gửi: chỉ `https`, hỏi trước khi mở (hiện mở mọi scheme)
 - [ ] 👤 Thử máy KN-0061: tài khoản thường chạy "Chẩn đoán mạng" ⇒ đồng ý sửa ⇒ UAC ⇒ có quy tắc tường lửa; bấm Không ở UAC ⇒ báo chưa sửa gì.
       Thêm: gỡ cài đặt có giao diện ⇒ UAC ⇒ hết quy tắc tường lửa; nút mở tường lửa ở trang Khắc phục sự cố mở đúng bảng
 - [x] Logo tab Nhận đứng yên (BRAND_ASSETS mục 8 cấm xoay dấu hiệu), chuyển động ở lớp ngoài `app/lib/widget/lotus_logo_halo.dart`: quầng

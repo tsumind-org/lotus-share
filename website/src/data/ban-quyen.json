@@ -3,7 +3,7 @@
   "nguon": "GitHub REST /repos/{owner}/{repo}/contributors + /releases; website/scripts/ban-quyen-github.mjs",
   "tacGia": {
     "ten": "TsuMIND",
-    "commit": 354
+    "commit": 356
   },
   "dongTacGia": {
     "repo": "localsend/localsend",
