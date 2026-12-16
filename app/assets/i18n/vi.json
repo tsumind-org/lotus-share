@@ -587,6 +587,7 @@
     "debugging": "Gỡ lỗi",
     "selectMultipleApps": "Chọn nhiều ứng dụng",
     "error": "Lỗi: {message}",
+    "identityMismatch": "Thiết bị này không chứng minh được là thiết bị đã lưu. Không gửi tệp. Hãy kiểm tra lại mạng rồi thử lại.",
     "pinTooShort": "Mã PIN cần ít nhất {n} ký tự",
     "addApps(param=n)": {
       "other": "Thêm {n} ứng dụng"

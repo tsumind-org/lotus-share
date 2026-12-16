@@ -52,7 +52,14 @@ class _FavoritesDialogState extends State<FavoritesDialog> with Refena {
             payload: payload,
           );
 
-      final device = response.body.toDevice(favorite.ip, favorite.port, https);
+      final device = response.toDevice(favorite.ip, favorite.port, https);
+      if (https && device.fingerprint != favorite.fingerprint) {
+        setState(() {
+          _fetching = false;
+          _error = t.lotus.identityMismatch;
+        });
+        return;
+      }
 
       if (mounted) {
         context.pop(device);

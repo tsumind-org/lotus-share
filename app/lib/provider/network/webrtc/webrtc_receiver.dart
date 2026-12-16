@@ -117,6 +117,7 @@ class _AcceptOfferAction extends AsyncReduxAction<WebRTCReceiveService, WebRTCRe
           RTCStatus_Error() => SessionStatus.finishedWithErrors,
         },
         sender: state.offer.peer.toDevice(notifier._signalingServer),
+        senderName: state.offer.peer.alias,
         showSenderInfo: true,
         files: convertedFiles,
         message: files.length == 1 && files[0].fileType.startsWith('text/') ? files[0].preview : null,

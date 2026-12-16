@@ -504,6 +504,7 @@ async fn serve_connection(
                 let (_, server_connection) = tls_stream.get_ref();
                 RequestClientInfo {
                     ip: PeerIp::from_remote_addr(&remote_addr),
+                    tls: true,
                     // No certificate when client auth is optional (web pages served)
                     // and the client (e.g. a browser) did not present one.
                     cert: server_connection
@@ -519,6 +520,7 @@ async fn serve_connection(
         None => {
             let client_info = RequestClientInfo {
                 ip: PeerIp::from_remote_addr(&remote_addr),
+                tls: false,
                 cert: None,
             };
             serve_http(tcp_stream, client_info, app_state).await
@@ -577,6 +579,10 @@ pub struct RequestClientInfo {
     /// The IP address of the client, including the IPv6 scope when present.
     ip: PeerIp,
 
+    /// Whether the connection is TLS. On TLS a missing certificate means the
+    /// client proved no identity.
+    tls: bool,
+
     /// The client certificate in DER format.
     cert: Option<Vec<u8>>,
 }
@@ -632,9 +638,7 @@ async fn handle_request_inner(mut req: Request<Incoming>) -> Result<Response<Box
         (&Method::POST, "/api/lotus/v2/prepare-download") => {
             web::prepare_download(req, state, client_info).await
         }
-        (&Method::GET, "/api/lotus/v2/download") => {
-            web::download(req, state, client_info).await
-        }
+        (&Method::GET, "/api/lotus/v2/download") => web::download(req, state, client_info).await,
         (&Method::POST, "/api/lotus/v2/register") => {
             if !v2_enabled {
                 return Err(AppError::Status(StatusCode::NOT_FOUND));

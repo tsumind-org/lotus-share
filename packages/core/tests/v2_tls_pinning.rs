@@ -433,3 +433,111 @@ async fn test_register_without_pin_returns_public_key() {
     assert!(response.public_key.is_some());
     assert_eq!(response.body.fingerprint, server_identity.fingerprint);
 }
+
+/// Đang chia sẻ web thì máy gửi được phép không có chứng chỉ, nhưng không vì thế mà vân tay tự khai được tin
+/// (GHSA-hxmj-fjxh-v795). Kèm giới hạn thân yêu cầu (GHSA-8873-jx33-49rq).
+#[tokio::test]
+async fn test_register_without_cert_is_ignored_and_body_is_limited() {
+    let identity = generate_identity();
+    let (event_tx, mut event_rx) = mpsc::channel::<ServerEventV2>(16);
+    let (stop_tx, stop_rx) = oneshot::channel::<()>();
+    let handle = start_with_port(
+        0,
+        Some(TlsConfig {
+            cert: identity.cert.clone(),
+            private_key: identity.private_key.clone(),
+        }),
+        ClientInfo {
+            alias: "Test Server".to_string(),
+            version: "2.2".to_string(),
+            device_model: None,
+            device_type: None,
+            token: identity.fingerprint.clone(),
+        },
+        None,
+        Some(ServerConfigV2 {
+            pin: None,
+            verify_checksums: true,
+            event_tx,
+        }),
+        WebConfig {
+            mode: WebMode::Upload,
+            ..WebConfig::default()
+        },
+        stop_rx,
+    )
+    .await
+    .unwrap();
+
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
+    let browser = reqwest::Client::builder()
+        .tls_danger_accept_invalid_certs(true)
+        .no_proxy()
+        .build()
+        .unwrap();
+    let url = format!("https://127.0.0.1:{}/api/lotus/v2/register", handle.port());
+
+    let response = browser
+        .post(&url)
+        .body(serde_json::to_string(&sender_info("CLAIMED")).unwrap())
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(response.status(), 200);
+    assert!(event_rx.try_recv().is_err(), "an unproven claim was accepted");
+
+    // Máy chủ trả 413 rồi đóng; máy gửi có thể chỉ thấy lỗi ghi.
+    if let Ok(response) = browser.post(&url).body(vec![b' '; 1024 * 1024]).send().await {
+        assert_eq!(response.status(), 413);
+    }
+
+    drop(stop_tx);
+}
+
+/// Máy chủ HTTP thường không chứng minh được gì: lời khai `https` không được thành kênh "đã xác thực".
+#[tokio::test]
+async fn test_plain_register_claiming_https_is_ignored() {
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
+    let (event_tx, mut event_rx) = mpsc::channel::<ServerEventV2>(16);
+    let (stop_tx, stop_rx) = oneshot::channel::<()>();
+    let handle = start_with_port(
+        0,
+        None,
+        ClientInfo {
+            alias: "Test Server".to_string(),
+            version: "2.2".to_string(),
+            device_model: None,
+            device_type: None,
+            token: "server".to_string(),
+        },
+        None,
+        Some(ServerConfigV2 {
+            pin: None,
+            verify_checksums: true,
+            event_tx,
+        }),
+        WebConfig::default(),
+        stop_rx,
+    )
+    .await
+    .unwrap();
+
+    let peer = reqwest::Client::builder().no_proxy().build().unwrap();
+    let url = format!("http://127.0.0.1:{}/api/lotus/v2/register", handle.port());
+    for (protocol, accepted) in [(ProtocolType::Https, false), (ProtocolType::Http, true)] {
+        let info = RegisterDtoV2 {
+            protocol,
+            ..sender_info("CLAIMED")
+        };
+        let response = peer
+            .post(&url)
+            .body(serde_json::to_string(&info).unwrap())
+            .send()
+            .await
+            .unwrap();
+        assert_eq!(response.status(), 200);
+        assert_eq!(event_rx.try_recv().is_ok(), accepted, "{protocol:?}");
+    }
+
+    drop(stop_tx);
+}

@@ -146,6 +146,10 @@ impl DeviceChannel {
         }
     }
 
+    fn is_https(&self) -> bool {
+        matches!(self, DeviceChannel::Http(http) if http.protocol == ProtocolType::Https)
+    }
+
     /// Whether the channel dials an IPv6 address.
     fn is_ipv6(&self) -> bool {
         match self {
@@ -190,6 +194,11 @@ impl DeviceStore {
     /// new device, [`DiscoveryEvent::Updated`] for a known one - and the
     /// stored state after the merge.
     ///
+    /// An identity confirmed over HTTPS is bound to a certificate: a plain
+    /// HTTP confirmation claiming the same fingerprint is unproven and is
+    /// ignored (no event), and the first HTTPS confirmation drops the plain
+    /// HTTP channels recorded before it (GHSA-hxmj-fjxh-v795).
+    ///
     /// Channels are merged by endpoint: a rediscovery over a known address
     /// replaces its channel (and makes it available again), an unknown
     /// address adds one.
@@ -197,13 +206,21 @@ impl DeviceStore {
         &self,
         device: DiscoveredDevice,
         timestamp: SystemTime,
-    ) -> (DiscoveryEvent, StatefulDevice) {
+    ) -> (Option<DiscoveryEvent>, StatefulDevice) {
         let mut devices = self.devices.lock().unwrap();
         match devices
             .iter_mut()
             .find(|known| known.device.fingerprint == device.fingerprint)
         {
             Some(known) => {
+                let secure = known.channels.keys().any(DeviceChannel::is_https);
+                if secure && !device.channel.is_https() {
+                    return (None, known.clone());
+                }
+                if !secure && device.channel.is_https() {
+                    known.channels.clear();
+                }
+
                 known
                     .channels
                     .retain(|channel, _| !channel.same_endpoint(&device.channel));
@@ -225,7 +242,7 @@ impl DeviceStore {
                     device: device.clone(),
                 };
                 known.device = device;
-                (event, known.clone())
+                (Some(event), known.clone())
             }
             None => {
                 let known = StatefulDevice {
@@ -238,7 +255,7 @@ impl DeviceStore {
                     device: device.clone(),
                 };
                 devices.push(known.clone());
-                (DiscoveryEvent::Discovered { device }, known)
+                (Some(DiscoveryEvent::Discovered { device }), known)
             }
         }
     }
@@ -294,11 +311,11 @@ mod tests {
         let now = SystemTime::now();
 
         let (event, _) = store.upsert(device("a", "192.168.0.10"), now);
-        assert!(matches!(event, DiscoveryEvent::Discovered { .. }));
+        assert!(matches!(event, Some(DiscoveryEvent::Discovered { .. })));
         let (event, _) = store.upsert(device("b", "192.168.0.11"), now);
-        assert!(matches!(event, DiscoveryEvent::Discovered { .. }));
+        assert!(matches!(event, Some(DiscoveryEvent::Discovered { .. })));
         let (event, _) = store.upsert(device("a", "10.0.0.10"), now);
-        assert!(matches!(event, DiscoveryEvent::Updated { .. }));
+        assert!(matches!(event, Some(DiscoveryEvent::Updated { .. })));
     }
 
     #[test]

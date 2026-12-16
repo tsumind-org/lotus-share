@@ -58,6 +58,23 @@ Không áp dụng.
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: rà đủ 10 mã với mã còn giữ; bản vá ở nhánh `fix/danh-tinh-thiet-bi` (rà độc lập opus ĐẠT).
+
+| Mã | Kết luận |
+| --- | --- |
+| GHSA-424h-5f6m-x63f | Đã có bản sửa kế thừa (gốc 1.18.0: TLS ghim chứng thư) |
+| GHSA-f7jp-p6j4-3522 | Không ảnh hưởng: `sanitizeRelativeName` (app), `unique_path` (CLI) chặn thoát thư mục |
+| GHSA-hxmj-fjxh-v795 | CÓ ẢNH HƯỞNG (cao) - đã vá, chờ phát hành |
+| GHSA-g8j5-p8c8-3chp | Không ảnh hưởng: `dbus-send` nhận danh sách đối số, `OpenFile.open` Linux dùng `Process.run` (không qua shell) |
+| GHSA-34v6-52hh-x4r4 | Không ảnh hưởng: `download.html` dùng `escapeHtml` |
+| GHSA-7f73-vp29-vq5m | Không ảnh hưởng: gốc sửa từ 1.16.0, mã kế thừa mới hơn |
+| GHSA-g5c4-q232-hhq8 | CÓ ẢNH HƯỞNG - đã vá |
+| GHSA-8873-jx33-49rq | CÓ ẢNH HƯỞNG - đã vá (64 KiB / 16 MiB) |
+| GHSA-w25f-p33v-mqf4 | Có trong `server/` (không triển khai) - đã vá |
+| GHSA-53x4-9v7p-v8cg | Không ảnh hưởng: CLI lọc ký tự điều khiển (`sanitize.rs`) |
+
+- **Còn**: phát hành bản vá; đồng bộ quy ước >= 13.100.0 rồi chép workflow + `docs/upstream-advisories.json` (lấy bảng trên).
+- **Lỗi nhỏ có sẵn, chưa làm** (rà độc lập): thêm Yêu thích bằng IP nhập tay là tin lần đầu; chế độ HTTP máy khai `protocol: https`
+  giả làm thiết bị thật không dùng được tới khi khởi động lại; so vân tay chưa chuẩn hoá hoa/thường; app chưa giới hạn tin nhắn
+  văn bản (> 16 MiB nay nhận `413`).
+- **Ngày**: 16/12/2026

@@ -9,9 +9,10 @@ use crate::slots::slot_label;
 use crate::storage::{PairedChannel, PairedDevices};
 use crate::ui::{Category, Ui};
 use localsend::discovery::{
-    DeviceChannel, DiscoveredDevice, DiscoveryEvent, DiscoveryHandle, HttpChannel,
+    DeviceChannel, DiscoveredDevice, DiscoveryEvent, DiscoveryHandle, HttpChannel, StatefulDevice,
 };
 use localsend::http::dto_v2::RegisterDtoV2;
+use localsend::model::discovery::ProtocolType;
 use std::sync::Arc;
 
 impl App {
@@ -82,6 +83,11 @@ pub(super) fn refresh_paired_channels(
     let Some(stored) = discovery.device_by_fingerprint(fingerprint) else {
         return;
     };
+    // A paired record is only rewritten from channels proven by certificate:
+    // over plain HTTP anyone can claim the fingerprint and pick the name.
+    if !proven_by_certificate(&stored) {
+        return;
+    }
     let result = paired.update(
         fingerprint,
         &sanitize::single_line(&stored.device.alias),
@@ -93,6 +99,14 @@ pub(super) fn refresh_paired_channels(
             &format!("Không lưu được danh sách thiết bị đã ghép đôi: {err:#}"),
         );
     }
+}
+
+fn proven_by_certificate(stored: &StatefulDevice) -> bool {
+    stored
+        .channels
+        .keys()
+        .filter_map(|channel| channel.http())
+        .all(|http| http.protocol == ProtocolType::Https)
 }
 
 /// Feeds a device confirmed outside of discovery - it registered with our

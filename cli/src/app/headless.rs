@@ -113,9 +113,17 @@ fn start_send(
     events_tx: &mpsc::Sender<AppEvent>,
 ) -> Result<SendState, String> {
     let fingerprint = target.resolve(&discovery.devices())?;
+    target.check_paired_name(
+        &fingerprint,
+        storage
+            .paired
+            .iter()
+            .map(|(fingerprint, device)| (fingerprint.as_str(), device.alias.as_str())),
+    )?;
     let device = discovery
         .device_by_fingerprint(&fingerprint)
         .ok_or_else(|| format!("Không tìm thấy thiết bị nhận {target}"))?;
+    sending::refuse_plain_http(&device, storage.paired.contains(&fingerprint))?;
     match payload {
         Payload::Files(paths) => sending::spawn_send(
             ui,

@@ -853,6 +853,8 @@ class _Translations$lotus$vi extends Translations$lotus$en {
   @override
   String error({required Object message}) => 'Lỗi: ${message}';
   @override
+  String get identityMismatch => 'Thiết bị này không chứng minh được là thiết bị đã lưu. Không gửi tệp. Hãy kiểm tra lại mạng rồi thử lại.';
+  @override
   String pinTooShort({required Object n}) => 'Mã PIN cần ít nhất ${n} ký tự';
   @override
   String addApps({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(

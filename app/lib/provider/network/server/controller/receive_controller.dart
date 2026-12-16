@@ -195,6 +195,7 @@ class ReceiveController {
       return ReceivePageVm(
         status: session?.status,
         sender: session?.sender ?? Device.empty,
+        senderName: session?.senderAlias ?? '',
         showSenderInfo: true,
         files: session?.files.values.map((f) => f.file).toList() ?? [],
         message: message,

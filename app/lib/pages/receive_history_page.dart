@@ -148,6 +148,7 @@ class ReceiveHistoryPage extends StatelessWidget {
                                   download: true,
                                   channels: const [],
                                 ),
+                                senderName: entry.senderAlias,
                                 showSenderInfo: false,
                                 files: [],
                                 message: entry.fileName,

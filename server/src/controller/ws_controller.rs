@@ -70,17 +70,16 @@ pub async fn ws_handler(
         ClientInfo::from(register_dto.clone(), Uuid::new_v4())
     };
 
-    let ip = {
-        // Prefer the forwarded IP if available.
-        let raw_forwarded = headers
-            .get("x-forwarded-for")
-            .and_then(|v| v.to_str().ok())
-            .and_then(|v| v.split(',').last()) // Get the last component
-            .map(|v| v.trim().to_string())
-            .and_then(|v| IpAddr::from_str(&v).ok());
-
-        raw_forwarded.unwrap_or(addr.ip())
-    };
+    // `X-Forwarded-For` is chosen by the client unless a reverse proxy of ours overwrites it, and it picks
+    // the signaling room (GHSA-w25f-p33v-mqf4): only trusted when the operator says there is such a proxy.
+    let ip = std::env::var("LOTUS_SIGNALING_TRUST_PROXY")
+        .is_ok_and(|v| v == "1")
+        .then(|| headers.get("x-forwarded-for"))
+        .flatten()
+        .and_then(|v| v.to_str().ok())
+        .and_then(|v| v.split(',').next_back())
+        .and_then(|v| IpAddr::from_str(v.trim()).ok())
+        .unwrap_or(addr.ip());
 
     Ok(ws.on_upgrade(move |socket| {
         handle_socket(

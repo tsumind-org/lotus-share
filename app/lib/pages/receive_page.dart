@@ -8,11 +8,9 @@ import 'package:localsend_app/model/persistence/color_mode.dart';
 import 'package:localsend_app/pages/receive_options_page.dart';
 import 'package:localsend_app/pages/verify_page.dart';
 import 'package:localsend_app/pages/web_share_page.dart';
-import 'package:localsend_app/provider/favorites_provider.dart';
 import 'package:localsend_app/provider/selection/selected_receiving_files_provider.dart';
 import 'package:localsend_app/provider/settings_provider.dart';
 import 'package:localsend_app/util/device_type_ext.dart';
-import 'package:localsend_app/util/favorites.dart';
 import 'package:localsend_app/util/link_policy.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
 import 'package:localsend_app/util/native/taskbar_helper.dart';
@@ -31,6 +29,9 @@ class ReceivePageVm {
   final SessionStatus? status;
   final Device sender;
 
+  /// Tên để hiển thị. Chỉ là tên yêu thích khi người gửi đã chứng minh bằng chứng chỉ.
+  final String senderName;
+
   /// Show verify button and device model.
   final bool showSenderInfo;
   final List<FileDto> files;
@@ -45,6 +46,7 @@ class ReceivePageVm {
   ReceivePageVm({
     required this.status,
     required this.sender,
+    required this.senderName,
     required this.showSenderInfo,
     required this.files,
     required this.message,
@@ -81,8 +83,6 @@ class _ReceivePageState extends State<ReceivePage> with Refena {
         body: SizedBox(),
       );
     }
-
-    final senderFavoriteEntry = ref.watch(favoritesProvider.select((state) => state.findDevice(vm.sender)));
 
     return ViewModelBuilder(
       provider: (ref) => widget.vm,
@@ -124,7 +124,7 @@ class _ReceivePageState extends State<ReceivePage> with Refena {
                                         ),
                                       Builder(
                                         builder: (context) {
-                                          final alias = senderFavoriteEntry?.alias ?? vm.sender.alias;
+                                          final alias = vm.senderName;
                                           if (alias.isEmpty) {
                                             return Text('', style: TextStyle(fontSize: smallUi ? 32 : 48));
                                           }
