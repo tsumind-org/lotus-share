@@ -3,7 +3,6 @@
 // Dữ liệu: src/data/ung-ho.json, kiểm lúc build ở src/lib/ung-ho.ts (VietQR, SHA-256 ảnh QR). Chép mô hình từ tsufiles;
 // trình bày cùng khuôn với tsumind.com/ung-ho qua components/KhoiUngHo.astro (16/11/2026).
 import TaiLieu from '../components/TaiLieu.astro';
-import { REPO_URL } from '../lib/noi-dung';
 import { KENH } from '../lib/ung-ho';
 import KhoiUngHo from '../components/KhoiUngHo.astro';
 ---
@@ -20,9 +19,7 @@ import KhoiUngHo from '../components/KhoiUngHo.astro';
 
   <h2 id="khong-ton-tien">Ủng hộ không tốn tiền</h2>
   <ul>
-    <li>Gắn sao cho <a href={REPO_URL} target="_blank" rel="noopener noreferrer">mã nguồn trên GitHub</a> để nhiều người tìm thấy dự án hơn.</li>
-    <li><a href={`${REPO_URL}/issues`} target="_blank" rel="noopener noreferrer">Báo lỗi hoặc góp ý</a>: mô tả các bước tái hiện giúp sửa lỗi nhanh hơn nhiều.</li>
-    <li>Góp bản dịch, tài liệu hoặc mã theo <a href={`${REPO_URL}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noopener noreferrer">hướng dẫn đóng góp</a>.</li>
+    <li><a href="mailto:contact@tsumind.com">Báo lỗi hoặc góp ý</a>: mô tả các bước tái hiện giúp sửa lỗi nhanh hơn nhiều.</li>
     <li>Giới thiệu Lotus Share với bạn bè, đồng nghiệp cần gửi tệp giữa các máy mà không muốn tải tệp lên Internet.</li>
   </ul>
 </TaiLieu>

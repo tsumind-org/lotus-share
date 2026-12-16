@@ -1,1533 +1,1798 @@
 {
-  "chupNgay": "10/12/2026",
+  "chupNgay": "16/12/2026",
   "nguon": "GitHub REST /repos/{owner}/{repo}/contributors + /releases; website/scripts/ban-quyen-github.mjs",
   "tacGia": {
     "ten": "TsuMIND",
-    "repo": "tsumind-org/lotus-share",
-    "commit": 331
+    "commit": 354
   },
   "dongTacGia": {
     "repo": "localsend/localsend",
     "login": "Tienisto",
     "ten": "Tien Nam Do",
-    "commit": 1466,
-    "anh": "38380847.jpg"
+    "commit": 1481,
+    "anh": "38380847.jpg",
+    "hoSo": "https://github.com/Tienisto"
   },
-  "soContributors": 252,
+  "soContributors": 254,
   "contributors": [
     {
-      "repo": "localsend/localsend",
+      "nhom": "localsend",
       "ds": [
         {
           "login": "ShlomoCode",
           "ten": "Shlomo",
           "commit": 111,
-          "anh": "78599753.jpg"
+          "anh": "78599753.jpg",
+          "hoSo": "https://github.com/ShlomoCode"
         },
         {
           "login": "sergd88",
           "ten": "Sergiy Tkachuk",
-          "commit": 61,
-          "anh": "125032334.jpg"
+          "commit": 62,
+          "anh": "125032334.jpg",
+          "hoSo": "https://github.com/sergd88"
         },
         {
           "login": "TheGB0077",
           "ten": "Gabriel Lima",
           "commit": 28,
-          "anh": "39922116.jpg"
+          "anh": "39922116.jpg",
+          "hoSo": "https://github.com/TheGB0077"
         },
         {
           "login": "gidano",
           "ten": "",
           "commit": 22,
-          "anh": "4068977.png"
+          "anh": "4068977.png",
+          "hoSo": "https://github.com/gidano"
         },
         {
           "login": "nkh0472",
           "ten": "",
           "commit": 20,
-          "anh": "67589323.png"
+          "anh": "67589323.png",
+          "hoSo": "https://github.com/nkh0472"
         },
         {
           "login": "Arvanta",
           "ten": "FGh",
           "commit": 18,
-          "anh": "53800521.png"
+          "anh": "53800521.png",
+          "hoSo": "https://github.com/Arvanta"
         },
         {
           "login": "soya-daizu",
           "ten": "soya_daizu",
           "commit": 18,
-          "anh": "18283756.png"
+          "anh": "18283756.png",
+          "hoSo": "https://github.com/soya-daizu"
         },
         {
           "login": "Matthaiks",
           "ten": "",
           "commit": 14,
-          "anh": "3577122.png"
+          "anh": "3577122.png",
+          "hoSo": "https://github.com/Matthaiks"
         },
         {
           "login": "Neo1102",
           "ten": "ИEØ_ΙΙØZ",
           "commit": 13,
-          "anh": "22034115.png"
+          "anh": "22034115.png",
+          "hoSo": "https://github.com/Neo1102"
         },
         {
           "login": "nebojsatomic",
           "ten": "Nebojsa Tomic",
           "commit": 12,
-          "anh": "1038256.png"
+          "anh": "1038256.png",
+          "hoSo": "https://github.com/nebojsatomic"
         },
         {
           "login": "Amereyeu",
           "ten": "Amerey",
           "commit": 11,
-          "anh": "59344168.png"
+          "anh": "59344168.png",
+          "hoSo": "https://github.com/Amereyeu"
         },
         {
           "login": "Nixuge",
           "ten": "",
           "commit": 11,
-          "anh": "33488576.png"
+          "anh": "33488576.png",
+          "hoSo": "https://github.com/Nixuge"
         },
         {
           "login": "graphemecluster",
           "ten": "",
           "commit": 10,
-          "anh": "53967830.png"
+          "anh": "53967830.png",
+          "hoSo": "https://github.com/graphemecluster"
         },
         {
           "login": "mertssmnoglu",
           "ten": "Mert Şişmanoğlu",
           "commit": 10,
-          "anh": "61623638.jpg"
+          "anh": "61623638.jpg",
+          "hoSo": "https://github.com/mertssmnoglu"
         },
         {
           "login": "BryanJames16",
           "ten": "Bryan James",
           "commit": 9,
-          "anh": "12033449.jpg"
+          "anh": "12033449.jpg",
+          "hoSo": "https://github.com/BryanJames16"
         },
         {
           "login": "EFLKumo",
           "ten": "EFL",
           "commit": 8,
-          "anh": "96906415.jpg"
+          "anh": "96906415.jpg",
+          "hoSo": "https://github.com/EFLKumo"
         },
         {
           "login": "faea726",
           "ten": "Noir",
           "commit": 8,
-          "anh": "37011495.png"
+          "anh": "37011495.png",
+          "hoSo": "https://github.com/faea726"
         },
         {
           "login": "nidexingg",
           "ten": "Yichen MA",
           "commit": 7,
-          "anh": "117574639.jpg"
+          "anh": "117574639.jpg",
+          "hoSo": "https://github.com/nidexingg"
         },
         {
           "login": "sitiom",
           "ten": "Ryan",
           "commit": 7,
-          "anh": "56180050.png"
+          "anh": "56180050.png",
+          "hoSo": "https://github.com/sitiom"
         },
         {
           "login": "Caesarovich",
           "ten": "",
           "commit": 6,
-          "anh": "38408878.png"
+          "anh": "38408878.png",
+          "hoSo": "https://github.com/Caesarovich"
         },
         {
           "login": "Francesco146",
           "ten": "Francesco Marastoni",
           "commit": 6,
-          "anh": "49027005.jpg"
+          "anh": "49027005.jpg",
+          "hoSo": "https://github.com/Francesco146"
         },
         {
           "login": "Jesse205",
           "ten": "",
           "commit": 6,
-          "anh": "51242302.jpg"
+          "anh": "51242302.jpg",
+          "hoSo": "https://github.com/Jesse205"
         },
         {
           "login": "ShafayetAhmad",
           "ten": "Shafayet Ahmad Kanon",
           "commit": 6,
-          "anh": "77695915.jpg"
+          "anh": "77695915.jpg",
+          "hoSo": "https://github.com/ShafayetAhmad"
         },
         {
           "login": "albanobattistella",
           "ten": "",
           "commit": 5,
-          "anh": "34811668.png"
+          "anh": "34811668.png",
+          "hoSo": "https://github.com/albanobattistella"
         },
         {
           "login": "esaracho",
           "ten": "Esteban Daniel Saracho",
           "commit": 5,
-          "anh": "17080020.jpg"
+          "anh": "17080020.jpg",
+          "hoSo": "https://github.com/esaracho"
         },
         {
           "login": "LoboGuardian",
           "ten": "LoboGuardian 🐺",
           "commit": 5,
-          "anh": "30099451.jpg"
+          "anh": "30099451.jpg",
+          "hoSo": "https://github.com/LoboGuardian"
         },
         {
           "login": "beholdenkey",
           "ten": "Justin Bailey",
           "commit": 4,
-          "anh": "44618918.png"
+          "anh": "44618918.png",
+          "hoSo": "https://github.com/beholdenkey"
         },
         {
           "login": "ethicnology",
           "ten": "Azad",
           "commit": 4,
-          "anh": "25751709.png"
+          "anh": "25751709.png",
+          "hoSo": "https://github.com/ethicnology"
         },
         {
           "login": "Flitskikker",
           "ten": "Martijn van B.",
           "commit": 4,
-          "anh": "3516155.png"
+          "anh": "3516155.png",
+          "hoSo": "https://github.com/Flitskikker"
         },
         {
           "login": "multipetros",
           "ten": "Petros Kyladitis",
           "commit": 4,
-          "anh": "2099834.jpg"
+          "anh": "2099834.jpg",
+          "hoSo": "https://github.com/multipetros"
         },
         {
           "login": "Nolle10",
           "ten": "Oliver K. Svendsen",
           "commit": 4,
-          "anh": "37912255.jpg"
+          "anh": "37912255.jpg",
+          "hoSo": "https://github.com/Nolle10"
         },
         {
           "login": "Radk6",
           "ten": "Rad",
           "commit": 4,
-          "anh": "256600759.jpg"
+          "anh": "256600759.jpg",
+          "hoSo": "https://github.com/Radk6"
         },
         {
           "login": "UnifeGi",
           "ten": "",
           "commit": 4,
-          "anh": "81927620.jpg"
+          "anh": "81927620.jpg",
+          "hoSo": "https://github.com/UnifeGi"
         },
         {
           "login": "vicajilau",
           "ten": "Victor Carreras",
           "commit": 4,
-          "anh": "34163765.jpg"
+          "anh": "34163765.jpg",
+          "hoSo": "https://github.com/vicajilau"
         },
         {
           "login": "watchakorn-18k",
           "ten": "Watchakorn Buddeewong",
           "commit": 4,
-          "anh": "74919942.png"
+          "anh": "74919942.png",
+          "hoSo": "https://github.com/watchakorn-18k"
         },
         {
           "login": "admhn",
           "ten": "Adam",
           "commit": 3,
-          "anh": "61081143.png"
+          "anh": "61081143.png",
+          "hoSo": "https://github.com/admhn"
         },
         {
           "login": "aliwert",
           "ten": "Ali Mert",
           "commit": 3,
-          "anh": "154356044.jpg"
+          "anh": "154356044.jpg",
+          "hoSo": "https://github.com/aliwert"
         },
         {
           "login": "Gloridust",
           "ten": "Ethan Zou",
           "commit": 3,
-          "anh": "88082356.png"
+          "anh": "88082356.png",
+          "hoSo": "https://github.com/Gloridust"
         },
         {
           "login": "hugok79",
           "ten": "Hugo Carvalho",
           "commit": 3,
-          "anh": "16929048.png"
+          "anh": "16929048.png",
+          "hoSo": "https://github.com/hugok79"
         },
         {
           "login": "jermanuts",
           "ten": "",
           "commit": 3,
-          "anh": "109705802.png"
+          "anh": "109705802.png",
+          "hoSo": "https://github.com/jermanuts"
         },
         {
           "login": "LandDar",
           "ten": "",
           "commit": 3,
-          "anh": "173207727.png"
+          "anh": "173207727.png",
+          "hoSo": "https://github.com/LandDar"
         },
         {
           "login": "mgmix",
           "ten": "Evan Song",
           "commit": 3,
-          "anh": "30217149.jpg"
+          "anh": "30217149.jpg",
+          "hoSo": "https://github.com/mgmix"
         },
         {
           "login": "MisterChangRay",
           "ten": "ray.zh",
           "commit": 3,
-          "anh": "16421384.png"
+          "anh": "16421384.png",
+          "hoSo": "https://github.com/MisterChangRay"
         },
         {
           "login": "pavel-miniutka",
           "ten": "Pavel Miniutka",
           "commit": 3,
-          "anh": "9590440.jpg"
+          "anh": "9590440.jpg",
+          "hoSo": "https://github.com/pavel-miniutka"
         },
         {
           "login": "Pr0gger1",
           "ten": "Artem Kraus",
           "commit": 3,
-          "anh": "61430541.png"
+          "anh": "61430541.png",
+          "hoSo": "https://github.com/Pr0gger1"
         },
         {
           "login": "RishiASheth",
           "ten": "Rishi A Sheth",
           "commit": 3,
-          "anh": "145460443.png"
+          "anh": "145460443.png",
+          "hoSo": "https://github.com/RishiASheth"
         },
         {
           "login": "SelaseKay",
           "ten": "Jude Selase Kwashie",
           "commit": 3,
-          "anh": "64037520.jpg"
+          "anh": "64037520.jpg",
+          "hoSo": "https://github.com/SelaseKay"
         },
         {
           "login": "septs",
           "ten": "",
           "commit": 3,
-          "anh": "3842474.jpg"
+          "anh": "3842474.jpg",
+          "hoSo": "https://github.com/septs"
         },
         {
           "login": "sergioperezcheco",
           "ten": "Checo",
           "commit": 3,
-          "anh": "104541981.jpg"
+          "anh": "104541981.jpg",
+          "hoSo": "https://github.com/sergioperezcheco"
         },
         {
           "login": "ArthurLobopro",
           "ten": "Arthur Lobo",
           "commit": 2,
-          "anh": "64273139.png"
+          "anh": "64273139.png",
+          "hoSo": "https://github.com/ArthurLobopro"
         },
         {
           "login": "BigPebble123",
           "ten": "Such a big pebble",
           "commit": 2,
-          "anh": "156148427.png"
+          "anh": "156148427.png",
+          "hoSo": "https://github.com/BigPebble123"
         },
         {
           "login": "cem256",
           "ten": "Cem Avcı",
           "commit": 2,
-          "anh": "101732768.png"
+          "anh": "101732768.png",
+          "hoSo": "https://github.com/cem256"
         },
         {
           "login": "devcxl",
           "ten": "半颗白菜",
           "commit": 2,
-          "anh": "64475363.jpg"
+          "anh": "64475363.jpg",
+          "hoSo": "https://github.com/devcxl"
         },
         {
           "login": "dodog",
           "ten": "Jozef Gaal",
           "commit": 2,
-          "anh": "976639.png"
+          "anh": "976639.png",
+          "hoSo": "https://github.com/dodog"
         },
         {
           "login": "eltociear",
           "ten": "Ikko Eltociear Ashimine",
           "commit": 2,
-          "anh": "22633385.jpg"
+          "anh": "22633385.jpg",
+          "hoSo": "https://github.com/eltociear"
         },
         {
           "login": "florian-lefebvre",
           "ten": "Florian Lefebvre",
           "commit": 2,
-          "anh": "69633530.jpg"
+          "anh": "69633530.jpg",
+          "hoSo": "https://github.com/florian-lefebvre"
         },
         {
           "login": "gdonisi",
           "ten": "Giovanni Donisi",
           "commit": 2,
-          "anh": "82442402.png"
+          "anh": "82442402.png",
+          "hoSo": "https://github.com/gdonisi"
         },
         {
           "login": "gitstart",
           "ten": "GitStart",
           "commit": 2,
-          "anh": "1501599.png"
+          "anh": "1501599.png",
+          "hoSo": "https://github.com/gitstart"
         },
         {
           "login": "GlgApr",
           "ten": "0xanarki",
           "commit": 2,
-          "anh": "11390074.jpg"
+          "anh": "11390074.jpg",
+          "hoSo": "https://github.com/GlgApr"
         },
         {
           "login": "I21b",
           "ten": "don’t have a name currently",
           "commit": 2,
-          "anh": "169070113.png"
+          "anh": "169070113.png",
+          "hoSo": "https://github.com/I21b"
         },
         {
           "login": "ivansapr",
           "ten": "Ivan Saprykin",
           "commit": 2,
-          "anh": "4011122.jpg"
+          "anh": "4011122.jpg",
+          "hoSo": "https://github.com/ivansapr"
         },
         {
           "login": "ix5",
           "ten": "",
           "commit": 2,
-          "anh": "10212877.png"
+          "anh": "10212877.png",
+          "hoSo": "https://github.com/ix5"
         },
         {
           "login": "jalenzz",
           "ten": "Jiale Zhu",
           "commit": 2,
-          "anh": "57910033.jpg"
+          "anh": "57910033.jpg",
+          "hoSo": "https://github.com/jalenzz"
         },
         {
           "login": "jepharaujo",
           "ten": "Jeferson Araujo",
           "commit": 2,
-          "anh": "63349553.jpg"
+          "anh": "63349553.jpg",
+          "hoSo": "https://github.com/jepharaujo"
         },
         {
           "login": "jessemoe",
           "ten": "Stark",
           "commit": 2,
-          "anh": "43443357.jpg"
+          "anh": "43443357.jpg",
+          "hoSo": "https://github.com/jessemoe"
         },
         {
           "login": "Kaitul",
           "ten": "Kung-chih",
           "commit": 2,
-          "anh": "42119227.jpg"
+          "anh": "42119227.jpg",
+          "hoSo": "https://github.com/Kaitul"
         },
         {
           "login": "kant",
           "ten": "Darío Hereñú",
           "commit": 2,
-          "anh": "32717.jpg"
+          "anh": "32717.jpg",
+          "hoSo": "https://github.com/kant"
         },
         {
           "login": "KISHORE-KUMAR-S",
           "ten": "KISHORE KUMAR S",
           "commit": 2,
-          "anh": "77736919.jpg"
+          "anh": "77736919.jpg",
+          "hoSo": "https://github.com/KISHORE-KUMAR-S"
         },
         {
           "login": "leanwell",
           "ten": "Linwel C.",
           "commit": 2,
-          "anh": "90960666.jpg"
+          "anh": "90960666.jpg",
+          "hoSo": "https://github.com/leanwell"
         },
         {
           "login": "manuelzzz",
           "ten": "Manuel Santos Souza",
           "commit": 2,
-          "anh": "89389164.jpg"
+          "anh": "89389164.jpg",
+          "hoSo": "https://github.com/manuelzzz"
         },
         {
           "login": "Nabsatang02",
           "ten": "Nabtang",
           "commit": 2,
-          "anh": "127403261.png"
+          "anh": "127403261.png",
+          "hoSo": "https://github.com/Nabsatang02"
         },
         {
           "login": "NightFeather0615",
           "ten": "NightFeather",
           "commit": 2,
-          "anh": "77222233.png"
+          "anh": "77222233.png",
+          "hoSo": "https://github.com/NightFeather0615"
         },
         {
           "login": "plinkr",
           "ten": "Aliet Expósito García",
           "commit": 2,
-          "anh": "43612387.jpg"
+          "anh": "43612387.jpg",
+          "hoSo": "https://github.com/plinkr"
         },
         {
           "login": "potatosalad775",
           "ten": "Jinwoo Lee",
           "commit": 2,
-          "anh": "7566778.jpg"
+          "anh": "7566778.jpg",
+          "hoSo": "https://github.com/potatosalad775"
         },
         {
           "login": "sf0nt",
           "ten": "",
           "commit": 2,
-          "anh": "209067.jpg"
+          "anh": "209067.jpg",
+          "hoSo": "https://github.com/sf0nt"
         },
         {
           "login": "trag1c",
           "ten": "",
           "commit": 2,
-          "anh": "77130613.png"
+          "anh": "77130613.png",
+          "hoSo": "https://github.com/trag1c"
         },
         {
           "login": "virgil724",
           "ten": "",
           "commit": 2,
-          "anh": "108603174.jpg"
+          "anh": "108603174.jpg",
+          "hoSo": "https://github.com/virgil724"
         },
         {
           "login": "yevhenii-sir",
           "ten": "Yevhenii Sirenko",
           "commit": 2,
-          "anh": "36339434.jpg"
+          "anh": "36339434.jpg",
+          "hoSo": "https://github.com/yevhenii-sir"
         },
         {
           "login": "A-M-D-R-3-W",
           "ten": "",
           "commit": 1,
-          "anh": "84816543.png"
+          "anh": "84816543.png",
+          "hoSo": "https://github.com/A-M-D-R-3-W"
         },
         {
           "login": "agil3st",
           "ten": "Agil Setiawan",
           "commit": 1,
-          "anh": "29949806.png"
+          "anh": "29949806.png",
+          "hoSo": "https://github.com/agil3st"
         },
         {
           "login": "ahmetveburak",
           "ten": "Ahmet Burak",
           "commit": 1,
-          "anh": "31131727.jpg"
+          "anh": "31131727.jpg",
+          "hoSo": "https://github.com/ahmetveburak"
         },
         {
           "login": "aindriu80",
           "ten": "Aindriú Mac Giolla Eoin",
           "commit": 1,
-          "anh": "8885837.png"
+          "anh": "8885837.png",
+          "hoSo": "https://github.com/aindriu80"
         },
         {
           "login": "alemalvarez",
           "ten": "Alejandro Mata",
           "commit": 1,
-          "anh": "78230702.png"
+          "anh": "78230702.png",
+          "hoSo": "https://github.com/alemalvarez"
         },
         {
           "login": "alienishi",
           "ten": "Aditya Aryaman Das",
           "commit": 1,
-          "anh": "128703909.png"
+          "anh": "128703909.png",
+          "hoSo": "https://github.com/alienishi"
         },
         {
           "login": "AliEslamnejad",
           "ten": "Ali Eslamnejad",
           "commit": 1,
-          "anh": "108622934.jpg"
+          "anh": "108622934.jpg",
+          "hoSo": "https://github.com/AliEslamnejad"
         },
         {
           "login": "allubie",
           "ten": "Ishtiaque",
           "commit": 1,
-          "anh": "114308818.png"
+          "anh": "114308818.png",
+          "hoSo": "https://github.com/allubie"
         },
         {
           "login": "AmerDje",
           "ten": "",
           "commit": 1,
-          "anh": "109025136.jpg"
+          "anh": "109025136.jpg",
+          "hoSo": "https://github.com/AmerDje"
         },
         {
           "login": "AnessZurba",
           "ten": "",
           "commit": 1,
-          "anh": "11440331.png"
+          "anh": "11440331.png",
+          "hoSo": "https://github.com/AnessZurba"
         },
         {
           "login": "anishkargaonkar",
           "ten": "Anish Kargaonkar",
           "commit": 1,
-          "anh": "32673168.jpg"
+          "anh": "32673168.jpg",
+          "hoSo": "https://github.com/anishkargaonkar"
         },
         {
           "login": "antheducation",
           "ten": "",
           "commit": 1,
-          "anh": "285449162.png"
+          "anh": "285449162.png",
+          "hoSo": "https://github.com/antheducation"
         },
         {
           "login": "ArtemChikolaev",
           "ten": "Artem Chikolaev",
           "commit": 1,
-          "anh": "90254026.jpg"
+          "anh": "90254026.jpg",
+          "hoSo": "https://github.com/ArtemChikolaev"
         },
         {
           "login": "barbax7",
           "ten": "Andrea Barbagallo",
           "commit": 1,
-          "anh": "66796758.jpg"
+          "anh": "66796758.jpg",
+          "hoSo": "https://github.com/barbax7"
         },
         {
           "login": "basil",
           "ten": "Basil Crow",
           "commit": 1,
-          "anh": "29850.png"
+          "anh": "29850.png",
+          "hoSo": "https://github.com/basil"
         },
         {
           "login": "biliyoyo520",
           "ten": "yoyo",
           "commit": 1,
-          "anh": "78149096.png"
+          "anh": "78149096.png",
+          "hoSo": "https://github.com/biliyoyo520"
         },
         {
           "login": "Bittu-the-coder",
           "ten": "Bittu Prajapati",
           "commit": 1,
-          "anh": "171529234.jpg"
+          "anh": "171529234.jpg",
+          "hoSo": "https://github.com/Bittu-the-coder"
         },
         {
           "login": "blvckpvblo",
           "ten": "Momar",
           "commit": 1,
-          "anh": "32232005.png"
+          "anh": "32232005.png",
+          "hoSo": "https://github.com/blvckpvblo"
         },
         {
           "login": "BrianMwit",
           "ten": "Pitchaya Boonsarngsuk",
           "commit": 1,
-          "anh": "9075947.png"
+          "anh": "9075947.png",
+          "hoSo": "https://github.com/BrianMwit"
         },
         {
           "login": "bskim45",
           "ten": "Bumsoo Kim",
           "commit": 1,
-          "anh": "5674934.jpg"
+          "anh": "5674934.jpg",
+          "hoSo": "https://github.com/bskim45"
         },
         {
           "login": "bttrx",
           "ten": "Robert Riebisch",
           "commit": 1,
-          "anh": "15858666.png"
+          "anh": "15858666.png",
+          "hoSo": "https://github.com/bttrx"
         },
         {
           "login": "bunnysayzz",
           "ten": "Azhar",
           "commit": 1,
-          "anh": "91439361.png"
+          "anh": "91439361.png",
+          "hoSo": "https://github.com/bunnysayzz"
         },
         {
           "login": "carloscgm",
           "ten": "Carlos Guillén",
           "commit": 1,
-          "anh": "147244081.jpg"
+          "anh": "147244081.jpg",
+          "hoSo": "https://github.com/carloscgm"
         },
         {
           "login": "chanmaoganda",
           "ten": "Ethan Wang",
           "commit": 1,
-          "anh": "121547473.jpg"
+          "anh": "121547473.jpg",
+          "hoSo": "https://github.com/chanmaoganda"
         },
         {
           "login": "chenx-dust",
           "ten": "Chenx Dust",
           "commit": 1,
-          "anh": "16610294.png"
+          "anh": "16610294.png",
+          "hoSo": "https://github.com/chenx-dust"
         },
         {
           "login": "Chethan616",
           "ten": "Chethan Krishna",
           "commit": 1,
-          "anh": "106482422.png"
+          "anh": "106482422.png",
+          "hoSo": "https://github.com/Chethan616"
         },
         {
           "login": "christophwarner",
           "ten": "Christopher Warner",
           "commit": 1,
-          "anh": "186302.jpg"
+          "anh": "186302.jpg",
+          "hoSo": "https://github.com/christophwarner"
         },
         {
           "login": "CHUNG-HAO",
           "ten": "",
           "commit": 1,
-          "anh": "67829896.jpg"
+          "anh": "67829896.jpg",
+          "hoSo": "https://github.com/CHUNG-HAO"
         },
         {
           "login": "clemenzi",
           "ten": "Valerio Clemenzi",
           "commit": 1,
-          "anh": "77632836.png"
+          "anh": "77632836.png",
+          "hoSo": "https://github.com/clemenzi"
         },
         {
           "login": "codesmith-emmy",
           "ten": "Emmanuel",
           "commit": 1,
-          "anh": "154705254.jpg"
+          "anh": "154705254.jpg",
+          "hoSo": "https://github.com/codesmith-emmy"
         },
         {
           "login": "ColoursofOSINT",
           "ten": "Archmail",
           "commit": 1,
-          "anh": "130006229.jpg"
+          "anh": "130006229.jpg",
+          "hoSo": "https://github.com/ColoursofOSINT"
         },
         {
           "login": "Coopydood",
           "ten": "",
           "commit": 1,
-          "anh": "39441479.jpg"
+          "anh": "39441479.jpg",
+          "hoSo": "https://github.com/Coopydood"
         },
         {
           "login": "cupcake08",
           "ten": "Ankit Bhankharia",
           "commit": 1,
-          "anh": "71999020.jpg"
+          "anh": "71999020.jpg",
+          "hoSo": "https://github.com/cupcake08"
         },
         {
           "login": "czar0",
           "ten": "Cesare Valitutto",
           "commit": 1,
-          "anh": "14276211.png"
+          "anh": "14276211.png",
+          "hoSo": "https://github.com/czar0"
         },
         {
           "login": "davidbergqvist",
           "ten": "",
           "commit": 1,
-          "anh": "71325139.png"
+          "anh": "71325139.png",
+          "hoSo": "https://github.com/davidbergqvist"
         },
         {
           "login": "Davte",
           "ten": "",
           "commit": 1,
-          "anh": "30200121.jpg"
+          "anh": "30200121.jpg",
+          "hoSo": "https://github.com/Davte"
         },
         {
           "login": "deepthumar81",
           "ten": "",
           "commit": 1,
-          "anh": "125574212.jpg"
+          "anh": "125574212.jpg",
+          "hoSo": "https://github.com/deepthumar81"
         },
         {
           "login": "deuteros-gex",
           "ten": "",
           "commit": 1,
-          "anh": "67225583.png"
+          "anh": "67225583.png",
+          "hoSo": "https://github.com/deuteros-gex"
         },
         {
           "login": "dhruvanbhalara",
           "ten": "Dhruvan Bhalara",
           "commit": 1,
-          "anh": "53393418.png"
+          "anh": "53393418.png",
+          "hoSo": "https://github.com/dhruvanbhalara"
         },
         {
           "login": "dvsilch",
           "ten": "",
           "commit": 1,
-          "anh": "64416955.png"
+          "anh": "64416955.png",
+          "hoSo": "https://github.com/dvsilch"
         },
         {
           "login": "dz0ny",
           "ten": "Janez Troha",
           "commit": 1,
-          "anh": "239513.png"
+          "anh": "239513.png",
+          "hoSo": "https://github.com/dz0ny"
         },
         {
           "login": "elfriob",
           "ten": "",
           "commit": 1,
-          "anh": "107931221.png"
+          "anh": "107931221.png",
+          "hoSo": "https://github.com/elfriob"
         },
         {
           "login": "erelado",
           "ten": "Erel",
           "commit": 1,
-          "anh": "20738487.png"
+          "anh": "20738487.png",
+          "hoSo": "https://github.com/erelado"
         },
         {
           "login": "ERy03",
           "ten": "Ryota",
           "commit": 1,
-          "anh": "76512208.jpg"
+          "anh": "76512208.jpg",
+          "hoSo": "https://github.com/ERy03"
         },
         {
           "login": "evanmohr",
           "ten": "Evan Mohr",
           "commit": 1,
-          "anh": "80165419.png"
+          "anh": "80165419.png",
+          "hoSo": "https://github.com/evanmohr"
         },
         {
           "login": "fanties",
           "ten": "知微坚果",
           "commit": 1,
-          "anh": "22397401.jpg"
+          "anh": "22397401.jpg",
+          "hoSo": "https://github.com/fanties"
         },
         {
           "login": "farhaanaliii",
           "ten": "Farhan",
           "commit": 1,
-          "anh": "87860980.jpg"
+          "anh": "87860980.jpg",
+          "hoSo": "https://github.com/farhaanaliii"
         },
         {
           "login": "Felix3322",
           "ten": "Felix Liu",
           "commit": 1,
-          "anh": "115849429.jpg"
+          "anh": "115849429.jpg",
+          "hoSo": "https://github.com/Felix3322"
         },
         {
           "login": "florian-sabonchi",
           "ten": "Florian Sabonchi",
           "commit": 1,
-          "anh": "54689374.jpg"
+          "anh": "54689374.jpg",
+          "hoSo": "https://github.com/florian-sabonchi"
         },
         {
           "login": "forecaster-cyber",
           "ten": "Serge Brainin",
           "commit": 1,
-          "anh": "75746148.jpg"
+          "anh": "75746148.jpg",
+          "hoSo": "https://github.com/forecaster-cyber"
         },
         {
           "login": "furkanipek",
           "ten": "Furkan İ.",
           "commit": 1,
-          "anh": "26392861.jpg"
+          "anh": "26392861.jpg",
+          "hoSo": "https://github.com/furkanipek"
         },
         {
           "login": "FutoTan",
           "ten": "",
           "commit": 1,
-          "anh": "35399423.png"
+          "anh": "35399423.png",
+          "hoSo": "https://github.com/FutoTan"
         },
         {
           "login": "Gabbar-v7",
           "ten": "Gabbar",
           "commit": 1,
-          "anh": "147980619.jpg"
+          "anh": "147980619.jpg",
+          "hoSo": "https://github.com/Gabbar-v7"
         },
         {
           "login": "gavindang2911",
           "ten": "Gavin Dang",
           "commit": 1,
-          "anh": "57620352.jpg"
+          "anh": "57620352.jpg",
+          "hoSo": "https://github.com/gavindang2911"
         },
         {
           "login": "GhagSagar23",
           "ten": "Sagar Ghag",
           "commit": 1,
-          "anh": "32163934.png"
+          "anh": "32163934.png",
+          "hoSo": "https://github.com/GhagSagar23"
         },
         {
           "login": "gmourahub",
           "ten": "Guilherme Moura",
           "commit": 1,
-          "anh": "7013919.jpg"
+          "anh": "7013919.jpg",
+          "hoSo": "https://github.com/gmourahub"
         },
         {
           "login": "guihkx",
           "ten": "Guilherme Silva",
           "commit": 1,
-          "anh": "626206.png"
+          "anh": "626206.png",
+          "hoSo": "https://github.com/guihkx"
         },
         {
           "login": "guilhermetk",
           "ten": "Guilherme Nandi Tiscoski",
           "commit": 1,
-          "anh": "931742.jpg"
+          "anh": "931742.jpg",
+          "hoSo": "https://github.com/guilhermetk"
         },
         {
           "login": "gvenusleo",
           "ten": "liuyuxin",
           "commit": 1,
-          "anh": "79075347.png"
+          "anh": "79075347.png",
+          "hoSo": "https://github.com/gvenusleo"
         },
         {
           "login": "h9419",
           "ten": "Harry Tsang",
           "commit": 1,
-          "anh": "58384315.png"
+          "anh": "58384315.png",
+          "hoSo": "https://github.com/h9419"
         },
         {
           "login": "harriseldon",
           "ten": "David Greengas",
           "commit": 1,
-          "anh": "1074107.png"
+          "anh": "1074107.png",
+          "hoSo": "https://github.com/harriseldon"
         },
         {
           "login": "hasankarli",
           "ten": "Hasan Karlı",
           "commit": 1,
-          "anh": "42219301.jpg"
+          "anh": "42219301.jpg",
+          "hoSo": "https://github.com/hasankarli"
         },
         {
           "login": "hkhatuwal",
           "ten": "Himanshu",
           "commit": 1,
-          "anh": "64070528.jpg"
+          "anh": "64070528.jpg",
+          "hoSo": "https://github.com/hkhatuwal"
         },
         {
           "login": "I-Want-ToBelieve",
           "ten": "",
           "commit": 1,
-          "anh": "24669431.jpg"
+          "anh": "24669431.jpg",
+          "hoSo": "https://github.com/I-Want-ToBelieve"
         },
         {
           "login": "i1hwan",
           "ten": "",
           "commit": 1,
-          "anh": "35260883.jpg"
+          "anh": "35260883.jpg",
+          "hoSo": "https://github.com/i1hwan"
         },
         {
           "login": "igorruckert",
           "ten": "Igor Rückert",
           "commit": 1,
-          "anh": "3202395.jpg"
+          "anh": "3202395.jpg",
+          "hoSo": "https://github.com/igorruckert"
         },
         {
           "login": "iharshsavaliya",
           "ten": "Harsh Savaliya",
           "commit": 1,
-          "anh": "92785452.jpg"
+          "anh": "92785452.jpg",
+          "hoSo": "https://github.com/iharshsavaliya"
         },
         {
           "login": "ilius",
           "ten": "Saeed Rasooli",
           "commit": 1,
-          "anh": "197648.jpg"
+          "anh": "197648.jpg",
+          "hoSo": "https://github.com/ilius"
         },
         {
           "login": "im-ichat",
           "ten": "",
           "commit": 1,
-          "anh": "112089893.png"
+          "anh": "112089893.png",
+          "hoSo": "https://github.com/im-ichat"
         },
         {
           "login": "imeerkhurram",
           "ten": "Meer Khurram",
           "commit": 1,
-          "anh": "199657909.jpg"
+          "anh": "199657909.jpg",
+          "hoSo": "https://github.com/imeerkhurram"
         },
         {
           "login": "irfankarabacak",
           "ten": "İrfan",
           "commit": 1,
-          "anh": "86896870.jpg"
+          "anh": "86896870.jpg",
+          "hoSo": "https://github.com/irfankarabacak"
         },
         {
           "login": "IZ1IVA",
           "ten": "",
           "commit": 1,
-          "anh": "75425638.jpg"
+          "anh": "75425638.jpg",
+          "hoSo": "https://github.com/IZ1IVA"
         },
         {
           "login": "jakob30061",
           "ten": "Jakob",
           "commit": 1,
-          "anh": "72307968.png"
+          "anh": "72307968.png",
+          "hoSo": "https://github.com/jakob30061"
         },
         {
           "login": "Jamalianpour",
           "ten": "Mohammad Jamalianpour",
           "commit": 1,
-          "anh": "29815018.jpg"
+          "anh": "29815018.jpg",
+          "hoSo": "https://github.com/Jamalianpour"
         },
         {
           "login": "jan-vandenberg",
           "ten": "Jan van den Berg",
           "commit": 1,
-          "anh": "13764557.jpg"
+          "anh": "13764557.jpg",
+          "hoSo": "https://github.com/jan-vandenberg"
         },
         {
           "login": "jooapa",
           "ten": "",
           "commit": 1,
-          "anh": "37744313.png"
+          "anh": "37744313.png",
+          "hoSo": "https://github.com/jooapa"
         },
         {
           "login": "Josephur",
           "ten": "",
           "commit": 1,
-          "anh": "6666442.jpg"
+          "anh": "6666442.jpg",
+          "hoSo": "https://github.com/Josephur"
         },
         {
           "login": "jowinjohnchemban",
           "ten": "Jowin John Chemban",
           "commit": 1,
-          "anh": "29167718.jpg"
+          "anh": "29167718.jpg",
+          "hoSo": "https://github.com/jowinjohnchemban"
+        },
+        {
+          "login": "juanjomurillo12",
+          "ten": "Juan Jose Murillo",
+          "commit": 1,
+          "anh": "123596932.png",
+          "hoSo": "https://github.com/juanjomurillo12"
         },
         {
           "login": "juaoose",
           "ten": "Juan R",
           "commit": 1,
-          "anh": "994594.jpg"
+          "anh": "994594.jpg",
+          "hoSo": "https://github.com/juaoose"
         },
         {
           "login": "julianxhokaxhiu",
           "ten": "Julian Xhokaxhiu",
           "commit": 1,
-          "anh": "1237070.png"
+          "anh": "1237070.png",
+          "hoSo": "https://github.com/julianxhokaxhiu"
         },
         {
           "login": "k6G52m4Dz75W",
           "ten": "",
           "commit": 1,
-          "anh": "74605402.png"
+          "anh": "74605402.png",
+          "hoSo": "https://github.com/k6G52m4Dz75W"
         },
         {
           "login": "kimcore",
           "ten": "Taewan Kim",
           "commit": 1,
-          "anh": "36142378.jpg"
+          "anh": "36142378.jpg",
+          "hoSo": "https://github.com/kimcore"
         },
         {
           "login": "kneeyard126",
           "ten": "",
           "commit": 1,
-          "anh": "88488983.png"
+          "anh": "88488983.png",
+          "hoSo": "https://github.com/kneeyard126"
         },
         {
           "login": "kushal34712",
           "ten": "Kushal Agrawal",
           "commit": 1,
-          "anh": "98145879.png"
+          "anh": "98145879.png",
+          "hoSo": "https://github.com/kushal34712"
         },
         {
           "login": "kuxiaowo",
           "ten": "",
           "commit": 1,
-          "anh": "230182869.png"
+          "anh": "230182869.png",
+          "hoSo": "https://github.com/kuxiaowo"
         },
         {
           "login": "KyleKun",
           "ten": "Caio Pedroso",
           "commit": 1,
-          "anh": "36611739.png"
+          "anh": "36611739.png",
+          "hoSo": "https://github.com/KyleKun"
         },
         {
           "login": "lchaumont",
           "ten": "",
           "commit": 1,
-          "anh": "78728111.jpg"
+          "anh": "78728111.jpg",
+          "hoSo": "https://github.com/lchaumont"
         },
         {
           "login": "leopalmieri-spec",
           "ten": "DropMind",
           "commit": 1,
-          "anh": "273412594.png"
+          "anh": "273412594.png",
+          "hoSo": "https://github.com/leopalmieri-spec"
         },
         {
           "login": "LewisLosa",
           "ten": "Eyüp Şengöz",
           "commit": 1,
-          "anh": "95869100.jpg"
+          "anh": "95869100.jpg",
+          "hoSo": "https://github.com/LewisLosa"
         },
         {
           "login": "Lightning-Lion",
           "ten": "",
           "commit": 1,
-          "anh": "85005672.png"
+          "anh": "85005672.png",
+          "hoSo": "https://github.com/Lightning-Lion"
         },
         {
           "login": "Limfjorden",
           "ten": "",
           "commit": 1,
-          "anh": "66277585.png"
+          "anh": "66277585.png",
+          "hoSo": "https://github.com/Limfjorden"
         },
         {
           "login": "lingyicute",
           "ten": "Yi Ling",
           "commit": 1,
-          "anh": "160479206.jpg"
+          "anh": "160479206.jpg",
+          "hoSo": "https://github.com/lingyicute"
         },
         {
           "login": "linsui",
           "ten": "",
           "commit": 1,
-          "anh": "36977733.png"
+          "anh": "36977733.png",
+          "hoSo": "https://github.com/linsui"
         },
         {
           "login": "LivioZ",
           "ten": "",
           "commit": 1,
-          "anh": "61353261.png"
+          "anh": "61353261.png",
+          "hoSo": "https://github.com/LivioZ"
         },
         {
           "login": "loucass",
           "ten": "loucas",
           "commit": 1,
-          "anh": "144062523.jpg"
+          "anh": "144062523.jpg",
+          "hoSo": "https://github.com/loucass"
         },
         {
           "login": "louipa",
           "ten": "Louis Painter",
           "commit": 1,
-          "anh": "62307563.jpg"
+          "anh": "62307563.jpg",
+          "hoSo": "https://github.com/louipa"
         },
         {
           "login": "lucasmz-dev",
           "ten": "Lucas",
           "commit": 1,
-          "anh": "55422065.png"
+          "anh": "55422065.png",
+          "hoSo": "https://github.com/lucasmz-dev"
         },
         {
           "login": "luojiyin1987",
           "ten": "luo jiyin",
           "commit": 1,
-          "anh": "6524977.jpg"
+          "anh": "6524977.jpg",
+          "hoSo": "https://github.com/luojiyin1987"
         },
         {
           "login": "mango766",
           "ten": "eason",
           "commit": 1,
-          "anh": "85663565.jpg"
+          "anh": "85663565.jpg",
+          "hoSo": "https://github.com/mango766"
         },
         {
           "login": "mehmetbahadirgungor",
           "ten": "Mehmet Bahadır Güngör",
           "commit": 1,
-          "anh": "124069095.png"
+          "anh": "124069095.png",
+          "hoSo": "https://github.com/mehmetbahadirgungor"
         },
         {
           "login": "mg-512",
           "ten": "Marios",
           "commit": 1,
-          "anh": "232176012.png"
+          "anh": "232176012.png",
+          "hoSo": "https://github.com/mg-512"
         },
         {
           "login": "miiyuh",
           "ten": "stelle",
           "commit": 1,
-          "anh": "67309046.jpg"
+          "anh": "67309046.jpg",
+          "hoSo": "https://github.com/miiyuh"
         },
         {
           "login": "mikropsoft",
           "ten": "𝗛𝗼𝗹𝗶",
           "commit": 1,
-          "anh": "75412448.jpg"
+          "anh": "75412448.jpg",
+          "hoSo": "https://github.com/mikropsoft"
         },
         {
           "login": "moucho",
           "ten": "Marcos",
           "commit": 1,
-          "anh": "1095644.jpg"
+          "anh": "1095644.jpg",
+          "hoSo": "https://github.com/moucho"
         },
         {
           "login": "MrEbonycat",
           "ten": "Mr.Ebonycat",
           "commit": 1,
-          "anh": "23693576.jpg"
+          "anh": "23693576.jpg",
+          "hoSo": "https://github.com/MrEbonycat"
         },
         {
           "login": "mubassari",
           "ten": "Muhammad Mauli Mubassari",
           "commit": 1,
-          "anh": "16849752.png"
+          "anh": "16849752.png",
+          "hoSo": "https://github.com/mubassari"
         },
         {
           "login": "natsuk4ze",
           "ten": "Yu Ohama",
           "commit": 1,
-          "anh": "50433979.png"
+          "anh": "50433979.png",
+          "hoSo": "https://github.com/natsuk4ze"
         },
         {
           "login": "nblfikr",
           "ten": "",
           "commit": 1,
-          "anh": "56732307.jpg"
+          "anh": "56732307.jpg",
+          "hoSo": "https://github.com/nblfikr"
         },
         {
           "login": "nidara-duo",
           "ten": "EseniYO",
           "commit": 1,
-          "anh": "208914682.png"
+          "anh": "208914682.png",
+          "hoSo": "https://github.com/nidara-duo"
         },
         {
           "login": "nitheesh-daram",
           "ten": "Nitheesh Daram",
           "commit": 1,
-          "anh": "54185106.jpg"
+          "anh": "54185106.jpg",
+          "hoSo": "https://github.com/nitheesh-daram"
         },
         {
           "login": "nixigaj",
           "ten": "Erik Junsved",
           "commit": 1,
-          "anh": "46706140.png"
+          "anh": "46706140.png",
+          "hoSo": "https://github.com/nixigaj"
         },
         {
           "login": "nmny-d",
           "ten": "NMNY",
           "commit": 1,
-          "anh": "117938502.jpg"
+          "anh": "117938502.jpg",
+          "hoSo": "https://github.com/nmny-d"
         },
         {
           "login": "nrps9909",
           "ten": "Ting-An Chen",
           "commit": 1,
-          "anh": "73953029.png"
+          "anh": "73953029.png",
+          "hoSo": "https://github.com/nrps9909"
         },
         {
           "login": "nurlangarash",
           "ten": "Nurlan Garash",
           "commit": 1,
-          "anh": "68768916.jpg"
+          "anh": "68768916.jpg",
+          "hoSo": "https://github.com/nurlangarash"
         },
         {
           "login": "o2e",
           "ten": "",
           "commit": 1,
-          "anh": "24642961.png"
+          "anh": "24642961.png",
+          "hoSo": "https://github.com/o2e"
         },
         {
           "login": "Olivetti",
           "ten": "",
           "commit": 1,
-          "anh": "1502093.jpg"
+          "anh": "1502093.jpg",
+          "hoSo": "https://github.com/Olivetti"
         },
         {
           "login": "otanim",
           "ten": "Arman Yeghiazaryan",
           "commit": 1,
-          "anh": "7108843.jpg"
+          "anh": "7108843.jpg",
+          "hoSo": "https://github.com/otanim"
         },
         {
           "login": "Pandapip1",
           "ten": "Gavin John",
           "commit": 1,
-          "anh": "45835846.png"
+          "anh": "45835846.png",
+          "hoSo": "https://github.com/Pandapip1"
         },
         {
           "login": "pantshaswat",
           "ten": "Shaswat Pant",
           "commit": 1,
-          "anh": "111427682.jpg"
+          "anh": "111427682.jpg",
+          "hoSo": "https://github.com/pantshaswat"
         },
         {
           "login": "parrazam",
           "ten": "parra",
           "commit": 1,
-          "anh": "5850410.png"
+          "anh": "5850410.png",
+          "hoSo": "https://github.com/parrazam"
         },
         {
           "login": "pgoslatara",
           "ten": "Pádraic Slattery",
           "commit": 1,
-          "anh": "14027534.jpg"
+          "anh": "14027534.jpg",
+          "hoSo": "https://github.com/pgoslatara"
         },
         {
           "login": "Pr0metheus2",
           "ten": "Andrej Tobola",
           "commit": 1,
-          "anh": "9161285.png"
+          "anh": "9161285.png",
+          "hoSo": "https://github.com/Pr0metheus2"
         },
         {
           "login": "programmermager",
           "ten": "Muhammad Widodo",
           "commit": 1,
-          "anh": "7869219.jpg"
+          "anh": "7869219.jpg",
+          "hoSo": "https://github.com/programmermager"
         },
         {
           "login": "Q1CHENL",
           "ten": "Qichen Liu 刘启辰",
           "commit": 1,
-          "anh": "74327704.jpg"
+          "anh": "74327704.jpg",
+          "hoSo": "https://github.com/Q1CHENL"
         },
         {
           "login": "ramazansancar",
           "ten": "Ramazan Sancar",
           "commit": 1,
-          "anh": "8878055.jpg"
+          "anh": "8878055.jpg",
+          "hoSo": "https://github.com/ramazansancar"
         },
         {
           "login": "ramyaramyarao11278-cmd",
           "ten": "",
           "commit": 1,
-          "anh": "255335028.png"
+          "anh": "255335028.png",
+          "hoSo": "https://github.com/ramyaramyarao11278-cmd"
         },
         {
           "login": "ReallLucky",
           "ten": "",
           "commit": 1,
-          "anh": "138239837.png"
+          "anh": "138239837.png",
+          "hoSo": "https://github.com/ReallLucky"
         },
         {
           "login": "realtvop",
           "ten": "飞机上的长电视",
           "commit": 1,
-          "anh": "79362411.jpg"
+          "anh": "79362411.jpg",
+          "hoSo": "https://github.com/realtvop"
         },
         {
           "login": "ReksaTresna",
           "ten": "",
           "commit": 1,
-          "anh": "22597554.png"
+          "anh": "22597554.png",
+          "hoSo": "https://github.com/ReksaTresna"
         },
         {
           "login": "Remik1r3n",
           "ten": "",
           "commit": 1,
-          "anh": "62464927.png"
+          "anh": "62464927.png",
+          "hoSo": "https://github.com/Remik1r3n"
         },
         {
           "login": "rishi-singh26",
           "ten": "Rishi Singh",
           "commit": 1,
-          "anh": "47683539.jpg"
+          "anh": "47683539.jpg",
+          "hoSo": "https://github.com/rishi-singh26"
         },
         {
           "login": "rivertwilight",
           "ten": "René Wang",
           "commit": 1,
-          "anh": "52880665.jpg"
+          "anh": "52880665.jpg",
+          "hoSo": "https://github.com/rivertwilight"
         },
         {
           "login": "RivMt",
           "ten": "KANG SAN",
           "commit": 1,
-          "anh": "40086827.png"
+          "anh": "40086827.png",
+          "hoSo": "https://github.com/RivMt"
         },
         {
           "login": "Rostislav12345",
           "ten": "Rostislav",
           "commit": 1,
-          "anh": "116183972.png"
+          "anh": "116183972.png",
+          "hoSo": "https://github.com/Rostislav12345"
         },
         {
           "login": "RS-labhub",
           "ten": "Rohan Sharma",
           "commit": 1,
-          "anh": "117426013.png"
+          "anh": "117426013.png",
+          "hoSo": "https://github.com/RS-labhub"
         },
         {
           "login": "Rudra-Ji",
           "ten": "Rudra",
           "commit": 1,
-          "anh": "92840555.jpg"
+          "anh": "92840555.jpg",
+          "hoSo": "https://github.com/Rudra-Ji"
         },
         {
           "login": "S-ecki",
           "ten": "Simon Eckerstorfer",
           "commit": 1,
-          "anh": "75510543.jpg"
+          "anh": "75510543.jpg",
+          "hoSo": "https://github.com/S-ecki"
         },
         {
           "login": "samdelong",
           "ten": "sam delong",
           "commit": 1,
-          "anh": "20839292.jpg"
+          "anh": "20839292.jpg",
+          "hoSo": "https://github.com/samdelong"
         },
         {
           "login": "samjakbal",
           "ten": "",
           "commit": 1,
-          "anh": "19746759.png"
+          "anh": "19746759.png",
+          "hoSo": "https://github.com/samjakbal"
         },
         {
           "login": "Scienticious",
           "ten": "Mirza Jaun",
           "commit": 1,
-          "anh": "11726108.jpg"
+          "anh": "11726108.jpg",
+          "hoSo": "https://github.com/Scienticious"
         },
         {
           "login": "Seidko",
           "ten": "",
           "commit": 1,
-          "anh": "64234553.png"
+          "anh": "64234553.png",
+          "hoSo": "https://github.com/Seidko"
         },
         {
           "login": "Shlomo116",
           "ten": "",
           "commit": 1,
-          "anh": "87476993.png"
+          "anh": "87476993.png",
+          "hoSo": "https://github.com/Shlomo116"
         },
         {
           "login": "ShrootBuck",
           "ten": "Zayd Krunz",
           "commit": 1,
-          "anh": "70227235.jpg"
+          "anh": "70227235.jpg",
+          "hoSo": "https://github.com/ShrootBuck"
         },
         {
           "login": "Simpidbit",
           "ten": "",
           "commit": 1,
-          "anh": "63816403.jpg"
+          "anh": "63816403.jpg",
+          "hoSo": "https://github.com/Simpidbit"
         },
         {
           "login": "Sobaaaan",
           "ten": "",
           "commit": 1,
-          "anh": "108736416.png"
+          "anh": "108736416.png",
+          "hoSo": "https://github.com/Sobaaaan"
         },
         {
           "login": "sprupak07",
           "ten": "Rupak Sapkota",
           "commit": 1,
-          "anh": "92013902.png"
+          "anh": "92013902.png",
+          "hoSo": "https://github.com/sprupak07"
         },
         {
           "login": "spydon",
           "ten": "Lukas Klingsbo",
           "commit": 1,
-          "anh": "744771.jpg"
+          "anh": "744771.jpg",
+          "hoSo": "https://github.com/spydon"
         },
         {
           "login": "Sqbika",
           "ten": "Tamás Skobl",
           "commit": 1,
-          "anh": "8141984.jpg"
+          "anh": "8141984.jpg",
+          "hoSo": "https://github.com/Sqbika"
         },
         {
           "login": "stijnphr",
           "ten": "",
           "commit": 1,
-          "anh": "164176784.png"
+          "anh": "164176784.png",
+          "hoSo": "https://github.com/stijnphr"
         },
         {
           "login": "Supremesir",
           "ten": "Fáng",
           "commit": 1,
-          "anh": "32538902.png"
+          "anh": "32538902.png",
+          "hoSo": "https://github.com/Supremesir"
         },
         {
           "login": "swgtds",
           "ten": "Swagata Das",
           "commit": 1,
-          "anh": "107251536.jpg"
+          "anh": "107251536.jpg",
+          "hoSo": "https://github.com/swgtds"
         },
         {
           "login": "tanmay63-design",
           "ten": "",
           "commit": 1,
-          "anh": "179202077.png"
+          "anh": "179202077.png",
+          "hoSo": "https://github.com/tanmay63-design"
         },
         {
           "login": "taozhiyu",
           "ten": "涛之雨",
           "commit": 1,
-          "anh": "49258735.png"
+          "anh": "49258735.png",
+          "hoSo": "https://github.com/taozhiyu"
         },
         {
           "login": "tatsumain",
           "ten": "Tatu",
           "commit": 1,
-          "anh": "39967469.jpg"
+          "anh": "39967469.jpg",
+          "hoSo": "https://github.com/tatsumain"
         },
         {
           "login": "theguy000",
           "ten": "TheGuy",
           "commit": 1,
-          "anh": "52881001.png"
+          "anh": "52881001.png",
+          "hoSo": "https://github.com/theguy000"
         },
         {
           "login": "tiagobarreto",
           "ten": "Tiago Barreto",
           "commit": 1,
-          "anh": "45082.jpg"
+          "anh": "45082.jpg",
+          "hoSo": "https://github.com/tiagobarreto"
         },
         {
           "login": "tomole444",
           "ten": "tomle",
           "commit": 1,
-          "anh": "36937933.png"
+          "anh": "36937933.png",
+          "hoSo": "https://github.com/tomole444"
         },
         {
           "login": "tomz00",
           "ten": "Tomas",
           "commit": 1,
-          "anh": "91416789.png"
+          "anh": "91416789.png",
+          "hoSo": "https://github.com/tomz00"
         },
         {
           "login": "toopkungza",
           "ten": "ToopKungZa",
           "commit": 1,
-          "anh": "91062662.png"
+          "anh": "91062662.png",
+          "hoSo": "https://github.com/toopkungza"
         },
         {
           "login": "turkaysoft",
           "ten": "Eray",
           "commit": 1,
-          "anh": "142736624.jpg"
+          "anh": "142736624.jpg",
+          "hoSo": "https://github.com/turkaysoft"
         },
         {
           "login": "twinstar6980",
           "ten": "TwinStar",
           "commit": 1,
-          "anh": "37923060.png"
+          "anh": "37923060.png",
+          "hoSo": "https://github.com/twinstar6980"
         },
         {
           "login": "veygax",
           "ten": "",
           "commit": 1,
-          "anh": "84923630.png"
+          "anh": "84923630.png",
+          "hoSo": "https://github.com/veygax"
         },
         {
           "login": "vic-blt",
           "ten": "Vic",
           "commit": 1,
-          "anh": "48869999.jpg"
+          "anh": "48869999.jpg",
+          "hoSo": "https://github.com/vic-blt"
         },
         {
           "login": "Voltra",
           "ten": "",
           "commit": 1,
-          "anh": "25990549.png"
+          "anh": "25990549.png",
+          "hoSo": "https://github.com/Voltra"
         },
         {
           "login": "vreoo",
           "ten": "nibras shami",
           "commit": 1,
-          "anh": "74427567.png"
+          "anh": "74427567.png",
+          "hoSo": "https://github.com/vreoo"
         },
         {
           "login": "wkk-dev",
           "ten": "wkr",
           "commit": 1,
-          "anh": "159266689.jpg"
+          "anh": "159266689.jpg",
+          "hoSo": "https://github.com/wkk-dev"
         },
         {
           "login": "xezpeleta",
           "ten": "Xabi",
           "commit": 1,
-          "anh": "1846038.jpg"
+          "anh": "1846038.jpg",
+          "hoSo": "https://github.com/xezpeleta"
         },
         {
           "login": "xiaoxiaolexlh",
           "ten": "",
           "commit": 1,
-          "anh": "122715157.png"
+          "anh": "122715157.png",
+          "hoSo": "https://github.com/xiaoxiaolexlh"
         },
         {
           "login": "xingnengmao666",
           "ten": "Mr. Shi",
           "commit": 1,
-          "anh": "88268143.jpg"
+          "anh": "88268143.jpg",
+          "hoSo": "https://github.com/xingnengmao666"
         },
         {
           "login": "ygorigor",
           "ten": "Igor",
           "commit": 1,
-          "anh": "1684359.png"
+          "anh": "1684359.png",
+          "hoSo": "https://github.com/ygorigor"
+        },
+        {
+          "login": "zhangkom",
+          "ten": "zhang.kom",
+          "commit": 1,
+          "anh": "15842542.jpg",
+          "hoSo": "https://github.com/zhangkom"
         },
         {
           "login": "Ziggbro",
           "ten": "",
           "commit": 1,
-          "anh": "90351730.jpg"
+          "anh": "90351730.jpg",
+          "hoSo": "https://github.com/Ziggbro"
         },
         {
           "login": "zpp0196",
           "ten": "",
           "commit": 1,
-          "anh": "27493167.png"
+          "anh": "27493167.png",
+          "hoSo": "https://github.com/zpp0196"
         },
         {
           "login": "zsoltika",
           "ten": "Zsolt Botykai",
           "commit": 1,
-          "anh": "89671.jpg"
+          "anh": "89671.jpg",
+          "hoSo": "https://github.com/zsoltika"
         }
       ]
     },
     {
-      "repo": "tsumind-org/lotus-share",
+      "nhom": "lotus-share",
       "ds": []
     }
   ],
@@ -1535,49 +1800,42 @@
     {
       "tag": "v26.11.1901",
       "ngay": "19/11/2026",
-      "url": "https://github.com/tsumind-org/lotus-share/releases/tag/v26.11.1901",
       "moiNhat": true,
       "thuNghiem": false
     },
     {
       "tag": "v26.11.1801",
       "ngay": "18/11/2026",
-      "url": "https://github.com/tsumind-org/lotus-share/releases/tag/v26.11.1801",
       "moiNhat": false,
       "thuNghiem": false
     },
     {
       "tag": "v2.0.0-lotus.7",
       "ngay": "13/11/2026",
-      "url": "https://github.com/tsumind-org/lotus-share/releases/tag/v2.0.0-lotus.7",
       "moiNhat": false,
       "thuNghiem": false
     },
     {
       "tag": "v1.18.2-lotus.5",
       "ngay": "12/11/2026",
-      "url": "https://github.com/tsumind-org/lotus-share/releases/tag/v1.18.2-lotus.5",
       "moiNhat": false,
       "thuNghiem": false
     },
     {
       "tag": "v1.18.2-lotus.4",
       "ngay": "12/11/2026",
-      "url": "https://github.com/tsumind-org/lotus-share/releases/tag/v1.18.2-lotus.4",
       "moiNhat": false,
       "thuNghiem": false
     },
     {
       "tag": "v1.18.2-lotus.3",
       "ngay": "12/11/2026",
-      "url": "https://github.com/tsumind-org/lotus-share/releases/tag/v1.18.2-lotus.3",
       "moiNhat": false,
       "thuNghiem": false
     },
     {
       "tag": "v1.18.2-lotus.2",
       "ngay": "10/11/2026",
-      "url": "https://github.com/tsumind-org/lotus-share/releases/tag/v1.18.2-lotus.2",
       "moiNhat": false,
       "thuNghiem": false
     }

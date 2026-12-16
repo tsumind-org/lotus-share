@@ -30,7 +30,8 @@ use tokio_util::sync::CancellationToken;
 
 /// Tên sản phẩm trong mô tả gói và tiền tố tên tệp.
 pub const PRODUCT: &str = "lotus-share";
-/// Thư mục tải của mọi bản phát hành (`/v<V>/<tệp>` nối sau).
+/// Thư mục tải của mọi bản phát hành (`/v<V>/<tệp>` nối sau). Không hiển thị cho người dùng (PRODUCT_POLICY 3.10).
+// GHLINK-MAY: updater tải mô tả gói ký + tệp cài từ Release (lớp máy, ADR-0004)
 pub const RELEASE_BASE: &str = "https://github.com/tsumind-org/lotus-share/releases/download";
 /// Host được phép trên đường tải (GitHub chuyển hướng tệp Release sang host lưu trữ của mình).
 pub const ALLOWED_HOSTS: &[&str] = &["github.com", "release-assets.githubusercontent.com"];

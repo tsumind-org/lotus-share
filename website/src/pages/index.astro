@@ -1,7 +1,7 @@
 ---
 import Trang from '../layouts/Trang.astro';
 import CanhSen from '../components/CanhSen.astro';
-import { banMoiNhat, REPO_URL, SITE } from '../lib/noi-dung';
+import { banMoiNhat, SITE } from '../lib/noi-dung';
 // Sinh lúc build bởi scripts/cai-bang-lenh.mjs từ catalog chính thức của các kho gói.
 import caiBangLenh from '../data/cai-bang-lenh.json';
 
@@ -63,7 +63,6 @@ const jsonLd = {
   ...(ban ? { softwareVersion: ban.phienBan } : {}),
   image: `${SITE}/og-image.png`,
   publisher: { '@type': 'Organization', name: 'TsuMIND', url: 'https://tsumind.com' },
-  sameAs: [REPO_URL],
 };
 ---
 <Trang moTa="Lotus Share: gửi tệp và tin nhắn giữa điện thoại, máy tính trong cùng mạng Wi-Fi, không cần Internet, mã hóa đầu cuối, giao diện tiếng Việt." duongDan="/">
@@ -173,9 +172,8 @@ const jsonLd = {
   <section class="muc" aria-labelledby="nguon-goc">
     <div class="khung">
       <h2 id="nguon-goc">Mã nguồn mở</h2>
-      <p class="muc__dan">Toàn bộ mã nguồn Lotus Share công khai trên GitHub theo giấy phép Apache 2.0. Mọi bản phát hành được build tự động từ mã nguồn, ký SHA256SUMS bằng Sigstore và kèm chứng thực nguồn gốc SLSA.</p>
+      <p class="muc__dan">Lotus Share là phần mềm mã nguồn mở theo giấy phép Apache 2.0. Mọi bản phát hành được build tự động từ mã nguồn, ký SHA256SUMS bằng Sigstore và kèm chứng thực nguồn gốc SLSA.</p>
       <div class="mo-dau__nut">
-        <a class="nut nut--phu" href={REPO_URL} target="_blank" rel="noopener noreferrer">Mã nguồn trên GitHub</a>
         <a class="nut nut--phu" href="/ban-quyen/">Bản quyền</a>
       </div>
     </div>

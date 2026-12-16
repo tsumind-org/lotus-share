@@ -37,7 +37,7 @@ VersionInfoVersion={#MyAppVersion}.0
 AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
-AppUpdatesURL=https://github.com/tsumind-org/lotus-share/releases/latest
+AppUpdatesURL={#MyAppURL}/tai-ve/
 ; lotus-share: cài theo người dùng, không UAC (INSTALL_LOCATIONS.md mục 2-3, ADR-0004 CN2): chương trình ở
 ; %LOCALAPPDATA%\Programs\TsuMIND\Lotus Share, lối tắt trong nhóm Start Menu TsuMIND. Bản cũ cài theo máy
 ; ({commonpf}\Lotus Share) hoặc theo người dùng ở {userpf}\Lotus Share được chuyển ở [Code] (một lần hỏi quyền quản trị).

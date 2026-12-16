@@ -29,11 +29,8 @@ const forkEcosystemUrl = 'https://$forkEcosystemHost';
 /// Chính sách quyền riêng tư dùng chung của cả hệ sinh thái (ECOSYSTEM_IDENTITY mục 4).
 const forkPrivacyUrl = '$forkEcosystemUrl/privacy';
 
-/// Kho mã nguồn.
-const forkRepositoryUrl = 'https://github.com/tsumind-org/lotus-share';
-
-/// Trang phát hành, nơi người dùng tải bản cập nhật.
-const forkReleasesUrl = 'https://github.com/tsumind-org/lotus-share/releases/latest';
+// Không có hằng URL GitHub: app không hiện/mở liên kết tới repo, Releases hay Org GitHub của hệ (PRODUCT_POLICY 3.10,
+// ADR-0036, HD-0220). Tải thủ công/ghi chú phát hành mở trang trên website sản phẩm (`updateDownloadUrl`).
 
 /// Ngôn ngữ mặc định CŨ (trước 26.11): chỉ dùng để giữ nguyên tiếng Việt cho máy đã cài mà chưa từng chọn ngôn ngữ.
 /// Người dùng mới nhận ngôn ngữ hệ thống (PRODUCT_POLICY mục 1, yêu cầu chủ dự án 19/11/2026).
@@ -52,11 +49,10 @@ const forkDefaultStunServers = <String>[];
 const forkSupportPageUrl = '$forkHomepageUrl/ung-ho/';
 
 /// Kênh ủng hộ hiển thị ở trang "Ủng hộ" - nguồn DUY NHẤT. Chỉ chứa địa chỉ thuộc hệ TsuMIND
-/// (`tsumind.com`, `*.tsumind.com`, `github.com/tsumind-org`); kiểm thử chặn địa chỉ ngoài hệ.
+/// (`tsumind.com`, `*.tsumind.com`; không GitHub - PRODUCT_POLICY 3.10); kiểm thử chặn địa chỉ ngoài hệ.
 /// Danh sách trống thì trang Ủng hộ bị ẩn khỏi Cài đặt.
 const forkSupportLinks = <({String label, String url})>[
   (label: '$forkHomepageHost/ung-ho', url: forkSupportPageUrl),
   (label: forkEcosystemHost, url: forkEcosystemUrl),
   (label: forkHomepageHost, url: forkHomepageUrl),
-  (label: 'GitHub', url: forkRepositoryUrl),
 ];

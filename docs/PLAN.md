@@ -177,7 +177,8 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
       cho bấm lại). 👤 thử máy: rời app khi đang tải ⇒ quay lại thấy màn xác nhận; bấm HOME ở màn xác nhận ⇒ sau 60 giây về modal (`device_check`)
       (rà #191 ĐẠT; còn biên: chia đôi màn hình/cửa sổ tự do - màn xác nhận ở cửa sổ khác không làm app `onPause` ⇒ 60 giây vẫn huỷ, bấm lại
       được; nếu gặp khi thử máy ⇒ chuyển sang `onTopResumedActivityChanged` API 29+)
-- [ ] HD-0220 (bộ quy ước 13.99.0, hạn bản phát hành kế, cổng TRƯỢT từ 01/03/2027): gỡ liên kết GitHub của hệ khỏi bề mặt người dùng thấy
+- [x] HD-0220 (16/12/2026, nhánh `chore/sync-13.99-hd0220`: đồng bộ 13.99.1, cổng 26 -> 0; nút tải website qua `/tai/tep/`, `check-dist` chặn
+      GitHub của hệ; còn manifest winget ở bản phát hành kế) (bộ quy ước 13.99.0, hạn bản phát hành kế, cổng TRƯỢT từ 01/03/2027): gỡ liên kết GitHub của hệ khỏi bề mặt người dùng thấy
       (16 dòng: website ban-quyen/tai-ve/bao-mat/huong-dan/noi-dung, `security.txt`, `fork_config.dart`; app bỏ nút Mã nguồn + `github.com`
       khỏi danh sách trắng mở ngoài app); lớp máy giữ + `GHLINK-MAY:`. Cần đồng bộ quy ước >= 13.99.0 trước. Ghi công bên thứ ba giữ nguyên
 - [x] Huy hiệu bản cũ vàng/đỏ `update_gate.badge` (APP_INTEGRITY 2.6, cổng nhắc từ 13.98.0) TRƯỚC bản phát hành có CN2 (16/12/2026,

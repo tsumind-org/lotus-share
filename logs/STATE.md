@@ -126,6 +126,8 @@
       quy ước 13.99.0 (đã có thẻ) ⇒ HD-0220 + bổ sung KN-0063 (dò `packageInstaller.mySessions` lúc khởi động, bọc `abandon()`), HD-0148,
       KN-0061, bảng 3 thư mục ARCHITECTURE.
       #190 ĐÃ GỘP. 16/12 nhận phiếu KN-0063 (làm ngay, nhánh `fix/kn0063-commit-khi-resumed`) + HD-0220 (gỡ liên kết GitHub, sau đồng bộ 13.99.0).
+      16/12: #191 KN-0063 + #192 huy hiệu ĐÃ GỘP. Đồng bộ quy ước 13.99.1 + HD-0220 XONG (nhánh `chore/sync-13.99-hd0220`, cổng
+      `check-lien-ket-github.py` ĐẠT). Bước kế CN2: HD-0148 (nút gradient, kính mờ), KN-0061, bảng 3 thư mục ARCHITECTURE; 👤 thử máy.
 - [x] **Phiếu HD-0217.lotus-share** (15/12, nhánh `feat/hd0217-ma-goi`): đồng bộ 13.98.0, cổng `check-ma-goi.py` ĐẠT; winget
       `tsumind.LotusShare` 26.11.1901 = winget-pkgs#507314 (chỉ x64), #478033 đã đóng; README/website/`pkg.tsumind.com`; workflow bản kê
       nâng thêm `latest_pre` (HD-0212). Cổng mới nhắc: thiếu `update_gate.badge` (huy hiệu bản cũ, APP_INTEGRITY 2.6, hạn bản phát hành kế).

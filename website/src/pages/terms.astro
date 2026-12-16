@@ -3,7 +3,7 @@
 // bổ sung cho Điều khoản sử dụng chung của TsuMIND (mẫu .standards/templates/legal/TERMS_OF_USE.md mục 1: điều khoản riêng
 // ưu tiên cho sản phẩm đó). Không chép thông tin chủ sở hữu/luật áp dụng sang đây - ở trang chung.
 import Trang from '../layouts/Trang.astro';
-import { REPO_URL, SITE, TRANG_HE_SINH_THAI } from '../lib/noi-dung';
+import { SITE, TRANG_HE_SINH_THAI } from '../lib/noi-dung';
 const ngoai = { target: '_blank', rel: 'noopener noreferrer' };
 const HIEU_LUC = '09/12/2026';
 const host = new URL(SITE).host;
@@ -57,8 +57,7 @@ const host = new URL(SITE).host;
 
       <h2 id="cap-nhat">Cập nhật và cập nhật bắt buộc</h2>
       <p>Mỗi lần mở, ứng dụng đọc tệp phiên bản trên trang này. Khi một bản cũ có lỗ hổng nghiêm trọng hoặc không còn nói
-        chuyện được với bản mới, Lotus Share yêu cầu cập nhật trước khi nhận tệp tiếp. Bản cũ vẫn tải được ở
-        <a href={`${REPO_URL}/releases`} {...ngoai}>GitHub Releases ↗</a>, nhưng không còn được hỗ trợ bảo mật.</p>
+        chuyện được với bản mới, Lotus Share yêu cầu cập nhật trước khi nhận tệp tiếp. Bản cũ không còn được hỗ trợ bảo mật.</p>
 
       <h2 id="trach-nhiem">Giới hạn trách nhiệm</h2>
       <p>Lotus Share được cung cấp "như hiện có", không bảo đảm dưới bất kỳ hình thức nào, như ghi trong giấy phép Apache
@@ -68,7 +67,7 @@ const host = new URL(SITE).host;
         dùng.</p>
 
       <h2 id="lien-he">Liên hệ, thay đổi</h2>
-      <p>Báo lỗi, góp ý: <a href={`${REPO_URL}/issues`} {...ngoai}>GitHub Issues ↗</a>. Lỗ hổng bảo mật: trang
+      <p>Báo lỗi, góp ý: <a href="mailto:contact@tsumind.com">contact@tsumind.com</a>. Lỗ hổng bảo mật: trang
         <a href="/bao-mat/">Bảo mật</a>. Khiếu nại và liên hệ khác: đầu mối ở
         <a href={`${TRANG_HE_SINH_THAI}/terms`} {...ngoai}>điều khoản chung ↗</a>. Thay đổi trang này ghi ở
         <a href="/nhat-ky/">Nhật ký thay đổi</a>; thay đổi bất lợi cho người dùng được báo trước ít nhất 30 ngày.</p>
