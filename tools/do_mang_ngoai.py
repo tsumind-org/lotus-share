@@ -8,7 +8,10 @@ cổng mạng giả nên vẫn thấy được trên dây nhưng không tới đ
   2. Bật kiểm bản mới: gói ra ngoài chỉ là câu hỏi DNS cho máy chủ khai ở `update_hosts` của network-egress.json.
   3. Tắt kiểm bản mới (LOTUS_SHARE_KHONG_KIEM_CAP_NHAT): không gói nào ra ngoài.
 
-Lượt 2 phải THẤY câu hỏi DNS; không thấy nghĩa là phép đo hỏng và lượt 3 vô nghĩa.
+Lượt 2 phải THẤY câu hỏi DNS; không thấy nghĩa là phép đo hỏng và lượt 3 vô nghĩa. Rơi dù một gói cũng TRƯỢT.
+
+Giới hạn: chỉ đo CLI (tìm máy, gửi/nhận, kiểm bản mới) khi KHÔNG có Internet, nên không thấy CLI sẽ nối đi đâu sau khi DNS trả lời
+và không đo phần tải gói cập nhật. Không thấy yêu cầu nhờ tiến trình khác qua ổ cắm Unix (vd. D-Bus).
 
 Chỉ chạy trên Linux. Không cần root nếu hệ thống cho user namespace; runner GitHub thì chạy bằng sudo.
 
@@ -17,6 +20,7 @@ Chỉ chạy trên Linux. Không cần root nếu hệ thống cho user namespac
 
 from __future__ import annotations
 
+import ctypes
 import hashlib
 import ipaddress
 import json
@@ -36,10 +40,14 @@ import time
 from pathlib import Path
 
 GOC = Path(__file__).resolve().parent.parent
-MANG_LAN = (ipaddress.ip_network("10.77.0.0/24"), ipaddress.ip_network("fd77::/64"))
 IP_A, IP_B = "10.77.0.1", "10.77.0.2"
 DNS_GIA = "192.0.2.53"
-MAC_GIA = "02:00:00:00:00:fe"
+MAC_A, MAC_B = "02:00:00:00:00:0a", "02:00:00:00:00:0b"
+MAC_GIA = "02:00:00:00:00:fe"  # cổng mạng giả: mọi gói có định tuyến ra ngoài đều mang MAC đích này
+# Địa chỉ của chính cổng mạng nằm trong mạng nội bộ: CLI quét cả dải /24 khi tìm máy nên có gõ cửa địa chỉ này.
+CONG_V4, CONG_V6 = "10.77.0.254", "fd77::fe"
+SO_ATTACH_FILTER = 26
+SOL_PACKET, PACKET_STATISTICS = 263, 6
 ANSI = re.compile(rb"\x1b\[[0-9;?]*[A-Za-z]|\x1b\][^\x07]*\x07")
 
 
@@ -59,37 +67,58 @@ def ten_dns(goi: bytes) -> str:
 
 
 def dich_ra_ngoai(khung: bytes) -> str | None:
-    """Mô tả đích nếu khung Ethernet đi ra ngoài mạng nội bộ; None nếu ở trong mạng."""
-    loai = struct.unpack("!H", khung[12:14])[0]
-    ip = khung[14:]
-    if loai == 0x0800:
-        dich: ipaddress.IPv4Address | ipaddress.IPv6Address = ipaddress.IPv4Address(ip[16:20])
-        giao_thuc, than = ip[9], ip[(ip[0] & 0x0F) * 4 :]
-    elif loai == 0x86DD:
-        dich = ipaddress.IPv6Address(ip[24:40])
-        giao_thuc, than = ip[6], ip[40:]
-    else:
-        return None
-    if dich.is_multicast:
-        # Chỉ phạm vi link-local rời được máy mà không qua bộ định tuyến; phạm vi rộng hơn coi là ra ngoài.
-        if isinstance(dich, ipaddress.IPv4Address):
-            return None if dich in ipaddress.ip_network("224.0.0.0/24") else f"multicast {dich}"
-        return None if (dich.packed[1] & 0x0F) <= 2 else f"multicast {dich}"
-    if dich.is_link_local or str(dich) == "255.255.255.255" or any(dich in m for m in MANG_LAN):
-        return None
-    cong = struct.unpack("!H", than[2:4])[0] if giao_thuc in (6, 17) else 0
-    if str(dich) == DNS_GIA and cong == 53 and giao_thuc == 17:
-        return "dns " + ten_dns(than[8:])
-    return f"ip {dich} giao thức {giao_thuc} cổng {cong}"
+    """Mô tả đích nếu khung Ethernet rời mạng nội bộ; None nếu ở trong mạng. Khung không đọc được coi là ra ngoài."""
+    ra_cong = khung[:6] == bytes.fromhex(MAC_GIA.replace(":", ""))
+    try:
+        loai = struct.unpack("!H", khung[12:14])[0]
+        ip = khung[14:]
+        if loai == 0x0800:
+            dich: ipaddress.IPv4Address | ipaddress.IPv6Address = ipaddress.IPv4Address(ip[16:20])
+            giao_thuc, than = ip[9], ip[(ip[0] & 0x0F) * 4 :]
+            # Multicast chỉ ở phạm vi link-local (224.0.0.0/24, ff01/ff02) mới không rời mạng nội bộ qua bộ định tuyến.
+            rong = dich.is_multicast and dich.packed[:3] != b"\xe0\x00\x00"
+        elif loai == 0x86DD:
+            dich = ipaddress.IPv6Address(ip[24:40])
+            giao_thuc, than = ip[6], ip[40:]
+            rong = dich.is_multicast and (dich.packed[1] & 0x0F) > 2
+        else:
+            return f"khung loại {loai:#06x}" if ra_cong else None
+        if rong:
+            return f"multicast {dich}"
+        if not ra_cong or str(dich) in (CONG_V4, CONG_V6):
+            return None
+        cong = struct.unpack("!H", than[2:4])[0] if giao_thuc in (6, 17) else 0
+        if str(dich) == DNS_GIA and cong == 53 and giao_thuc == 17:
+            return "dns " + ten_dns(than[8:])
+        return f"ip {dich} giao thức {giao_thuc} cổng {cong}"
+    except (struct.error, IndexError, ValueError):
+        return "khung không đọc được"
+
+
+def gan_bo_loc(s: socket.socket) -> None:
+    """Bỏ khung gửi thẳng cho máy A hoặc B ngay trong nhân: đó là lượng dữ liệu truyền tệp, giữ lại thì bộ đệm tràn và rơi gói."""
+    lenh = (
+        (0x20, 0, 0, 0),  # A = 4 byte đầu MAC đích
+        (0x15, 0, 3, 0x02000000),  # khác tiền tố => giữ
+        (0x28, 0, 0, 4),  # A = 2 byte cuối MAC đích
+        (0x15, 2, 0, int(MAC_A[-5:].replace(":", ""), 16)),  # máy A => bỏ
+        (0x15, 1, 0, int(MAC_B[-5:].replace(":", ""), 16)),  # máy B => bỏ
+        (0x06, 0, 0, 0x40000),
+        (0x06, 0, 0, 0),
+    )
+    ma = ctypes.create_string_buffer(b"".join(struct.pack("HBBI", *x) for x in lenh))
+    s.setsockopt(socket.SOL_SOCKET, SO_ATTACH_FILTER, struct.pack("HL", len(lenh), ctypes.addressof(ma)))
 
 
 class BatGoi:
-    """Ghi mọi khung trên dây nối hai máy."""
+    """Ghi mọi khung trên dây nối hai máy, trừ khung gửi thẳng cho máy A hoặc B."""
 
     def __init__(self, card: str) -> None:
-        self.s = socket.socket(socket.AF_PACKET, socket.SOCK_RAW, socket.htons(0x0003))
-        self.s.bind((card, 0))
-        self.s.settimeout(0.2)
+        # Giao thức 0: chưa nhận gì cho tới khi gắn xong bộ lọc và chọn card.
+        self.s = socket.socket(socket.AF_PACKET, socket.SOCK_RAW, 0)
+        gan_bo_loc(self.s)
+        self.s.bind((card, 0x0003))
+        self.s.settimeout(0.3)
         self.ngoai: list[str] = []
         self.tong = 0
         self.dung = threading.Event()
@@ -97,20 +126,28 @@ class BatGoi:
         self.luong.start()
 
     def _doc(self) -> None:
-        while not self.dung.is_set():
+        while True:
             try:
                 khung = self.s.recv(65535)
             except TimeoutError:
+                if self.dung.is_set():  # chỉ dừng khi hàng đợi đã cạn
+                    return
                 continue
             self.tong += 1
             mo_ta = dich_ra_ngoai(khung)
             if mo_ta:
                 self.ngoai.append(mo_ta)
 
-    def ket_thuc(self) -> None:
+    def ket_thuc(self) -> list[str]:
+        """Dừng đo, trả danh sách đích ra ngoài; phép đo không trọn vẹn thì TRƯỢT."""
+        song = self.luong.is_alive()
         self.dung.set()
-        self.luong.join()
+        self.luong.join(30)
+        _, roi = struct.unpack("II", self.s.getsockopt(SOL_PACKET, PACKET_STATISTICS, 8))
+        if not song or self.luong.is_alive() or roi:
+            raise SystemExit(f"TRƯỢT: phép đo không trọn vẹn (rơi {roi} gói, luồng đọc còn chạy: {song})")
         self.s.close()
+        return self.ngoai
 
 
 class MayNhan:
@@ -148,18 +185,17 @@ class MayNhan:
         os.close(self.fd)
 
 
-def dung_mang(tam: Path) -> subprocess.Popen[bytes]:
-    """Trả tiến trình giữ network namespace của máy B."""
+def dung_mang(tam: Path, b: subprocess.Popen[bytes]) -> None:
+    """Nối máy A (tiến trình này) với máy B (namespace mạng của tiến trình b)."""
     chay("mount", "--make-rprivate", "/")
     # Không để phân giải tên đi vòng qua systemd-resolved của máy thật (ổ cắm Unix không bị namespace mạng chặn).
     for dich, noi_dung in (
-        ("/etc/resolv.conf", f"nameserver {DNS_GIA}\noptions timeout:1 attempts:1\n"),
+        ("/etc/resolv.conf", f"nameserver {DNS_GIA}\nsearch .\noptions timeout:1 attempts:1\n"),
         ("/etc/nsswitch.conf", "hosts: files dns\n"),
     ):
         tep = tam / Path(dich).name
         tep.write_text(noi_dung)
         chay("mount", "--bind", str(tep), os.path.realpath(dich))
-    b = subprocess.Popen(["unshare", "-n", "sleep", "600"])
     goc = os.readlink("/proc/self/ns/net")
     for _ in range(100):
         if os.readlink(f"/proc/{b.pid}/ns/net") != goc:
@@ -167,7 +203,7 @@ def dung_mang(tam: Path) -> subprocess.Popen[bytes]:
         time.sleep(0.05)
     else:
         raise SystemExit("Không tạo được network namespace cho máy B")
-    chay("ip", "link", "add", "vA", "type", "veth", "peer", "name", "vB", "netns", str(b.pid))
+    chay("ip", "link", "add", "vA", "address", MAC_A, "type", "veth", "peer", "name", "vB", "address", MAC_B, "netns", str(b.pid))
     vao_b = ["nsenter", "-t", str(b.pid), "-n"]
     for vao, card, so in (([], "vA", 1), (vao_b, "vB", 2)):
         for lenh in (
@@ -175,13 +211,12 @@ def dung_mang(tam: Path) -> subprocess.Popen[bytes]:
             f"addr add 10.77.0.{so}/24 dev {card}",
             f"addr add fd77::{so}/64 dev {card} nodad",
             f"link set {card} up",
-            f"neigh add 10.77.0.254 lladdr {MAC_GIA} dev {card}",
-            f"route add default via 10.77.0.254 dev {card}",
-            f"-6 neigh add fd77::fe lladdr {MAC_GIA} dev {card}",
-            f"-6 route add default via fd77::fe dev {card}",
+            f"neigh add {CONG_V4} lladdr {MAC_GIA} dev {card}",
+            f"route add default via {CONG_V4} dev {card}",
+            f"-6 neigh add {CONG_V6} lladdr {MAC_GIA} dev {card}",
+            f"-6 route add default via {CONG_V6} dev {card}",
         ):
             chay(*vao, "ip", *lenh.split())
-    return b
 
 
 def bam_tep(p: Path) -> str:
@@ -228,33 +263,36 @@ def mot_luot(cli: Path, pid_b: int, tam: Path, kiem_ban_moi: bool) -> list[str]:
         time.sleep(1)
     finally:
         b.tat()
-        goi.ket_thuc()
-    if goi.tong < 100:
-        raise SystemExit(f"TRƯỢT: chỉ ghi được {goi.tong} gói - phép đo hỏng")
-    print(f"  Đã ghi {goi.tong} gói, {len(goi.ngoai)} gói ra ngoài: {sorted(set(goi.ngoai))}")
-    return goi.ngoai
+    ngoai = goi.ket_thuc()
+    if goi.tong == 0:
+        raise SystemExit("TRƯỢT: không ghi được gói multicast/ARP nào - phép đo hỏng")
+    print(f"  Đã ghi {goi.tong} gói ngoài phần truyền thẳng giữa hai máy, không rơi gói nào; {len(ngoai)} gói ra ngoài: {sorted(set(ngoai))}")
+    return ngoai
 
 
-def tu_kiem_bo_do() -> None:
-    """Gửi thử gói thẳng tới địa chỉ Internet (không qua DNS): bộ đo phải bắt được cả IPv4 và IPv6."""
+def tu_kiem_bo_do(pid_b: int) -> None:
+    """Gửi thử gói thẳng ra ngoài (không qua DNS) từ cả hai máy: bộ đo phải bắt được hết."""
+    gui = "import socket,sys\nfor d in sys.argv[1:]:\n s=socket.socket(socket.AF_INET6 if ':' in d else socket.AF_INET,socket.SOCK_DGRAM)\n s.sendto(b'thu',(d,9))"
     goi = BatGoi("vA")
-    for ho, dich in ((socket.AF_INET, "198.51.100.9"), (socket.AF_INET6, "2001:db8::9")):
-        with socket.socket(ho, socket.SOCK_DGRAM) as s:
-            s.sendto(b"thu", (dich, 9))
+    can: list[str] = []
+    for vao, dich in (([], ["198.51.100.9", "2001:db8::9", "169.254.169.254"]), (["nsenter", "-t", str(pid_b), "-n"], ["198.51.100.8", "2001:db8::8"])):
+        chay(*vao, sys.executable, "-I", "-c", gui, *dich)
+        can += dich
     time.sleep(1)
-    goi.ket_thuc()
-    for dich in ("198.51.100.9", "2001:db8::9"):
-        if not any(dich in n for n in goi.ngoai):
-            raise SystemExit(f"TRƯỢT: bộ đo không bắt được gói thẳng tới {dich}: {goi.ngoai}")
-    print("== Bộ đo bắt được gói thẳng tới IPv4 và IPv6 ngoài mạng")
+    ngoai = goi.ket_thuc()
+    thieu = [d for d in can if f"ip {d} giao thức 17 cổng 9" not in ngoai]
+    if thieu:
+        raise SystemExit(f"TRƯỢT: bộ đo không bắt được gói tới {thieu}; chỉ thấy {ngoai}")
+    print("== Bộ đo bắt được mọi gói thử gửi thẳng ra ngoài từ cả hai máy (IPv4, IPv6)")
 
 
 def ben_trong(cli: Path) -> int:
     cho_phep = {"dns " + h for h in json.loads((GOC / "network-egress.json").read_text())["update_hosts"]}
     tam = Path(tempfile.mkdtemp(prefix="lotus-do-mang-"))
-    b = dung_mang(tam)
+    b = subprocess.Popen(["unshare", "-n", "sleep", "600"])
     try:
-        tu_kiem_bo_do()
+        dung_mang(tam, b)
+        tu_kiem_bo_do(b.pid)
         print("== Bật kiểm bản mới, không có Internet")
         co = set(mot_luot(cli, b.pid, tam / "bat", True))
         la = co - cho_phep
