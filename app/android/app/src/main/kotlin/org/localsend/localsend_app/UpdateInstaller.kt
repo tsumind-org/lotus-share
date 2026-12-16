@@ -82,7 +82,14 @@ object UpdateInstaller {
     private fun giveUpStuckSession() {
         val attempt = current ?: return
         val sessionId = attempt.sessionId ?: return
-        runCatching { attempt.context.packageManager.packageInstaller.abandonSession(sessionId) }
+        val installer = attempt.context.packageManager.packageInstaller
+        // Đã bấm "Cập nhật", hệ điều hành đang cài (tiến độ > 0,8 là giai đoạn cài sau khi ghi) ⇒ chờ thêm, không huỷ ngang.
+        val progress = runCatching { installer.getSessionInfo(sessionId)?.progress }.getOrNull()
+        if (progress != null && progress > 0.8f) {
+            armTimeout()
+            return
+        }
+        runCatching { installer.abandonSession(sessionId) }
         Relaunch.clearExpected(attempt.context)
         complete(attempt, ERROR_CANCELLED)
     }
