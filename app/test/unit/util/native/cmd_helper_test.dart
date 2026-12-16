@@ -11,6 +11,12 @@ void main() {
     expect(script, contains("-ArgumentList '/d', '/c', "));
   });
 
+  test('thư mục hệ thống có mặc định khi thiếu SystemRoot', () {
+    expect(windowsSystemDir(r'D:\Windows'), r'D:\Windows\System32');
+    expect(windowsSystemDir(null), r'C:\Windows\System32');
+    expect(windowsSystemDir(''), r'C:\Windows\System32');
+  });
+
   test('nháy đơn trong lệnh không thoát khỏi chuỗi PowerShell', () {
     expect(adminCommandScript(["echo a'b"]), contains("'echo a''b & echo."));
     for (final quote in ['\u2018', '\u2019', '\u201A', '\u201B']) {

@@ -12,6 +12,8 @@
         tắc tường lửa cho .exe mới trong MỘT bước nâng quyền (runner không bật hộp thoại UAC).
   Ca 5: còn bản theo máy (lần trước từ chối UAC) + đã có bản ở chỗ mới => cập nhật ngầm không bước nâng quyền.
   Ca 6: cập nhật ngầm có /MOLAI=1 (app gọi) => chạy lại lotus_share.exe; không có cờ (ca 2) => không chạy.
+  Ca 8: thư mục cài qua /DIR= có dấu cách, ' và ’ => bước nâng quyền vẫn đúng tệp; khoá Run trỏ thư mục bản theo máy được chuyển;
+        lối tắt Gửi tới trỏ chỗ khác giữ nguyên.
   Ca 7: đã cài bản mới hơn => bộ cài cũ hơn chạy ngầm thoát mã 1, không đè (chống hạ cấp lần hai).
 #>
 [CmdletBinding()]
@@ -47,11 +49,19 @@ function Chay([string]$exe, [string[]]$thamSo) {
   if ($p.ExitCode -ne 0) { throw "$exe $($thamSo -join ' ') thoát mã $($p.ExitCode)" }
 }
 
+# Trình gỡ Inno chép mình sang %TEMP%, chạy bản chép rồi thoát ngay: chờ bản chép xoá xong unins000.exe (tối đa 60 giây).
+function GoNgam([string]$thuMuc) {
+  $un = Join-Path $thuMuc 'unins000.exe'
+  Chay $un @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART')
+  for ($i = 0; $i -lt 120 -and (Test-Path -LiteralPath $un); $i++) { Start-Sleep -Milliseconds 500 }
+  if (Test-Path -LiteralPath $un) { throw "Trình gỡ chưa xong sau 60 giây: $un" }
+}
+
 # Cài bản mới, trả đường dẫn log Inno (để kiểm có/không bước nâng quyền theo dấu ASCII [elevate-run]).
-function CaiMoi() {
+function CaiMoi([string[]]$them = @()) {
   $script:soLog++
   $log = Join-Path $LogDir "moi-$script:soLog.log"
-  Chay $NewSetup @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/LOG=`"$log`"")
+  Chay $NewSetup (@('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/LOG=`"$log`"") + $them)
   return $log
 }
 
@@ -128,8 +138,7 @@ Dat ([bool](Select-String -Path $log -SimpleMatch '[ha-cap]' -Quiet)) 'log ghi l
 Dat ([bool](Select-String -Path $log -SimpleMatch '[mo-lai-ban-cu]' -Quiet)) 'cài bị dừng => mở lại bản đang có, app không biến mất'
 
 Write-Host '== Ca 3: gỡ ngầm'
-Chay (Join-Path $NewDir 'unins000.exe') @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART')
-Start-Sleep -Seconds 3   # trình gỡ Inno chạy bản sao trong %TEMP% rồi xoá chính nó
+GoNgam $NewDir
 Dat (-not (Test-Path $NewExe)) 'đã xoá chương trình'
 Dat (-not (Test-Path "HKCU:\$AppKey")) 'đã xoá khoá gỡ cài đặt'
 Dat ($null -eq (Get-ItemProperty $RunKey -Name 'lotus-share' -ErrorAction SilentlyContinue)) 'đã xoá khoá tự khởi động'
@@ -145,6 +154,7 @@ $diDong = 'C:\di-dong\lotus_share.exe'
 Set-ItemProperty $RunKey -Name 'lotus-share' -Value "`"$diDong`""
 $log = CaiMoi
 Dat (CoNangQuyen $log) 'có đúng một bước nâng quyền'
+Dat ([bool](Select-String -Path $log -SimpleMatch '[elevate-run] $s=[Environment]::SystemDirectory; $env:PSModulePath=' -Quiet)) 'khối nâng quyền khoá PSModulePath ở đầu (KN-0061)'
 Dat (Test-Path $NewExe) "chương trình ở $NewDir"
 KiemRun "`"$diDong`"" 'khoá tự khởi động trỏ chỗ khác (bản di động) giữ nguyên'
 Dat (-not (Test-Path $machineExe)) 'bản theo máy đã gỡ'
@@ -159,6 +169,23 @@ $log = CaiMoi
 Dat (-not (CoNangQuyen $log)) 'cập nhật ngầm không hỏi UAC dù còn bản theo máy'
 Dat ([bool](Select-String -Path $log -SimpleMatch '[elevate-skip-machine]' -Quiet)) 'log ghi bỏ qua gỡ bản theo máy'
 Dat (Test-Path $machineExe) 'bản theo máy chưa bị đụng'
+
+Write-Host '== Ca 8: thư mục cài có nháy đơn thẳng/cong + chuyển từ bản theo máy'
+GoNgam $NewDir   # còn bản theo máy từ ca 5
+if (-not (Test-Path $machineExe)) { throw 'Ca 8 cần bản theo máy còn lại từ ca 5' }
+$dirNhay = Join-Path $env:LOCALAPPDATA ("Programs\Thu 'muc" + [char]0x2019 + ' nhay')
+$exeNhay = Join-Path $dirNhay 'lotus_share.exe'
+Set-ItemProperty $RunKey -Name 'lotus-share' -Value "`"$machineExe`" --hidden"
+$s = $ws.CreateShortcut($SendTo); $s.TargetPath = $diDong; $s.Save()
+$log = CaiMoi @("/DIR=`"$dirNhay`"")
+Dat (Test-Path -LiteralPath $exeNhay) "chương trình ở $dirNhay"
+Dat (CoNangQuyen $log) 'có bước nâng quyền'
+Dat (-not (Test-Path $machineExe)) 'bản theo máy đã gỡ'
+Dat ((QuyTacTuongLua $exeNhay).Count -eq 2) 'quy tắc tường lửa TCP + UDP đúng đường dẫn có nháy'
+KiemRun "`"$exeNhay`" --hidden" 'khoá tự khởi động trỏ bản theo máy được chuyển sang .exe mới'
+Dat ((DichLoiTat $SendTo) -eq $diDong) 'lối tắt Gửi tới trỏ chỗ khác giữ nguyên'
+GoNgam $dirNhay
+Dat (-not (Test-Path -LiteralPath $exeNhay)) 'gỡ ngầm sạch thư mục có nháy'
 
 if ($script:loi -gt 0) {
   Get-ChildItem $LogDir -Filter *.log | ForEach-Object {

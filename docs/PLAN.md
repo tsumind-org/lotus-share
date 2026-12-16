@@ -204,15 +204,17 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
       chuyển phần sửa sang lệnh nội dòng hoặc chép vào thư mục chỉ quản trị ghi (`INSTALL_LOCATIONS.md` 1B điểm 5)
 - [x] (16/12/2026, cùng nhánh KN-0061) `app/lib/util/native/cmd_helper.dart` (trang Khắc phục sự cố): `cmd.exe` nâng quyền bằng đường dẫn đầy đủ
       trong System32 + `/d` (không chạy AutoRun của HKCU). `powershell` chưa nâng quyền giữ tên trần: không thêm quyền cho kẻ tấn công
-- [ ] Rủi ro còn lại khi nâng quyền (rà #194, mức thấp, mới suy luận): `HKCU\Environment` (`COR_PROFILER_PATH`) có thể làm `powershell.exe` nâng quyền nạp
-      DLL lạ - cân nhắc nâng quyền thẳng `netsh.exe` (gồm cả bộ cài Inno); lệnh `wf` ở trang Khắc phục sự cố ⇒ `System32\mmc.exe wf.msc`
+- [x] Nâng quyền (rà #194, 16/12/2026, nhánh `fix/cn2-inno-nang-quyen-ca-thu`): bộ cài Inno khoá `PSModulePath` + `netsh.exe` theo thư mục hệ thống ở đầu
+      mọi khối lệnh nâng quyền; nút mở tường lửa gọi `System32\mmc.exe` thay `wf` (liên kết `.msc` trong HKCU)
+- [ ] Rủi ro còn lại, mức thấp, mới suy luận: `HKCU\Environment` (`COR_PROFILER_PATH`) có thể làm `powershell.exe` nâng quyền nạp DLL lạ - bộ cài và
+      `chan-doan-mang.ps1` cần PowerShell (chờ trình gỡ, đổi loại mạng); muốn bỏ phải có tệp chạy nâng quyền riêng đã ký ở Program Files
 - [ ] 👤 Thử máy KN-0061: tài khoản thường chạy "Chẩn đoán mạng" ⇒ đồng ý sửa ⇒ UAC ⇒ có quy tắc tường lửa; bấm Không ở UAC ⇒ báo chưa sửa gì
 - [x] Logo tab Nhận đứng yên (BRAND_ASSETS mục 8 cấm xoay dấu hiệu), chuyển động ở lớp ngoài `app/lib/widget/lotus_logo_halo.dart`: quầng
       sáng tĩnh, sóng lan, hai cung quỹ đạo màu thương hiệu; tắt khi ngoại tuyến/tắt Hiệu ứng/tab khác/giảm chuyển động (15/12/2026, chủ
       dự án yêu cầu; nhánh `feat/logo-co-dinh-hieu-ung`). 👤 Ảnh chụp thật trên Windows/Android ở đợt thử máy CN2
 - [ ] 👤 HD-0158: ảnh gốc logo `support/brand/lotus-share/logo-source.png` chỉ 466×476 (bản 1024 đang phóng to) - cần ảnh >= 1024 px hoặc SVG
 - [ ] Test 2.7 (a)-(f) + 👤 kiểm tay Windows thật (không UAC, không cửa sổ cài) và Android thật
-      (rà #171 lượt 2: thêm ca cho `kiem-bo-cai-windows.ps1` - thư mục cài có `'`/`’` qua `/DIR=`, khoá Run trỏ thư mục bản theo máy,
+      (16/12/2026 XONG các ca sau ở ca 8 + `GoNgam`, nhánh `fix/cn2-inno-nang-quyen-ca-thu`) (rà #171 lượt 2: thêm ca cho `kiem-bo-cai-windows.ps1` - thư mục cài có `'`/`’` qua `/DIR=`, khoá Run trỏ thư mục bản theo máy,
       lối tắt Gửi tới trỏ chỗ khác giữ nguyên; ca 3 chờ `unins000.exe` biến mất thay `Start-Sleep 3`)
 - Trước khi nộp Google Play (nếu có): Play App Signing ký lại APK bằng khoá khác ⇒ modal "Phiên bản không chính thức" (HD-0211) sẽ chặn nhầm mọi
   người dùng Play. PHẢI đổi `selfSignature` (`UpdateInstaller.kt`) sang danh sách vân tay chấp nhận (thêm chứng thư ký ứng dụng của Play) cùng PR
