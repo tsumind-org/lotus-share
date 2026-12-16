@@ -13,7 +13,6 @@
   "allow_open_in_browser": [
     "lotus.tsumind.com",
     "tsumind.com",
-    "github.com",
     "www.apple.com"
   ],
   "exceptions": [],

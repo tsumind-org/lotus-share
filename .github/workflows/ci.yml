@@ -234,3 +234,6 @@ jobs:
       - name: Cài thật + bước chuyển từ bản cũ (runner dùng một lần)
         shell: pwsh
         run: ./support/scripts/kiem-bo-cai-windows.ps1 -OldSetup "$env:INNO_RESULT\cu.exe" -NewSetup "$env:INNO_RESULT\moi.exe" -HigherSetup "$env:INNO_RESULT\cao.exe"
+      - name: Công cụ chẩn đoán mạng - phần sửa nâng quyền nội dòng (KN-0061)
+        shell: pwsh
+        run: ./support/scripts/kiem-chan-doan-mang.ps1
