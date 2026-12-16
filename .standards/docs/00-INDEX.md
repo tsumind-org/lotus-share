@@ -117,7 +117,7 @@
 6. [`PRODUCT_POLICY.md`](PRODUCT_POLICY.md) - chỉ tiếng Việt (ADR-0021), giao diện theo hệ thống, không quảng cáo, không bán gì - chỉ Ủng hộ (3.7, ADR-0030), modal trước khi ra ngoài app (3.9), không liên kết GitHub của hệ (3.10, ADR-0036), nền tảng theo giai đoạn (iOS GĐ3), website riêng không trùng bố cục (5.1), ảnh/video website, dữ liệu chỉ ở thiết bị - đồng bộ trực tiếp giữa thiết bị (mục 7)
 7. [`STORE_SUBMISSION.md`](STORE_SUBMISSION.md) - phiên agent tự điền biểu mẫu nộp duyệt cửa hàng/antivirus
    + [`CERTIFICATION.md`](CERTIFICATION.md) - kế hoạch + hồ sơ huy hiệu/chứng nhận/nhãn hiệu (ADR-0012)
-8. [`EMAIL.md`](EMAIL.md) - địa chỉ `@tsudev.com` công bố trên README, cửa hàng, SECURITY/PRIVACY phải có trong danh mục
+8. [`EMAIL.md`](EMAIL.md) - địa chỉ `@tsumind.com` công bố trên README, cửa hàng, SECURITY/PRIVACY phải có trong danh mục
 9. [`APPLE_CICD.md`](APPLE_CICD.md) - bản iOS/iPadOS/macOS: dựng, ký, TestFlight từ Ubuntu (không cần Mac)
 
 **Bạn sắp commit hoặc mở PR:**
@@ -131,7 +131,7 @@
 3. [`SECURITY_BASELINE.md`](SECURITY_BASELINE.md) mục 12 - ranh giới của agent
 4. [`LANGUAGE_SELECTION.md`](LANGUAGE_SELECTION.md) mục 8 - ràng buộc khi chọn stack
 
-**Bạn đang đụng tới thư điện tử (`*@tsudev.com`, gửi thư từ mã, DNS thư):**
+**Bạn đang đụng tới thư điện tử (`*@tsumind.com`, `*@tsudev.com`, gửi thư từ mã, DNS thư):**
 1. [`EMAIL.md`](EMAIL.md) - danh mục địa chỉ, gửi qua Resend, DNS chỉ phiên điều phối sửa, quy trình thêm địa chỉ, bảng lỗi
 
 **Bạn đang làm chức năng nội dung:**

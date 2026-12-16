@@ -172,6 +172,8 @@ var
   MachineUninstallers: TArrayOfString;
   OldUserDir: String;
   HadRunValue: Boolean;
+  // Đã chạy ít nhất một trình gỡ của bản cũ trong lượt cài này.
+  OldUninstallerRan: Boolean;
   OldRunValue: String;
   HadSendTo: Boolean;
   PrevUserDir: String;
@@ -394,8 +396,9 @@ begin
     Log('Gỡ bản cũ theo người dùng: ' + Cmd);
     Exec(Cmd, '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
     Log('Mã kết thúc trình gỡ bản cũ: ' + IntToStr(ResultCode));
+    OldUninstallerRan := True;
     // unins000.exe chép mình sang %TEMP%, chạy bản chép rồi thoát ngay: chờ tới khi bản chép xoá xong unins000.exe
-    // (tối đa 60 s), nếu không nó xoá khoá Run SAU khi bộ cài đã ghi lại.
+    // (tối đa 60 s). Việc còn lại của nó (khoá Run) chờ ở WaitOldRunValueGone.
     for I := 1 to 120 do
     begin
       if not FileExists(Cmd) then
@@ -458,6 +461,8 @@ begin
     '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
   begin
     Log('Bước nâng quyền xong, mã ' + IntToStr(ResultCode));
+    if GetArrayLength(MachineUninstallers) > 0 then
+      OldUninstallerRan := True;
     if DoFirewall then
       RegWriteDWordValue(HKCU, StateKey, 'FirewallRule', 1);
   end
@@ -468,6 +473,23 @@ begin
   end;
 end;
 
+// Trình gỡ của các bản đã phát hành xoá khoá Run ở usPostUninstall, tức SAU khi unins000.exe đã biến mất (Inno gọi
+// DeleteUninstallDataFiles trước): chờ giá trị mất hẳn (tối đa 10 s) rồi mới ghi lại, nếu không nó xoá mất giá trị vừa ghi.
+procedure WaitOldRunValueGone();
+var
+  I: Integer;
+begin
+  if not (HadRunValue and OldUninstallerRan) then
+    exit;
+  for I := 1 to 40 do
+  begin
+    if not RegValueExists(HKCU, RunKey, RunValue) then
+      exit;
+    Sleep(250);
+  end;
+  Log('Khoá tự khởi động vẫn còn sau khi gỡ bản cũ');
+end;
+
 // Khoá Run do app ghi dạng "<đường dẫn .exe>" [--hidden]; trình gỡ bản cũ xoá nó => ghi lại trỏ tới .exe mới, giữ phần cờ.
 procedure RestoreUserLinks();
 var
@@ -475,6 +497,7 @@ var
   P: Integer;
 begin
   NewExe := ExpandConstant('{app}\{#MyAppExeName}');
+  WaitOldRunValueGone();
   // Trình gỡ bản cũ xoá khoá Run vô điều kiện: giá trị trỏ chỗ khác (bản ZIP di động...) thì ghi lại nguyên văn.
   if HadRunValue and not PointsToOldDir(OldRunValue) then
   begin
@@ -542,10 +565,8 @@ begin
         '-NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -Command "' + ElevatedPrelude + '; Start-Process -FilePath $n -ArgumentList (''advfirewall firewall delete rule name=all program=\"''+' +
         PsQuote(ExpandConstant('{app}\{#MyAppExeName}')) + '+''\"'') -WindowStyle Hidden -Wait"',
         '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
-  end;
-  // Ứng dụng tự ghi khóa tự khởi động (Cài đặt > Tự khởi động); gỡ cài đặt thì xóa để không còn lối tắt chết.
-  if CurUninstallStep = usPostUninstall then
-  begin
+    // Ứng dụng tự ghi khóa tự khởi động (Cài đặt > Tự khởi động); gỡ cài đặt thì xóa để không còn lối tắt chết. Xoá ở bước
+    // này chứ không phải usPostUninstall: khi unins000.exe biến mất thì mọi khoá đã xoá xong, bộ cài mới ghi lại không bị mất.
     RegDeleteValue(HKCU, RunKey, 'lotus-share');
     RegDeleteKeyIncludingSubkeys(HKCU, StateKey);
   end;
