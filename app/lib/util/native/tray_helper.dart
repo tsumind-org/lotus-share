@@ -5,6 +5,7 @@ import 'package:localsend_app/gen/assets.gen.dart';
 import 'package:localsend_app/gen/strings.g.dart';
 import 'package:localsend_app/provider/animation_provider.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
+import 'package:localsend_app/util/native/update_badge.dart';
 import 'package:logging/logging.dart';
 import 'package:refena_flutter/refena_flutter.dart';
 import 'package:tray_manager/tray_manager.dart' as tm;
@@ -118,6 +119,8 @@ Future<void> hideToTray() async {
 Future<void> showFromTray() async {
   await windowManager.show();
   await windowManager.focus();
+  // lotus-share: overlay huy hiệu bản cũ mất khi cửa sổ ẩn (APP_INTEGRITY.md 2.6) ⇒ vẽ lại khi hiện.
+  await redrawWindowsUpdateBadge();
   if (checkPlatform([TargetPlatform.macOS])) {
     // This will crash on Windows
     await windowManager.setSkipTaskbar(false);

@@ -15,7 +15,8 @@
    `ganDay` (tuỳ chọn, từ CN2): số build các bản đã phát hành tải được, giảm dần, `[0]` = `moiNhat`, tối đa 10 - dùng
    đếm số bản chậm cho **huy hiệu bản cũ** (APP_INTEGRITY.md 2.6): chậm 1 bản ⇒ chấm than vàng, >= 2 ⇒ đỏ, thiếu
    `ganDay` mà đang cũ ⇒ vàng. Huy hiệu hiện ở góc logo (Cài đặt, Giới thiệu) và trên Windows ở biểu tượng khay + nút
-   thanh tác vụ (`app/lib/util/native/update_badge.dart`). Bản cũ không biết trường này thì bỏ qua.
+   thanh tác vụ (`app/lib/util/native/update_badge.dart`). Bản cũ không biết trường này thì bỏ qua. Chỉ đưa vào `ganDay`
+   bản tải được trên MỌI nền tảng (danh sách dùng chung, khác `recent` theo nền tảng của bản kê chung).
 
    Tên miền (phiếu `20261201-TMD1`, nguồn `ten-mien.json`): bản phát hành sau TMD1 đọc host mới trước, lỗi thì đọc
    host cũ (`trangSanPhamCu`); **mọi bản đã cài trước đó chỉ biết host cũ** (CLI cũng vậy, `cli/src/update_check.rs`).
@@ -48,6 +49,11 @@
 4. Deploy website **sau** khi bản phát hành đã công khai - tránh chặn người dùng khi chưa có bản để tải.
 
 ## 4. Giới hạn
+
+- Ứng dụng chỉ kiểm lúc mở, không kiểm lại sau >= 30 phút hay mỗi 6 giờ (APP_INTEGRITY.md 2.2) và không đệm tệp: tiến trình
+  chạy lâu trong khay không thấy huy hiệu của bản ra sau lúc mở. Bị khoá theo mức tối thiểu đã lưu (ngoại tuyến) ⇒ huy
+  hiệu luôn vàng (không biết chậm mấy bản). Đổi tương phản cao lúc đang chạy: khay/thanh tác vụ đổi khi cửa sổ hiện lại
+  từ khay. Bổ sung kiểm định kỳ cùng bản kê chung (XD-0067).
 
 - Bản phát hành trước 2.0.0 (`1.18.2-lotus.2` đến `.5`) **không có** cơ chế này nên không thể hiện hộp thoại. Từ 2.0
   các bản đó cũng không thấy thiết bị chạy 2.x (giao thức riêng); trang Tải về và mục "Không thấy thiết bị?" hướng

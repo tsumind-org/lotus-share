@@ -46,6 +46,24 @@ String? updateBadgeLabel(UpdateBadgeLevel level) => switch (level) {
 /// Ghi mức huy hiệu và vẽ ở khay + thanh tác vụ Windows. `none` gỡ huy hiệu (sau khi cập nhật).
 Future<void> applyUpdateBadge(Ref ref, UpdateBadgeLevel level) async {
   ref.notifier(updateBadgeProvider).setState((_) => level);
+  await _drawWindowsBadge(level);
+}
+
+/// Vẽ lại huy hiệu ở khay + thanh tác vụ theo mức đã lưu. Gọi sau khi cửa sổ hiện lại (từ khay, sau `--hidden`):
+/// `SetOverlayIcon` thất bại khi cửa sổ đang ẩn và nút thanh tác vụ dựng lại thì mất overlay. Cũng nhận chế độ tương phản
+/// cao mới đổi.
+Future<void> redrawWindowsUpdateBadge() async {
+  if (!checkPlatform([TargetPlatform.windows])) {
+    return;
+  }
+  try {
+    await _drawWindowsBadge(RefenaScope.defaultRef.read(updateBadgeProvider));
+  } catch (e) {
+    _logger.warning('Failed to redraw update badge', e);
+  }
+}
+
+Future<void> _drawWindowsBadge(UpdateBadgeLevel level) async {
   if (!checkPlatform([TargetPlatform.windows])) {
     return;
   }
