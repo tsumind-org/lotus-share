@@ -116,6 +116,7 @@ fn start_send(
     let device = discovery
         .device_by_fingerprint(&fingerprint)
         .ok_or_else(|| format!("Không tìm thấy thiết bị nhận {target}"))?;
+    sending::refuse_plain_http(&device, storage.paired.contains(&fingerprint))?;
     match payload {
         Payload::Files(paths) => sending::spawn_send(
             ui,

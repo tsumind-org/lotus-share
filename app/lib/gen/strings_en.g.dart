@@ -953,6 +953,9 @@ class Translations$lotus$en {
   /// en: 'Error: {message}'
   String error({required Object message}) => 'Error: ${message}';
 
+  /// en: 'This device could not prove it is the saved one. Nothing was sent. Check your network and try again.'
+  String get identityMismatch => 'This device could not prove it is the saved one. Nothing was sent. Check your network and try again.';
+
   /// en: 'PIN must be at least {n} characters'
   String pinTooShort({required Object n}) => 'PIN must be at least ${n} characters';
 

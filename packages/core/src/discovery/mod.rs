@@ -184,8 +184,8 @@ impl DiscoveryState {
     /// its stored state after the merge.
     async fn found(&self, device: DiscoveredDevice) -> (bool, StatefulDevice) {
         let (event, merged) = self.store.upsert(device, SystemTime::now());
-        let is_new = matches!(event, DiscoveryEvent::Discovered { .. });
-        if let Some(event_tx) = &self.event_tx {
+        let is_new = matches!(event, Some(DiscoveryEvent::Discovered { .. }));
+        if let (Some(event_tx), Some(event)) = (&self.event_tx, event) {
             // Never wait for the application here. A subnet scan confirms up to
             // 255 devices in a burst, far more than the channel holds, and
             // every confirmation runs inside the scan's own concurrency limit:
@@ -637,5 +637,109 @@ mod lotus_share_tests {
         assert!(recent.should_answer("abc", other, now));
         // The next message of the announcement burst (>= 400 ms later) is answered again.
         assert!(recent.should_answer("abc", ip, now + Duration::from_millis(400)));
+    }
+}
+
+#[cfg(test)]
+mod identity_tests {
+    use super::*;
+    use crate::http::server::web::WebConfig;
+    use crate::http::server::{start_with_port, ServerConfigV2};
+    use crate::http::state::ClientInfo;
+
+    #[tokio::test]
+    async fn test_plain_http_announcement_cannot_take_over_a_certificate_identity() {
+        let own = crate::crypto::cert::generate_self_signed().unwrap();
+        let peer = crate::crypto::cert::generate_self_signed().unwrap();
+        let state = Arc::new(DiscoveryState {
+            device: MulticastDevice {
+                alias: "Own".to_string(),
+                version: "2.2".to_string(),
+                device_model: None,
+                device_type: None,
+                fingerprint: own.fingerprint.clone(),
+                port: 1,
+                protocol: ProtocolType::Https,
+                download: false,
+            },
+            identity: DeviceIdentity {
+                cert_pem: own.certificate_pem,
+                private_key_pem: own.private_key_pem,
+            },
+            timeout: DEFAULT_DISCOVERY_TIMEOUT,
+            store: DeviceStore::new(),
+            event_tx: None,
+            answering: AtomicBool::new(true),
+            scanning: std::sync::Mutex::new(HashSet::new()),
+        });
+        let response = RegisterResponseDtoV2 {
+            alias: "Peer".to_string(),
+            version: "2.2".to_string(),
+            device_model: None,
+            device_type: None,
+            fingerprint: peer.fingerprint.clone(),
+            download: false,
+        };
+        state
+            .found(confirmed_device(
+                response,
+                "192.0.2.10".to_string(),
+                53420,
+                ProtocolType::Https,
+                peer.fingerprint.clone(),
+            ))
+            .await;
+
+        let (event_tx, _event_rx) = mpsc::channel(16);
+        let (_stop_tx, stop_rx) = oneshot::channel();
+        let other = start_with_port(
+            0,
+            None,
+            ClientInfo {
+                alias: "Peer".to_string(),
+                version: "2.2".to_string(),
+                device_model: None,
+                device_type: None,
+                token: peer.fingerprint.clone(),
+            },
+            None,
+            Some(ServerConfigV2 {
+                pin: None,
+                verify_checksums: true,
+                event_tx,
+            }),
+            WebConfig::default(),
+            stop_rx,
+        )
+        .await
+        .unwrap();
+
+        answer_announcement(
+            state.clone(),
+            "127.0.0.1".parse().unwrap(),
+            None,
+            MulticastMessageV2 {
+                alias: "Peer".to_string(),
+                version: "2.2".to_string(),
+                device_model: None,
+                device_type: None,
+                fingerprint: peer.fingerprint.clone(),
+                port: other.port(),
+                protocol: ProtocolType::Http,
+                download: false,
+            },
+        )
+        .await;
+
+        let stored = state.store.by_fingerprint(&peer.fingerprint).unwrap();
+        assert!(
+            stored
+                .channels
+                .keys()
+                .filter_map(|channel| channel.http())
+                .all(|http| http.protocol == ProtocolType::Https),
+            "an unauthenticated channel was merged into a certificate identity: {:?}",
+            stored.channels
+        );
     }
 }

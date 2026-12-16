@@ -579,6 +579,7 @@
     "debugging": "Debugging",
     "selectMultipleApps": "Select multiple apps",
     "error": "Error: {message}",
+    "identityMismatch": "This device could not prove it is the saved one. Nothing was sent. Check your network and try again.",
     "pinTooShort": "PIN must be at least {n} characters",
     "addApps(param=n)": {
       "one": "Add {n} app",

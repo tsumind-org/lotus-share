@@ -1,5 +1,11 @@
 # Nhật ký thay đổi - Lotus Share
 
+## Chưa phát hành
+
+- **Bảo mật** (rà theo các advisory công khai của dự án gốc): thiết bị khác trong mạng không còn mạo danh được thiết bị
+  yêu thích / đã ghép đôi qua kênh không mã hóa hoặc khi đang chia sẻ qua trình duyệt; hộp thoại Yêu thích và nhập địa
+  chỉ lấy danh tính từ chứng chỉ; yêu cầu quá lớn bị từ chối; máy chủ signaling không còn tin `X-Forwarded-For`.
+
 ## 26.11.1901 - 19/11/2026
 
 - **Sửa lỗi nghiêm trọng của 26.11.1801: ứng dụng không mở được** (Windows, Linux, macOS, Android - hiện màn hình lỗi

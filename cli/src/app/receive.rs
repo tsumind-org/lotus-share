@@ -127,8 +127,14 @@ impl App {
                 files,
                 decision_tx,
             } => {
-                // The sender is clearly reachable; make sure it has a slot.
-                self.device_confirmed(ip.to_string(), info.clone());
+                // The sender is clearly reachable; make sure it has a slot. Only
+                // when its certificate proves the identity it claims: while the
+                // web pages are served, a sender may present none.
+                if cert_fingerprint.as_deref()
+                    == Some(info.fingerprint.to_ascii_uppercase().as_str())
+                {
+                    self.device_confirmed(ip.to_string(), info.clone());
+                }
 
                 let alias = sanitize::single_line(&info.alias);
                 if let Some(message) = message_of(&files) {
@@ -145,6 +151,12 @@ impl App {
                     return;
                 }
 
+                // Auto-accept only for a paired device that proved its identity
+                // with its certificate (GHSA-hxmj-fjxh-v795).
+                let paired = cert_fingerprint
+                    .as_deref()
+                    .is_some_and(|fingerprint| self.storage.paired.contains(fingerprint));
+
                 let sender = SenderTarget {
                     host: ip.to_string(),
                     port: info.port,
@@ -152,7 +164,7 @@ impl App {
                     fingerprint: cert_fingerprint.unwrap_or_else(|| info.fingerprint.clone()),
                 };
 
-                if self.storage.paired.contains(&sender.fingerprint) {
+                if paired {
                     let ids: HashSet<String> = files.keys().cloned().collect();
                     if decision_tx
                         .send(PrepareUploadDecisionV2::Accept(ids))

@@ -206,6 +206,12 @@ class _FavoriteEditDialogState extends State<FavoriteEditDialog> with Refena {
                             payload: payload,
                           );
 
+                      final device = response.toDevice(ip, port, https);
+                      final prefilled = widget.prefilledDevice;
+                      if (https && prefilled != null && prefilled.https && prefilled.ip == ip && prefilled.fingerprint != device.fingerprint) {
+                        throw t.lotus.identityMismatch;
+                      }
+
                       final name = _aliasController.text.trim();
 
                       await ref
@@ -213,10 +219,10 @@ class _FavoriteEditDialogState extends State<FavoriteEditDialog> with Refena {
                           .dispatchAsync(
                             AddFavoriteAction(
                               FavoriteDevice.fromValues(
-                                fingerprint: response.body.token,
+                                fingerprint: device.fingerprint,
                                 ip: _ipController.text,
                                 port: port,
-                                alias: name.isEmpty ? response.body.alias : name,
+                                alias: name.isEmpty ? device.alias : name,
                               ),
                             ),
                           );

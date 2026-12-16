@@ -11,6 +11,7 @@ use crate::util::SpeedMeter;
 use bytes::Bytes;
 use crossterm::event::KeyEvent;
 use localsend::discovery::StatefulDevice;
+use localsend::model::discovery::ProtocolType;
 use localsend::model::transfer::{FileDto, FileMetadata};
 use std::collections::HashMap;
 use std::io::{IsTerminal, Read};
@@ -247,6 +248,22 @@ pub(super) fn spawn_send_text(
     spawn_transfer(identity, device, host, transfer, events_tx)
 }
 
+/// A paired device is identified by its certificate: never send to it over an
+/// unencrypted channel, which anyone on the network can claim.
+pub(super) fn refuse_plain_http(device: &StatefulDevice, paired: bool) -> Result<(), String> {
+    let plain = device
+        .get_best_channel()
+        .and_then(|channel| channel.http())
+        .is_some_and(|http| http.protocol == ProtocolType::Http);
+    if paired && plain {
+        return Err(format!(
+            "{}: Đã ghép đôi nhưng chỉ thấy kênh không mã hóa, không gửi",
+            sanitize::single_line(&device.device.alias)
+        ));
+    }
+    Ok(())
+}
+
 fn dialable_host(device: &StatefulDevice) -> Result<String, String> {
     device
         .get_best_channel()
@@ -430,6 +447,10 @@ impl App {
         let Some(device) = self.discovery.device_by_fingerprint(fingerprint) else {
             return;
         };
+        if let Err(reason) = refuse_plain_http(&device, self.storage.paired.contains(fingerprint)) {
+            self.ui.log(Category::Send, &reason);
+            return;
+        }
         match spawn_send(
             &mut self.ui,
             self.storage.identity.clone(),

@@ -73,7 +73,10 @@ Body và phản hồi là JSON UTF-8 (trừ `upload`). Lỗi trả `{"message": 
 Body: [`register-request.json`](giao-thuc-mau/register-request.json) (các trường như mục 3.1, không có `announce`).
 Phản hồi `200`: [`register-response.json`](giao-thuc-mau/register-response.json) (không có `port`, `protocol`).
 Qua HTTPS, `fingerprint` trong body phải bằng vân tay chứng thư client của bắt tay TLS (so không phân biệt hoa thường);
-lệch => vẫn `200` nhưng **bị bỏ qua** (không thêm vào danh sách thiết bị).
+lệch **hoặc không gửi chứng thư client** (chỉ xảy ra khi đang chia sẻ qua trình duyệt) => vẫn `200` nhưng **bị bỏ qua**
+(không thêm vào danh sách thiết bị).
+
+Giới hạn thân yêu cầu: `register` (và `v3/*`) 64 KiB, `prepare-upload` 16 MiB; vượt => `413`.
 
 ### 4.2. `GET info`
 
@@ -143,6 +146,9 @@ Phục vụ trang web "Chia sẻ qua liên kết" cho trình duyệt; client ứ
 
 Người dùng có thể tắt mã hóa trong Cài đặt; khi đó máy chủ chạy HTTP thường, `fingerprint` là chuỗi ngẫu nhiên. Hai
 bên phải cùng chế độ. Client ngoài NÊN dùng `https`.
+
+Vân tay đã xác nhận qua HTTPS gắn với chứng thư: Lotus Share bỏ qua mọi lời khai cùng vân tay qua HTTP thường cho tới khi
+khởi động lại, và khi đang bật mã hóa thì không gửi tệp qua HTTP tới thiết bị yêu thích / đã ghép đôi.
 
 ### 5.3. Chấp nhận client khác trong hệ
 

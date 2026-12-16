@@ -210,19 +210,20 @@ extension RegisterDtoV2Ext on rust_server.RegisterDtoV2 {
   }
 }
 
-extension RegisterResponseDtoExt on rust_model.RegisterResponseDto {
+extension RegisterResultExt on rust_http.ResultWithPublicKeyRegisterResponseDto {
   Device toDevice(String ip, int port, bool https) {
+    // Over HTTPS the certificate is the identity; the token in the body is only a claim.
     return Device(
       signalingId: null,
       ip: ip,
-      version: version,
+      version: body.version,
       port: port,
       https: https,
-      fingerprint: token,
-      alias: alias,
-      deviceModel: deviceModel,
-      deviceType: deviceType?.toDart() ?? DeviceType.desktop,
-      download: hasWebInterface,
+      fingerprint: https ? certFingerprint! : body.token,
+      alias: body.alias,
+      deviceModel: body.deviceModel,
+      deviceType: body.deviceType?.toDart() ?? DeviceType.desktop,
+      download: body.hasWebInterface,
       channels: [HttpChannel(host: ip, port: port, https: https)],
     );
   }

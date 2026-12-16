@@ -103,20 +103,28 @@ class PrepareUploadResult {
 
 class ResultWithPublicKeyRegisterResponseDto {
   final String? publicKey;
+
+  /// SHA-256 của chứng chỉ máy bên kia (chỉ có khi HTTPS): danh tính thật, thay cho giá trị tự khai trong `body`.
+  final String? certFingerprint;
   final RegisterResponseDto body;
 
   const ResultWithPublicKeyRegisterResponseDto({
     this.publicKey,
+    this.certFingerprint,
     required this.body,
   });
 
   @override
-  int get hashCode => publicKey.hashCode ^ body.hashCode;
+  int get hashCode => publicKey.hashCode ^ certFingerprint.hashCode ^ body.hashCode;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is ResultWithPublicKeyRegisterResponseDto && runtimeType == other.runtimeType && publicKey == other.publicKey && body == other.body;
+      other is ResultWithPublicKeyRegisterResponseDto &&
+          runtimeType == other.runtimeType &&
+          publicKey == other.publicKey &&
+          certFingerprint == other.certFingerprint &&
+          body == other.body;
 }
 
 @freezed
