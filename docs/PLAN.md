@@ -191,7 +191,9 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
       👤 thử máy Windows: thấy chấm than ở khay + thanh tác vụ khi chạy bản N-1
 - [x] `network-egress.json` (NB1R, ADR-0004 mục 2.8) TRƯỚC bản phát hành có CN2 (16/12/2026, nhánh `feat/cn2-network-egress`: 19 -> 0 vi
       phạm, cổng 5f ĐẠT; gỡ máy chủ tín hiệu/STUN WebRTC mặc định, Android `allowBackup="false"` + bỏ `usesCleartextTraffic`, bảng ở
-      `docs/ARCHITECTURE.md`, trang `/privacy/` thêm dòng tải cập nhật). Còn của NB1R: test chế độ máy bay + đo proxy (mục Test 2.7)
+      `docs/ARCHITECTURE.md`, trang `/privacy/` thêm dòng tải cập nhật). NB1R phần CLI/lõi XONG 16/12/2026
+      (`tools/do_mang_ngoai.py`, CI job `rust`: mất Internet vẫn gửi/nhận, gói ra ngoài chỉ là DNS kiểm bản mới). Còn 👤 app Windows + Android: bật chế độ
+      máy bay rồi bật lại Wi-Fi không có Internet, gửi/nhận hai chiều, và đo proxy một lượt
 - [x] Đồng bộ quy ước 13.95.2 (15/12/2026, nhánh `chore/sync-quy-uoc-13.95`): LO-0033 (gọi `.standards/scripts/check-install-update.sh`,
       bỏ `scripts/cong-cai-dat.sh`), HD-0211 phần CI (`version_raise`, `kenh-phat-hanh.yml`, `--kiem-da-noi` ở job `prepare`), HD-0180
       (website/README gỡ macOS/iOS + cổng `check-nen-tang-dung.py`), HD-0158 (cổng `check-logo-nen.py`), HD-0148 (4 vai trò token mới)

@@ -109,6 +109,11 @@ jobs:
         run: cargo clippy --package localsend-cli --all-targets -- -D warnings
       - name: Test (CLI)
         run: cargo test --package localsend-cli
+      - name: Chế độ máy bay + đo đường mạng ra ngoài (CLI, NB1R)
+        # sudo: runner chặn user namespace không đặc quyền. Mạng giả nằm trong namespace riêng, không đụng mạng của runner.
+        run: |
+          cargo build --package localsend-cli
+          sudo python3 -I tools/do_mang_ngoai.py target/debug/lotus-share-cli
       - name: Check (plugin crate)
         run: cargo check --package rust_lib_localsend_app
 
