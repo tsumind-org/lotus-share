@@ -30,6 +30,28 @@ impl TargetSelector {
         })
     }
 
+    /// Names are chosen by each device. When a paired device carries the
+    /// requested name, only that device may answer to it.
+    pub(super) fn check_paired_name<'a>(
+        &self,
+        fingerprint: &str,
+        paired: impl Iterator<Item = (&'a str, &'a str)>,
+    ) -> Result<(), String> {
+        let Self::Alias(alias) = self else {
+            return Ok(());
+        };
+        let owners: Vec<&str> = paired
+            .filter(|(_, name)| name == alias)
+            .map(|(owner, _)| owner)
+            .collect();
+        if owners.is_empty() || owners.contains(&fingerprint) {
+            return Ok(());
+        }
+        Err(format!(
+            "Thiết bị đang trả lời {self} không phải thiết bị đã ghép đôi cùng tên, không gửi"
+        ))
+    }
+
     pub(super) fn resolve(&self, devices: &[StatefulDevice]) -> Result<String, String> {
         let matching: Vec<&StatefulDevice> = devices
             .iter()
@@ -111,6 +133,16 @@ mod tests {
             TargetSelector::parse("192.168.27.26").unwrap(),
             TargetSelector::Ip(IpAddr::V4(Ipv4Addr::new(192, 168, 27, 26)))
         );
+    }
+
+    #[test]
+    fn a_paired_name_only_resolves_to_the_paired_device() {
+        let selector = TargetSelector::parse("Laptop").unwrap();
+        let paired = || [("AA", "Laptop")].into_iter();
+
+        assert!(selector.check_paired_name("AA", paired()).is_ok());
+        assert!(selector.check_paired_name("BB", paired()).is_err());
+        assert!(selector.check_paired_name("BB", std::iter::empty()).is_ok());
     }
 
     #[test]

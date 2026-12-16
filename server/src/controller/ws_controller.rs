@@ -72,8 +72,10 @@ pub async fn ws_handler(
 
     // `X-Forwarded-For` is chosen by the client unless a reverse proxy of ours overwrites it, and it picks
     // the signaling room (GHSA-w25f-p33v-mqf4): only trusted when the operator says there is such a proxy.
-    let ip = std::env::var_os("LOTUS_SIGNALING_TRUST_PROXY")
-        .and_then(|_| headers.get("x-forwarded-for"))
+    let ip = std::env::var("LOTUS_SIGNALING_TRUST_PROXY")
+        .is_ok_and(|v| v == "1")
+        .then(|| headers.get("x-forwarded-for"))
+        .flatten()
         .and_then(|v| v.to_str().ok())
         .and_then(|v| v.split(',').next_back())
         .and_then(|v| IpAddr::from_str(v.trim()).ok())
