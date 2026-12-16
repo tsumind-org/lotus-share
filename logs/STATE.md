@@ -13,7 +13,7 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] **ƯU TIÊN CAO - phiếu HD-0222** (nhận 16/12/2026, chưa bắt đầu): rà 10 advisory đã công bố của LocalSend với mã còn giữ (vá hoặc ghi
+- [ ] **ƯU TIÊN CAO - phiếu HD-0222** (16/12/2026: ĐÃ VÁ mã, PR nhánh `fix/danh-tinh-thiet-bi`; CÒN phát hành bản vá + workflow theo dõi, xem mục Kết quả của phiếu): rà 10 advisory đã công bố của LocalSend với mã còn giữ (vá hoặc ghi
       "không ảnh hưởng: <lý do>"; mức cao chạm mã còn giữ ⇒ vá + phát hành theo `SECURITY.md`), rồi áp workflow theo dõi advisory (cần đồng bộ
       quy ước >= 13.100.0). Làm TRƯỚC trang Ủng hộ website và TRƯỚC bản phát hành kế. `logs/handover/20261216_HD-0222_*.md`.
 - [x] **Phiên 09/12/2026**: XD-0035 - chủ dự án chốt danh tính commit agent `Tsu MIND <291851597+tsumind-tsudev@users.noreply.github.com>`
