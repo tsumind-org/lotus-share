@@ -32,16 +32,60 @@ private const val ERROR_CANCELLED = "UPDATE_CANCELLED"
 private const val ERROR_STORAGE = "UPDATE_STORAGE"
 private const val ERROR_FAILED = "UPDATE_FAILED"
 
+/// Phiên đã `commit` mà không có kết quả sau chừng này thời gian app ở trước mặt ⇒ coi như kẹt (KN-0063, APP_INTEGRITY.md 2.7.2).
+private const val STUCK_TIMEOUT_MS = 60_000L
+
 /// Mọi trạng thái chỉ đọc/ghi trên luồng chính; luồng nền chỉ kiểm và chép tệp rồi đăng kết quả về.
 /// Một đối tượng cho cả tiến trình: Activity tạo lại không được mở lượt cài song song.
 object UpdateInstaller {
     private class Attempt(val context: Context, val onDone: (String?) -> Unit) {
         /// Khác `null` sau khi phiên đã `commit`, đang chờ hệ điều hành/người dùng.
         var sessionId: Int? = null
+
+        /// Đã ghi xong nhưng app đang ở nền: Android chặn im lặng màn xác nhận khi `commit` lúc này (KN-0063) ⇒ giữ phiên,
+        /// `commit` khi [MainActivity] trở lại RESUMED.
+        var waiting: Pair<Int, Long>? = null
     }
 
     private val main = Handler(Looper.getMainLooper())
     private var current: Attempt? = null
+
+    /// [MainActivity] đang RESUMED (chỉ đọc/ghi trên luồng chính).
+    private var resumed = false
+    private val giveUp = Runnable { giveUpStuckSession() }
+
+    /// Gọi từ [MainActivity.onResume]: `commit` phiên đang chờ, hoặc đếm lại hết giờ cho phiên đã `commit`.
+    fun onResumed() {
+        resumed = true
+        val attempt = current ?: return
+        val waiting = attempt.waiting
+        if (waiting != null) {
+            attempt.waiting = null
+            commit(attempt, waiting.first, waiting.second)
+        } else if (attempt.sessionId != null) {
+            armTimeout()
+        }
+    }
+
+    /// Gọi từ [MainActivity.onPause]: màn xác nhận của Android che app cũng làm app tạm dừng - không đếm giờ lúc đó.
+    fun onPaused() {
+        resumed = false
+        main.removeCallbacks(giveUp)
+    }
+
+    private fun armTimeout() {
+        main.removeCallbacks(giveUp)
+        main.postDelayed(giveUp, STUCK_TIMEOUT_MS)
+    }
+
+    /// Màn xác nhận bị chặn hoặc bị bỏ (phím Home) thì Android không báo gì: huỷ phiên, trả modal về để bấm lại.
+    private fun giveUpStuckSession() {
+        val attempt = current ?: return
+        val sessionId = attempt.sessionId ?: return
+        runCatching { attempt.context.packageManager.packageInstaller.abandonSession(sessionId) }
+        Relaunch.clearExpected(attempt.context)
+        complete(attempt, ERROR_CANCELLED)
+    }
 
     /// Kiến trúc theo mô tả gói; `null` = không có gói cho máy này.
     fun arch(): String? = when (Build.SUPPORTED_ABIS.firstOrNull()) {
@@ -100,6 +144,11 @@ object UpdateInstaller {
     private fun complete(attempt: Attempt, error: String?) {
         if (current !== attempt) return
         current = null
+        main.removeCallbacks(giveUp)
+        attempt.waiting?.let { waiting ->
+            attempt.waiting = null
+            runCatching { attempt.context.packageManager.packageInstaller.abandonSession(waiting.first) }
+        }
         attempt.onDone(error)
     }
 
@@ -190,9 +239,17 @@ object UpdateInstaller {
             }
         }
         if (written) {
-            main.post { commit(attempt, sessionId, nextVersionCode) }
+            main.post { commitWhenResumed(attempt, sessionId, nextVersionCode) }
         } else {
             finish(attempt, ERROR_REJECTED)
+        }
+    }
+
+    private fun commitWhenResumed(attempt: Attempt, sessionId: Int, nextVersionCode: Long) {
+        if (current === attempt && !resumed) {
+            attempt.waiting = Pair(sessionId, nextVersionCode)
+        } else {
+            commit(attempt, sessionId, nextVersionCode)
         }
     }
 
@@ -214,6 +271,7 @@ object UpdateInstaller {
                 it.commit(PendingIntent.getActivity(context, sessionId, intent, flags, creatorOptions()).intentSender)
             }
             attempt.sessionId = sessionId
+            if (resumed) armTimeout()
         } catch (e: Exception) {
             runCatching { installer.abandonSession(sessionId) }
             complete(attempt, ERROR_FAILED)
