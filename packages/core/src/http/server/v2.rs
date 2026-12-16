@@ -15,7 +15,7 @@ use crate::http::server::common::session::{
 };
 use crate::http::server::PeerIp;
 use crate::http::server::{common, AppState, RequestClientInfo, V2State};
-use crate::model::discovery::PROTOCOL_VERSION_V2;
+use crate::model::discovery::{ProtocolType, PROTOCOL_VERSION_V2};
 use crate::model::transfer::FileDto;
 use crate::util::filename;
 use hyper::body::Incoming;
@@ -169,7 +169,9 @@ pub(crate) async fn register(
         Some(cert_fingerprint) => payload.fingerprint.to_ascii_uppercase() == cert_fingerprint,
         // TLS without a certificate (possible while the web pages are served)
         // proves nothing, so the claim is not trusted (GHSA-hxmj-fjxh-v795).
-        None => !client_info.tls,
+        // Without TLS only a plain HTTP registration is taken: a claim of
+        // `https` would be stored as a certificate-proven channel.
+        None => !client_info.tls && payload.protocol == ProtocolType::Http,
     };
 
     if let Some(v2) = &state.v2 {
@@ -191,7 +193,7 @@ pub(crate) async fn register(
             }
         } else {
             tracing::warn!(
-                "Ignoring register from {}: claimed fingerprint does not match the client certificate",
+                "Ignoring register from {}: its certificate does not prove the claimed identity",
                 client_info.ip
             );
         }

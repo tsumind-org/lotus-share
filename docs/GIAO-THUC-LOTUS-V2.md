@@ -74,7 +74,7 @@ Body: [`register-request.json`](giao-thuc-mau/register-request.json) (các trư�
 Phản hồi `200`: [`register-response.json`](giao-thuc-mau/register-response.json) (không có `port`, `protocol`).
 Qua HTTPS, `fingerprint` trong body phải bằng vân tay chứng thư client của bắt tay TLS (so không phân biệt hoa thường);
 lệch **hoặc không gửi chứng thư client** (chỉ xảy ra khi đang chia sẻ qua trình duyệt) => vẫn `200` nhưng **bị bỏ qua**
-(không thêm vào danh sách thiết bị).
+(không thêm vào danh sách thiết bị). Qua HTTP thường, đăng ký khai `protocol: "https"` cũng bị bỏ qua.
 
 Giới hạn thân yêu cầu: `register` (và `v3/*`) 64 KiB, `prepare-upload` 16 MiB; vượt => `413`.
 
