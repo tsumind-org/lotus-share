@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "product": "lotus-share",
+  "update_hosts": [
+    "lotus.tsumind.com",
+    "lotus.tsudev.com",
+    "tsumind.com",
+    "github.com",
+    "release-assets.githubusercontent.com"
+  ],
+  "store": [],
+  "local_network": true,
+  "allow_open_in_browser": [
+    "lotus.tsumind.com",
+    "tsumind.com",
+    "github.com",
+    "www.apple.com"
+  ],
+  "exceptions": [],
+  "os_components": [],
+  "scan_exclude": [
+    "packages/localsend_isolates/rust_builder/cargokit/build_tool/**",
+    "tools/**",
+    "website/scripts/**"
+  ]
+}

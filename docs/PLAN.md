@@ -173,8 +173,9 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 - [ ] `app-integrity.json` (`install_scope: per-user`, `silent_update`), `docs/ARCHITECTURE.md` bảng 3 thư mục (15/12/2026: `silent_update: true`
       + `silent_test` + `relaunch` đã khai; còn bảng 3 thư mục)
 - [ ] Huy hiệu bản cũ vàng/đỏ `update_gate.badge` (APP_INTEGRITY 2.6, cổng nhắc từ 13.98.0) TRƯỚC bản phát hành có CN2
-- [ ] `network-egress.json` (NB1R, ADR-0004 mục 2.8) TRƯỚC bản phát hành có CN2: đo 15/12 cổng `check-network-egress.sh` còn 19 vi phạm cũ
-      (máy chủ tín hiệu WebRTC `signal.*` ghép chuỗi, `allowBackup`, `usesCleartextTraffic`, tệp macOS, script website) - PR riêng
+- [x] `network-egress.json` (NB1R, ADR-0004 mục 2.8) TRƯỚC bản phát hành có CN2 (16/12/2026, nhánh `feat/cn2-network-egress`: 19 -> 0 vi
+      phạm, cổng 5f ĐẠT; gỡ máy chủ tín hiệu/STUN WebRTC mặc định, Android `allowBackup="false"` + bỏ `usesCleartextTraffic`, bảng ở
+      `docs/ARCHITECTURE.md`, trang `/privacy/` thêm dòng tải cập nhật). Còn của NB1R: test chế độ máy bay + đo proxy (mục Test 2.7)
 - [x] Đồng bộ quy ước 13.95.2 (15/12/2026, nhánh `chore/sync-quy-uoc-13.95`): LO-0033 (gọi `.standards/scripts/check-install-update.sh`,
       bỏ `scripts/cong-cai-dat.sh`), HD-0211 phần CI (`version_raise`, `kenh-phat-hanh.yml`, `--kiem-da-noi` ở job `prepare`), HD-0180
       (website/README gỡ macOS/iOS + cổng `check-nen-tang-dung.py`), HD-0158 (cổng `check-logo-nen.py`), HD-0148 (4 vai trò token mới)

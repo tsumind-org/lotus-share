@@ -12,6 +12,7 @@
 
 # 3. Tên miền tsudev.com còn giữ có chủ đích (phiếu 20261201-TMD1): host cũ trong ten-mien.json (dự phòng tới TM11).
 ^ten-mien\.json:[0-9]*:  "trangSanPhamCu":
+^network-egress\.json:[0-9]*:    "lotus\.tsudev\.com",$
 ^scripts/nhap-token-cloudflare\.sh:[0-9]*:.*\(Specific zone\|zone cũ vẫn cần\).*tsudev\.com
 
 # 4. Định danh cài đặt com.tsudev.* (B8, phiếu DL1, quyết định 09/12/2026): Linux APPLICATION_ID + wmClass, macOS/iOS bundle ID

@@ -33,4 +33,10 @@ Số đo là điểm khởi đầu: có thể gồm liên kết tài liệu, kh�
 
 ## Kết quả (phiên repo điền)
 
--
+- 16/12/2026 (nhánh `feat/cn2-network-egress`): `network-egress.json` ở gốc repo, `check-network-egress.sh` ĐẠT (19 -> 0 vi phạm).
+  Kiểm kê: E1 `lotus.tsumind.com/phien-ban.json` (+ `lotus.tsudev.com` dự phòng tới TM11); E2 `github.com` + `release-assets.githubusercontent.com`
+  (ghim `ALLOWED_HOSTS` lõi Rust); E4 multicast + HTTPS nội bộ; không tài khoản/telemetry/báo lỗi mạng/SDK mạng bên thứ ba/phông CDN.
+  Đã gỡ: máy chủ tín hiệu + STUN WebRTC mặc định (tính năng tắt lúc biên dịch; bật lại cần ADR E5). Android `allowBackup="false"`,
+  bỏ `usesCleartextTraffic`. Liên kết chú thích Swift macOS bỏ scheme. `scan_exclude`: công cụ dựng (`tools/`, `website/scripts/`, cargokit).
+  Bảng ở `docs/ARCHITECTURE.md`; `/privacy/` đã có bảng kết nối, thêm dòng tải cập nhật.
+- Còn: test chế độ máy bay + đo proxy trước phát hành (PLAN CN2 mục Test 2.7). Không có tài khoản trên máy chủ nên không cần xoá/xuất.

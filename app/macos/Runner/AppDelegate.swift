@@ -273,7 +273,7 @@ class AppDelegate: FlutterAppDelegate {
     override func application(_ sender: NSApplication, openFile filename: String) -> Bool {
         /**
          Although file URLs shared via the dock icon or the "open with" file menu item already contain access permission, we pass this through the bookmark mechanism for uniformity and readability of the code with URLs shared from the share extension.
-         - SeeAlso: [Enabling App Sandbox#Enabling User-Selected File Access](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/EnablingAppSandbox.html#//apple_ref/doc/uid/TP40011195-CH4-SW6)
+         - SeeAlso: [Enabling App Sandbox#Enabling User-Selected File Access](developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/EnablingAppSandbox.html#//apple_ref/doc/uid/TP40011195-CH4-SW6)
          - SeeAlso: [``Shared/createBookmarkForFile(at:)``](x-source-tag://create-bookmark-func)
          */
         if let fileBookmark = createBookmarkForFile(at: URL(fileURLWithPath: filename)) {

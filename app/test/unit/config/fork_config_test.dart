@@ -20,12 +20,14 @@ void main() {
     }
   });
 
-  test('liên kết sản phẩm và máy chủ tín hiệu không phụ thuộc localsend.org', () {
-    for (final url in [forkHomepageUrl, forkPrivacyUrl, forkRepositoryUrl, forkReleasesUrl, forkEcosystemUrl, ...forkDefaultSignalingServers]) {
+  test('liên kết sản phẩm không phụ thuộc localsend.org', () {
+    for (final url in [forkHomepageUrl, forkPrivacyUrl, forkRepositoryUrl, forkReleasesUrl, forkEcosystemUrl]) {
       expect(_isTsuMind(Uri.parse(url)), isTrue, reason: url);
     }
-    for (final url in forkDefaultStunServers) {
-      expect(url, isNot(contains('localsend')), reason: url);
-    }
+  });
+
+  test('không ghim máy chủ tín hiệu/STUN internet (ADR-0008: chỉ E1-E5, WebRTC cần ADR E5)', () {
+    expect(forkDefaultSignalingServers, isEmpty);
+    expect(forkDefaultStunServers, isEmpty);
   });
 }
