@@ -310,13 +310,6 @@
     "packagers": "Paketləyənlər",
     "translators": "Tərcüməçilər"
   },
-  "donationPage": {
-    "title": "İanə et",
-    "info": "Lotus Share pulsuz, açıq mənbəlidir və heç bir reklam yoxdur. Proqramı bəyənirsinizsə, ianə ilə inkişafını dəstəkləyə bilərsiniz.",
-    "donate": "{amount} ianə et",
-    "thanks": "Çox təşəkkür edirəm!",
-    "restore": "Satın almaları bərpa et"
-  },
   "changelogPage": {
     "title": "Versiya jurnalı"
   },

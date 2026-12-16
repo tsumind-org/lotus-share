@@ -310,13 +310,6 @@
     "packagers": "Distributeurs",
     "translators": "Vertalers"
   },
-  "donationPage": {
-    "title": "Doneren",
-    "info": "Lotus Share is gratis, opensource en advertentievrij. Als je de app graag gebruikt, kun je de ontwikkeling steunen middels een donatie.",
-    "donate": "{amount} doneren",
-    "thanks": "Ontzettend bedankt!",
-    "restore": "Aankoop herstellen"
-  },
   "changelogPage": {
     "title": "Wijzigingenoverzicht"
   },

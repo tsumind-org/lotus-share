@@ -269,13 +269,6 @@
     "packagers": "Pacálaithe",
     "translators": "Aistritheoirí"
   },
-  "donationPage": {
-    "title": "Tabhair Síntiús",
-    "info": "Tá Lotus Share saor in aisce, foinse oscailte agus gan aon fhógraí. Más maith leat an aip, is féidir leat tacú leis an bhforbairt le síntiús.",
-    "donate": "Tabhair síntiús {amount}",
-    "thanks": "Go raibh míle maith agat!",
-    "restore": "Athchóirigh an ceannachán"
-  },
   "changelogPage": {
     "title": "Log Athruithe"
   },

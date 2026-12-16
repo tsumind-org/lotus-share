@@ -13,10 +13,12 @@ import 'package:localsend_app/provider/selection/selected_receiving_files_provid
 import 'package:localsend_app/provider/settings_provider.dart';
 import 'package:localsend_app/util/device_type_ext.dart';
 import 'package:localsend_app/util/favorites.dart';
+import 'package:localsend_app/util/link_policy.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
 import 'package:localsend_app/util/native/taskbar_helper.dart';
 import 'package:localsend_app/util/ui/snackbar.dart';
 import 'package:localsend_app/widget/device_bage.dart';
+import 'package:localsend_app/widget/dialogs/open_external_dialog.dart';
 import 'package:localsend_app/widget/responsive_list_view.dart';
 import 'package:localsend_isolates/model/device.dart';
 import 'package:localsend_isolates/model/dto/file_dto.dart';
@@ -24,7 +26,6 @@ import 'package:localsend_isolates/model/session_status.dart';
 import 'package:refena_flutter/addons.dart';
 import 'package:refena_flutter/refena_flutter.dart';
 import 'package:routerino/routerino.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class ReceivePageVm {
   final SessionStatus? status;
@@ -34,7 +35,9 @@ class ReceivePageVm {
   final bool showSenderInfo;
   final List<FileDto> files;
   final String? message;
-  final bool isLink;
+
+  /// Liên kết trong tin nhắn đã qua kiểm cú pháp ([receivedLink]); `null` ⇒ chỉ hiện văn bản và nút Chép.
+  final Uri? link;
   final void Function() onAccept;
   final void Function() onDecline;
   final void Function() onClose;
@@ -48,7 +51,7 @@ class ReceivePageVm {
     required this.onAccept,
     required this.onDecline,
     required this.onClose,
-  }) : isLink = message != null && !message.trim().contains(RegExp(r'\s')) && (Uri.tryParse(message.trim())?.isAbsolute ?? false);
+  }) : link = message == null ? null : receivedLink(message);
 }
 
 class ReceivePage extends StatefulWidget {
@@ -151,7 +154,7 @@ class _ReceivePageState extends State<ReceivePage> with Refena {
                                     children: [
                                       Text(
                                         vm.message != null
-                                            ? (vm.isLink ? t.receivePage.subTitleLink : t.receivePage.subTitleMessage)
+                                            ? (vm.link != null ? t.receivePage.subTitleLink : t.receivePage.subTitleMessage)
                                             : t.receivePage.subTitle(n: vm.files.length),
                                         style: smallUi ? null : Theme.of(context).textTheme.titleLarge,
                                         textAlign: TextAlign.center,
@@ -239,15 +242,16 @@ class _ReceivePageState extends State<ReceivePage> with Refena {
                                                   icon: Icon(Icons.copy),
                                                   label: Text(t.general.copy),
                                                 ),
-                                                if (vm.isLink)
+                                                if (vm.link case final link?)
                                                   ElevatedButton.icon(
                                                     style: ElevatedButton.styleFrom(
                                                       backgroundColor: Theme.of(context).colorScheme.primary,
                                                       foregroundColor: Theme.of(context).colorScheme.onPrimary,
                                                     ),
-                                                    onPressed: () {
-                                                      // ignore: discarded_futures
-                                                      launchUrl(Uri.parse(vm.message!), mode: LaunchMode.externalApplication);
+                                                    onPressed: () async {
+                                                      if (!await openReceivedLink(context, link) || !context.mounted) {
+                                                        return;
+                                                      }
                                                       vm.onAccept();
                                                       context.global.dispatch(NavigateAction.popUntil<WebSharePage>());
                                                     },

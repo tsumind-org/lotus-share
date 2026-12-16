@@ -310,13 +310,6 @@
     "packagers": "Paketleyiciler",
     "translators": "Çevirmenler"
   },
-  "donationPage": {
-    "title": "Bağış yap",
-    "info": "Lotus Share ücretsiz, açık kaynaklı ve reklamsız bir uygulamadır. Eğer uygulamayı beğendiyseniz, bağış yaparak uygulamanın gelişimine katkıda bulunabilirsiniz.",
-    "donate": "Bağışta bulun {amount}",
-    "thanks": "Çok teşekkür ederim!",
-    "restore": "Satın alınanları geri yükle"
-  },
   "changelogPage": {
     "title": "Değişiklik günlüğü"
   },

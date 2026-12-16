@@ -310,13 +310,6 @@
     "packagers": "Paketlovchilar",
     "translators": "Tarjimonlar"
   },
-  "donationPage": {
-    "title": "Xayriya",
-    "info": "Lotus Share bepul, ochiq manbali va reklamasiz. Agar ilova sizga yoqqan boʻlsa, xayriya bilan rivojlanishni qoʻllab-quvvatlashingiz mumkin.",
-    "donate": "{amount} xayriya qilish",
-    "thanks": "Katta rahmat!",
-    "restore": "Xaridni tiklash"
-  },
   "changelogPage": {
     "title": "Oʻzgarishlar tarixi"
   },

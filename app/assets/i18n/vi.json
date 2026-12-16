@@ -312,13 +312,6 @@
     "packagers": "Người đóng gói",
     "translators": "Người dịch"
   },
-  "donationPage": {
-    "title": "Ủng hộ",
-    "info": "Lotus Share miễn phí, mã nguồn mở, không quảng cáo. Nếu thấy hữu ích, hãy theo dõi và ủng hộ dự án qua các trang của TsuMIND dưới đây.",
-    "donate": "Ủng hộ {amount}",
-    "thanks": "Xin chân thành cảm ơn!",
-    "restore": "Khôi phục giao dịch"
-  },
   "changelogPage": {
     "title": "Lịch sử thay đổi"
   },
@@ -595,7 +588,6 @@
     "selectMultipleApps": "Chọn nhiều ứng dụng",
     "error": "Lỗi: {message}",
     "pinTooShort": "Mã PIN cần ít nhất {n} ký tự",
-    "donationVoluntary": "Ủng hộ tự nguyện, 100% tới nhà phát triển, không mở khóa tính năng nào.",
     "addApps(param=n)": {
       "other": "Thêm {n} ứng dụng"
     },
@@ -664,6 +656,26 @@
       "characters(param=n)": {
         "other": "{n} ký tự"
       }
+    },
+    "openExternal": {
+      "title": "Mở {destination} trên {host}?",
+      "body": "Lotus Share sẽ mở trình duyệt của bạn tới địa chỉ dưới đây. Bạn có thể quay lại Lotus Share bất cứ lúc nào.",
+      "bodyReceived": "Liên kết này do thiết bị khác gửi tới. Chỉ mở khi bạn tin người gửi và nhận ra địa chỉ dưới đây.",
+      "open": "Mở {destination}",
+      "homepage": "trang chủ",
+      "product": "trang sản phẩm",
+      "privacy": "chính sách quyền riêng tư",
+      "terms": "điều khoản sử dụng",
+      "download": "trang tải về",
+      "support": "trang ủng hộ",
+      "link": "liên kết"
+    },
+    "support": {
+      "title": "Ủng hộ tính năng mới",
+      "intro": "Lotus Share được tác giả xây dựng từ nhu cầu thực tế hằng ngày và phát hành miễn phí, không quảng cáo, không thu thập dữ liệu.",
+      "reason": "Nếu Lotus Share có ích với bạn, khoản ủng hộ giúp tác giả có thêm thời gian phát triển tính năng mới cho Lotus Share. Ủng hộ là tự nguyện và không mở khoá gì thêm: mọi tính năng vẫn miễn phí cho tất cả mọi người.",
+      "channel": "Kênh ủng hộ được công bố duy nhất tại tsumind.com.",
+      "open": "Mở trang ủng hộ"
     }
   }
 }

@@ -79,8 +79,6 @@ class TranslationsVi extends Translations with BaseTranslations<AppLocale, Trans
   @override
   late final _Translations$aboutPage$vi aboutPage = _Translations$aboutPage$vi._(_root);
   @override
-  late final _Translations$donationPage$vi donationPage = _Translations$donationPage$vi._(_root);
-  @override
   late final _Translations$changelogPage$vi changelogPage = _Translations$changelogPage$vi._(_root);
   @override
   late final _Translations$whatsNewPage$vi whatsNewPage = _Translations$whatsNewPage$vi._(_root);
@@ -538,26 +536,6 @@ class _Translations$aboutPage$vi extends Translations$aboutPage$en {
   String get translators => 'Người dịch';
 }
 
-// Path: donationPage
-class _Translations$donationPage$vi extends Translations$donationPage$en {
-  _Translations$donationPage$vi._(TranslationsVi root) : this._root = root, super.internal(root);
-
-  final TranslationsVi _root; // ignore: unused_field
-
-  // Translations
-  @override
-  String get title => 'Ủng hộ';
-  @override
-  String get info =>
-      'Lotus Share miễn phí, mã nguồn mở, không quảng cáo. Nếu thấy hữu ích, hãy theo dõi và ủng hộ dự án qua các trang của TsuMIND dưới đây.';
-  @override
-  String donate({required Object amount}) => 'Ủng hộ ${amount}';
-  @override
-  String get thanks => 'Xin chân thành cảm ơn!';
-  @override
-  String get restore => 'Khôi phục giao dịch';
-}
-
 // Path: changelogPage
 class _Translations$changelogPage$vi extends Translations$changelogPage$en {
   _Translations$changelogPage$vi._(TranslationsVi root) : this._root = root, super.internal(root);
@@ -877,8 +855,6 @@ class _Translations$lotus$vi extends Translations$lotus$en {
   @override
   String pinTooShort({required Object n}) => 'Mã PIN cần ít nhất ${n} ký tự';
   @override
-  String get donationVoluntary => 'Ủng hộ tự nguyện, 100% tới nhà phát triển, không mở khóa tính năng nào.';
-  @override
   String addApps({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(
     n,
     other: 'Thêm ${n} ứng dụng',
@@ -897,6 +873,10 @@ class _Translations$lotus$vi extends Translations$lotus$en {
   late final _Translations$lotus$backup$vi backup = _Translations$lotus$backup$vi._(_root);
   @override
   late final _Translations$lotus$messageInput$vi messageInput = _Translations$lotus$messageInput$vi._(_root);
+  @override
+  late final _Translations$lotus$openExternal$vi openExternal = _Translations$lotus$openExternal$vi._(_root);
+  @override
+  late final _Translations$lotus$support$vi support = _Translations$lotus$support$vi._(_root);
 }
 
 // Path: receiveTab.infoBox
@@ -1802,6 +1782,58 @@ class _Translations$lotus$messageInput$vi extends Translations$lotus$messageInpu
     n,
     other: '${n} ký tự',
   );
+}
+
+// Path: lotus.openExternal
+class _Translations$lotus$openExternal$vi extends Translations$lotus$openExternal$en {
+  _Translations$lotus$openExternal$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+  final TranslationsVi _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String title({required Object destination, required Object host}) => 'Mở ${destination} trên ${host}?';
+  @override
+  String get body => 'Lotus Share sẽ mở trình duyệt của bạn tới địa chỉ dưới đây. Bạn có thể quay lại Lotus Share bất cứ lúc nào.';
+  @override
+  String get bodyReceived => 'Liên kết này do thiết bị khác gửi tới. Chỉ mở khi bạn tin người gửi và nhận ra địa chỉ dưới đây.';
+  @override
+  String open({required Object destination}) => 'Mở ${destination}';
+  @override
+  String get homepage => 'trang chủ';
+  @override
+  String get product => 'trang sản phẩm';
+  @override
+  String get privacy => 'chính sách quyền riêng tư';
+  @override
+  String get terms => 'điều khoản sử dụng';
+  @override
+  String get download => 'trang tải về';
+  @override
+  String get support => 'trang ủng hộ';
+  @override
+  String get link => 'liên kết';
+}
+
+// Path: lotus.support
+class _Translations$lotus$support$vi extends Translations$lotus$support$en {
+  _Translations$lotus$support$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+  final TranslationsVi _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Ủng hộ tính năng mới';
+  @override
+  String get intro =>
+      'Lotus Share được tác giả xây dựng từ nhu cầu thực tế hằng ngày và phát hành miễn phí, không quảng cáo, không thu thập dữ liệu.';
+  @override
+  String get reason =>
+      'Nếu Lotus Share có ích với bạn, khoản ủng hộ giúp tác giả có thêm thời gian phát triển tính năng mới cho Lotus Share. Ủng hộ là tự nguyện và không mở khoá gì thêm: mọi tính năng vẫn miễn phí cho tất cả mọi người.';
+  @override
+  String get channel => 'Kênh ủng hộ được công bố duy nhất tại tsumind.com.';
+  @override
+  String get open => 'Mở trang ủng hộ';
 }
 
 // Path: settingsTab.general.brightnessOptions

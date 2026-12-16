@@ -310,13 +310,6 @@
     "packagers": "Pakkaajat",
     "translators": "Kääntäjät"
   },
-  "donationPage": {
-    "title": "Lahjoita",
-    "info": "Lotus Share on ilmainen, avoimen lähdekoodin sovellus ilman mainoksia. Voit tukea projektia lahjoituksella, jos pidät sovelluksesta.",
-    "donate": "Lahjoita {amount}",
-    "thanks": "Suuret kiitokset!",
-    "restore": "Palauta ostos"
-  },
   "changelogPage": {
     "title": "Muutosloki"
   },

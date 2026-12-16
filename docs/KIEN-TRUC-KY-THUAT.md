@@ -132,7 +132,7 @@ Slang, source files in `app/assets/i18n/` (`<locale>.json` plus `_missing_transl
 
 ### FOSS build
 
-`in_app_purchase` and the donation UI are stripped for F-Droid by `support/scripts/remove_proprietary_dependencies.sh`, which relies on the `# [FOSS_REMOVE]` pubspec marker and `// [FOSS_REMOVE_START]` / `// [FOSS_REMOVE_END]` comment pairs. Preserve those markers when editing `lib/config/init.dart`, `lib/pages/donation/*`, or `lib/provider/purchase_provider.dart`.
+The app has no in-app purchase and no donation page (removed; support is one dialog that links to `tsumind.com/ung-ho`, ADR-0006). `support/scripts/remove_proprietary_dependencies.sh` still honours the `# [FOSS_REMOVE]` pubspec marker and `// [FOSS_REMOVE_START]` / `// [FOSS_REMOVE_END]` comment pairs in `lib/config/init.dart`; keep them. Every link that leaves the app goes through `lib/widget/dialogs/open_external_dialog.dart` (the only file allowed to import `url_launcher`).
 
 ## Release notes
 

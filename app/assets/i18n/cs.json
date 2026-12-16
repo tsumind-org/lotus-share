@@ -310,13 +310,6 @@
     "packagers": "Baliči",
     "translators": "Překladatelé"
   },
-  "donationPage": {
-    "title": "Darovat",
-    "info": "Lotus Share je zdarma, open source a bez reklam. Pokud se vám aplikace líbí, můžete její vývoj podpořit darem.",
-    "donate": "Darovat {amount}",
-    "thanks": "Děkuji mnohokrát!",
-    "restore": "Obnovit"
-  },
   "changelogPage": {
     "title": "Seznam změn"
   },

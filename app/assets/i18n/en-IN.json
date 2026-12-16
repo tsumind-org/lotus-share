@@ -269,13 +269,6 @@
     "packagers": "Packagers",
     "translators": "Translators"
   },
-  "donationPage": {
-    "title": "Donate",
-    "info": "Lotus Share is free, open-source and without any ads. If you like the app, you can support the development with a donation.",
-    "donate": "Donate {amount}",
-    "thanks": "Thank you very much!",
-    "restore": "Restore purchase"
-  },
   "changelogPage": {
     "title": "Changelog"
   },

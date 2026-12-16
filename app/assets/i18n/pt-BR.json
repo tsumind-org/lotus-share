@@ -310,13 +310,6 @@
     "packagers": "Empacotadores",
     "translators": "Tradutores"
   },
-  "donationPage": {
-    "title": "Doe",
-    "info": "O Lotus Share é gratuito, de código aberto e não tem anúncios. Se tu curte o app, então pense em apoiar o desenvolvimento com uma doação.",
-    "donate": "Doar {amount}",
-    "thanks": "Muito obrigado!",
-    "restore": "Restaurar compra"
-  },
   "changelogPage": {
     "title": "Registro de alterações"
   },

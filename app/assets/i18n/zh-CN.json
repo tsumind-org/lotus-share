@@ -310,13 +310,6 @@
     "packagers": "打包者",
     "translators": "翻译者"
   },
-  "donationPage": {
-    "title": "捐赠",
-    "info": "Lotus Share 免费、开源、无广告。如果您喜欢这款应用程序，可以捐款支持开发。",
-    "donate": "捐款 {amount}",
-    "thanks": "非常感谢您的支持！",
-    "restore": "恢复购买"
-  },
   "changelogPage": {
     "title": "更新日志"
   },

@@ -67,6 +67,12 @@ jobs:
       - name: Test (app)
         working-directory: app
         run: flutter test
+      # PRODUCT_POLICY 3.7 (ADR-0030 mục 3.3): bản Google Play/App Store không có nút Ủng hộ (bỏ lúc biên dịch).
+      - name: Test bản cửa hàng không có nút Ủng hộ (TSU_KENH=play, appstore)
+        working-directory: app
+        run: |
+          flutter test --dart-define=TSU_KENH=play test/widget/open_external_dialog_test.dart
+          flutter test --dart-define=TSU_KENH=appstore test/widget/open_external_dialog_test.dart
       - name: Dependencies (localsend_isolates)
         working-directory: packages/localsend_isolates
         run: flutter pub get

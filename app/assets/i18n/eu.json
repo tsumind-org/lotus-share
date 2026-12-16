@@ -310,13 +310,6 @@
     "packagers": "Paketatzaileak",
     "translators": "Itzultzaileak"
   },
-  "donationPage": {
-    "title": "Egin dohaintza",
-    "info": "Lotus Share doakoa da, kode irekikoa eta iragarkirik gabea. Aplikazioa gustuko baduzu, garapena dohaintza batekin lagun dezakezu.",
-    "donate": "Eman {amount}",
-    "thanks": "Eskerrik asko!",
-    "restore": "Berreskuratu erosketa"
-  },
   "changelogPage": {
     "title": "Aldaketak"
   },

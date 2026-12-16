@@ -312,13 +312,6 @@
     "packagers": "Packagers",
     "translators": "Translators"
   },
-  "donationPage": {
-    "title": "Donate",
-    "info": "Lotus Share is free, open-source and without any ads. If you like the app, follow and support the project on the TsuMIND pages below.",
-    "donate": "Donate {amount}",
-    "thanks": "Thank you very much!",
-    "restore": "Restore purchase"
-  },
   "changelogPage": {
     "title": "Changelog"
   },
@@ -587,7 +580,6 @@
     "selectMultipleApps": "Select multiple apps",
     "error": "Error: {message}",
     "pinTooShort": "PIN must be at least {n} characters",
-    "donationVoluntary": "Donations are voluntary, go 100% to the developer and do not unlock any features.",
     "addApps(param=n)": {
       "one": "Add {n} app",
       "other": "Add {n} apps"
@@ -658,6 +650,26 @@
         "one": "{n} character",
         "other": "{n} characters"
       }
+    },
+    "openExternal": {
+      "title": "Open the {destination} on {host}?",
+      "body": "Lotus Share will open your browser at the address below. You can return to Lotus Share at any time.",
+      "bodyReceived": "This link was sent by another device. Open it only if you trust the sender and recognise the address below.",
+      "open": "Open the {destination}",
+      "homepage": "homepage",
+      "product": "product page",
+      "privacy": "privacy policy",
+      "terms": "terms of use",
+      "download": "download page",
+      "support": "support page",
+      "link": "link"
+    },
+    "support": {
+      "title": "Support new features",
+      "intro": "Lotus Share is built from real everyday needs and released for free, with no ads and no data collection.",
+      "reason": "If Lotus Share is useful to you, your support gives the author more time to develop new features for it. Support is voluntary and unlocks nothing: every feature stays free for everyone.",
+      "channel": "Support channels are only published at tsumind.com.",
+      "open": "Open the support page"
     }
   }
 }

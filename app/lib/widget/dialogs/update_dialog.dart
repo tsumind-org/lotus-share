@@ -18,6 +18,7 @@ import 'package:localsend_app/util/native/update_badge.dart';
 import 'package:localsend_app/util/update_channel.dart';
 import 'package:localsend_app/util/update_check.dart';
 import 'package:localsend_app/util/update_flow.dart';
+import 'package:localsend_app/widget/dialogs/open_external_dialog.dart';
 import 'package:localsend_app/widget/dialogs/unofficial_dialog.dart';
 import 'package:localsend_isolates/model/session_status.dart';
 import 'package:localsend_isolates/rust/api/update.dart' show cleanUpdateCache;
@@ -25,7 +26,6 @@ import 'package:localsend_isolates/util/file_size_helper.dart';
 import 'package:logging/logging.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:refena_flutter/refena_flutter.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 final _logger = Logger('UpdateDialog');
 
@@ -236,10 +236,6 @@ Future<void> _exitForUpdate(Ref ref) async {
   exit(0);
 }
 
-Future<void> _openManualDownload() async {
-  await launchUrl(Uri.parse(updateDownloadUrl), mode: LaunchMode.externalApplication);
-}
-
 /// Modal cập nhật trong vùng giao diện của app (HD-0203: không toàn màn, không luôn-trên-cùng; cửa sổ vẫn thu nhỏ/ẩn được).
 ///
 /// [required]: bản đang dùng đã ngừng hỗ trợ - không có Để sau; Back trên Android đưa app về nền. Kênh tự cập nhật
@@ -328,7 +324,10 @@ class _UpdateDialogState extends State<UpdateDialog> {
       body = t.lotus.updateAvailable.body(current: widget.current);
     }
 
-    final manualButton = TextButton(onPressed: _openManualDownload, child: Text(strings.manual));
+    final manualButton = TextButton(
+      onPressed: () async => openExternal(context, updateDownloadUrl, destination: t.lotus.openExternal.download),
+      child: Text(strings.manual),
+    );
     // Modal khoá không giam dữ liệu (APP_INTEGRITY I6).
     final exportButton = TextButton(onPressed: () async => exportSettingsBackup(context), child: Text(t.lotus.updateRequired.export));
     final List<Widget> actions;
@@ -342,7 +341,7 @@ class _UpdateDialogState extends State<UpdateDialog> {
             manualButton,
             FilledButton(onPressed: flow.start, child: Text(strings.updateNow)),
           ] else
-            FilledButton(onPressed: _openManualDownload, child: Text(t.lotus.updateRequired.download)),
+            FilledButton(onPressed: () async => openUpdatePage(updateDownloadUrl), child: Text(t.lotus.updateRequired.download)),
         ];
       case UpdatePhase.downloading:
         actions = [TextButton(onPressed: flow!.cancel, child: Text(t.general.cancel))];

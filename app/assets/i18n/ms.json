@@ -310,13 +310,6 @@
     "packagers": "Pembungkus",
     "translators": "Penterjemah"
   },
-  "donationPage": {
-    "title": "Derma",
-    "info": "Lotus Share adalah percuma, sumber terbuka dan tanpa iklan. Jika anda menyukai aplikasi ini, anda boleh menyokong pembangunannya dengan derma.",
-    "donate": "Derma {amount}",
-    "thanks": "Terima kasih banyak!",
-    "restore": "Pulihkan pembelian"
-  },
   "changelogPage": {
     "title": "Log perubahan"
   },

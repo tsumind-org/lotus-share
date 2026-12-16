@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:localsend_app/config/fork_config.dart';
 import 'package:localsend_app/gen/strings.g.dart';
 import 'package:localsend_app/pages/debug/debug_page.dart';
+import 'package:localsend_app/util/native/platform_check.dart';
+import 'package:localsend_app/widget/dialogs/open_external_dialog.dart';
 import 'package:localsend_app/widget/lotus_share_logo.dart';
 import 'package:localsend_app/widget/responsive_list_view.dart';
 import 'package:routerino/routerino.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class AboutPage extends StatelessWidget {
   const AboutPage();
@@ -28,9 +29,7 @@ class AboutPage extends StatelessWidget {
           const SizedBox(height: 10),
           Center(
             child: TextButton(
-              onPressed: () async {
-                await launchUrl(Uri.parse(forkHomepageUrl));
-              },
+              onPressed: () async => openExternal(context, forkHomepageUrl, destination: t.lotus.openExternal.product),
               child: Text(Uri.parse(forkHomepageUrl).host),
             ),
           ),
@@ -41,17 +40,19 @@ class AboutPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               TextButton(
-                onPressed: () async {
-                  await launchUrl(Uri.parse(forkHomepageUrl));
-                },
+                onPressed: () async => openExternal(context, forkHomepageUrl, destination: t.lotus.openExternal.product),
                 child: Text(t.lotus.homepage),
               ),
               TextButton(
-                onPressed: () async {
-                  await launchUrl(Uri.parse(forkEcosystemUrl), mode: LaunchMode.externalApplication);
-                },
+                onPressed: () async => openExternal(context, forkEcosystemUrl, destination: t.lotus.openExternal.homepage),
                 child: const Text(forkEcosystemHost),
               ),
+              if (forkSupportEnabled && !checkPlatform([TargetPlatform.iOS]))
+                TextButton.icon(
+                  onPressed: () async => showSupportDialog(context),
+                  icon: const Icon(Icons.favorite_border),
+                  label: Text(t.settingsTab.other.donate),
+                ),
               // Giấy phép Apache 2.0 + thông báo NOTICE (nghĩa vụ giấy phép, đăng ký ở config/init.dart).
               TextButton(
                 onPressed: () async {

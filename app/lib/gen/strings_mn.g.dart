@@ -79,8 +79,6 @@ class TranslationsMn extends Translations with BaseTranslations<AppLocale, Trans
   @override
   late final _Translations$aboutPage$mn aboutPage = _Translations$aboutPage$mn._(_root);
   @override
-  late final _Translations$donationPage$mn donationPage = _Translations$donationPage$mn._(_root);
-  @override
   late final _Translations$changelogPage$mn changelogPage = _Translations$changelogPage$mn._(_root);
   @override
   late final _Translations$whatsNewPage$mn whatsNewPage = _Translations$whatsNewPage$mn._(_root);
@@ -532,26 +530,6 @@ class _Translations$aboutPage$mn extends Translations$aboutPage$en {
   String get packagers => 'Багцлагчид';
   @override
   String get translators => 'Орчуулагч нар';
-}
-
-// Path: donationPage
-class _Translations$donationPage$mn extends Translations$donationPage$en {
-  _Translations$donationPage$mn._(TranslationsMn root) : this._root = root, super.internal(root);
-
-  final TranslationsMn _root; // ignore: unused_field
-
-  // Translations
-  @override
-  String get title => 'Хандив';
-  @override
-  String get info =>
-      'Lotus Share нь үнэ төлбөргүй, нээлттэй эх сурвалжтай бөгөөд ямар ч зар сурталчилгаагүй. Хэрэв энэ програм таалагдсан бол хандивын мөнгөөр хөгжлийг дэмжих боломжтой.';
-  @override
-  String donate({required Object amount}) => '${amount} аар хандивлах';
-  @override
-  String get thanks => 'Маш их баярлалаа!';
-  @override
-  String get restore => 'Буцаах';
 }
 
 // Path: changelogPage

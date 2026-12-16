@@ -310,13 +310,6 @@
     "packagers": "Csomagolók",
     "translators": "Fordítók"
   },
-  "donationPage": {
-    "title": "Adomány",
-    "info": "A Lotus Share ingyenes, nyílt forráskódú és hirdetések nélküli. Ha megtetszett az alkalmazás, adományával támogathatja a fejlesztést.",
-    "donate": "Adomány {amount}",
-    "thanks": "Köszönöm szépen!",
-    "restore": "Vásárlás visszaállítása"
-  },
   "changelogPage": {
     "title": "Változásnapló"
   },
