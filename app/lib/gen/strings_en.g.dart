@@ -967,9 +967,6 @@ class Translations$lotus$en {
   /// en: 'Homepage'
   String get homepage => 'Homepage';
 
-  /// en: 'Source code (GitHub)'
-  String get sourceCode => 'Source code (GitHub)';
-
   /// en: 'Licenses and notices'
   String get licenseNotices => 'Licenses and notices';
 

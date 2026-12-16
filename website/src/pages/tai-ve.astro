@@ -1,6 +1,6 @@
 ---
 import Trang from '../layouts/Trang.astro';
-import { banMoiNhat, goiNhanh, NEN_TANG, RELEASES_URL, REPO, REPO_URL, SITE } from '../lib/noi-dung';
+import { banMoiNhat, docTep, goiNhanh, NEN_TANG, SITE } from '../lib/noi-dung';
 // Sinh lúc build bởi scripts/cai-bang-lenh.mjs từ catalog chính thức của các kho gói (phiếu 20261114-02).
 import caiBangLenh from '../data/cai-bang-lenh.json';
 
@@ -10,6 +10,9 @@ const theoNenTang = NEN_TANG.map((nt) => ({ ...nt, goi: ban?.goi.filter((g) => g
 const laBoCaiWin = (ten: string) => /^lotus-share(-\d[^-]*-windows-x86-64|_\d[^_]*_windows-x64)(-setup)?\.exe$/.test(ten);
 const vd = ban?.goi.find((g) => laBoCaiWin(g.ten))?.ten ?? 'lotus-share_<phiên bản>_windows-x64-setup.exe';
 const nhanh = goiNhanh(ban);
+// Lệnh kiểm chứng (Sigstore, SLSA, apksigner): một nguồn ở docs/vi/PHAT-HANH.md mục 4, hiện thành khối lệnh sao chép được.
+const lenhKiemChung = docTep('docs/vi/PHAT-HANH.md').match(/^## 4\.[^\n]*\n+```bash\n([\s\S]*?)```/m)?.[1]?.trimEnd();
+if (!lenhKiemChung) throw new Error('Không thấy khối lệnh kiểm chứng ở docs/vi/PHAT-HANH.md mục 4');
 const host = new URL(SITE).host;
 const nhanhChinh = nhanh.slice(0, 4);
 const nhanhPhu = nhanh.slice(4);
@@ -34,14 +37,14 @@ const nhanhPhu = nhanh.slice(4);
       {ban ? (
         <>
           <h1>Tải Lotus Share {ban.phienBan}</h1>
-          <p>Phát hành ngày {ban.ngay}. Mọi gói được GitHub Actions build từ mã nguồn công khai; trang này chỉ dẫn tới <a href={ban.url} target="_blank" rel="noopener noreferrer">trang phát hành trên GitHub</a>, không lưu bản sao.</p>
+          <p>Phát hành ngày {ban.ngay}. Mọi gói được GitHub Actions build từ mã nguồn công khai; nút tải chuyển thẳng tới tệp của bản phát hành, trang này không lưu bản sao. Có gì mới: <a href="/nhat-ky/">Nhật ký thay đổi</a>.</p>
         </>
       ) : (
         <>
           <h1>Tải Lotus Share</h1>
           <div class="chu-y">
-            <p><strong>Bản phát hành đầu tiên đang được chuẩn bị.</strong> Khi có, danh sách gói kèm mã SHA-256 sẽ hiện ngay tại đây và ở <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">trang phát hành trên GitHub</a>.</p>
-            <p>Trong lúc chờ, bạn có thể tự build từ <a href={REPO_URL} target="_blank" rel="noopener noreferrer">mã nguồn</a> (cần Flutter 3.47.9 và Rust), hoặc theo dõi repo trên GitHub (Watch, chọn Releases) để được báo khi có bản mới.</p>
+            <p><strong>Bản phát hành đầu tiên đang được chuẩn bị.</strong> Khi có, danh sách gói kèm mã SHA-256 sẽ hiện ngay tại đây.</p>
+            <p>Trong lúc chờ, bạn có thể tự build từ mã nguồn (cần Flutter 3.47.9 và Rust).</p>
           </div>
         </>
       )}
@@ -83,7 +86,7 @@ const nhanhPhu = nhanh.slice(4);
         </section>
       ))}
       <p>Kho APT/RPM ký GPG, vân tay khóa <code>3883 10F4 7FA8 224D 76C0  A9C7 9745 B6AF 3EA3 3C74</code> (đối chiếu tại <a href="https://tsumind.com/apps" target="_blank" rel="noopener noreferrer">tsumind.com/apps</a>); apt và dnf tự từ chối gói không khớp chữ ký. Gói cài vào <code>/opt/lotus-share</code>, lệnh <code>lotus-share</code>, gỡ sạch bằng <code>sudo apt remove lotus-share</code> / <code>sudo dnf remove lotus-share</code>.</p>
-      <p>Mã nguồn gói: <a href="https://github.com/tsumind-org/scoop-bucket" target="_blank" rel="noopener noreferrer">tsumind-org/scoop-bucket</a>, <a href="https://github.com/tsumind-org/linux-packages" target="_blank" rel="noopener noreferrer">tsumind-org/linux-packages</a>.{!caiBangLenh.nhom.some((n) => n.kenh.some((k) => k.kenh === 'winget')) && ' Gói winget đang chờ Microsoft duyệt.'}</p>
+      {!caiBangLenh.nhom.some((n) => n.kenh.some((k) => k.kenh === 'winget')) && <p>Gói winget đang chờ Microsoft duyệt.</p>}
 
       <h2 id="chon-goi">Chọn gói</h2>
       {theoNenTang.length > 0 ? (
@@ -120,14 +123,20 @@ const nhanhPhu = nhanh.slice(4);
       <p>Không chắc máy Windows dùng bản nào? Mở <strong>Cài đặt, Hệ thống, Giới thiệu</strong>, xem dòng <em>Loại hệ thống</em>. Phần lớn máy dùng bản <strong>x64</strong>.</p>
 
       <h2 id="kiem-tra">Kiểm tra tệp trước khi chạy</h2>
-      <p>So mã SHA-256 của tệp bạn tải với mã ghi ở trên (hoặc trong tệp <code>SHA256SUMS.txt</code> của bản phát hành). Tệp <code>SHA256SUMS.txt</code> được ký bằng Sigstore và mọi gói có chứng thực nguồn gốc bản build (SLSA), nên bạn kiểm được gói đến từ đúng quy trình phát hành của repo này: xem <a href={`${REPO_URL}/blob/main/docs/vi/PHAT-HANH.md#4-người-dùng-kiểm-chứng-tệp-tải-về`} target="_blank" rel="noopener noreferrer">hướng dẫn kiểm chứng</a>.</p>
+      <p>So mã SHA-256 của tệp bạn tải với mã ghi ở trên (hoặc trong tệp <code>SHA256SUMS.txt</code> của bản phát hành). Tệp <code>SHA256SUMS.txt</code> được ký bằng Sigstore và mọi gói có chứng thực nguồn gốc bản build (SLSA), nên bạn kiểm được gói đến từ đúng quy trình phát hành: xem <a href="#kiem-chung">lệnh kiểm chứng</a> bên dưới.</p>
       <p>Cách bản phát hành được build và ký: <a href="/chinh-sach-ky-ma/">Chính sách ký mã (Code signing policy)</a>.</p>
       <p>Windows (PowerShell):</p>
       <pre tabindex="0"><code>{`Get-FileHash .\\${vd} -Algorithm SHA256`}</code></pre>
       <p>Linux:</p>
       <pre tabindex="0"><code>sha256sum lotus-share-*.AppImage</code></pre>
+      <h3 id="kiem-chung">Kiểm chứng chữ ký và nguồn gốc bản build</h3>
+      {ban && ban.tepKiem.length > 0 && <p>Tệp cần tải kèm: {ban.tepKiem.map((t, i) => (<>{i > 0 && ', '}<a href={t.url}><code>{t.ten}</code></a></>))}. Cần <code>cosign</code> (Sigstore), GitHub CLI (<code>gh</code>) và Android SDK build-tools cho bước APK.</p>}
+      <div class="cai-lenh__khoi">
+        <pre tabindex="0"><code>{lenhKiemChung}</code></pre>
+        <button type="button" class="nut nut--phu nut--nho cai-lenh__chep" data-chep={lenhKiemChung}><span aria-live="polite">Chép</span><span class="an-di"> lệnh kiểm chứng</span></button>
+      </div>
       <div class="chu-y">
-        <p><strong>Chỉ tải từ trang này hoặc từ <a href={`${REPO_URL}/releases`} target="_blank" rel="noopener noreferrer">github.com/{REPO}</a>.</strong> Mọi trang khác tự xưng "bản chính thức" đều không liên quan tới TsuMIND.</p>
+        <p><strong>Chỉ tải từ trang này, hoặc qua winget, Scoop, kho APT/RPM ở mục <a href="#cai-bang-lenh">Cài bằng lệnh</a>.</strong> Mọi trang khác tự xưng "bản chính thức" đều không liên quan tới TsuMIND.</p>
         <p>Bản Windows hiện chưa có chứng thư ký mã nên SmartScreen có thể cảnh báo ở lần chạy đầu: chọn <em>Thông tin thêm</em>, rồi <em>Vẫn chạy</em> sau khi đã kiểm SHA-256.</p>
       </div>
 

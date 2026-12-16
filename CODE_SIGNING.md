@@ -22,8 +22,8 @@ Free code signing provided by [SignPath.io](https://about.signpath.io), certific
 
 ## Vai trò
 
-- Tác giả (committer), người duyệt (reviewer): [@tsumind-tsudev](https://github.com/tsumind-tsudev)
-- Người phê duyệt ký (approver): [@tsumind-tsudev](https://github.com/tsumind-tsudev)
+- Tác giả (committer), người duyệt (reviewer): TsuMIND (chủ dự án)
+- Người phê duyệt ký (approver): TsuMIND (chủ dự án)
 - Mọi thành viên bật xác thực nhiều lớp (MFA) cho GitHub và SignPath. Mỗi yêu cầu ký được người phê duyệt duyệt tay.
 - Mọi thay đổi chỉ vào `main` qua Pull Request được duyệt.
 
@@ -48,8 +48,8 @@ code, see [NOTICE](NOTICE)). Release binaries are built only by GitHub-hosted ru
 `vYY.M.DDNN` (formerly `v*-lotus.*`) via [`release-lotus.yml`](.github/workflows/release-lotus.yml); every change to `main` goes through a pull
 request with all required checks.
 
-- Committers and reviewers: [@tsumind-tsudev](https://github.com/tsumind-tsudev)
-- Approvers: [@tsumind-tsudev](https://github.com/tsumind-tsudev)
+- Committers and reviewers: TsuMIND (project owner)
+- Approvers: TsuMIND (project owner)
 - All team members use multi-factor authentication on GitHub and SignPath; every signing request is approved manually.
 - Privacy: this program will not transfer any information to other networked systems unless specifically requested by
   the user or the person installing or operating it. Devices only announce their name on the local network for

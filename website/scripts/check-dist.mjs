@@ -10,6 +10,11 @@ const dist = join(dirname(fileURLToPath(import.meta.url)), '../dist');
 // Tên miền: một nguồn ../ten-mien.json (phiếu 20261201-TMD1).
 const TEN_MIEN = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../ten-mien.json'), 'utf8'));
 const SITE = TEN_MIEN.trangSanPham;
+// Tài khoản/Org GitHub của hệ - giữ khớp CHU_HE ở src/lib/noi-dung.ts.
+const CHU_HE = 'tsumind-org|tsudev-org|tsudev-tsudev|tsumind-tsudev|nguyentrangtinhsu|tsugamelabs|tsutmylink';
+const GH_HE = new RegExp(`(?:github\\.com/(?:orgs/|sponsors/|users/)?|gist\\.github\\.com/|raw\\.githubusercontent\\.com/|codeload\\.github\\.com/|api\\.github\\.com/(?:repos|orgs|users)/)(?:${CHU_HE})(?![\\w-])|(?<![\\w.-])(?:${CHU_HE})\\.github\\.io`, 'i');
+const GH_DIA_CHI = new RegExp(`(?<![\\w.-])(?:${CHU_HE})/[\\w.-]+`, 'i');
+const GH_TEN = new RegExp(`@(?:${CHU_HE})(?![\\w-])`, 'i');
 /** @type {string[]} */
 const loi = [];
 /** @type {[string, string][]} */
@@ -57,6 +62,15 @@ function kiemTra(tep, html) {
     if (/[\u2013\u2014]/.test(chu)) loi.push(`${ten}: có em-dash/en-dash trong chữ hiển thị`);
   }
   for (const m of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) lienKet.push([ten, m[1] ?? '']);
+  // PRODUCT_POLICY 3.10 (ADR-0036, HD-0220): không liên kết/địa chỉ tới GitHub của hệ - bắt cả URL từ nội dung động (bản phát
+  // hành, Markdown, bản chụp dữ liệu) mà cổng tĩnh không thấy. Lệnh cài trong <pre>/<code> (chữ, không bấm được) được giữ.
+  for (const m of html.matchAll(/(?:href|src|srcset|content)="([^"]*)"/g)) {
+    if (GH_HE.test(decodeURIComponent((m[1] ?? '').replace(/%(?![0-9a-f]{2})/gi, '%25')))) loi.push(`${ten}: dẫn tới GitHub của hệ: ${m[1]}`);
+  }
+  // Chỉ khối lệnh <pre> (sao chép được) được miễn; <code> nội dòng giữa đoạn văn vẫn xét.
+  // Bỏ thẻ theo cả giá trị thuộc tính trong nháy (`data-chep` có thể chứa `>`, vd. `<phiên bản>`).
+  const chuNgoaiMa = html.replace(/<pre[\s>][\s\S]*?<\/pre>/g, ' ').replace(/<(?:[^>"']|"[^"]*"|'[^']*')*>/g, ' ');
+  if (GH_HE.test(chuNgoaiMa) || GH_DIA_CHI.test(chuNgoaiMa) || GH_TEN.test(chuNgoaiMa)) loi.push(`${ten}: chữ hiển thị có địa chỉ/tài khoản GitHub của hệ (ngoài khối lệnh)`);
 }
 duyet(dist);
 // CSP của production (public/_headers -> dist/_headers): cho phép script cùng nguồn, không 'unsafe-inline'/'unsafe-eval'
@@ -65,9 +79,13 @@ const scriptSrc = csp.split(';').map((x) => x.trim()).find((x) => x.startsWith('
 if (!scriptSrc.split(/\s+/).includes("'self'")) loi.push(`_headers: CSP thiếu script-src 'self' (theme.js sẽ bị chặn): ${csp}`);
 if (/'unsafe-(inline|eval)'/.test(csp)) loi.push(`_headers: CSP không được có 'unsafe-inline'/'unsafe-eval'`);
 if (!existsSync(join(dist, 'theme.js'))) loi.push('thiếu dist/theme.js');
+// Đường tải /tai/* là chuyển hướng 302 trong _redirects (scripts/tao-chuyen-huong.mjs), không phải tệp trong dist.
+const chuyenHuong = new Set(existsSync(join(dist, '_redirects'))
+  ? readFileSync(join(dist, '_redirects'), 'utf8').split('\n').filter(Boolean).map((d) => d.split(' ')[0])
+  : []);
 for (const [ten, duong] of lienKet) {
   const dich = join(dist, decodeURI(duong));
-  if (!existsSync(dich) && !existsSync(join(dich, 'index.html'))) loi.push(`${ten}: liên kết nội bộ gãy: ${duong}`);
+  if (!chuyenHuong.has(duong) && !existsSync(dich) && !existsSync(join(dich, 'index.html'))) loi.push(`${ten}: liên kết nội bộ gãy: ${duong}`);
 }
 // Tệp phiên bản cho cơ chế bắt buộc cập nhật (docs/vi/CAP-NHAT-BAT-BUOC.md): đúng khuôn mà ứng dụng chấp nhận,
 // toiThieu <= moiNhat <= số build trong app/pubspec.yaml (không công bố bản chưa có, không chặn bản mới nhất).

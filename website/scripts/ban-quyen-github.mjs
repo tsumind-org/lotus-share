@@ -26,6 +26,7 @@ const WEB = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(WEB, 'src', 'data', 'ban-quyen.json');
 const ANH = join(WEB, 'public', 'ban-quyen', 'anh');
 
+// GHLINK-MAY: GitHub REST API (contributors, releases) lúc chụp số liệu; trang không in repo này (PRODUCT_POLICY 3.10)
 const REPO = 'tsumind-org/lotus-share';
 const REPO_GOC = 'localsend/localsend';
 const TAC_GIA_GOC = 'Tienisto';
@@ -38,7 +39,7 @@ const TRAN_TRANG = 20; // 2000 mục - trần an toàn, vượt là dừng chứ
 const SONG_SONG = 8;   // số yêu cầu đồng thời khi tải tên/ảnh (~250 người)
 const LOGIN_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
 
-/** @typedef {{ login: string, id: number, type: string, commit: number }} Contrib */
+/** @typedef {{ login: string, id: number, type: string, commit: number, hoSo: string }} Contrib */
 /** @typedef {{ id: number, ten: string, anh: string }} HoSo */
 
 /** @param {string} msg @returns {never} */
@@ -85,7 +86,7 @@ const laNguoi = (c) => LOGIN_RE.test(c.login) && c.type !== 'Bot' && !/\[bot\]$/
 /** @param {string} repo @returns {Promise<Contrib[]>} */
 async function contributors(repo) {
   const ds = await layHet(`https://api.github.com/repos/${repo}/contributors?per_page=100`);
-  return ds.map((/** @type {any} */ c) => ({ login: String(c.login || ''), id: Number(c.id), type: c.type, commit: Number(c.contributions) || 0 }));
+  return ds.map((/** @type {any} */ c) => ({ login: String(c.login || ''), id: Number(c.id), type: c.type, commit: Number(c.contributions) || 0, hoSo: String(c.html_url || '') }));
 }
 
 /** Chạy `fn` trên từng phần tử, tối đa SONG_SONG cùng lúc, giữ thứ tự. */
@@ -127,7 +128,6 @@ async function phienBan() {
       return {
         tag,
         ngay: ngayVN(r.published_at),
-        url: `https://github.com/${REPO}/releases/tag/${encodeURIComponent(tag)}`,
         moiNhat: tag === latest.tag_name,
         thuNghiem: Boolean(r.prerelease),
       };
@@ -176,19 +176,21 @@ async function main() {
   /** @param {Contrib} c */
   const the = (c) => {
     const h = /** @type {HoSo} */ (hoSo.get(c.login));
-    return { login: c.login, ten: h.ten, commit: c.commit, anh: h.anh };
+    // hoSo = `html_url` GitHub trả (người đóng góp bên thứ ba; tài khoản của hệ đã lọc ở BO_QUA, src/lib/ban-quyen.ts kiểm lại).
+    return { login: c.login, ten: h.ten, commit: c.commit, anh: h.anh, hoSo: c.hoSo };
   };
 
   /** @type {Record<string, unknown>} */
   const noiDung = {
     nguon: 'GitHub REST /repos/{owner}/{repo}/contributors + /releases; website/scripts/ban-quyen-github.mjs',
-    tacGia: { ten: 'TsuMIND', repo: REPO, commit: chu.reduce((s, c) => s + c.commit, 0) },
+    tacGia: { ten: 'TsuMIND', commit: chu.reduce((s, c) => s + c.commit, 0) },
     dongTacGia: { repo: REPO_GOC, ...the(tacGiaGoc) },
     // N trong "Tác giả: TsuMIND + N người đóng góp" = mọi người KHÁC chủ dự án, đếm cả repo gốc (kể cả tác giả gốc).
     soContributors: hoSo.size,
     contributors: [
-      { repo: REPO_GOC, ds: dongGopGoc.map(the) },
-      { repo: REPO, ds: dongGopLotus.map(the) },
+      // `nhom` thay tên repo: trang không in địa chỉ GitHub của hệ (PRODUCT_POLICY 3.10).
+      { nhom: 'localsend', ds: dongGopGoc.map(the) },
+      { nhom: 'lotus-share', ds: dongGopLotus.map(the) },
     ],
     phienBan: dsPhienBan,
   };

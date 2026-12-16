@@ -5,7 +5,7 @@
 // (app/lib/util/update_check.dart, app/lib/config/fork_config.dart, giao thức docs/GIAO-THUC-LOTUS-V2.md) và
 // docs/THREAT_MODEL.md. Thêm kết nối mạng mới vào ứng dụng => sửa bảng dưới đây TRƯỚC khi phát hành.
 import Trang from '../layouts/Trang.astro';
-import { REPO_URL, SITE, TRANG_HE_SINH_THAI } from '../lib/noi-dung';
+import { SITE, TRANG_HE_SINH_THAI } from '../lib/noi-dung';
 const ngoai = { target: '_blank', rel: 'noopener noreferrer' };
 const HIEU_LUC = '09/12/2026';
 const host = new URL(SITE).host;
@@ -118,7 +118,7 @@ const ketNoi = [
         hổng bảo mật theo trang <a href="/bao-mat/">Bảo mật</a>.</p>
 
       <h2 id="thay-doi">Thay đổi</h2>
-      <p>Mọi thay đổi trang này đi kèm <a href={REPO_URL} {...ngoai}>mã nguồn công khai ↗</a> và ghi ở
+      <p>Mọi thay đổi trang này ghi ở
         <a href="/nhat-ky/">Nhật ký thay đổi</a>. Thêm kết nối mạng mới vào ứng dụng thì cập nhật trang này trước khi phát
         hành bản có kết nối đó.</p>
     </article>

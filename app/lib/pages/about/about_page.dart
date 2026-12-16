@@ -48,12 +48,6 @@ class AboutPage extends StatelessWidget {
               ),
               TextButton(
                 onPressed: () async {
-                  await launchUrl(Uri.parse(forkRepositoryUrl), mode: LaunchMode.externalApplication);
-                },
-                child: Text(t.lotus.sourceCode),
-              ),
-              TextButton(
-                onPressed: () async {
                   await launchUrl(Uri.parse(forkEcosystemUrl), mode: LaunchMode.externalApplication);
                 },
                 child: const Text(forkEcosystemHost),

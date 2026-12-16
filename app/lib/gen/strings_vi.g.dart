@@ -867,8 +867,6 @@ class _Translations$lotus$vi extends Translations$lotus$en {
   @override
   String get homepage => 'Trang chủ';
   @override
-  String get sourceCode => 'Mã nguồn (GitHub)';
-  @override
   String get licenseNotices => 'Giấy phép và bản quyền';
   @override
   String get debugging => 'Gỡ lỗi';
