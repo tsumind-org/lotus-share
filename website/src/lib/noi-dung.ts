@@ -20,11 +20,17 @@ export function laGithubCuaHe(href: string): boolean {
   } catch {
     return false;
   }
-  const host = u.hostname.toLowerCase().replace(/^www\./, '');
-  const ds = u.pathname.split('/').filter(Boolean).map((x) => x.toLowerCase());
+  const host = u.hostname.toLowerCase().replace(/\.$/, '').replace(/^www\./, '');
+  let duong = u.pathname;
+  try {
+    duong = decodeURIComponent(duong);   // chữ mã hoá phần trăm (vd. %74 = t) không lách được bộ lọc
+  } catch {
+    /* mã hoá hỏng: xét nguyên văn */
+  }
+  const ds = duong.split('/').filter(Boolean).map((x) => x.toLowerCase());
   const laHe = (x: string | undefined) => CHU_HE.includes(x ?? '');
   if (host.endsWith('.github.io')) return laHe(host.slice(0, -'.github.io'.length));
-  if (['github.com', 'gist.github.com', 'raw.githubusercontent.com', 'codeload.github.com'].includes(host)) {
+  if (['github.com', 'github.dev', 'gist.github.com', 'raw.githubusercontent.com', 'codeload.github.com'].includes(host)) {
     return laHe(['orgs', 'sponsors', 'users'].includes(ds[0] ?? '') ? ds[1] : ds[0]);
   }
   if (host === 'api.github.com') return ['repos', 'orgs', 'users'].includes(ds[0] ?? '') && laHe(ds[1]);

@@ -131,7 +131,10 @@ const nhanhPhu = nhanh.slice(4);
       <pre tabindex="0"><code>sha256sum lotus-share-*.AppImage</code></pre>
       <h3 id="kiem-chung">Kiểm chứng chữ ký và nguồn gốc bản build</h3>
       {ban && ban.tepKiem.length > 0 && <p>Tệp cần tải kèm: {ban.tepKiem.map((t, i) => (<>{i > 0 && ', '}<a href={t.url}><code>{t.ten}</code></a></>))}. Cần <code>cosign</code> (Sigstore), GitHub CLI (<code>gh</code>) và Android SDK build-tools cho bước APK.</p>}
-      <pre tabindex="0"><code>{lenhKiemChung}</code></pre>
+      <div class="cai-lenh__khoi">
+        <pre tabindex="0"><code>{lenhKiemChung}</code></pre>
+        <button type="button" class="nut nut--phu nut--nho cai-lenh__chep" data-chep={lenhKiemChung}><span aria-live="polite">Chép</span><span class="an-di"> lệnh kiểm chứng</span></button>
+      </div>
       <div class="chu-y">
         <p><strong>Chỉ tải từ trang này, hoặc qua winget, Scoop, kho APT/RPM ở mục <a href="#cai-bang-lenh">Cài bằng lệnh</a>.</strong> Mọi trang khác tự xưng "bản chính thức" đều không liên quan tới TsuMIND.</p>
         <p>Bản Windows hiện chưa có chứng thư ký mã nên SmartScreen có thể cảnh báo ở lần chạy đầu: chọn <em>Thông tin thêm</em>, rồi <em>Vẫn chạy</em> sau khi đã kiểm SHA-256.</p>
