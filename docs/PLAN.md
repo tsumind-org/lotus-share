@@ -170,8 +170,8 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
       được, X/Back ẩn vào khay), HD-0214 (tự mở lại đúng một lần sau cập nhật, khai `update_gate.relaunch` cùng PR `silent_update: true`),
       HD-0211 (modal "Phiên bản không chính thức" Android so chứng thư APK + test, đổi `update_gate.unofficial_test` từ na sang tệp test;
       đọc bản kê chung tsumind.com), HD-0148 (nút gradient, kính mờ thanh đầu/menu/hộp thoại - token đã sinh trong `product_tokens.g.dart`)
-- [ ] `app-integrity.json` (`install_scope: per-user`, `silent_update`), `docs/ARCHITECTURE.md` bảng 3 thư mục (15/12/2026: `silent_update: true`
-      + `silent_test` + `relaunch` đã khai; còn bảng 3 thư mục)
+- [x] `app-integrity.json` (`install_scope: per-user`, `silent_update`), `docs/ARCHITECTURE.md` bảng 3 thư mục (15/12/2026: `silent_update: true`
+      + `silent_test` + `relaunch` đã khai; 16/12/2026 bảng 3 thư mục xong, nhánh `fix/kn0061-chan-doan-mang-noi-dong`)
 - [x] KN-0063 (16/12/2026, nhánh `fix/kn0063-commit-khi-resumed`): `UpdateInstaller` chỉ `commit` khi `MainActivity` RESUMED (ở nền ⇒ giữ
       phiên, `commit` ở `onResume`); phiên đã `commit` không có kết quả sau 60 giây app ở trước mặt ⇒ `abandon` + `UPDATE_CANCELLED` (modal
       cho bấm lại). 👤 thử máy: rời app khi đang tải ⇒ quay lại thấy màn xác nhận; bấm HOME ở màn xác nhận ⇒ sau 60 giây về modal (`device_check`)
@@ -196,8 +196,11 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
       `PHAT_HANH_SAN_SANG=true`, chạy tay `Kenh phat hanh` `version=26.11.1901`, `--kiem-da-noi` phải ĐẠT (hiện TRƯỢT đúng - chặn phát hành)
 - [x] KN-0059 (15/12/2026, nhánh `feat/kn0059-aws-lc-rs`, ADR-0005; dựng thử mọi đích trước khi gộp): provider rustls kênh truyền tệp (`packages/core/src/http/`) sang `aws-lc-rs` + `prefer-post-quantum`, ADR repo; `update/` +
       `cli/src/update_check.rs` dùng chung - PR riêng, trước khi gộp Dependabot rustls >= 0.23.48
-- [ ] KN-0061: `support/scripts/chan-doan-mang.ps1` tự chạy lại chính tệp với `-Verb RunAs` từ thư mục cài theo người dùng (ghi được) ⇒
+- [x] KN-0061 (16/12/2026, nhánh `fix/kn0061-chan-doan-mang-noi-dong`: phần sửa qua `-EncodedCommand`, `PSModulePath` chỉ của hệ thống, test CI
+      `kiem-chan-doan-mang.ps1`): `support/scripts/chan-doan-mang.ps1` tự chạy lại chính tệp với `-Verb RunAs` từ thư mục cài theo người dùng (ghi được) ⇒
       chuyển phần sửa sang lệnh nội dòng hoặc chép vào thư mục chỉ quản trị ghi (`INSTALL_LOCATIONS.md` 1B điểm 5)
+- [ ] `app/lib/util/native/cmd_helper.dart` (trang Khắc phục sự cố): nâng quyền `cmd.exe`/`powershell` bằng tên trần - đổi sang đường dẫn đầy đủ trong
+      System32 (thấy khi làm KN-0061; mức thấp)
 - [x] Logo tab Nhận đứng yên (BRAND_ASSETS mục 8 cấm xoay dấu hiệu), chuyển động ở lớp ngoài `app/lib/widget/lotus_logo_halo.dart`: quầng
       sáng tĩnh, sóng lan, hai cung quỹ đạo màu thương hiệu; tắt khi ngoại tuyến/tắt Hiệu ứng/tab khác/giảm chuyển động (15/12/2026, chủ
       dự án yêu cầu; nhánh `feat/logo-co-dinh-hieu-ung`). 👤 Ảnh chụp thật trên Windows/Android ở đợt thử máy CN2

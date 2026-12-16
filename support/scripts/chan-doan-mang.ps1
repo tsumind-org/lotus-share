@@ -27,10 +27,16 @@
   Địa chỉ IP của thiết bị kia để kết nối thử (bỏ trống thì hỏi).
 
 .PARAMETER Fix
-  Sửa ngay các lỗi tường lửa (dùng nội bộ khi tự nâng quyền).
+  Sửa ngay các lỗi tường lửa (tự xin quyền quản trị nếu cần).
+
+.PARAMETER SetPrivate
+  Đổi mạng Công cộng sang Riêng tư (tự xin quyền quản trị nếu cần).
 
 .PARAMETER NoPause
   Không chờ bấm phím khi kết thúc (dùng trong kịch bản tự động).
+
+.PARAMETER TuDongSua
+  Tự sửa lỗi tường lửa không hỏi (dùng cho kiểm thử tự động, đi đúng luồng nâng quyền).
 #>
 [CmdletBinding()]
 param(
@@ -39,7 +45,8 @@ param(
   [string]$PeerIp = '',
   [switch]$Fix,
   [switch]$SetPrivate,
-  [switch]$NoPause
+  [switch]$NoPause,
+  [switch]$TuDongSua
 )
 
 $ErrorActionPreference = 'Continue'
@@ -66,21 +73,35 @@ function Test-Admin {
 # Tên card mạng ảo/VPN - cùng danh sách với app/lib/provider/local_ip_provider.dart (isVirtualInterfaceName).
 $VirtualPattern = '(?i)(^(docker|br-|veth|virbr|vmnet|vboxnet|tun|tap|wg|utun|ppp|zt|tailscale|ham)|vethernet|hyper-v|wsl|virtualbox|vmware|hamachi|radmin|zerotier|tailscale|wireguard|openvpn|nordlynx|vpn|bluetooth|npcap|loopback|pseudo)'
 
-function Invoke-FirewallFix {
-  if (-not (Test-Path $Exe)) {
+# Phần sửa (cần quyền quản trị) là một khối lệnh độc lập, truyền thẳng cho powershell.exe -EncodedCommand khi nâng quyền.
+# KHÔNG chạy lại chính tệp này với -Verb RunAs: bản cài theo người dùng nằm ở thư mục người dùng ghi được, ai sửa được tệp
+# là chạy được mã với quyền quản trị (KN-0061, INSTALL_LOCATIONS.md 1B điểm 5). Khối lệnh nằm trong bộ nhớ của tiến trình
+# chưa nâng quyền rồi đi thẳng qua dòng lệnh, không qua tệp nào trên đĩa.
+$FixCore = @'
+param([string]$Exe, [string]$RuleName, [bool]$DoFix, [bool]$DoPrivate, [bool]$NoPause)
+# Chỉ nạp mô-đun và chương trình của hệ thống: PSModulePath mặc định có Documents\WindowsPowerShell\Modules (người dùng ghi được).
+$sys = [Environment]::SystemDirectory
+$env:PSModulePath = "$sys\WindowsPowerShell\v1.0\Modules"
+$netsh = "$sys\netsh.exe"
+try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { }
+function Write-Ok([string]$m) { Write-Host "  [OK]   $m" -ForegroundColor Green }
+function Write-Bad([string]$m) { Write-Host "  [LỖI]  $m" -ForegroundColor Red; $script:loi++ }
+$script:loi = 0
+Write-Host 'Lotus Share - sửa lỗi kết nối' -ForegroundColor Cyan
+if ($DoFix) {
+  if (-not (Test-Path -LiteralPath $Exe -PathType Leaf)) {
     Write-Bad "Không thấy $Exe - không tạo được quy tắc theo chương trình."
-    return
-  }
-  Write-Host "  Xóa quy tắc cũ gắn với $Exe (kể cả quy tắc Chặn)..."
-  & netsh.exe advfirewall firewall delete rule name=all program="$Exe" | Out-Null
-  foreach ($proto in 'TCP', 'UDP') {
-    & netsh.exe advfirewall firewall add rule name="$RuleName" dir=in action=allow program="$Exe" protocol=$proto profile=any enable=yes | Out-Null
-    if ($LASTEXITCODE -eq 0) { Write-Ok "Đã cho phép $proto đến cho Lotus Share (mọi loại mạng)." }
-    else { Write-Bad "Không tạo được quy tắc $proto (mã $LASTEXITCODE)." }
+  } else {
+    Write-Host "  Xóa quy tắc cũ gắn với $Exe (kể cả quy tắc Chặn)..."
+    & $netsh advfirewall firewall delete rule name=all program="$Exe" | Out-Null
+    foreach ($proto in 'TCP', 'UDP') {
+      & $netsh advfirewall firewall add rule name="$RuleName" dir=in action=allow program="$Exe" protocol=$proto profile=any enable=yes | Out-Null
+      if ($LASTEXITCODE -eq 0) { Write-Ok "Đã cho phép $proto đến cho Lotus Share (mọi loại mạng)." }
+      else { Write-Bad "Không tạo được quy tắc $proto (mã $LASTEXITCODE)." }
+    }
   }
 }
-
-function Invoke-SetPrivate {
+if ($DoPrivate) {
   foreach ($p in Get-NetConnectionProfile -ErrorAction SilentlyContinue) {
     if ($p.NetworkCategory -eq 'Public') {
       try {
@@ -92,16 +113,44 @@ function Invoke-SetPrivate {
     }
   }
 }
+Write-Host ''
+Write-Host 'Xong. Mở lại Lotus Share trên cả hai thiết bị rồi bấm nút làm mới ở tab Gửi.' -ForegroundColor Cyan
+if (-not $NoPause) { Read-Host 'Bấm Enter để đóng' | Out-Null }
+if ($script:loi -gt 0) { exit 1 } else { exit 0 }
+'@
 
-# Chế độ sửa (đã có quyền quản trị, gọi từ chính tệp này).
+# Chuỗi PowerShell trong nháy đơn: PowerShell coi cả ‘ ’ ‚ ‛ là nháy đơn, phải nhân đôi cả bốn (thư mục cài có thể chứa ’).
+function ConvertTo-PsLiteral([string]$s) { return "'" + ($s -replace "['\u2018\u2019\u201A\u201B]", '$0$0') + "'" }
+
+function New-FixCommand([bool]$doFix, [bool]$doPrivate, [bool]$noPause) {
+  $b = { param($v) if ($v) { '$true' } else { '$false' } }
+  $cmd = "& {`n$FixCore`n} -Exe $(ConvertTo-PsLiteral $Exe) -RuleName $(ConvertTo-PsLiteral $RuleName)" +
+    " -DoFix $(& $b $doFix) -DoPrivate $(& $b $doPrivate) -NoPause $(& $b $noPause)"
+  return [Convert]::ToBase64String([System.Text.Encoding]::Unicode.GetBytes($cmd))
+}
+
+function Invoke-Fix([bool]$doFix, [bool]$doPrivate, [bool]$noPause) {
+  $enc = New-FixCommand $doFix $doPrivate $noPause
+  $ps = Join-Path ([Environment]::SystemDirectory) 'WindowsPowerShell\v1.0\powershell.exe'
+  $argList = @('-NoProfile', '-OutputFormat', 'Text', '-ExecutionPolicy', 'Bypass')
+  if ($noPause) { $argList += '-NonInteractive' }
+  $argList += @('-EncodedCommand', $enc)
+  if (Test-Admin) {
+    & $ps @argList | Out-Host   # không để output lẫn vào giá trị trả về
+    return ($LASTEXITCODE -eq 0)
+  }
+  try {
+    $p = Start-Process -FilePath $ps -ArgumentList $argList -Verb RunAs -Wait -PassThru
+    return ($p.ExitCode -eq 0)
+  } catch {
+    Write-Bad 'Không được cấp quyền quản trị, chưa sửa gì.'
+    return $false
+  }
+}
+
+# Chế độ sửa trực tiếp (giữ cho lối tắt/kịch bản cũ): cùng khối lệnh, nâng quyền nếu cần.
 if ($Fix -or $SetPrivate) {
-  Write-Host 'Lotus Share - sửa lỗi kết nối' -ForegroundColor Cyan
-  if ($Fix) { Invoke-FirewallFix }
-  if ($SetPrivate) { Invoke-SetPrivate }
-  Write-Host ''
-  Write-Host 'Xong. Mở lại Lotus Share trên cả hai thiết bị rồi bấm nút làm mới ở tab Gửi.' -ForegroundColor Cyan
-  if (-not $NoPause) { Read-Host 'Bấm Enter để đóng' | Out-Null }
-  exit 0
+  if (Invoke-Fix ([bool]$Fix) ([bool]$SetPrivate) ([bool]$NoPause)) { exit 0 } else { exit 1 }
 }
 
 Write-Host 'Lotus Share - chẩn đoán kết nối mạng nội bộ' -ForegroundColor Cyan
@@ -310,7 +359,8 @@ if ($script:issues.Count -eq 0) {
 }
 
 $args2 = @()
-if ($script:fixFirewall -and -not $NoPause) {
+if ($script:fixFirewall -and $TuDongSua) { $args2 += '-Fix' }
+elseif ($script:fixFirewall -and -not $NoPause) {
   $a = Read-Host '  Tạo quy tắc tường lửa cho Lotus Share và xóa quy tắc chặn? Cần quyền quản trị (C/k)'
   if ($a -eq '' -or $a -match '^(c|y)') { $args2 += '-Fix' }
 }
@@ -319,15 +369,7 @@ if ($script:publicProfiles.Count -gt 0 -and -not $NoPause) {
   if ($a -match '^(c|y)') { $args2 += '-SetPrivate' }
 }
 if ($args2.Count -gt 0) {
-  if (Test-Admin) {
-    $local = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $PSCommandPath, '-Port', "$Port", '-Exe', $Exe) + $args2
-    & powershell.exe @local
-  } else {
-    # Start-Process ghép ArgumentList thành một dòng lệnh: đường dẫn có dấu cách phải tự bọc nháy kép.
-    $argList = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSCommandPath`"", '-Port', "$Port", '-Exe', "`"$Exe`"") + $args2
-    try { Start-Process -FilePath 'powershell.exe' -ArgumentList $argList -Verb RunAs -Wait }
-    catch { Write-Bad 'Không được cấp quyền quản trị, chưa sửa gì.' }
-  }
+  [void](Invoke-Fix ($args2 -contains '-Fix') ($args2 -contains '-SetPrivate') ([bool]$NoPause))
 }
 
 if (-not $NoPause) { Read-Host 'Bấm Enter để đóng' | Out-Null }
