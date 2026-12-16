@@ -170,6 +170,8 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
       được, X/Back ẩn vào khay), HD-0214 (tự mở lại đúng một lần sau cập nhật, khai `update_gate.relaunch` cùng PR `silent_update: true`),
       HD-0211 (modal "Phiên bản không chính thức" Android so chứng thư APK + test, đổi `update_gate.unofficial_test` từ na sang tệp test;
       đọc bản kê chung tsumind.com), HD-0148 (nút gradient, kính mờ thanh đầu/menu/hộp thoại - token đã sinh trong `product_tokens.g.dart`)
+      (16/12/2026: HD-0148 CHỜ phiếu XD-0073 ở `tsumind-ui-flutter` - mục 5.1 cấm app tự đặt gradient/bóng/độ mờ, `tsumind_ui` v0.17.0 chưa có widget
+      và còn phụ thuộc `http`, trái ADR-0008; cần HD-0138 + PR #40 bên đó)
 - [x] `app-integrity.json` (`install_scope: per-user`, `silent_update`), `docs/ARCHITECTURE.md` bảng 3 thư mục (15/12/2026: `silent_update: true`
       + `silent_test` + `relaunch` đã khai; 16/12/2026 bảng 3 thư mục xong, nhánh `fix/kn0061-chan-doan-mang-noi-dong`)
 - [x] KN-0063 (16/12/2026, nhánh `fix/kn0063-commit-khi-resumed`): `UpdateInstaller` chỉ `commit` khi `MainActivity` RESUMED (ở nền ⇒ giữ
