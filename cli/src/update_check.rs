@@ -40,6 +40,9 @@ pub struct Manifest {
     pub latest_version: String,
     pub latest_build: u64,
     pub minimum_build: u64,
+    /// `ganDay` (tuỳ chọn): build các bản gần đây, giảm dần, `[0]` == `latest_build`, tối đa 10 - đếm số bản chậm cho nhãn
+    /// huy hiệu (APP_INTEGRITY.md 2.6). Sai khuôn ⇒ `None` (không bỏ cả tệp).
+    pub recent_builds: Option<Vec<u64>>,
 }
 
 #[derive(Deserialize)]
@@ -51,6 +54,24 @@ struct RawManifest {
     latest: u64,
     #[serde(rename = "toiThieu")]
     minimum: u64,
+    /// Đọc thô để kiểu sai của trường tuỳ chọn không làm hỏng cả tệp (bản cũ của ứng dụng cũng bỏ qua trường này).
+    #[serde(rename = "ganDay", default)]
+    recent: Option<serde_json::Value>,
+}
+
+fn parse_recent(raw: Option<&serde_json::Value>, latest: u64) -> Option<Vec<u64>> {
+    let items = raw?.as_array()?;
+    if items.is_empty() || items.len() > 10 {
+        return None;
+    }
+    let builds: Vec<u64> = items
+        .iter()
+        .map(serde_json::Value::as_u64)
+        .collect::<Option<_>>()?;
+    let ok = builds[0] == latest
+        && builds.iter().all(|&b| b >= 1)
+        && builds.windows(2).all(|w| w[1] < w[0]);
+    ok.then_some(builds)
 }
 
 impl Manifest {
@@ -68,6 +89,7 @@ impl Manifest {
             return None;
         }
         Some(Self {
+            recent_builds: parse_recent(raw.recent.as_ref(), raw.latest),
             latest_version: raw.version,
             latest_build: raw.latest,
             minimum_build: raw.minimum,
@@ -80,6 +102,21 @@ pub enum Decision {
     UpToDate,
     Optional,
     Required,
+}
+
+/// Nhãn trợ năng của huy hiệu "bản cũ" (APP_INTEGRITY.md 2.6): CLI không có biểu tượng nên in nhãn ở đầu dòng nhắc.
+/// `k` = số bản trong `ganDay` mới hơn bản đang chạy; thiếu `ganDay` mà đang cũ ⇒ `k` = 1.
+pub fn badge_label(current: Option<u64>, manifest: Option<&Manifest>) -> Option<&'static str> {
+    let (cur, m) = (current?, manifest?);
+    let k = match &m.recent_builds {
+        Some(recent) => recent.iter().filter(|&&b| b > cur).count(),
+        None => usize::from(cur < m.latest_build),
+    };
+    match k {
+        0 => None,
+        1 => Some("Có phiên bản mới - cần cập nhật"),
+        _ => Some("Đã cũ nhiều phiên bản - cần cập nhật ngay"),
+    }
 }
 
 /// Số build không đọc được (bản tự build ngoài cây mã) thì không chặn.
@@ -123,12 +160,13 @@ async fn fetch_from(url: &str) -> Option<Manifest> {
 /// Gọi lúc khởi động. Trả `Err` khi bản này thấp hơn mức tối thiểu (main thoát với mã khác 0).
 pub async fn check() -> anyhow::Result<()> {
     let manifest = fetch().await;
+    let label = badge_label(current_build(), manifest.as_ref()).unwrap_or_default();
     match decide(current_build(), manifest.as_ref()) {
         Decision::UpToDate => Ok(()),
         Decision::Optional => {
             let m = manifest.expect("Optional chỉ có khi đọc được tệp phiên bản");
             eprintln!(
-                "Đã có Lotus Share {} (bạn đang dùng {}). Cập nhật: lotus-share-cli update (hoặc tải: {DOWNLOAD_URL})",
+                "{label}: đã có Lotus Share {} (bạn đang dùng {}). Cập nhật: lotus-share-cli update (hoặc tải: {DOWNLOAD_URL})",
                 m.latest_version,
                 env!("LOTUS_SHARE_VERSION")
             );
@@ -137,7 +175,7 @@ pub async fn check() -> anyhow::Result<()> {
         Decision::Required => {
             let m = manifest.expect("Required chỉ có khi đọc được tệp phiên bản");
             anyhow::bail!(
-                "Bản {} không còn được hỗ trợ: cần cập nhật lên Lotus Share {} để tiếp tục.\n\
+                "{label}. Bản {} không còn được hỗ trợ: cần cập nhật lên Lotus Share {} để tiếp tục.\n\
                  Cập nhật: lotus-share-cli update (hoặc tải: {DOWNLOAD_URL})\n\
                  (Bỏ qua kiểm tra: --khong-kiem-cap-nhat hoặc LOTUS_SHARE_KHONG_KIEM_CAP_NHAT=1)",
                 env!("LOTUS_SHARE_VERSION"),
@@ -158,7 +196,47 @@ mod tests {
             latest_version: "26.11.1801".into(),
             latest_build: latest,
             minimum_build: minimum,
+            recent_builds: None,
         }
+    }
+
+    #[test]
+    fn badge_label_counts_releases_behind() {
+        let with = |recent: &str| {
+            Manifest::parse(&format!(
+                r#"{{"schema":1,"phienBan":"26.12.1501","moiNhat":26121501,"toiThieu":65,"ganDay":{recent}}}"#
+            ))
+            .unwrap()
+        };
+        let m = with("[26121501, 26120101, 26112501]");
+        assert_eq!(badge_label(Some(26121501), Some(&m)), None);
+        assert_eq!(
+            badge_label(Some(26120101), Some(&m)),
+            Some("Có phiên bản mới - cần cập nhật")
+        );
+        assert_eq!(
+            badge_label(Some(26112501), Some(&m)),
+            Some("Đã cũ nhiều phiên bản - cần cập nhật ngay")
+        );
+        // Thiếu hoặc sai ganDay ⇒ vàng, tệp vẫn đọc được.
+        for bad in [
+            "[]",
+            "[26120101]",
+            "[26121501, 26121501]",
+            "[26121501, 26130101]",
+            "\"x\"",
+            "[26121501, -1]",
+        ] {
+            let m = with(bad);
+            assert_eq!(m.recent_builds, None, "{bad}");
+            assert_eq!(
+                badge_label(Some(1), Some(&m)),
+                Some("Có phiên bản mới - cần cập nhật"),
+                "{bad}"
+            );
+        }
+        assert_eq!(badge_label(None, Some(&m)), None);
+        assert_eq!(badge_label(Some(1), None), None);
     }
 
     #[test]

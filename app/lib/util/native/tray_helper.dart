@@ -5,6 +5,7 @@ import 'package:localsend_app/gen/assets.gen.dart';
 import 'package:localsend_app/gen/strings.g.dart';
 import 'package:localsend_app/provider/animation_provider.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
+import 'package:localsend_app/util/native/update_badge.dart';
 import 'package:logging/logging.dart';
 import 'package:refena_flutter/refena_flutter.dart';
 import 'package:tray_manager/tray_manager.dart' as tm;
@@ -118,6 +119,8 @@ Future<void> hideToTray() async {
 Future<void> showFromTray() async {
   await windowManager.show();
   await windowManager.focus();
+  // lotus-share: overlay huy hiệu bản cũ mất khi cửa sổ ẩn (APP_INTEGRITY.md 2.6) ⇒ vẽ lại khi hiện.
+  await redrawWindowsUpdateBadge();
   if (checkPlatform([TargetPlatform.macOS])) {
     // This will crash on Windows
     await windowManager.setSkipTaskbar(false);
@@ -128,6 +131,27 @@ Future<void> showFromTray() async {
     RefenaScope.defaultRef.notifier(sleepProvider).setState((_) => false);
   } catch (e) {
     _logger.warning('Failed to update sleep state (Refena not yet initialized)', e);
+  }
+}
+
+/// lotus-share: đổi biểu tượng khay Windows sang bản đã ghép huy hiệu "bản cũ" ([asset] `null` ⇒ biểu tượng thường) và
+/// tooltip ([tooltip] `null` ⇒ tên ứng dụng) - APP_INTEGRITY.md 2.6. Khay chưa tạo (nền tảng khác, lỗi) thì bỏ qua.
+void setTrayUpdateBadge({required String? asset, required String? tooltip}) {
+  final tray = _tray;
+  if (tray == null || !checkPlatform([TargetPlatform.windows])) {
+    return;
+  }
+  try {
+    final icon = tm.ImageAsset.fromAsset(asset ?? Assets.img.logo);
+    if (icon == null) {
+      _logger.warning('Tray badge icon "$asset" not found');
+      return;
+    }
+    tray.icon
+      ..icon = icon
+      ..setTooltip(tooltip ?? t.appName);
+  } catch (e) {
+    _logger.warning('Failed to set tray badge', e);
   }
 }
 

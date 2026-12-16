@@ -27,10 +27,15 @@ class UpdateManifest {
   /// Số build thấp nhất còn được dùng. Bản thấp hơn bị chặn tới khi cập nhật.
   final int minimumBuild;
 
+  /// Trường tuỳ chọn `ganDay`: số build các bản đã phát hành gần đây, giảm dần, `[0]` == [latestBuild], tối đa 10 - dùng
+  /// đếm số bản chậm cho huy hiệu (APP_INTEGRITY.md 2.6, tương đương `recent` của bản kê chung). Thiếu hoặc sai ⇒ `null`.
+  final List<int>? recentBuilds;
+
   const UpdateManifest({
     required this.latestVersion,
     required this.latestBuild,
     required this.minimumBuild,
+    this.recentBuilds,
   });
 
   /// Đọc và kiểm chặt; sai định dạng thì trả `null` (coi như không có thông tin, không chặn ai).
@@ -49,11 +54,59 @@ class UpdateManifest {
       if (latest is! int || minimum is! int || minimum < 1 || latest < minimum) {
         return null;
       }
-      return UpdateManifest(latestVersion: version, latestBuild: latest, minimumBuild: minimum);
+      return UpdateManifest(
+        latestVersion: version,
+        latestBuild: latest,
+        minimumBuild: minimum,
+        recentBuilds: _parseRecent(json['ganDay'], latest),
+      );
     } catch (_) {
       return null;
     }
   }
+}
+
+/// `ganDay` sai (không giảm dần, trùng, phần tử đầu khác `moiNhat`, quá 10 mục) thì bỏ qua cả trường, không bỏ cả tệp:
+/// huy hiệu lùi về cách đếm khi thiếu `recent` (vàng), các quyết định khác không đổi.
+List<int>? _parseRecent(Object? raw, int latest) {
+  if (raw is! List || raw.isEmpty || raw.length > 10) {
+    return null;
+  }
+  final builds = <int>[];
+  for (final item in raw) {
+    if (item is! int || item < 1 || (builds.isNotEmpty && item >= builds.last)) {
+      return null;
+    }
+    builds.add(item);
+  }
+  return builds.first == latest ? List.unmodifiable(builds) : null;
+}
+
+/// Mức huy hiệu "bản cũ" ở góc dưới phải biểu tượng (APP_INTEGRITY.md 2.6). Chỉ báo - không thay modal cập nhật.
+enum UpdateBadgeLevel {
+  none,
+
+  /// Chậm đúng 1 bản phát hành.
+  warning,
+
+  /// Chậm từ 2 bản trở lên.
+  critical,
+}
+
+/// `k` = số bản trong `ganDay` mới hơn bản đang chạy. Thiếu `ganDay` mà đang thấp hơn bản mới nhất ⇒ `k` = 1: khuôn
+/// `YY.M.DDNN` là ngày nên không đoán số bản bằng hiệu số build. Không biết bản đang chạy hoặc không có tệp phiên bản ⇒
+/// không huy hiệu (không biết thì không báo).
+UpdateBadgeLevel updateBadgeLevel({required int? currentBuild, required UpdateManifest? manifest}) {
+  if (currentBuild == null || manifest == null) {
+    return UpdateBadgeLevel.none;
+  }
+  final recent = manifest.recentBuilds;
+  final k = recent == null ? (currentBuild < manifest.latestBuild ? 1 : 0) : recent.where((b) => b > currentBuild).length;
+  return switch (k) {
+    0 => UpdateBadgeLevel.none,
+    1 => UpdateBadgeLevel.warning,
+    _ => UpdateBadgeLevel.critical,
+  };
 }
 
 /// Số build phát hành (8 chữ số, vd. 26111901) từ số mà nền tảng báo. APK Android mang `build * 10 + mã ABI`

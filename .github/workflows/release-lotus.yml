@@ -372,6 +372,30 @@ jobs:
           persist-credentials: false
       - name: Bỏ phụ thuộc độc quyền (mua trong ứng dụng), như bản F-Droid
         run: sh support/scripts/remove_proprietary_dependencies.sh
+      - name: Cài Flutter (ghim tag + commit)
+        run: |
+          git clone --depth 1 -b "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$FLUTTER_COMMIT"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      # Chạy TRƯỚC bước ghi khoá ký ra đĩa (phòng thủ nhiều lớp: apt, pub get, build hook không thấy khoá).
+      # APP_INTEGRITY.md 8.1: test update_gate.* (kể cả huy hiệu bản cũ, mục 2.6) chạy TRƯỚC khi dựng/tạo Release.
+      # tray_manager dựng lõi C++ qua build hook cả khi `flutter test` ⇒ cần thư viện hệ thống như ci.yml.
+      - name: Test cổng phiên bản (update_gate trong app-integrity.json)
+        working-directory: app
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y clang libgtk-3-dev libx11-dev libxi-dev
+          flutter config --no-analytics
+          flutter pub get
+          mapfile -t tests < <(python3 -I -c '
+          import json
+          g = json.load(open("../app-integrity.json"))["update_gate"]
+          for p in (g["test"], g["unofficial_test"], g["silent_test"], g["relaunch"]["test"], g["badge"]["test"]):
+              print(p.removeprefix("app/"))
+          ')
+          (( ${#tests[@]} == 5 )) || { echo "::error::Không đọc đủ 5 test update_gate từ app-integrity.json"; exit 1; }
+          flutter test "${tests[@]}"
       - name: Khóa ký (từ secret, chỉ tồn tại trong máy chạy)
         env:
           KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -385,11 +409,6 @@ jobs:
           printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
           # Alias "tsudev-lotus" nằm TRONG keystore thật (tạo 10/11/2026) - giữ nguyên, đổi là hỏng ký APK.
           printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=tsudev-lotus\nstoreFile=%s\n' "$KS_PW" "$KS_PW" "$RUNNER_TEMP/release.jks" > app/android/key.properties
-      - name: Cài Flutter (ghim tag + commit)
-        run: |
-          git clone --depth 1 -b "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
-          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$FLUTTER_COMMIT"
-          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
       - name: Build APK
         working-directory: app
         run: |

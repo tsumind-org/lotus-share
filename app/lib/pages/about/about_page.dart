@@ -20,7 +20,7 @@ class AboutPage extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 15),
         children: [
           const SizedBox(height: 20),
-          const LotusShareLogo(withText: true),
+          const LotusShareLogo(withText: true, updateBadge: true),
           Text(
             t.lotus.copyright(year: DateTime.now().year),
             textAlign: TextAlign.center,

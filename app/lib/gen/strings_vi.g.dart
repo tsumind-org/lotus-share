@@ -888,6 +888,8 @@ class _Translations$lotus$vi extends Translations$lotus$en {
   @override
   late final _Translations$lotus$updateRequired$vi updateRequired = _Translations$lotus$updateRequired$vi._(_root);
   @override
+  late final _Translations$lotus$updateBadge$vi updateBadge = _Translations$lotus$updateBadge$vi._(_root);
+  @override
   late final _Translations$lotus$updateAvailable$vi updateAvailable = _Translations$lotus$updateAvailable$vi._(_root);
   @override
   late final _Translations$lotus$updateFlow$vi updateFlow = _Translations$lotus$updateFlow$vi._(_root);
@@ -1655,6 +1657,19 @@ class _Translations$lotus$updateRequired$vi extends Translations$lotus$updateReq
   String get exit => 'Thoát';
   @override
   String get export => 'Xuất dữ liệu';
+}
+
+// Path: lotus.updateBadge
+class _Translations$lotus$updateBadge$vi extends Translations$lotus$updateBadge$en {
+  _Translations$lotus$updateBadge$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+  final TranslationsVi _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get warning => 'Có phiên bản mới - cần cập nhật';
+  @override
+  String get critical => 'Đã cũ nhiều phiên bản - cần cập nhật ngay';
 }
 
 // Path: lotus.updateAvailable

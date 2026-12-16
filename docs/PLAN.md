@@ -180,7 +180,11 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 - [ ] HD-0220 (bộ quy ước 13.99.0, hạn bản phát hành kế, cổng TRƯỢT từ 01/03/2027): gỡ liên kết GitHub của hệ khỏi bề mặt người dùng thấy
       (16 dòng: website ban-quyen/tai-ve/bao-mat/huong-dan/noi-dung, `security.txt`, `fork_config.dart`; app bỏ nút Mã nguồn + `github.com`
       khỏi danh sách trắng mở ngoài app); lớp máy giữ + `GHLINK-MAY:`. Cần đồng bộ quy ước >= 13.99.0 trước. Ghi công bên thứ ba giữ nguyên
-- [ ] Huy hiệu bản cũ vàng/đỏ `update_gate.badge` (APP_INTEGRITY 2.6, cổng nhắc từ 13.98.0) TRƯỚC bản phát hành có CN2
+- [x] Huy hiệu bản cũ vàng/đỏ `update_gate.badge` (APP_INTEGRITY 2.6, cổng nhắc từ 13.98.0) TRƯỚC bản phát hành có CN2 (16/12/2026,
+      nhánh `feat/cn2-huy-hieu-ban-cu`: `k` từ trường tuỳ chọn `ganDay` của `phien-ban.json` (= `recent`), `updateBadgeLevel` +
+      `app/lib/util/native/update_badge.dart`: góc logo Cài đặt/Giới thiệu, Windows khay đã ghép + overlay thanh tác vụ, bản `-hc`; CLI in nhãn;
+      tài sản `app/assets/badge/` từ `tools/gen_update_badge.sh`; `release-lotus.yml` chạy mọi test `update_gate` trước khi dựng APK).
+      👤 thử máy Windows: thấy chấm than ở khay + thanh tác vụ khi chạy bản N-1
 - [x] `network-egress.json` (NB1R, ADR-0004 mục 2.8) TRƯỚC bản phát hành có CN2 (16/12/2026, nhánh `feat/cn2-network-egress`: 19 -> 0 vi
       phạm, cổng 5f ĐẠT; gỡ máy chủ tín hiệu/STUN WebRTC mặc định, Android `allowBackup="false"` + bỏ `usesCleartextTraffic`, bảng ở
       `docs/ARCHITECTURE.md`, trang `/privacy/` thêm dòng tải cập nhật). Còn của NB1R: test chế độ máy bay + đo proxy (mục Test 2.7)

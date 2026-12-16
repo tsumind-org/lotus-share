@@ -601,6 +601,10 @@
       "exit": "Quit",
       "export": "Export data"
     },
+    "updateBadge": {
+      "warning": "Update available - please update",
+      "critical": "Several versions behind - update now"
+    },
     "updateAvailable": {
       "title": "Lotus Share {latest} is available",
       "body": "You are using version {current}. The new version includes fixes and improvements.",

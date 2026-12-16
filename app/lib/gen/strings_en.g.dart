@@ -996,6 +996,7 @@ class Translations$lotus$en {
   );
 
   late final Translations$lotus$updateRequired$en updateRequired = Translations$lotus$updateRequired$en.internal(_root);
+  late final Translations$lotus$updateBadge$en updateBadge = Translations$lotus$updateBadge$en.internal(_root);
   late final Translations$lotus$updateAvailable$en updateAvailable = Translations$lotus$updateAvailable$en.internal(_root);
   late final Translations$lotus$updateFlow$en updateFlow = Translations$lotus$updateFlow$en.internal(_root);
   late final Translations$lotus$unofficial$en unofficial = Translations$lotus$unofficial$en.internal(_root);
@@ -1919,6 +1920,21 @@ class Translations$lotus$updateRequired$en {
 
   /// en: 'Export data'
   String get export => 'Export data';
+}
+
+// Path: lotus.updateBadge
+class Translations$lotus$updateBadge$en {
+  Translations$lotus$updateBadge$en.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// en: 'Update available - please update'
+  String get warning => 'Update available - please update';
+
+  /// en: 'Several versions behind - update now'
+  String get critical => 'Several versions behind - update now';
 }
 
 // Path: lotus.updateAvailable
