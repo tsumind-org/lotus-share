@@ -55,7 +55,7 @@ Dữ liệu người dùng chỉ đi trong mạng nội bộ (E4: khám phá mul
 
 | Đường | Máy chủ | Dùng cho |
 | --- | --- | --- |
-| E1 bản kê phiên bản | `lotus.tsumind.com` (`/phien-ban.json`), dự phòng `lotus.tsudev.com` tới TM11 | Bắt buộc cập nhật, CLI kiểm bản mới |
+| E1 bản kê phiên bản | `lotus.tsumind.com` (`/phien-ban.json`), dự phòng `lotus.tsudev.com` tới TM11 <!-- TMNC-EXCEPTION: dự phòng tới TM11 --> | Bắt buộc cập nhật, CLI kiểm bản mới |
 | E2 tải gói đã ký | `github.com` (`releases/download`), chuyển hướng `release-assets.githubusercontent.com` | Cập nhật một chạm (ADR-0004 mục 2.8, `ALLOWED_HOSTS` lõi Rust) |
 | Mở trình duyệt | `lotus.tsumind.com`, `tsumind.com` (quyền riêng tư), `github.com`, `www.apple.com` (điều khoản, chỉ macOS/iOS) | Người dùng bấm liên kết |
 
