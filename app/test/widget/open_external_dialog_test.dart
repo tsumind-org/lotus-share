@@ -13,7 +13,11 @@ const _kenh = String.fromEnvironment('TSU_KENH');
 
 Future<void> _pump(WidgetTester tester, Widget home) async {
   await tester.runAsync(() => LocaleSettings.setLocale(AppLocale.vi));
-  await tester.pumpWidget(RefenaScope(child: TranslationProvider(child: MaterialApp(home: home))));
+  await tester.pumpWidget(
+    RefenaScope(
+      child: TranslationProvider(child: MaterialApp(home: home)),
+    ),
+  );
 }
 
 Future<void> _open(WidgetTester tester, Future<void> Function(BuildContext context) action) async {
