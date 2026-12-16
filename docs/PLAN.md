@@ -208,7 +208,8 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
       mọi khối lệnh nâng quyền; nút mở tường lửa gọi `System32\mmc.exe` thay `wf` (liên kết `.msc` trong HKCU)
 - [ ] Rủi ro còn lại, mức thấp, mới suy luận: `HKCU\Environment` (`COR_PROFILER_PATH`) có thể làm `powershell.exe` nâng quyền nạp DLL lạ - bộ cài và
       `chan-doan-mang.ps1` cần PowerShell (chờ trình gỡ, đổi loại mạng); muốn bỏ phải có tệp chạy nâng quyền riêng đã ký ở Program Files
-- [ ] 👤 Thử máy KN-0061: tài khoản thường chạy "Chẩn đoán mạng" ⇒ đồng ý sửa ⇒ UAC ⇒ có quy tắc tường lửa; bấm Không ở UAC ⇒ báo chưa sửa gì
+- [ ] 👤 Thử máy KN-0061: tài khoản thường chạy "Chẩn đoán mạng" ⇒ đồng ý sửa ⇒ UAC ⇒ có quy tắc tường lửa; bấm Không ở UAC ⇒ báo chưa sửa gì.
+      Thêm: gỡ cài đặt có giao diện ⇒ UAC ⇒ hết quy tắc tường lửa; nút mở tường lửa ở trang Khắc phục sự cố mở đúng bảng
 - [x] Logo tab Nhận đứng yên (BRAND_ASSETS mục 8 cấm xoay dấu hiệu), chuyển động ở lớp ngoài `app/lib/widget/lotus_logo_halo.dart`: quầng
       sáng tĩnh, sóng lan, hai cung quỹ đạo màu thương hiệu; tắt khi ngoại tuyến/tắt Hiệu ứng/tab khác/giảm chuyển động (15/12/2026, chủ
       dự án yêu cầu; nhánh `feat/logo-co-dinh-hieu-ung`). 👤 Ảnh chụp thật trên Windows/Android ở đợt thử máy CN2

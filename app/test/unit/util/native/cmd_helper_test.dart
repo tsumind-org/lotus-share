@@ -11,10 +11,9 @@ void main() {
     expect(script, contains("-ArgumentList '/d', '/c', "));
   });
 
-  test('thư mục hệ thống có mặc định khi thiếu SystemRoot', () {
-    expect(windowsSystemDir(r'D:\Windows'), r'D:\Windows\System32');
-    expect(windowsSystemDir(null), r'C:\Windows\System32');
-    expect(windowsSystemDir(''), r'C:\Windows\System32');
+  test('mở tường lửa bằng mmc.exe trong thư mục hệ thống, không qua biến môi trường', () {
+    expect(firewallSettingsScript, contains(r'-FilePath "$s\mmc.exe" -ArgumentList "$s\wf.msc"'));
+    expect(firewallSettingsScript, isNot(contains(r'$env:')));
   });
 
   test('nháy đơn trong lệnh không thoát khỏi chuỗi PowerShell', () {

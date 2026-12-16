@@ -57,10 +57,10 @@ xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 
 ### B.2. Chạy trong 5 phút
 
-Flutter ghim ở `.fvmrc` (3.47.9). Máy này cài sẵn tại `~/.local/share/flutter-sdk/3.47.9` (không dùng fvm):
+Flutter ghim ở `.fvmrc` (3.47.9). Máy này cài sẵn tại `~/.local/share/flutter-sdk` (không dùng fvm):
 
 ```bash
-export PATH=$HOME/.local/share/flutter-sdk/3.47.9/bin:$PATH
+export PATH=$HOME/.local/share/flutter-sdk/bin:$PATH
 cd app && flutter pub get
 dart run slang                         # sinh lại mã dịch sau khi sửa assets/i18n/*.json
 flutter analyze && flutter test        # cổng kiểm Dart
