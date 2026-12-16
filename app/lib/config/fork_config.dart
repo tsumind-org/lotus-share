@@ -39,14 +39,13 @@ const forkReleasesUrl = 'https://github.com/tsumind-org/lotus-share/releases/lat
 /// Người dùng mới nhận ngôn ngữ hệ thống (PRODUCT_POLICY mục 1, yêu cầu chủ dự án 19/11/2026).
 const legacyDefaultLocaleTag = 'vi';
 
-/// Máy chủ tín hiệu WebRTC mặc định - hạ tầng của TsuMIND.
-/// Tính năng WebRTC hiện TẮT ở thời điểm biên dịch (`webRTCEnabled = false`), nên ứng dụng
-/// không kết nối tới các địa chỉ này. Trước khi bật: dựng máy chủ từ thư mục `server/` tại
-/// `signal.lotus.tsumind.com` (task trong logs/STATE.md).
-const forkDefaultSignalingServers = ['wss://signal.$forkHomepageHost/v1/ws'];
+/// Máy chủ tín hiệu WebRTC mặc định: KHÔNG có. WebRTC qua internet đưa dữ liệu ra ngoài mạng nội bộ - ngoài E1-E5 của ADR-0008
+/// (bộ quy ước) nên tính năng TẮT lúc biên dịch (`webRTCEnabled = false`) và không ghim máy chủ nào. Muốn bật: ADR repo theo khuôn
+/// E5 + chủ dự án duyệt, khai `exceptions` trong `network-egress.json`, rồi mới thêm địa chỉ ở đây.
+const forkDefaultSignalingServers = <String>[];
 
-/// Máy chủ STUN mặc định (Cloudflare, cùng nhà cung cấp hạ tầng với tsumind.com; chỉ dùng khi bật WebRTC).
-const forkDefaultStunServers = ['stun:stun.cloudflare.com:3478'];
+/// Máy chủ STUN mặc định: KHÔNG có (cùng lý do với máy chủ tín hiệu).
+const forkDefaultStunServers = <String>[];
 
 /// Trang Ủng hộ chính thức (kênh duy nhất, nguồn dữ liệu website/src/data/ung-ho.json). App chỉ MỞ trang này,
 /// không tự hiển thị số tài khoản/QR (phiếu ~/projects/logs/handover/20261112-01 mục 3).

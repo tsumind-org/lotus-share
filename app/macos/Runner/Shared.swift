@@ -18,9 +18,9 @@ extension Defaults.Keys {
  
  - Important: We intentionally avoid creating a security-scoped bookmark (`.withSecurityScope` option) here, as security-scoped bookmarks cannot be transferred between apps or app extensions.
  - See:
- - - [Open Radar: Security scoped bookmarks don't work with app groups](https://openradar.appspot.com/43055392)
- - - [Reply from Apple DTS in Apple Developer Forums: Share security scoped bookmark in app group? (Alternative Answer)](https://developer.apple.com/forums/thread/66259?answerId=336402022#336402022)
- - - [Detailed instructions in Apple Developer Forums: Share security scoped bookmark in app group? (Alternative Answer)](https://developer.apple.com/forums/thread/66259?answerId=278355022#278355022)
+ - - [Open Radar: Security scoped bookmarks don't work with app groups](openradar.appspot.com/43055392)
+ - - [Reply from Apple DTS in Apple Developer Forums: Share security scoped bookmark in app group? (Alternative Answer)](developer.apple.com/forums/thread/66259?answerId=336402022#336402022)
+ - - [Detailed instructions in Apple Developer Forums: Share security scoped bookmark in app group? (Alternative Answer)](developer.apple.com/forums/thread/66259?answerId=278355022#278355022)
  
  - Note: The main app and the sharing plugin must have
  The same level of "User Selected File" permission (Read Only or Read/Write)

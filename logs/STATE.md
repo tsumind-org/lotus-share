@@ -120,6 +120,8 @@
       (`cli/src/self_update.rs`; test đạt trên Linux và Windows thật; N-1 -> N chờ bản phát hành đầu có mô tả gói ký). Bước kế:
       `network-egress.json` (NB1R, 19 vi phạm cũ), huy hiệu `update_gate.badge`, HD-0148, KN-0061, bảng 3 thư mục ARCHITECTURE.
       Dựng test Windows trên máy: `PATH=/usr/lib/llvm-21/bin:$PATH cargo xwin test --no-run --target x86_64-pc-windows-msvc -p localsend-cli`.
+      16/12: `network-egress.json` XONG (nhánh `feat/cn2-network-egress`, cổng 5f ĐẠT 0 vi phạm; rà sâu RQ 0 vi phạm). Bước kế: huy hiệu
+      `update_gate.badge`, HD-0148, KN-0061, bảng 3 thư mục ARCHITECTURE; NB1R còn test chế độ máy bay + đo proxy.
 - [x] **Phiếu HD-0217.lotus-share** (15/12, nhánh `feat/hd0217-ma-goi`): đồng bộ 13.98.0, cổng `check-ma-goi.py` ĐẠT; winget
       `tsumind.LotusShare` 26.11.1901 = winget-pkgs#507314 (chỉ x64), #478033 đã đóng; README/website/`pkg.tsumind.com`; workflow bản kê
       nâng thêm `latest_pre` (HD-0212). Cổng mới nhắc: thiếu `update_gate.badge` (huy hiệu bản cũ, APP_INTEGRITY 2.6, hạn bản phát hành kế).

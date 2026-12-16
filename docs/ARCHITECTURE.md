@@ -49,6 +49,22 @@ Loại sản phẩm: **đa nền tảng (máy tính + điện thoại)** - bản
 **Cổng sang GĐ3**: như trên cho GĐ2 + có máy Mac và Apple Developer Program (dự kiến đầu 2027, `docs/vi/APPLE-IOS-MACOS.md`
 mục 4), `THREAT_MODEL.md` rà cho sandbox macOS/iOS.
 
+## Đường mạng của sản phẩm (ADR-0008, `network-egress.json`)
+
+Dữ liệu người dùng chỉ đi trong mạng nội bộ (E4: khám phá multicast + HTTPS giữa thiết bị). Ra internet chỉ có:
+
+| Đường | Máy chủ | Dùng cho |
+| --- | --- | --- |
+| E1 bản kê phiên bản | `lotus.tsumind.com` (`/phien-ban.json`), dự phòng `lotus.tsudev.com` tới TM11 | Bắt buộc cập nhật, CLI kiểm bản mới |
+| E2 tải gói đã ký | `github.com` (`releases/download`), chuyển hướng `release-assets.githubusercontent.com` | Cập nhật một chạm (ADR-0004 mục 2.8, `ALLOWED_HOSTS` lõi Rust) |
+| Mở trình duyệt | `lotus.tsumind.com`, `tsumind.com` (quyền riêng tư), `github.com`, `www.apple.com` (điều khoản, chỉ macOS/iOS) | Người dùng bấm liên kết |
+
+- Không tài khoản, telemetry, báo lỗi qua mạng, SDK mạng bên thứ ba. Android `allowBackup="false"` (không sao lưu đám mây HĐH); bỏ
+  `usesCleartextTraffic` (truyền tệp đi qua Rust/Dart, không qua ngăn mạng Java).
+- WebRTC qua internet TẮT lúc biên dịch và không ghim máy chủ tín hiệu/STUN; bật lại cần ADR E5 + chủ dự án duyệt.
+- `scan_exclude` chỉ gồm công cụ chạy trên máy dựng, không vào gói phát hành: `tools/**` (quét OSV khi phát triển), `website/scripts/**`
+  (sinh dữ liệu website lúc build), `cargokit/build_tool/**` (thông báo cài Rust khi dựng).
+
 ## Website sản phẩm
 
 - **Host**: `https://lotus.tsumind.com` (Cloudflare Worker `lotus-share`, mã ở `website/`); host cũ giữ song song rồi
