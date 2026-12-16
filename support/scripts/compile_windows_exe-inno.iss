@@ -164,6 +164,9 @@ const
   SendToFile = 'lotus-share.lnk';
   // Đánh dấu bộ cài đã tạo quy tắc tường lửa => trình gỡ mới hỏi quyền để xoá.
   StateKey = 'Software\TsuMIND\{#MyAppName}\Installer';
+  // Đầu mọi khối lệnh nâng quyền: chỉ nạp mô-đun PowerShell và chạy chương trình của hệ thống. PSModulePath mặc định có
+  // Documents\WindowsPowerShell\Modules (người dùng thường ghi được) => mô-đun lạ chạy với quyền quản trị (KN-0061).
+  ElevatedPrelude = '$s=[Environment]::SystemDirectory; $env:PSModulePath=$s+''\WindowsPowerShell\v1.0\Modules''; $n=$s+''\netsh.exe''';
 
 var
   MachineUninstallers: TArrayOfString;
@@ -431,7 +434,7 @@ begin
     DoFirewall := False;
   if (GetArrayLength(MachineUninstallers) = 0) and not DoFirewall then
     exit;
-  Cmd := '$ErrorActionPreference=''Continue''; $n=Join-Path $env:SystemRoot ''System32\netsh.exe''';
+  Cmd := ElevatedPrelude + '; $ErrorActionPreference=''Continue''';
   for I := 0 to GetArrayLength(MachineUninstallers) - 1 do
     // Như RunUninstaller: chờ bản chép trong %TEMP% xoá xong unins000.exe (tối đa 60 s).
     Cmd := Cmd + '; $u=' + PsQuote(MachineUninstallers[I]) +
@@ -536,7 +539,7 @@ begin
     // (quy tắc chỉ cho phép đúng tệp chương trình, tệp đã bị xoá) - không bao giờ bật UAC khi người dùng không nhìn thấy.
     if (not UninstallSilent) and RegQueryDWordValue(HKCU, StateKey, 'FirewallRule', Flag) and (Flag = 1) then
       ShellExec('runas', ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
-        '-NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -Command "Start-Process -FilePath (Join-Path $env:SystemRoot ''System32\netsh.exe'') -ArgumentList (''advfirewall firewall delete rule name=all program=\"''+' +
+        '-NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -Command "' + ElevatedPrelude + '; Start-Process -FilePath $n -ArgumentList (''advfirewall firewall delete rule name=all program=\"''+' +
         PsQuote(ExpandConstant('{app}\{#MyAppExeName}')) + '+''\"'') -WindowStyle Hidden -Wait"',
         '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
   end;

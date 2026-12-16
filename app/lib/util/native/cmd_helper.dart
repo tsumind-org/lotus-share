@@ -14,6 +14,20 @@ Future<void> runWindowsCommandAsAdmin(List<String> commands) async {
   }
 }
 
+/// lotus-share: mở "Tường lửa Windows với bảo mật nâng cao". Gọi thẳng `mmc.exe` của hệ thống thay vì tên `wf`: liên kết tệp `.msc`
+/// trong HKCU do người dùng thường ghi được mà `mmc.exe` chạy với quyền quản trị (KN-0061).
+Future<void> openWindowsFirewallSettings() async {
+  try {
+    await Process.run('powershell', ['-NoProfile', '-Command', firewallSettingsScript]);
+  } catch (e) {
+    _logger.warning('Could not open firewall settings', e);
+  }
+}
+
+/// Thư mục hệ thống lấy qua API, không qua biến `SystemRoot` (người dùng thường đặt được). Start-Process dùng ShellExecute nên UAC vẫn hiện.
+@visibleForTesting
+const firewallSettingsScript = r'$s = [Environment]::SystemDirectory; Start-Process -FilePath "$s\mmc.exe" -ArgumentList "$s\wf.msc"';
+
 /// lotus-share: `cmd.exe` được nâng quyền bằng đường dẫn đầy đủ và chạy trong System32 - tên trần có thể bị thay bằng tệp hoặc khoá
 /// App Paths mà người dùng thường ghi được (KN-0061, INSTALL_LOCATIONS.md mục 1B).
 /// `/d`: không chạy `HKCU\Software\Microsoft\Command Processor\AutoRun` với quyền quản trị. PowerShell coi cả ‘ ’ ‚ ‛ là nháy đơn.

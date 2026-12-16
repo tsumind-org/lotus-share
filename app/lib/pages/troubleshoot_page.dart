@@ -36,7 +36,6 @@ class TroubleshootPage extends StatelessWidget {
                 label: t.troubleshootPage.fixButton,
                 onTapMap: {
                   TargetPlatform.windows: _CommandFixAction(
-                    adminPrivileges: true,
                     commands: [
                       'netsh advfirewall firewall add rule name="$forkProductName" dir=in action=allow protocol=TCP localport=${settings.port}',
                       'netsh advfirewall firewall add rule name="$forkProductName" dir=in action=allow protocol=UDP localport=${settings.port}',
@@ -44,7 +43,6 @@ class TroubleshootPage extends StatelessWidget {
                   ),
                   // lotus-share: Linux - mở cổng trên ufw (Ubuntu, Mint) và firewalld (Fedora, openSUSE) nếu đang bật.
                   TargetPlatform.linux: _CommandFixAction(
-                    adminPrivileges: true,
                     commands: linuxFirewallFixCommands(settings.port),
                   ),
                 },
@@ -52,10 +50,7 @@ class TroubleshootPage extends StatelessWidget {
               secondaryButton: _FixButton(
                 label: t.troubleshootPage.firewall.openFirewall,
                 onTapMap: {
-                  TargetPlatform.windows: _CommandFixAction(
-                    adminPrivileges: false,
-                    commands: ['wf'],
-                  ),
+                  TargetPlatform.windows: _NativeFixAction(openWindowsFirewallSettings),
                   TargetPlatform.macOS: _NativeFixAction(() => macos_channel.openFirewallSettings()),
                 },
               ),
@@ -193,32 +188,24 @@ abstract class _FixAction {
   List<String>? get commands;
 }
 
+/// Chạy [commands] với quyền quản trị.
 class _CommandFixAction extends _FixAction {
-  final bool adminPrivileges;
-
   @override
   final List<String> commands;
 
   _CommandFixAction({
-    required this.adminPrivileges,
     required this.commands,
   });
 
   @override
   void runFix() async {
-    if (adminPrivileges) {
-      if (checkPlatform([TargetPlatform.windows])) {
-        await runWindowsCommandAsAdmin(commands);
-      } else if (checkPlatform([TargetPlatform.linux])) {
-        // lotus-share: pkexec hiện hộp thoại mật khẩu của hệ thống (polkit).
-        await Process.run('pkexec', ['sh', '-c', commands.join('\n')]);
-      } else {
-        throw 'Admin privileges are only implemented on Windows.';
-      }
+    if (checkPlatform([TargetPlatform.windows])) {
+      await runWindowsCommandAsAdmin(commands);
+    } else if (checkPlatform([TargetPlatform.linux])) {
+      // lotus-share: pkexec hiện hộp thoại mật khẩu của hệ thống (polkit).
+      await Process.run('pkexec', ['sh', '-c', commands.join('\n')]);
     } else {
-      for (final c in commands) {
-        await Process.run(c, [], runInShell: true);
-      }
+      throw 'Admin privileges are only implemented on Windows and Linux.';
     }
   }
 }
