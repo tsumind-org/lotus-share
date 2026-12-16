@@ -51,7 +51,10 @@ Future<void> applyUpdateBadge(Ref ref, UpdateBadgeLevel level) async {
   }
   final highContrast = PlatformDispatcher.instance.accessibilityFeatures.highContrast;
   final label = updateBadgeLabel(level);
-  setTrayUpdateBadge(asset: updateBadgeTrayIcon(level, highContrast: highContrast), tooltip: label);
+  setTrayUpdateBadge(
+    asset: updateBadgeTrayIcon(level, highContrast: highContrast),
+    tooltip: label,
+  );
   try {
     final overlay = updateBadgeOverlayIcon(level, highContrast: highContrast);
     if (overlay == null) {
