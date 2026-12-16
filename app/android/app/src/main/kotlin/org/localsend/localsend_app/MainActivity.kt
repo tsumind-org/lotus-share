@@ -75,6 +75,17 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    // lotus-share: cài cập nhật chỉ `commit` khi app ở trước mặt (KN-0063, APP_INTEGRITY.md 2.7.2).
+    override fun onResume() {
+        super.onResume()
+        UpdateInstaller.onResumed()
+    }
+
+    override fun onPause() {
+        UpdateInstaller.onPaused()
+        super.onPause()
+    }
+
     override fun onStop() {
         try {
             multicastLock?.takeIf { it.isHeld }?.release()
