@@ -53,7 +53,7 @@ Từ 2.0 Lotus Share có định danh, thư mục cấu hình (Windows `%APPDATA
    tạo **bản nháp** phát hành. Chủ dự án kiểm (mục 4) rồi bấm Publish. Sau đó chạy lại `npm run deploy` ở `website/`
    để trang Tải về cập nhật phiên bản và SHA-256.
 
-Chạy tay (Actions > Phát hành > Run workflow) = build thử, có ký và chứng thực nhưng không tạo bản phát hành.
+Chạy tay từ `main` (Actions > Phát hành > Run workflow) = build thử, có ký và chứng thực nhưng không tạo bản phát hành.
 
 Bản thẻ có thêm job **Ký mô tả gói cập nhật** (`ky-mo-ta-goi`, Environment `release` - chờ người duyệt bấm Approve trên trang run):
 `tools/ky_mo_ta_goi.py` ghi `lotus-share_<ver>_update-<nền tảng>-<kiến trúc>.json` + `.sig` cho mọi gói ở `data/updater/dich.json`
