@@ -3,7 +3,7 @@
 - **Mã phiếu**: LO-0051
 - **Từ**: tsumind-standards (phiên kiểm kê CL4) - **Đến**: tsumind-org/lotus-share
 - **Thời điểm**: 21:36 17/12/2026
-- **Trạng thái**: ĐANG XỬ LÝ
+- **Trạng thái**: HOÀN THÀNH
 - **Ưu tiên / hạn**: cao
 - **AKB**: không
 
@@ -33,6 +33,6 @@ Tên secret: `gh api repos/tsumind-org/lotus-share/actions/secrets`; nơi dùng:
 
 - **Đã làm** (khác đề xuất): #204, Environment riêng `ky-android` (chỉ `main` + thẻ `v*`, admin không vượt được, không người duyệt). Khoá nạp bằng
   công cụ của repo từ bản gốc trên máy, sau khi kiểm khớp khoá công khai đang phát hành; không xoay khoá. Phiên bộ quy ước làm theo ủy quyền
-  trực tiếp của chủ dự án 17/12/2026. Còn lại: build thử trên `main` ký đạt rồi xoá bản cấp repo.
+  trực tiếp của chủ dự án 17/12/2026. Build thử trên `main` (run 50091322721) ký đạt: APK khớp vân tay chứng thư đã ghim. Đã xoá bản cấp repo 17/12/2026; chỉ còn ở Environment `ky-android`.
 - **Ngày**: 17/12/2026
 - **Ghi chú cho phiên gửi**:
