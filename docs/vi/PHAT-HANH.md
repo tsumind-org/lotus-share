@@ -53,7 +53,7 @@ Từ 2.0 Lotus Share có định danh, thư mục cấu hình (Windows `%APPDATA
    tạo **bản nháp** phát hành. Chủ dự án kiểm (mục 4) rồi bấm Publish. Sau đó chạy lại `npm run deploy` ở `website/`
    để trang Tải về cập nhật phiên bản và SHA-256.
 
-Chạy tay (Actions > Phát hành > Run workflow) = build thử, có ký và chứng thực nhưng không tạo bản phát hành.
+Chạy tay từ `main` (Actions > Phát hành > Run workflow) = build thử, có ký và chứng thực nhưng không tạo bản phát hành.
 
 Bản thẻ có thêm job **Ký mô tả gói cập nhật** (`ky-mo-ta-goi`, Environment `release` - chờ người duyệt bấm Approve trên trang run):
 `tools/ky_mo_ta_goi.py` ghi `lotus-share_<ver>_update-<nền tảng>-<kiến trúc>.json` + `.sig` cho mọi gói ở `data/updater/dich.json`
@@ -73,7 +73,7 @@ amd64), phụ thuộc Python ghim hash ở `support/build/appimage/requirements-
 | Thứ | Ở đâu | Ai giữ |
 | --- | --- | --- |
 | Khóa ký APK (RSA 4096, PKCS12, hạn 30 năm) | `~/.config/lotus-share/keys/android-release.jks` (0600, thư mục 0700, NGOÀI repo); mật khẩu ở NƠI KHÁC: `~/.config/tsumind/lotus-share-android.env` (`ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEYSTORE`; 0600) - MH1. Sao lưu: keystore và mật khẩu ở HAI nơi (mật khẩu vào trình quản lý mật khẩu) | Chủ dự án - **sao lưu ngoại tuyến**: mất khóa = người dùng phải gỡ ứng dụng để cài bản sau |
-| Bản sao cho CI | GitHub Secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` | Đẩy bằng `tools/day-khoa-ky-android.sh` (kiểm vân tay chứng thư khớp bản công bố trước khi đẩy; mật khẩu qua stdin, không qua argv) |
+| Bản sao cho CI | Secret `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` của Environment `ky-android` (chỉ `main` + thẻ `v*`) | Đẩy bằng `tools/day-khoa-ky-android.sh` (kiểm vân tay chứng thư khớp bản công bố trước khi đẩy; mật khẩu qua stdin, không qua argv) |
 | Dấu vân tay chứng thư APK | Ghim trong workflow (`ANDROID_CERT_SHA256`) | Secret bị tráo thì phát hành dừng |
 | Ký `SHA256SUMS.txt` | Sigstore keyless (OIDC của GitHub Actions) | Không có khóa nào để lộ |
 | Khoá updater Ed25519 `lotus-share-updater-2026` (ký mô tả gói) | Secret `LOTUS_UPDATER_KEY` của Environment `release` (chỉ thẻ `v*`, người duyệt bắt buộc); khoá công khai `data/updater/jwks.json`, ghim `packages/core/src/update/keys.rs` | Chủ dự án; không sao lưu - mất ⇒ xoay bằng bản ghim hai khoá (ADR-0004 mục 6) |

@@ -364,6 +364,8 @@ jobs:
     needs: prepare
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    # Khoá ký APK chỉ ở Environment này (main + thẻ v*), tách khỏi `release` giữ khoá updater (LO-0051).
+    environment: ky-android
     env:
       V: ${{ needs.prepare.outputs.version }}
     steps:
@@ -396,7 +398,7 @@ jobs:
           ')
           (( ${#tests[@]} == 5 )) || { echo "::error::Không đọc đủ 5 test update_gate từ app-integrity.json"; exit 1; }
           flutter test "${tests[@]}"
-      - name: Khóa ký (từ secret, chỉ tồn tại trong máy chạy)
+      - name: Khóa ký (từ secret của Environment ky-android, chỉ tồn tại trong máy chạy)
         env:
           KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KS_PW: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
