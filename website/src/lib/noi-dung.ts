@@ -10,7 +10,7 @@ export const SAN_PHAM = 'Lotus Share';
 const REPO = 'tsumind-org/lotus-share';
 
 /** Tài khoản/Org GitHub của hệ (PRODUCT_POLICY 3.10 điểm 1) - trang không được dẫn tới. */
-export const CHU_HE = ['tsumind-org', 'tsudev-org', 'tsudev-tsudev', 'tsumind-tsudev', 'nguyentrangtinhsu', 'tsugamelabs', 'tsutmylink'];
+export const CHU_HE = ['tsumind-org', 'tsudev-org', 'tsudev-tsudev', 'tsumind-tsudev', 'tsumind-dev', 'nguyentrangtinhsu', 'tsugamelabs', 'tsutmylink'];
 
 /** URL trỏ tới GitHub của hệ (repo, Org, hồ sơ, raw, `<chủ>.github.io`)? Dùng lọc nội dung động (3.10 điểm 7a). */
 export function laGithubCuaHe(href: string): boolean {
