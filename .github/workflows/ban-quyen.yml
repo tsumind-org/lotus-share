@@ -1,6 +1,6 @@
 # Kiểm hằng tuần bản chụp số liệu GitHub của trang /ban-quyen/ (phiếu 20261125-BQ1): contributors repo gốc localsend/localsend
 # + repo lotus-share, danh sách Release. CHỈ KIỂM, không ghi repo: lệch thì mở (hoặc cập nhật) issue nhãn `ban-quyen`, agent/người
-# chạy `cd website && GITHUB_TOKEN=$(gh auth token --user tsumind-tsudev) npm run chup:ban-quyen` trên máy rồi mở PR bằng danh tính
+# chạy `cd website && GITHUB_TOKEN=$(gh auth token --user tsumind-dev) npm run chup:ban-quyen` trên máy rồi mở PR bằng danh tính
 # máy. Vì sao không tự đẩy nhánh + mở PR như bản đầu (tsutramon): commit của github-actions[bot] không qua cổng tài khoản máy
 # (`duyet-pr.py`, ADR-0004/0005) và repo tắt quyền Actions tạo PR; chỉ kiểm thì bỏ được `contents: write` và token trong URL push.
 name: Bản quyền - kiểm số liệu GitHub
@@ -54,7 +54,7 @@ jobs:
           {
             echo "Workflow \`ban-quyen.yml\` thấy \`website/src/data/ban-quyen.json\` lệch GitHub (lần chạy ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})."
             echo
-            echo "Cập nhật trên máy: \`cd website && GITHUB_TOKEN=\$(gh auth token --user tsumind-tsudev) npm run chup:ban-quyen\`, rồi mở PR. PR gộp xong thì đóng issue này."
+            echo "Cập nhật trên máy: \`cd website && GITHUB_TOKEN=\$(gh auth token --user tsumind-dev) npm run chup:ban-quyen\`, rồi mở PR. PR gộp xong thì đóng issue này."
             echo
             echo '```'
             grep -v '^Contributors:' "$RUNNER_TEMP/kiem.txt" | head -20
