@@ -23,7 +23,7 @@ built on Apache-2.0 open-source code; the original copyright notices are kept in
 
 | Channel | Command |
 | --- | --- |
-| Scoop (Windows) | `scoop bucket add tsumind https://github.com/tsumind-org/scoop-bucket` then `scoop install tsumind/lotus-share` |
+| Scoop (Windows) | `scoop bucket add tsumind https://tsumind.com/git/scoop-bucket` then `scoop install tsumind/lotus-share` |
 | APT / RPM (Linux) | see <https://lotus.tsumind.com/tai-ve/> (signed repository `pkg.tsumind.com`) |
 
 ## Features
