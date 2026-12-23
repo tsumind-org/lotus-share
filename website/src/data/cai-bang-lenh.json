@@ -11,11 +11,11 @@
           "kenh": "Scoop",
           "ghiChu": "không cần quyền quản trị để cài",
           "lenh": [
-            "scoop bucket add tsumind https://github.com/tsumind-org/scoop-bucket",
+            "scoop bucket add tsumind https://tsumind.com/git/scoop-bucket",
             "scoop install tsumind/lotus-share"
           ],
           "lenhTao": [],
-          "nguon": "https://github.com/tsumind-org/scoop-bucket"
+          "nguon": "https://tsumind.com/git/scoop-bucket"
         }
       ]
     },
