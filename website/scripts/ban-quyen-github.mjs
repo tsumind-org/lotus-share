@@ -17,7 +17,7 @@
 //
 // Lọc (AKB LES-20261125-1630-f807): bot (`type: Bot`, đuôi `[bot]`), tài khoản tự động GitHub không gắn `Bot`
 // (weblate, claude...), tài khoản của chủ dự án (đã là "Tác giả"). Commit không gắn tài khoản GitHub (anon) không
-// tính. Có `GITHUB_TOKEN` thì dùng (CI; máy cục bộ: `GITHUB_TOKEN=$(gh auth token --user tsumind-tsudev) node ...`).
+// tính. Có `GITHUB_TOKEN` thì dùng (CI; máy cục bộ: `GITHUB_TOKEN=$(gh auth token --user tsumind-dev) node ...`).
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
