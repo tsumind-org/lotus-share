@@ -139,7 +139,7 @@ Phục vụ trang web "Chia sẻ qua liên kết" cho trình duyệt; client ứ
   xem `packages/core/tests/v2_tls_pinning.rs` (chứng thư lạ bị từ chối).
 - TLS 1.2/1.3. Từ bản có ADR-0005, Lotus Share đề xuất nhóm trao đổi khoá hậu lượng tử lai `X25519MLKEM768` trước, vẫn nhận
   X25519/secp256r1 cổ điển: client khác KHÔNG bắt buộc hỗ trợ (ClientHello của Lotus Share gửi sẵn cả key share X25519, máy chủ chỉ có
-  X25519 chọn luôn - không thêm vòng bắt tay), nhưng nên bật nếu thư viện TLS có. Chiều ngược lại, từ rustls 0.23.48 máy chủ Lotus Share
+  X25519 chọn luôn - không thêm vòng bắt tay), nhưng nên bật nếu thư viện TLS có. Chiều ngược lại, từ rustls 0.23.49 máy chủ Lotus Share
   chọn nhóm theo mức bảo mật (hậu lượng tử, rồi P-384, rồi X25519/P-256): client không có `X25519MLKEM768` mà khai P-384 nhưng không
   gửi key share P-384 sẽ nhận HelloRetryRequest (thêm một vòng, vẫn nối được) - client PHẢI xử lý được HRR như chuẩn TLS 1.3.
 - Không có lớp mã hóa nào ngoài TLS. "Mã hóa đầu-cuối" nghĩa là kênh TLS đi **thẳng** giữa hai thiết bị trong mạng
