@@ -17,7 +17,7 @@ subprojects {
         if (project.plugins.hasPlugin("com.android.application") ||
                 project.plugins.hasPlugin("com.android.library")) {
             project.android {
-                compileSdkVersion 36
+                compileSdkVersion 37 // lotus-share: permission_handler 13 dùng hằng của SDK 37
                 buildToolsVersion "36.0.0"
             }
         }
