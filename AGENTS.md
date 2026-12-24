@@ -77,8 +77,8 @@ Sau `dart run slang`, chạy `python3 -I tools/fix_slang_format.py` (dấu `;` c
 | `app/lib/config/fork_config.dart` (tên, URL, ngôn ngữ mặc định, máy chủ) | Chủ dự án - mọi thay đổi cần duyệt |
 | `app/assets/i18n/vi.json`, nhóm khóa `lotus` trong `en.json` | Agent/người dịch; giữ đồng bộ khóa với `en.json` |
 | `website/` | Agent website |
-| Giao thức mạng (cổng, nhóm multicast, `/api/lotus/`, định dạng gói tin) | Chủ dự án - đổi là thay đổi phá vỡ, phải nâng `toiThieu` ở `website/public/phien-ban.json` |
-| `website/public/phien-ban.json` (bắt buộc cập nhật) | Chủ dự án duyệt khi nâng `toiThieu` |
+| Giao thức mạng (cổng, nhóm multicast, `/api/lotus/`, định dạng gói tin) | Chủ dự án - đổi là thay đổi phá vỡ, phải nâng `toiThieu` ở `website/public/phien-ban-v2.json` |
+| `website/public/phien-ban-v2.json` + `phien-ban.json` (bắt buộc cập nhật) | Chủ dự án duyệt khi nâng `toiThieu` |
 | `packages/vendor/` | Phụ thuộc chép nguyên văn; sửa thì ghi chú `lotus-share:` |
 | Phần còn lại | Agent |
 
@@ -105,7 +105,7 @@ Sau `dart run slang`, chạy `python3 -I tools/fix_slang_format.py` (dấu `;` c
   (test `packages/core/tests/protocol_samples.rs`). Đổi DTO/đường dẫn/cổng/vân tay => sửa đặc tả + mẫu CÙNG PR; đổi phá
   vỡ => `/api/lotus/v3/` và phiếu cho tsufiles TRƯỚC khi phát hành. UDP 53420 dùng chung được (`SO_REUSEADDR`), TCP 53420
   là của riêng Lotus Share.
-- **Bắt buộc cập nhật**: ứng dụng đọc `https://lotus.tsumind.com/phien-ban.json` (nguồn `website/public/phien-ban.json`),
+- **Bắt buộc cập nhật**: ứng dụng đọc `https://lotus.tsumind.com/phien-ban-v2.json` (nguồn ở `website/public/`; `phien-ban.json` chỉ cho bản cũ, số nhân 10),
   so số build; xem `docs/vi/CAP-NHAT-BAT-BUOC.md`.
 - Mã sinh tự động `app/lib/gen/` ĐƯỢC commit. Sửa JSON dịch xong phải `dart run slang`; CI
   `fork-ci.yml` chặn nếu mã sinh lệch nguồn.

@@ -5,7 +5,7 @@ import 'package:localsend_app/util/update_check.dart';
 import 'package:test/test.dart';
 
 /// Huy hiệu "bản cũ" (APP_INTEGRITY.md 2.6, `update_gate.badge.test`): k = 0 không huy hiệu, k = 1 vàng, k >= 2 đỏ, thiếu
-/// danh sách bản gần đây ⇒ vàng. Nguồn hiện tại là `phien-ban.json` (cơ chế chuyển tiếp, chưa ký - `legacy_mechanism`);
+/// danh sách bản gần đây ⇒ vàng. Nguồn hiện tại là `phien-ban-v2.json` (cơ chế chuyển tiếp, chưa ký - `legacy_mechanism`);
 /// trường `ganDay` tương đương `recent` của bản kê chung.
 void main() {
   UpdateManifest manifest({int latest = 26121501, List<int>? recent}) => UpdateManifest.tryParse(
@@ -73,7 +73,7 @@ void main() {
     });
 
     test('tệp đang phát hành đọc được và ganDay (nếu có) hợp lệ', () {
-      final body = File('../website/public/phien-ban.json').readAsStringSync();
+      final body = File('../website/public/phien-ban-v2.json').readAsStringSync();
       final m = UpdateManifest.tryParse(body)!;
       if ((jsonDecode(body) as Map).containsKey('ganDay')) {
         expect(m.recentBuilds, isNotNull);

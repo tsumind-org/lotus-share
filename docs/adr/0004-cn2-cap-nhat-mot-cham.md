@@ -134,6 +134,8 @@ GET không kèm định danh/cookie, tôn trọng proxy hệ thống, thời h�
 
 - **Cổng phát hành (`APP_INTEGRITY.md` 2.5 + 8.1)**: bản có CN2 KHÔNG được phát hành trước khi có cổng phiên bản mục 2 (đọc bản kê chung +
   modal khoá) và test "bản cũ thấy yêu cầu cập nhật" - SEC3/INT1 phải xong cùng đợt phát hành, không tách sau.
+  24/12/2026: modal khoá XONG (có bản mới là khoá, bỏ Để sau, `locksApp`), nguồn vẫn là `phien-ban-v2.json` chưa ký; đọc bản kê chung có chữ
+  ký và kiểm lại định kỳ (30 phút/6 giờ) CHƯA có.
 
 - Người dùng bản theo máy (≤ 26.11.1901) phải cài tay bản đầu tiên có CN2 một lần (bản cũ không có mã tự cài - `APP_INTEGRITY.md` 2.4);
   website + ghi chú phát hành nói rõ. Từ đó về sau một chạm.

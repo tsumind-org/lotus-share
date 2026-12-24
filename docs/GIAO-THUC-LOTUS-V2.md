@@ -13,7 +13,7 @@
 - Phiên bản giao thức hiện hành: **`2.2`** (trường `version`; hằng `PROTOCOL_VERSION_V2`). Đường dẫn `/api/lotus/v2/`.
 - Trong v2 chỉ được **thêm** trường tùy chọn (bên nhận phải bỏ qua trường lạ) hoặc thêm endpoint. Đổi phá vỡ (đổi
   cổng, nhóm multicast, tên/kiểu trường bắt buộc, ý nghĩa mã trạng thái, cách tính vân tay) => tăng **`/api/lotus/v3/`**,
-  nâng `toiThieu` ở `website/public/phien-ban.json` và mở phiếu cho mọi client trong hệ (nếu có) TRƯỚC khi phát hành.
+  nâng `toiThieu` ở `website/public/phien-ban-v2.json` và mở phiếu cho mọi client trong hệ (nếu có) TRƯỚC khi phát hành.
 - `/api/lotus/v3/nonce`, `/api/lotus/v3/register` đang thử nghiệm, chưa thuộc hợp đồng - client ngoài KHÔNG dùng.
 - `/api/lotus/v2/show` là nội bộ (chỉ nhận từ máy cục bộ để đưa cửa sổ lên trước) - không thuộc hợp đồng.
 

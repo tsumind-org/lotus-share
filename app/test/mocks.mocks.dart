@@ -185,15 +185,6 @@ class MockPersistenceService extends _i1.Mock implements _i4.PersistenceService 
           as _i5.Future<void>);
 
   @override
-  _i5.Future<void> setUpdateDismissedBuild(int? build) =>
-      (super.noSuchMethod(
-            Invocation.method(#setUpdateDismissedBuild, [build]),
-            returnValue: _i5.Future<void>.value(),
-            returnValueForMissingStub: _i5.Future<void>.value(),
-          )
-          as _i5.Future<void>);
-
-  @override
   _i5.Future<void> setAlias(String? alias) =>
       (super.noSuchMethod(
             Invocation.method(#setAlias, [alias]),

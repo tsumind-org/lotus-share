@@ -1620,11 +1620,11 @@ class _Translations$lotus$updateRequired$vi extends Translations$lotus$updateReq
   @override
   String get title => 'Cần cập nhật Lotus Share';
   @override
-  String body({required Object current, required Object latest}) =>
-      'Phiên bản ${current} đã ngừng hỗ trợ và không còn kết nối được với các thiết bị khác. Hãy cài Lotus Share ${latest} để tiếp tục sử dụng.';
+  String body({required Object latest, required Object current}) =>
+      'Đã có phiên bản ${latest}. Để bảo vệ an toàn cho bạn và hệ thống, phiên bản ${current} không còn được sử dụng. Vui lòng cập nhật lên phiên bản mới nhất.';
   @override
   String bodyLatest({required Object current}) =>
-      'Phiên bản ${current} đã ngừng hỗ trợ và không còn kết nối được với các thiết bị khác. Hãy cài bản Lotus Share mới nhất để tiếp tục sử dụng.';
+      'Đã có phiên bản mới. Để bảo vệ an toàn cho bạn và hệ thống, phiên bản ${current} không còn được sử dụng. Vui lòng cập nhật lên phiên bản mới nhất.';
   @override
   String get download => 'Tải bản mới';
   @override

@@ -2,4 +2,3 @@
 app/linux/packaging/deb/make_config.yaml :: com.tsudev.lotusshare  # định danh vĩnh viễn: đổi là mất cài đặt + khoá TLS ở ~/.local/share/<id> (DL1, TSUMIND_MIGRATION 0.5.1)
 packaging/package.json :: com.tsudev.lotusshare  # định danh vĩnh viễn: wmClass phải trùng APPLICATION_ID Linux (DL1, TSUMIND_MIGRATION 0.5.1)
 support/build/appimage/com.tsudev.lotusshare.desktop :: com.tsudev.lotusshare  # định danh vĩnh viễn: StartupWMClass phải trùng APPLICATION_ID Linux (DL1, TSUMIND_MIGRATION 0.5.1)
-network-egress.json :: lotus.tsudev.com  # host dự phòng đọc phien-ban.json, trùng fork_config.dart + cli/src/update_check.rs (TMNC-EXCEPTION tới TM11), hạn 01/02/2027

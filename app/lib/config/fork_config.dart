@@ -16,10 +16,6 @@ const forkHomepageHost = 'lotus.tsumind.com';
 /// Trang sản phẩm.
 const forkHomepageUrl = 'https://$forkHomepageHost';
 
-/// Host cũ của trang sản phẩm - vẫn phục vụ tới TM11, sau đó chỉ còn đường miễn trừ 301 (`/phien-ban.json`, `/tai-ve/`...).
-/// Chỉ dùng làm dự phòng đọc tệp phiên bản; không hiển thị cho người dùng.
-const forkLegacyHomepageUrl = 'https://lotus.tsudev.com'; // TMNC-EXCEPTION: dự phòng tới TM11
-
 /// Host trang chủ hệ sinh thái.
 const forkEcosystemHost = 'tsumind.com';
 

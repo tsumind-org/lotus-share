@@ -20,6 +20,7 @@ import 'package:localsend_app/util/update_channel.dart';
 import 'package:localsend_app/util/update_check.dart';
 import 'package:localsend_app/util/update_flow.dart';
 import 'package:localsend_app/widget/dialogs/open_external_dialog.dart';
+import 'package:localsend_app/widget/dialogs/persistent_dialog.dart';
 import 'package:localsend_app/widget/dialogs/unofficial_dialog.dart';
 import 'package:localsend_isolates/model/session_status.dart';
 import 'package:localsend_isolates/rust/api/update.dart' show cleanUpdateCache;
@@ -34,19 +35,18 @@ final _logger = Logger('UpdateDialog');
 ///
 /// 1. Lần mở đầu sau khi cập nhật: xoá gói còn sót, mở lại đúng tab đang dùng lúc bấm Cập nhật ngay (đúng một lần).
 /// 2. Bản đang dùng thấp hơn mức tối thiểu đã lưu từ lần trước: chặn ngay, kể cả khi không có Internet.
-/// 3. Tải `phien-ban.json` ở nền: thấp hơn mức tối thiểu thì dừng máy chủ nhận tệp và hiện modal không bỏ qua được;
-///    chỉ có bản mới hơn thì hiện modal bỏ qua được (mỗi bản mới một lần).
+/// 3. Tải `phien-ban-v2.json` ở nền: có bản mới hơn (kể cả khi chưa dưới mức tối thiểu) thì dừng máy chủ nhận tệp và hiện modal
+///    không bỏ qua được (APP_INTEGRITY I2, ADR-0004 mục 3).
 /// Không tải được tệp: ứng dụng chạy bình thường.
 /// Trước cả bốn bước: bản Android phát hành ký bằng chứng thư khác chứng thư ghim ⇒ modal "Phiên bản không chính thức" (HD-0211).
-Future<void> runUpdateCheck(BuildContext context, Ref ref) async {
+Future<void> runUpdateCheck(Ref ref) async {
   // Bản debug/profile ký bằng khoá gỡ lỗi: không phải bản phát hành nên không kiểm.
   if (kReleaseMode && checkPlatform([TargetPlatform.android])) {
     final blocked = await blockIfUnofficial(
-      context,
       read: readAppSignatureAndroid,
       onUnofficial: () => _stopServer(ref),
     );
-    if (blocked || !context.mounted) {
+    if (blocked) {
       return;
     }
   }
@@ -61,44 +61,24 @@ Future<void> runUpdateCheck(BuildContext context, Ref ref) async {
   final currentBuild = releaseBuild(int.tryParse(version.buildNumber));
 
   final incomplete = await _afterUpdate(ref, currentBuild);
-  if (!context.mounted) {
-    return;
-  }
 
   if (decideUpdate(currentBuild: currentBuild, minimumBuild: persistence.getUpdateMinimumBuild(), latestBuild: null) == UpdateDecision.required) {
     // Ngoại tuyến nhưng mức tối thiểu đã lưu cho biết chắc có bản mới hơn; không biết chậm mấy bản ⇒ vàng.
     await applyUpdateBadge(ref, UpdateBadgeLevel.warning);
-    if (!context.mounted) {
-      return;
-    }
-    await _block(context, ref, version.version, null, incomplete: incomplete);
+    await _block(ref, version.version, null, incomplete: incomplete);
     return;
   }
 
   final manifest = await fetchUpdateManifest();
-  if (manifest == null || !context.mounted) {
+  if (manifest == null) {
     return;
   }
   await persistence.raiseUpdateMinimumBuild(manifest.minimumBuild);
   // Huy hiệu dùng đúng lượt tải này (không thêm lượt mạng); k = 0 gỡ huy hiệu sau khi đã cập nhật.
   await applyUpdateBadge(ref, updateBadgeLevel(currentBuild: currentBuild, manifest: manifest));
-  if (!context.mounted) {
-    return;
-  }
 
-  switch (decideUpdate(currentBuild: currentBuild, minimumBuild: manifest.minimumBuild, latestBuild: manifest.latestBuild)) {
-    case UpdateDecision.required:
-      await _block(context, ref, version.version, manifest, incomplete: incomplete);
-    case UpdateDecision.optional:
-      if (persistence.getUpdateDismissedBuild() == manifest.latestBuild) {
-        return;
-      }
-      final later = await _showUpdateDialog(context, ref, current: version.version, manifest: manifest, required: false, incomplete: incomplete);
-      if (later == true) {
-        await persistence.setUpdateDismissedBuild(manifest.latestBuild);
-      }
-    case UpdateDecision.upToDate:
-      break;
+  if (locksApp(decideUpdate(currentBuild: currentBuild, minimumBuild: manifest.minimumBuild, latestBuild: manifest.latestBuild))) {
+    await _block(ref, version.version, manifest, incomplete: incomplete);
   }
 }
 
@@ -125,35 +105,23 @@ Future<bool> _afterUpdate(Ref ref, int? currentBuild) async {
   return isUpdateIncomplete(resume, currentBuild: currentBuild);
 }
 
-Future<void> _block(BuildContext context, Ref ref, String current, UpdateManifest? manifest, {required bool incomplete}) async {
-  _logger.warning('App version $current is below the minimum supported version, blocking.');
-  // Bản quá cũ không còn nói cùng giao thức: không nhận tệp nữa.
+Future<void> _block(Ref ref, String current, UpdateManifest? manifest, {required bool incomplete}) async {
+  _logger.warning('App version $current is outdated, blocking.');
+  // Bản cũ bị khoá: không nhận tệp nữa.
   await _stopServer(ref);
-  if (!context.mounted) {
-    return;
-  }
-  await _showUpdateDialog(context, ref, current: current, manifest: manifest, required: true, incomplete: incomplete);
+  await _showUpdateDialog(ref, current: current, manifest: manifest, incomplete: incomplete);
 }
 
-/// Trả `true` khi người dùng bấm Để sau.
-Future<bool?> _showUpdateDialog(
-  BuildContext context,
+Future<void> _showUpdateDialog(
   Ref ref, {
   required String current,
   required UpdateManifest? manifest,
-  required bool required,
   required bool incomplete,
 }) async {
   // Không biết bản mới nhất (chặn theo mức tối thiểu đã lưu, đang ngoại tuyến) thì không tự tải được.
   final env = manifest == null ? UpdateEnvironment.manual : await detectUpdateEnvironment();
-  if (!context.mounted) {
-    return null;
-  }
-  return showDialog<bool>(
-    context: context,
-    barrierDismissible: !required,
-    builder: (_) => UpdateDialog(
-      required: required,
+  await showPersistentDialog(
+    (modalContext) => UpdateDialog(
       current: current,
       latest: manifest?.latestVersion,
       previousIncomplete: incomplete,
@@ -168,7 +136,7 @@ Future<bool?> _showUpdateDialog(
                 current: current,
                 exitApp: () => _exitForUpdate(ref),
               ),
-              beforeInstall: () => _beforeInstall(context, ref, manifest.latestBuild),
+              beforeInstall: () => _beforeInstall(modalContext, ref, manifest.latestBuild),
               // App còn chạy mà cài không xong (huỷ, lỗi): bỏ dấu, lần mở sau không báo "chưa hoàn tất" sai.
               onInstallAborted: () => ref.read(persistenceProvider).takeUpdateResume(),
             ),
@@ -239,10 +207,9 @@ Future<void> _exitForUpdate(Ref ref) async {
 
 /// Modal cập nhật trong vùng giao diện của app (HD-0203: không toàn màn, không luôn-trên-cùng; cửa sổ vẫn thu nhỏ/ẩn được).
 ///
-/// [required]: bản đang dùng đã ngừng hỗ trợ - không có Để sau; Back trên Android đưa app về nền. Kênh tự cập nhật
+/// Không có Để sau (APP_INTEGRITY I2); Back trên Android đưa app về nền. Kênh tự cập nhật
 /// ([createFlow] khác `null`): Cập nhật ngay ⇒ tải (%, Hủy) ⇒ cài ⇒ app tự mở lại; lỗi ⇒ một câu + Thử lại + Tải thủ công.
 class UpdateDialog extends StatefulWidget {
-  final bool required;
   final String current;
   final String? latest;
   final UpdateChannel channel;
@@ -252,7 +219,6 @@ class UpdateDialog extends StatefulWidget {
   final bool previousIncomplete;
 
   const UpdateDialog({
-    required this.required,
     required this.current,
     required this.latest,
     required this.channel,
@@ -313,17 +279,9 @@ class _UpdateDialogState extends State<UpdateDialog> {
     final phase = flow?.phase ?? UpdatePhase.idle;
     final strings = t.lotus.updateFlow;
     final latest = widget.latest;
-    final String title;
-    final String body;
-    if (widget.required) {
-      title = t.lotus.updateRequired.title;
-      body = latest == null
-          ? t.lotus.updateRequired.bodyLatest(current: widget.current)
-          : t.lotus.updateRequired.body(current: widget.current, latest: latest);
-    } else {
-      title = t.lotus.updateAvailable.title(latest: latest ?? '');
-      body = t.lotus.updateAvailable.body(current: widget.current);
-    }
+    final body = latest == null
+        ? t.lotus.updateRequired.bodyLatest(current: widget.current)
+        : t.lotus.updateRequired.body(current: widget.current, latest: latest);
 
     final manualButton = TextButton(
       onPressed: () async => openExternal(context, updateDownloadUrl, destination: t.lotus.openExternal.download),
@@ -335,9 +293,8 @@ class _UpdateDialogState extends State<UpdateDialog> {
     switch (phase) {
       case UpdatePhase.idle:
         actions = [
-          if (widget.required && !checkPlatform([TargetPlatform.iOS])) TextButton(onPressed: _exitApp, child: Text(t.lotus.updateRequired.exit)),
-          if (widget.required) exportButton,
-          if (!widget.required) TextButton(onPressed: () => Navigator.of(context).pop(true), child: Text(t.lotus.updateAvailable.later)),
+          if (!checkPlatform([TargetPlatform.iOS])) TextButton(onPressed: _exitApp, child: Text(t.lotus.updateRequired.exit)),
+          exportButton,
           if (flow != null) ...[
             manualButton,
             FilledButton(onPressed: flow.start, child: Text(strings.updateNow)),
@@ -355,25 +312,23 @@ class _UpdateDialogState extends State<UpdateDialog> {
         ];
       case UpdatePhase.failed:
         actions = [
-          if (!widget.required) TextButton(onPressed: () => Navigator.of(context).pop(true), child: Text(t.lotus.updateAvailable.later)),
-          if (widget.required) exportButton,
+          exportButton,
           manualButton,
           FilledButton(onPressed: flow!.start, child: Text(strings.retry)),
         ];
     }
 
-    final busy = phase == UpdatePhase.downloading || phase == UpdatePhase.installing;
     return PopScope(
-      // Đang tải/cài hoặc bản đã ngừng hỗ trợ: Back không đóng modal. Android: Back đưa app về nền (HD-0203).
-      canPop: !widget.required && !busy,
+      // Back không đóng modal. Android: Back đưa app về nền (HD-0203).
+      canPop: false,
       onPopInvokedWithResult: (didPop, _) async {
-        if (!didPop && widget.required && checkPlatform([TargetPlatform.android])) {
+        if (!didPop && checkPlatform([TargetPlatform.android])) {
           await moveAppToBackAndroid();
         }
       },
       child: AlertDialog(
         icon: const Icon(Icons.system_update),
-        title: Text(title),
+        title: Text(t.lotus.updateRequired.title),
         content: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 420),
           child: Column(

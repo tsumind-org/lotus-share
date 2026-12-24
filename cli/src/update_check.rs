@@ -1,7 +1,7 @@
 //! lotus-share: kiểm phiên bản lúc khởi động, giống ứng dụng (`app/lib/util/update_check.dart`,
 //! `docs/vi/CAP-NHAT-BAT-BUOC.md`).
 //!
-//! Đọc `phien-ban.json` với thời hạn ngắn; mất mạng, quá giờ hay tệp sai định dạng đều coi như "không có thông tin" và
+//! Đọc `phien-ban-v2.json` (`/phien-ban.json` chỉ dành cho bản cũ, số build nhân 10) với thời hạn ngắn; mất mạng, quá giờ hay tệp sai định dạng đều coi như "không có thông tin" và
 //! KHÔNG chặn. Địa chỉ tệp và trang tải về cố định trong mã - không bao giờ lấy URL từ nội dung tệp.
 
 use serde::Deserialize;
@@ -13,18 +13,9 @@ macro_rules! trang_san_pham {
         "https://lotus.tsumind.com"
     };
 }
-/// Host cũ: dự phòng đọc `phien-ban.json` tới TM11 (đường này miễn trừ 301 khi tên miền cũ chuyển hướng).
-macro_rules! trang_san_pham_cu {
-    () => {
-        "https://lotus.tsudev.com" // TMNC-EXCEPTION: dự phòng tới TM11
-    };
-}
 
-/// Thử lần lượt: host mới trước, lỗi thì host cũ.
-pub const MANIFEST_URLS: [&str; 2] = [
-    concat!(trang_san_pham!(), "/phien-ban.json"),
-    concat!(trang_san_pham_cu!(), "/phien-ban.json"),
-];
+/// Không dự phòng host cũ: host đó chuyển hướng 301 đường này, mà ở đây không theo chuyển hướng.
+pub const MANIFEST_URL: &str = concat!(trang_san_pham!(), "/phien-ban-v2.json");
 pub const DOWNLOAD_URL: &str = concat!(trang_san_pham!(), "/tai-ve/");
 const TIMEOUT: Duration = Duration::from_secs(3);
 /// Tệp phiên bản chỉ vài chục byte; đọc tối đa ngần này để máy chủ lạ không làm đầy bộ nhớ.
@@ -129,12 +120,7 @@ pub fn decide(current: Option<u64>, manifest: Option<&Manifest>) -> Decision {
 }
 
 pub async fn fetch() -> Option<Manifest> {
-    for url in MANIFEST_URLS {
-        if let Some(m) = fetch_from(url).await {
-            return Some(m);
-        }
-    }
-    None
+    fetch_from(MANIFEST_URL).await
 }
 
 async fn fetch_from(url: &str) -> Option<Manifest> {
@@ -243,7 +229,7 @@ mod tests {
     fn parses_the_published_shape() {
         assert_eq!(Manifest::parse(OK), Some(manifest(26111801, 65)));
         // Tệp đang phát hành ở website phải luôn đọc được.
-        let published = include_str!("../../website/public/phien-ban.json");
+        let published = include_str!("../../website/public/phien-ban-v2.json");
         assert!(Manifest::parse(published).is_some());
     }
 
@@ -282,8 +268,7 @@ mod tests {
         let v: serde_json::Value =
             serde_json::from_str(include_str!("../../ten-mien.json")).unwrap();
         assert_eq!(trang_san_pham!(), v["trangSanPham"].as_str().unwrap());
-        assert_eq!(trang_san_pham_cu!(), v["trangSanPhamCu"].as_str().unwrap());
-        assert!(MANIFEST_URLS[0].starts_with(trang_san_pham!()));
+        assert!(MANIFEST_URL.starts_with(trang_san_pham!()));
     }
 
     #[test]

@@ -7,13 +7,15 @@ import 'package:meta/meta.dart';
 
 final _logger = Logger('UpdateCheck');
 
-/// Tệp phiên bản do website phát hành (nguồn `website/public/phien-ban.json`). Địa chỉ cố định trong ứng dụng; liên kết
+/// Tệp phiên bản do website phát hành (nguồn `website/public/phien-ban-v2.json`). Địa chỉ cố định trong ứng dụng; liên kết
 /// tải về cũng cố định ([updateDownloadUrl]) - không bao giờ lấy URL từ nội dung tệp, nên tệp bị sửa cũng không dẫn
 /// người dùng tới nơi khác.
 ///
-/// Đọc host mới trước; lỗi (DNS, HTTP khác 200, sai định dạng) thì thử host cũ - đường `/phien-ban.json` của host cũ nằm
-/// trong danh sách miễn trừ 301 (phiếu 20261201-TMD1), nên bản đã cài và bản này cùng đọc được tới TM11.
-const updateManifestUrls = ['$forkHomepageUrl/phien-ban.json', '$forkLegacyHomepageUrl/phien-ban.json'];
+/// KHÔNG đọc `/phien-ban.json`: tệp đó dành cho bản 26.11.1901 trở về trước và mang số build nhân 10, vì APK tách ABI cũ so
+/// thẳng versionCode 9 chữ số (`docs/vi/CAP-NHAT-BAT-BUOC.md` mục 1.1) - đọc nhầm là báo bản mới mãi mãi.
+///
+/// Không dự phòng host cũ: host đó chuyển hướng 301 mọi đường trừ `/phien-ban.json`, mà ở đây không theo chuyển hướng.
+const updateManifestUrls = ['$forkHomepageUrl/phien-ban-v2.json'];
 const updateDownloadUrl = '$forkHomepageUrl/tai-ve/';
 
 /// Nội dung tệp phiên bản đã kiểm.
@@ -110,7 +112,8 @@ UpdateBadgeLevel updateBadgeLevel({required int? currentBuild, required UpdateMa
 }
 
 /// Số build phát hành (8 chữ số, vd. 26111901) từ số mà nền tảng báo. APK Android mang `build * 10 + mã ABI`
-/// (`android/app/build.gradle`); không bỏ chữ số cuối thì máy đó không bao giờ thấy bản mới.
+/// (`android/app/build.gradle`); không bỏ chữ số cuối thì máy đó không bao giờ thấy bản mới. Cũng dùng cho mức tối thiểu mà bản
+/// cũ đã lưu từ `/phien-ban.json` (số nhân 10): giữ nguyên thì bản mới cài đè tự khoá mình.
 int? releaseBuild(int? installed) {
   if (installed == null || installed < 100000000) {
     return installed;
@@ -122,7 +125,7 @@ enum UpdateDecision {
   /// Đang dùng bản mới nhất (hoặc không có thông tin).
   upToDate,
 
-  /// Có bản mới hơn, không bắt buộc.
+  /// Có bản mới hơn, bản đang dùng chưa dưới mức tối thiểu.
   optional,
 
   /// Bản đang dùng thấp hơn mức tối thiểu: phải cập nhật mới dùng tiếp.
@@ -147,6 +150,10 @@ UpdateDecision decideUpdate({
   }
   return UpdateDecision.upToDate;
 }
+
+/// Có bản mới là khoá ngay, không có Để sau (APP_INTEGRITY I2). Không tải được tệp phiên bản thì không khoá, trừ khi đã dưới mức
+/// tối thiểu lưu từ trước.
+bool locksApp(UpdateDecision decision) => decision != UpdateDecision.upToDate;
 
 /// Tải tệp phiên bản, thử lần lượt [updateManifestUrls]. Không có mạng/Internet, quá giờ, sai định dạng ở mọi địa chỉ: trả
 /// `null` (ứng dụng chạy bình thường - đây là ứng dụng mạng nội bộ, thường dùng khi không có Internet).

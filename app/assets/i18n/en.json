@@ -585,8 +585,8 @@
     },
     "updateRequired": {
       "title": "Lotus Share needs an update",
-      "body": "Version {current} is no longer supported and cannot connect to other devices. Install Lotus Share {latest} to continue.",
-      "bodyLatest": "Version {current} is no longer supported and cannot connect to other devices. Install the latest Lotus Share to continue.",
+      "body": "Version {latest} is available. To keep you and the system safe, version {current} can no longer be used. Please update to the latest version.",
+      "bodyLatest": "A new version is available. To keep you and the system safe, version {current} can no longer be used. Please update to the latest version.",
       "download": "Download",
       "exit": "Quit",
       "export": "Export data"

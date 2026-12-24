@@ -1,6 +1,6 @@
 //! Cập nhật một chạm - tải + kiểm gói (ADR-0004 mục 2.3; `APP_INTEGRITY.md` 2.7, 2.7.1).
 //!
-//! Nguồn `latest` (bản kê chung hoặc `phien-ban.json` chuyển tiếp) chỉ nói **khi nào** có bản mới. Mô-đun này quyết **tệp
+//! Nguồn `latest` (bản kê chung hoặc `phien-ban-v2.json` chuyển tiếp) chỉ nói **khi nào** có bản mới. Mô-đun này quyết **tệp
 //! nào** được giao cho trình cài, theo thứ tự - sai bước nào dừng ngay và xoá tệp tạm:
 //!
 //! 1. `latest` đúng cú pháp `YY.M.DDNN` và lớn hơn bản đang chạy; URL dựng từ hằng [`RELEASE_BASE`] + `latest` (không bao

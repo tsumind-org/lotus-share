@@ -39,7 +39,7 @@ Từ 2.0 Lotus Share có định danh, thư mục cấu hình (Windows `%APPDATA
    `cli/Cargo.toml`, `support/build/appimage/*.yml` phải trùng nhau (CI `packaging` kiểm). Phiên bản `YY.M.DDNN` theo
    NGÀY gắn nhãn, số build `YYMDDNN` (vd `26.11.1801+26111801`); nhãn `vYY.M.DDNN`. **Số build tăng sau mỗi bản phát
    hành** - kiểm tra cập nhật so sánh bằng số build.
-2. Cập nhật `website/public/phien-ban.json` (xem `docs/vi/CAP-NHAT-BAT-BUOC.md`): `moiNhat` = số build mới; nâng
+2. Cập nhật `website/public/phien-ban-v2.json` và `phien-ban.json` (số nhân 10 cho bản cũ; xem `docs/vi/CAP-NHAT-BAT-BUOC.md`): `moiNhat` = số build mới; nâng
    `toiThieu` khi bản cũ không còn dùng được (đổi giao thức, lỗ hổng bảo mật). Deploy website SAU khi bản phát hành
    đã Publish, để người dùng bị yêu cầu cập nhật luôn tải được bản mới.
 3. Mọi cổng kiểm xanh trên `main`, rồi gắn nhãn có chú thích và đẩy:

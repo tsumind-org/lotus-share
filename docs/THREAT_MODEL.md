@@ -12,7 +12,7 @@
  [Máy A: app Flutter + lõi Rust]  <-- UDP multicast 224.0.0.168 / ff12::1075:5ea0 :53420 (khám phá) -->  [Máy B]
               |                   <-- HTTPS mTLS :53420  /api/lotus/v2/*  (đăng ký, phiên, tải tệp)   -->
               |                                                                       ^ RB2: mạng LAN không tin cậy
-              | RB3: HTTPS tới lotus.tsumind.com/phien-ban.json (E1 - kiểm phiên bản, chỉ đọc)
+              | RB3: HTTPS tới lotus.tsumind.com/phien-ban-v2.json (E1 - kiểm phiên bản, chỉ đọc)
               v
  [Cloudflare Worker lotus-share: website tĩnh]    RB4: chuỗi cung ứng (GitHub Actions, crates.io, pub.dev, npm)
  RB1: hệ điều hành + thư mục người dùng (tệp nhận được ghi vào đây)
@@ -22,7 +22,7 @@
 | --- | --- | --- |
 | RB1 | Tiến trình app, cài đặt (khóa TLS riêng), thư mục lưu đã chọn | Tên tệp/đường dẫn do máy gửi khai, nội dung tệp |
 | RB2 | Thiết bị yêu thích đã so vân tay | Mọi máy khác trong LAN/Wi-Fi (kể cả Wi-Fi công cộng) |
-| RB3 | Tệp `phien-ban.json` qua HTTPS + chứng chỉ hệ thống | Mạng trung gian, DNS |
+| RB3 | Tệp `phien-ban-v2.json` qua HTTPS + chứng chỉ hệ thống | Mạng trung gian, DNS |
 | RB4 | Commit trên `main` đã qua CI + ruleset | Gói phụ thuộc mới, action bên thứ ba, PR từ tài khoản ngoài |
 
 Kẻ tấn công giả định: máy trong cùng LAN (nghe lén, giả gói multicast, dò cổng, đoán PIN, gửi dữ liệu dị dạng); kẻ chặn đường
@@ -69,11 +69,11 @@ Ký hiệu: S giả mạo, T sửa đổi, R chối bỏ, I lộ thông tin, D t
 | T | Văn bản nhận chứa liên kết độc | Hiển thị dạng văn bản thuần; nút Mở chỉ cho `https` qua kiểm cú pháp (`link_policy.dart`) và luôn hỏi lại kèm địa chỉ đầy đủ (ADR-0006) | Người dùng có thể đồng ý mở liên kết lừa đảo `https` |
 | S/T | App bị lợi dụng mở URL ngoài danh sách trắng (scheme lạ, tên miền đồng hình, chuyển hướng) | Mọi lối ra của app qua `allowedAppLink`: chỉ `https` tới `tsumind.com`/`*.tsumind.com`, modal xác nhận, mở chuỗi tuần tự hoá lại (ADR-0006, PRODUCT_POLICY 3.9) | Chuyển hướng mở trên host `*.tsumind.com` (trách nhiệm repo website) |
 
-### 2.5. Bắt buộc cập nhật + cập nhật một chạm (`app/lib/util/update_check.dart`, `website/public/phien-ban.json`, ADR-0004)
+### 2.5. Bắt buộc cập nhật + cập nhật một chạm (`app/lib/util/update_check.dart`, `website/public/phien-ban-v2.json`, ADR-0004)
 
 | | Mối đe dọa | Biện pháp | Còn lại |
 | --- | --- | --- | --- |
-| S/T | Giả `phien-ban.json` để ép "cập nhật" sang trang độc | HTTPS + chứng chỉ hệ thống tới host cố định trong app; URL tải dựng từ hằng số, không lấy từ nội dung tệp | Tệp phiên bản chưa ký: chỉ quyết định "có bản mới" - chuyển sang bản kê toàn hệ có chữ ký (SEC3/INT1) |
+| S/T | Giả `phien-ban-v2.json` để ép "cập nhật" sang trang độc | HTTPS + chứng chỉ hệ thống tới host cố định trong app; URL tải dựng từ hằng số, không lấy từ nội dung tệp | Tệp phiên bản chưa ký: chỉ quyết định "có bản mới" - chuyển sang bản kê toàn hệ có chữ ký (SEC3/INT1) |
 | S/T | Gói cập nhật giả (chiếm GitHub Release, website, DNS, mạng giữa) | Mô tả gói `_update-<nền tảng>-<kiến trúc>.json` ký Ed25519 bằng khoá updater riêng sản phẩm (Environment `release`: chỉ thẻ `v*` do quản trị tạo, người duyệt + `can_admins_bypass: false`), khoá công khai ghim trong lõi Rust; kiểm chữ ký TRƯỚC khi đọc JSON, rồi `product`/`platform`/`arch`, `asset` đúng khuôn, `size` + SHA-256 tệp tải; Android kiểm thêm chứng thư APK trùng vân tay ghim + `packageName`; khoá ghim rỗng ⇒ fail closed (chỉ Tải thủ công) | Lộ khoá updater ⇒ ký được gói giả. Người duyệt Environment là tài khoản trên máy agent (ADR-0022/0024) - rào chắn thật: ruleset thẻ, rà độc lập, job ký đối chiếu khoá ghim; xoay = phát hành bản ghim hai khoá trước |
 | T | Hạ cấp (phát lại mô tả gói cũ ký thật, hoặc mô tả cũ đặt dưới thẻ mới) | `version == latest` VÀ `version` > bản đang chạy; bộ cài Inno chạy im lặng thoát mã 1 khi `DisplayVersion` (HKCU) đã MỚI HƠN mình (so theo số, CI `inno` ca 7); Android `versionCode` > bản đang chạy | `latest` từ tệp chưa ký (chuyển tiếp) chỉ chọn được bản chính thức mới hơn, không hạ được |
 | S/E | App khác trên máy giả kết quả cài để Lotus Share mở intent tuỳ ý (trao quyền đọc dữ liệu app) hoặc tự bật app | Kết quả phiên cài về `UpdateStatusActivity` `exported="false"` qua PendingIntent đích danh do chính app tạo (app khác không mở được); chỉ xử lý đúng `sessionId` đang chờ; chỉ mở màn xác nhận của ứng dụng hệ thống, bỏ mọi cờ cấp quyền URI. Tự mở lại (`Relaunch.kt`) chỉ khi bên cài là chính app + `versionCode` trùng dấu ghi trước `commit` + vừa cập nhật ≤ 5 phút + chưa mở cho lần này | - |
