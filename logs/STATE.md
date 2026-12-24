@@ -20,12 +20,13 @@
       `phien-ban-v2.json` (`docs/vi/CAP-NHAT-BAT-BUOC.md` mục 1.1). Đã xong: build thử run 51606364260 xanh mọi đích, 4 APK ký
       đúng `versionCode`; thử Linux thật trong mạng cách ly 24/12 (tar.gz + AppImage mở trên cài đặt của 26.11.1901, giữ khoá TLS + tên máy, nhận tệp
       từ CLI mới và CLI 26.11.1901 đúng SHA-256, khoá khi dưới mức tối thiểu; CLI gửi/nhận hai chiều không Internet); hoãn SEC3/INT1 sang bản
-      kế (ADR-0004 mục 3). Còn: (1) gộp PR nâng 26.12.2501 rồi gắn thẻ `v26.12.2501`; (2) 👤 duyệt `ky-android` + `release` ở run của thẻ; (3) 👤
+      kế (ADR-0004 mục 3). Còn: (1) gộp PR nâng 26.12.2501 rồi gắn thẻ `v26.12.2501`; (2) 👤 duyệt HAI lần ở run của thẻ: `ky-android` ngay đầu, `release` khi
+      dựng xong; VirusTotal có thể đỏ vì báo nhầm (26.11.1901 đã gặp) ⇒ nộp báo nhầm, chủ dự án quyết Publish; (3) 👤
       thử tệp trong Release NHÁP trên Windows + Android thật (cài đè, gửi/nhận, khay) rồi bấm Publish; (4) khi Scoop + pkg.tsumind.com đã có bản mới: sửa CẢ
       HAI tệp phiên bản, chụp lại `ban-quyen.json`, điền `relaunch.device_check` ở lần cập nhật N-1 đầu tiên (từ bản sau).
 - [ ] BẢN KẾ (ưu tiên cao, ADR-0004 mục 3): đọc bản kê chung có chữ ký + kiểm lại khi ứng dụng đang chạy (30 phút ở nền/6 giờ).
-- [ ] AppImage và tar.gz Linux không kèm `libGLESv2.so.2` (bản 26.11.1901 cũng vậy): máy thiếu gói `libgles2` thì ứng dụng dừng ngay khi mở. Gói `.deb`
-      đã khai phụ thuộc. Sửa: đưa vào AppImage hoặc ghi ở trang Hướng dẫn.
+- [ ] AppImage và tar.gz Linux không kèm `libGLESv2.so.2` (bản 26.11.1901 cũng vậy): máy thiếu gói `libgles2` thì ứng dụng dừng ngay khi mở. Gói APT/RPM
+      khai thêm từ 26.12.2501 (`packaging/package.json`). Còn: đưa vào AppImage, ghi ở trang Hướng dẫn cho tar.gz.
 - [ ] Điểm thấp từ lượt rà #232 (làm cùng kiểm định kỳ SEC3/INT1): giữ `UpdateFlow` ngoài widget để modal dựng lại không mất lượt tải; cờ khoá trong
       `startServer` (trang Chia sẻ qua liên kết có thể bật lại máy chủ sau 500 ms); chờ truyền xong rồi mới khoá; test nối `runUpdateCheck` → modal;
       đo lại host cũ rồi sửa câu miễn trừ 301 của `/tai-ve/`, `/tai/*` ở `CAP-NHAT-BAT-BUOC.md` mục 1.

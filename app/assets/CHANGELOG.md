@@ -2,7 +2,8 @@
 
 ## 26.12.2501 - 25/12/2026
 
-- **Lần này cần tải và cài tay một lần**: bản 26.11.1901 chỉ báo có bản mới và mở trang tải, chưa tự cài được. Từ bản này
+- **Lần này cần tải và cài tay một lần**: bản 26.11.1901 chỉ báo có bản mới và mở trang tải, chưa tự cài được (cài qua Scoop,
+  APT hay DNF thì nâng bằng chính công cụ đó). Từ bản này
   trở đi, bản Windows cài bằng bộ cài hoặc Scoop và bản Android tự cập nhật được; bản khác mở trang tải.
 - **Bắt buộc cập nhật**: khi có Internet và đã có bản mới, ứng dụng bản cũ dừng lại cho tới khi cập nhật; vẫn xuất được dữ liệu.
   CLI chỉ nhắc, và dừng khi bản đang dùng đã ngừng hỗ trợ.
@@ -10,14 +11,16 @@
   cần chạm thông báo để mở lại. Gói bị sửa hoặc cũ hơn bản đang chạy bị từ chối. Bản quá cũ có huy hiệu nhắc trên biểu tượng.
 - CLI: thêm lệnh `lotus-share-cli update`, cùng cách kiểm chữ ký.
 - **Windows**: bộ cài mới không cần quyền quản trị, cài vào thư mục `TsuMIND` của người dùng; cài đặt, thiết bị yêu thích và danh tính
-  thiết bị được chép sang. Chỉ hỏi quyền quản trị khi phải gỡ bản cũ cài cho cả máy.
+  thiết bị được chép sang. Chỉ hỏi quyền quản trị một lần để mở tường lửa (bỏ chọn được) hoặc để gỡ bản cũ cài cho cả
+  máy; cập nhật trong ứng dụng không hỏi.
 - Android: báo khi ứng dụng đang chạy không phải bản chính thức.
 - Nút Dán, Xoá và đếm ký tự khi gửi văn bản; tự tìm lại thiết bị sau khi đổi mạng.
 - Sao lưu ra tệp: xuất và nhập thiết bị yêu thích cùng cài đặt không gắn với máy.
 - Hỏi trước khi mở liên kết ra ngoài ứng dụng; liên kết do máy khác gửi chỉ mở được khi là `https`.
 - Kênh truyền ưu tiên trao đổi khoá chống máy tính lượng tử (`X25519MLKEM768`), vẫn nói chuyện được với bản 26.11.1901.
 - Giao diện và logo Lotus mới; tên thương hiệu đổi từ TsuDEV thành TsuMIND, website chuyển sang lotus.tsumind.com.
-- Tạm dừng bản macOS và iOS.
+- Tạm dừng bản macOS và iOS. Windows trên chip ARM64 dùng bản x64.
+- Gói APT/RPM khai thêm thư viện `libGLESv2`: máy thiếu thư viện này trước đây không mở được ứng dụng.
 - Gỡ nút và trang Ủng hộ khỏi ứng dụng và website. Lotus Share miễn phí, không nhận góp tiền.
 - **Bảo mật** (rà theo các advisory công khai của dự án gốc): thiết bị khác trong mạng không còn mạo danh được thiết bị
   yêu thích / đã ghép đôi qua kênh không mã hóa hoặc khi đang chia sẻ qua trình duyệt; hộp thoại Yêu thích và nhập địa
