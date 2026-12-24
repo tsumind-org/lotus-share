@@ -49,7 +49,7 @@ Từ 2.0 Lotus Share có định danh, thư mục cấu hình (Windows `%APPDATA
    git push origin v26.11.1801
    ```
 
-4. Workflow build Windows (x64 + ARM64), Linux (x64 + ARM64), Android, macOS, CLI (x64 + ARM64); sinh SBOM, `SHA256SUMS.txt`, ký Sigstore, chứng thực SLSA, rồi
+4. Workflow build Windows x64, Linux (x64 + ARM64), Android, CLI (Windows x64, Linux x64 + ARM64); sinh SBOM, `SHA256SUMS.txt`, ký Sigstore, chứng thực SLSA, rồi
    tạo **bản nháp** phát hành. Chủ dự án kiểm (mục 4) rồi bấm Publish. Sau đó chạy lại `npm run deploy` ở `website/`
    để trang Tải về cập nhật phiên bản và SHA-256.
 

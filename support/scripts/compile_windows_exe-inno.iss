@@ -15,7 +15,7 @@
 #define MyAppName "Lotus Share"
 ; CI dựng bộ cài phiên bản khác để thử chống hạ cấp: iscc /DMyAppVersion=...
 #ifndef MyAppVersion
-#define MyAppVersion "26.11.1901"
+#define MyAppVersion "26.12.2501"
 #endif
 #define MyAppPublisher "TsuMIND"
 #define MyAppURL "https://lotus.tsumind.com"

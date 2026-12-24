@@ -2273,7 +2273,7 @@ dependencies = [
 
 [[package]]
 name = "localsend-cli"
-version = "26.11.1901"
+version = "26.12.2501"
 dependencies = [
  "anyhow",
  "bytes",
