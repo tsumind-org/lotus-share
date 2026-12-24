@@ -87,6 +87,5 @@ Không áp dụng.
 
 - **Còn**: phát hành bản vá (HD-0222 chỉ đóng khi bản có #201 đã ra).
 - **Lỗi nhỏ có sẵn, chưa làm** (rà độc lập): thêm Yêu thích bằng IP nhập tay là tin lần đầu; chế độ HTTP máy khai `protocol: https`
-  giả làm thiết bị thật không dùng được tới khi khởi động lại; so vân tay chưa chuẩn hoá hoa/thường; app chưa giới hạn tin nhắn
-  văn bản (> 16 MiB nay nhận `413`).
+  giả làm thiết bị thật không dùng được tới khi khởi động lại; so vân tay chưa chuẩn hoá hoa/thường.
 - **Ngày**: 16/12/2026

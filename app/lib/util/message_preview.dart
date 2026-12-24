@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:localsend_isolates/model/dto/file_dto.dart';
 import 'package:localsend_isolates/model/file_type.dart';
@@ -20,16 +21,31 @@ String? createMessagePreview(List<int>? bytes) {
   }
 }
 
+/// Nhãn một dòng cho văn bản trong bộ nhớ: chỉ giải mã đoạn đầu để văn bản hàng MB không làm chậm danh sách.
+String createMessageLabel(List<int> bytes) {
+  const labelBytes = 256;
+  final label = utf8.decode(bytes.sublist(0, min(bytes.length, labelBytes)), allowMalformed: true).replaceAll('\n', ' ');
+  if (bytes.length <= labelBytes) {
+    return label;
+  }
+  // Ký tự nhiều byte bị cắt ngang ở cuối đoạn thành U+FFFD.
+  return '${label.replaceFirst(RegExp('\u{FFFD}+\$', unicode: true), '')}…';
+}
+
+/// Yêu cầu là tin nhắn, kể cả khi quá dài để hiện ngay ([extractMessage] trả null). Loại này không bao giờ được tự nhận.
+bool isMessageRequestOf(Iterable<FileDto> files) {
+  return files.length == 1 && files.first.fileType == FileType.text && files.first.preview != null;
+}
+
 /// Phía nhận: tin nhắn của yêu cầu, hoặc null khi yêu cầu phải hiện như nhận tệp thường.
 /// Chỉ tin độ dài thật của chuỗi, không tin `size` do máy gửi tự khai.
 String? extractMessage(Iterable<FileDto> files) {
-  if (files.length != 1) {
+  if (!isMessageRequestOf(files)) {
     return null;
   }
-  final file = files.first;
-  final preview = file.preview;
+  final preview = files.first.preview!;
   // Mỗi đơn vị UTF-16 chiếm ít nhất một byte UTF-8: chuỗi quá dài bị loại trước khi phải mã hoá lại.
-  if (file.fileType != FileType.text || preview == null || preview.length > maxMessagePreviewBytes) {
+  if (preview.length > maxMessagePreviewBytes) {
     return null;
   }
   return utf8.encode(preview).length <= maxMessagePreviewBytes ? preview : null;

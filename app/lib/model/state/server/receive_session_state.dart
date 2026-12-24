@@ -59,6 +59,9 @@ class ReceiveSessionState with ReceiveSessionStateMappable implements SessionSta
   /// Message requests must contain a single short text file with preview included.
   String? get message => extractMessage(files.values.map((f) => f.file));
 
+  /// Returns true for a "message request" of any length. Such requests are never accepted automatically.
+  bool get isMessageRequest => isMessageRequestOf(files.values.map((f) => f.file));
+
   /// Returns true if this request contains files having a directory path.
   /// "Save to gallery" is disabled for such requests.
   bool get containsDirectories {
