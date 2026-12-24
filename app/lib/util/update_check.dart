@@ -14,8 +14,8 @@ final _logger = Logger('UpdateCheck');
 /// KHÔNG đọc `/phien-ban.json`: tệp đó dành cho bản 26.11.1901 trở về trước và mang số build nhân 10, vì APK tách ABI cũ so
 /// thẳng versionCode 9 chữ số (`docs/vi/CAP-NHAT-BAT-BUOC.md` mục 1.1) - đọc nhầm là báo bản mới mãi mãi.
 ///
-/// Đọc host mới trước; lỗi (DNS, HTTP khác 200, sai định dạng) thì thử host cũ (tới TM11).
-const updateManifestUrls = ['$forkHomepageUrl/phien-ban-v2.json', '$forkLegacyHomepageUrl/phien-ban-v2.json'];
+/// Không dự phòng host cũ: host đó chuyển hướng 301 mọi đường trừ `/phien-ban.json`, mà ở đây không theo chuyển hướng.
+const updateManifestUrls = ['$forkHomepageUrl/phien-ban-v2.json'];
 const updateDownloadUrl = '$forkHomepageUrl/tai-ve/';
 
 /// Nội dung tệp phiên bản đã kiểm.

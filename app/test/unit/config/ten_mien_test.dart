@@ -11,13 +11,12 @@ void main() {
   test('hằng trong fork_config.dart khớp ten-mien.json', () {
     expect(forkHomepageUrl, tenMien['trangSanPham']);
     expect(forkHomepageHost, Uri.parse(tenMien['trangSanPham'] as String).host);
-    expect(forkLegacyHomepageUrl, tenMien['trangSanPhamCu']);
     expect(forkEcosystemUrl, tenMien['heSinhThai']);
     expect(forkEcosystemHost, Uri.parse(tenMien['heSinhThai'] as String).host);
   });
 
-  test('không URL nào trong lib/ ghi cứng host trang sản phẩm ngoài fork_config.dart', () {
-    final hosts = [Uri.parse(forkHomepageUrl).host, Uri.parse(forkLegacyHomepageUrl).host];
+  test('không URL nào trong lib/ ghi cứng host trang sản phẩm (mới, cũ) ngoài fork_config.dart', () {
+    final hosts = [Uri.parse(forkHomepageUrl).host, Uri.parse(tenMien['trangSanPhamCu'] as String).host];
     final viPham = <String>[];
     for (final f in Directory('lib').listSync(recursive: true).whereType<File>()) {
       final path = f.path.replaceAll(r'\', '/');

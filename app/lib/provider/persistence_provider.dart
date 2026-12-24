@@ -97,8 +97,7 @@ const _verifyChecksums = 'ls_verify_checksums';
 const _advancedSettingsKey = 'ls_advanced_settings';
 const _whatsNewKey = 'ls_whats_new';
 
-// lotus-share: bắt buộc cập nhật - số build tối thiểu lớn nhất từng biết (giữ khi mất Internet) và bản mới nhất
-// người dùng đã bấm "Để sau".
+// lotus-share: bắt buộc cập nhật - số build tối thiểu lớn nhất từng biết (giữ khi mất Internet).
 const _updateMinBuildKey = 'ls_update_min_build';
 // lotus-share: màn hình đang mở lúc bấm Cập nhật ngay, dạng "<tab>|<build đích>" - lần mở đầu của bản mới mở lại đúng chỗ
 // (APP_INTEGRITY.md 2.7.2), rồi xoá.

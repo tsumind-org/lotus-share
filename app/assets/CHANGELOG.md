@@ -3,8 +3,9 @@
 ## Chưa phát hành
 
 - **Lần này cần tải và cài tay một lần**: bản 26.11.1901 chỉ báo có bản mới và mở trang tải, chưa tự cài được. Từ bản này
-  trở đi ứng dụng tự cập nhật được.
-- **Bắt buộc cập nhật**: khi có Internet và đã có bản mới, bản cũ dừng lại cho tới khi cập nhật; vẫn xuất được dữ liệu.
+  trở đi, bản Windows cài bằng bộ cài hoặc Scoop và bản Android tự cập nhật được; bản khác mở trang tải.
+- **Bắt buộc cập nhật**: khi có Internet và đã có bản mới, ứng dụng bản cũ dừng lại cho tới khi cập nhật; vẫn xuất được dữ liệu.
+  CLI chỉ nhắc, và dừng khi bản đang dùng đã ngừng hỗ trợ.
 - **Cập nhật một chạm** (Windows, Android): bấm Cập nhật ngay, ứng dụng tự tải, kiểm chữ ký rồi cài và mở lại; trên Android có thể
   cần chạm thông báo để mở lại. Gói bị sửa hoặc cũ hơn bản đang chạy bị từ chối. Bản quá cũ có huy hiệu nhắc trên biểu tượng.
 - CLI: thêm lệnh `lotus-share-cli update`, cùng cách kiểm chữ ký.

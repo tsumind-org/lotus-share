@@ -12,6 +12,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  test('mức tối thiểu nhân 10 do bản 26.11.1901 lưu đọc ra số build 8 chữ số, vẫn chỉ tăng', () async {
+    SharedPreferences.setMockInitialValues({'ls_update_min_build': 261225010});
+    final service = PersistenceService.forTest(await SharedPreferences.getInstance());
+    expect(service.getUpdateMinimumBuild(), 26122501);
+    await service.raiseUpdateMinimumBuild(26111901);
+    expect(service.getUpdateMinimumBuild(), 26122501);
+    await service.raiseUpdateMinimumBuild(27010101);
+    expect(service.getUpdateMinimumBuild(), 27010101);
+  });
+
   group('người dùng mới', () {
     test('chưa lưu lựa chọn => ngôn ngữ và giao diện theo hệ thống', () async {
       SharedPreferences.setMockInitialValues({});

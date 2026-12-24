@@ -78,7 +78,7 @@ void main() {
       expect(await fetchUpdateManifest(uris: [uri()]), isNull);
     });
 
-    test('host mới lỗi thì đọc host cũ (dự phòng tới TM11)', () async {
+    test('địa chỉ đầu lỗi thì đọc địa chỉ kế', () async {
       final dead = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       final deadUri = Uri.parse('http://127.0.0.1:${dead.port}/phien-ban-v2.json');
       await dead.close(force: true);
@@ -86,7 +86,7 @@ void main() {
       expect(m?.minimumBuild, 65);
     });
 
-    test('đọc host mới trước, đọc được thì không gọi host cũ', () async {
+    test('địa chỉ đầu đọc được thì không gọi địa chỉ kế', () async {
       var fallbackHits = 0;
       final fallback = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       fallback.listen((request) async {
@@ -99,8 +99,8 @@ void main() {
       expect(fallbackHits, 0);
     });
 
-    test('địa chỉ mặc định: host mới trước, host cũ sau, cùng đường /phien-ban-v2.json', () {
-      expect(updateManifestUrls, ['https://lotus.tsumind.com/phien-ban-v2.json', 'https://lotus.tsudev.com/phien-ban-v2.json']); // TMNC-EXCEPTION
+    test('địa chỉ mặc định: chỉ host mới, không đọc tệp dành cho bản cũ', () {
+      expect(updateManifestUrls, ['https://lotus.tsumind.com/phien-ban-v2.json']);
       expect(updateDownloadUrl, 'https://lotus.tsumind.com/tai-ve/');
     });
 

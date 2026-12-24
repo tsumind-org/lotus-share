@@ -13,18 +13,9 @@ macro_rules! trang_san_pham {
         "https://lotus.tsumind.com"
     };
 }
-/// Host cũ: dự phòng đọc `phien-ban-v2.json` tới TM11.
-macro_rules! trang_san_pham_cu {
-    () => {
-        "https://lotus.tsudev.com" // TMNC-EXCEPTION: dự phòng tới TM11
-    };
-}
 
-/// Thử lần lượt: host mới trước, lỗi thì host cũ.
-pub const MANIFEST_URLS: [&str; 2] = [
-    concat!(trang_san_pham!(), "/phien-ban-v2.json"),
-    concat!(trang_san_pham_cu!(), "/phien-ban-v2.json"),
-];
+/// Không dự phòng host cũ: host đó chuyển hướng 301 đường này, mà ở đây không theo chuyển hướng.
+pub const MANIFEST_URL: &str = concat!(trang_san_pham!(), "/phien-ban-v2.json");
 pub const DOWNLOAD_URL: &str = concat!(trang_san_pham!(), "/tai-ve/");
 const TIMEOUT: Duration = Duration::from_secs(3);
 /// Tệp phiên bản chỉ vài chục byte; đọc tối đa ngần này để máy chủ lạ không làm đầy bộ nhớ.
@@ -129,12 +120,7 @@ pub fn decide(current: Option<u64>, manifest: Option<&Manifest>) -> Decision {
 }
 
 pub async fn fetch() -> Option<Manifest> {
-    for url in MANIFEST_URLS {
-        if let Some(m) = fetch_from(url).await {
-            return Some(m);
-        }
-    }
-    None
+    fetch_from(MANIFEST_URL).await
 }
 
 async fn fetch_from(url: &str) -> Option<Manifest> {
@@ -282,8 +268,7 @@ mod tests {
         let v: serde_json::Value =
             serde_json::from_str(include_str!("../../ten-mien.json")).unwrap();
         assert_eq!(trang_san_pham!(), v["trangSanPham"].as_str().unwrap());
-        assert_eq!(trang_san_pham_cu!(), v["trangSanPhamCu"].as_str().unwrap());
-        assert!(MANIFEST_URLS[0].starts_with(trang_san_pham!()));
+        assert!(MANIFEST_URL.starts_with(trang_san_pham!()));
     }
 
     #[test]

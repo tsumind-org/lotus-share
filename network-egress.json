@@ -3,7 +3,6 @@
   "product": "lotus-share",
   "update_hosts": [
     "lotus.tsumind.com",
-    "lotus.tsudev.com",
     "tsumind.com",
     "github.com",
     "release-assets.githubusercontent.com"

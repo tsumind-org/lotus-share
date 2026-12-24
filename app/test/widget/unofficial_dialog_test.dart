@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:localsend_app/gen/strings.g.dart';
 import 'package:localsend_app/util/native/app_signature.dart';
 import 'package:localsend_app/widget/dialogs/unofficial_dialog.dart';
+import 'package:routerino/routerino.dart';
 
 const _channel = MethodChannel('org.localsend.localsend_app/localsend');
 
@@ -25,12 +26,12 @@ Future<({bool? blocked, int stops})> _run(WidgetTester tester, Future<AppSignatu
   await tester.pumpWidget(
     TranslationProvider(
       child: MaterialApp(
+        navigatorKey: Routerino.navigatorKey,
         home: Builder(
           builder: (context) => Scaffold(
             body: TextButton(
               onPressed: () async {
                 blocked = await blockIfUnofficial(
-                  context,
                   read: read,
                   onUnofficial: () async => stops++,
                 );

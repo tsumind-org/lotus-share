@@ -285,7 +285,7 @@ Future<void> postInit(BuildContext context, Ref ref, bool appStart) async {
 
   if (appStart && context.mounted) {
     // lotus-share: bắt buộc cập nhật (chạy nền, không chặn khởi động khi không có Internet).
-    runUpdateCheck(context, ref); // ignore: unawaited_futures, use_build_context_synchronously
+    runUpdateCheck(ref); // ignore: unawaited_futures
   }
 
   bool hasInitialShare = false;

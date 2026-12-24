@@ -20,6 +20,7 @@ import 'package:localsend_app/util/update_channel.dart';
 import 'package:localsend_app/util/update_check.dart';
 import 'package:localsend_app/util/update_flow.dart';
 import 'package:localsend_app/widget/dialogs/open_external_dialog.dart';
+import 'package:localsend_app/widget/dialogs/persistent_dialog.dart';
 import 'package:localsend_app/widget/dialogs/unofficial_dialog.dart';
 import 'package:localsend_isolates/model/session_status.dart';
 import 'package:localsend_isolates/rust/api/update.dart' show cleanUpdateCache;
@@ -38,15 +39,14 @@ final _logger = Logger('UpdateDialog');
 ///    không bỏ qua được (APP_INTEGRITY I2, ADR-0004 mục 3).
 /// Không tải được tệp: ứng dụng chạy bình thường.
 /// Trước cả bốn bước: bản Android phát hành ký bằng chứng thư khác chứng thư ghim ⇒ modal "Phiên bản không chính thức" (HD-0211).
-Future<void> runUpdateCheck(BuildContext context, Ref ref) async {
+Future<void> runUpdateCheck(Ref ref) async {
   // Bản debug/profile ký bằng khoá gỡ lỗi: không phải bản phát hành nên không kiểm.
   if (kReleaseMode && checkPlatform([TargetPlatform.android])) {
     final blocked = await blockIfUnofficial(
-      context,
       read: readAppSignatureAndroid,
       onUnofficial: () => _stopServer(ref),
     );
-    if (blocked || !context.mounted) {
+    if (blocked) {
       return;
     }
   }
@@ -61,33 +61,24 @@ Future<void> runUpdateCheck(BuildContext context, Ref ref) async {
   final currentBuild = releaseBuild(int.tryParse(version.buildNumber));
 
   final incomplete = await _afterUpdate(ref, currentBuild);
-  if (!context.mounted) {
-    return;
-  }
 
   if (decideUpdate(currentBuild: currentBuild, minimumBuild: persistence.getUpdateMinimumBuild(), latestBuild: null) == UpdateDecision.required) {
     // Ngoại tuyến nhưng mức tối thiểu đã lưu cho biết chắc có bản mới hơn; không biết chậm mấy bản ⇒ vàng.
     await applyUpdateBadge(ref, UpdateBadgeLevel.warning);
-    if (!context.mounted) {
-      return;
-    }
-    await _block(context, ref, version.version, null, incomplete: incomplete);
+    await _block(ref, version.version, null, incomplete: incomplete);
     return;
   }
 
   final manifest = await fetchUpdateManifest();
-  if (manifest == null || !context.mounted) {
+  if (manifest == null) {
     return;
   }
   await persistence.raiseUpdateMinimumBuild(manifest.minimumBuild);
   // Huy hiệu dùng đúng lượt tải này (không thêm lượt mạng); k = 0 gỡ huy hiệu sau khi đã cập nhật.
   await applyUpdateBadge(ref, updateBadgeLevel(currentBuild: currentBuild, manifest: manifest));
-  if (!context.mounted) {
-    return;
-  }
 
   if (locksApp(decideUpdate(currentBuild: currentBuild, minimumBuild: manifest.minimumBuild, latestBuild: manifest.latestBuild))) {
-    await _block(context, ref, version.version, manifest, incomplete: incomplete);
+    await _block(ref, version.version, manifest, incomplete: incomplete);
   }
 }
 
@@ -114,18 +105,14 @@ Future<bool> _afterUpdate(Ref ref, int? currentBuild) async {
   return isUpdateIncomplete(resume, currentBuild: currentBuild);
 }
 
-Future<void> _block(BuildContext context, Ref ref, String current, UpdateManifest? manifest, {required bool incomplete}) async {
+Future<void> _block(Ref ref, String current, UpdateManifest? manifest, {required bool incomplete}) async {
   _logger.warning('App version $current is outdated, blocking.');
   // Bản cũ bị khoá: không nhận tệp nữa.
   await _stopServer(ref);
-  if (!context.mounted) {
-    return;
-  }
-  await _showUpdateDialog(context, ref, current: current, manifest: manifest, incomplete: incomplete);
+  await _showUpdateDialog(ref, current: current, manifest: manifest, incomplete: incomplete);
 }
 
 Future<void> _showUpdateDialog(
-  BuildContext context,
   Ref ref, {
   required String current,
   required UpdateManifest? manifest,
@@ -133,13 +120,8 @@ Future<void> _showUpdateDialog(
 }) async {
   // Không biết bản mới nhất (chặn theo mức tối thiểu đã lưu, đang ngoại tuyến) thì không tự tải được.
   final env = manifest == null ? UpdateEnvironment.manual : await detectUpdateEnvironment();
-  if (!context.mounted) {
-    return;
-  }
-  await showDialog<void>(
-    context: context,
-    barrierDismissible: false,
-    builder: (_) => UpdateDialog(
+  await showPersistentDialog(
+    (modalContext) => UpdateDialog(
       current: current,
       latest: manifest?.latestVersion,
       previousIncomplete: incomplete,
@@ -154,7 +136,7 @@ Future<void> _showUpdateDialog(
                 current: current,
                 exitApp: () => _exitForUpdate(ref),
               ),
-              beforeInstall: () => _beforeInstall(context, ref, manifest.latestBuild),
+              beforeInstall: () => _beforeInstall(modalContext, ref, manifest.latestBuild),
               // App còn chạy mà cài không xong (huỷ, lỗi): bỏ dấu, lần mở sau không báo "chưa hoàn tất" sai.
               onInstallAborted: () => ref.read(persistenceProvider).takeUpdateResume(),
             ),

@@ -18,8 +18,8 @@
    thanh tác vụ (`app/lib/util/native/update_badge.dart`). Bản cũ không biết trường này thì bỏ qua. Chỉ đưa vào `ganDay`
    bản tải được trên MỌI nền tảng (danh sách dùng chung, khác `recent` theo nền tảng của bản kê chung).
 
-   Tên miền (phiếu `20261201-TMD1`, nguồn `ten-mien.json`): bản phát hành sau TMD1 đọc host mới trước, lỗi thì đọc
-   host cũ (`trangSanPhamCu`); **mọi bản đã cài trước đó chỉ biết host cũ** (CLI cũng vậy, `cli/src/update_check.rs`).
+   Tên miền (phiếu `20261201-TMD1`, nguồn `ten-mien.json`): bản sau 26.11.1901 (ứng dụng và CLI) chỉ đọc host mới;
+   **bản 26.11.1901 trở về trước chỉ biết host cũ** (`trangSanPhamCu`).
    Vì thế `/phien-ban.json`, `/tai-ve/`, `/tai/*` của host cũ nằm trong danh sách miễn trừ 301 và
    `website/wrangler.jsonc` luôn khai cả hai host - gỡ host cũ là bản đã cài mất cơ chế bắt buộc cập nhật.
 
@@ -44,6 +44,8 @@
 APK tách ABI 26.11.1901 mang versionCode 9 chữ số (`261119013`) và mã cũ so thẳng số đó, nên không bao giờ thấy `26122501` là mới hơn. Số nhân
 10 lớn hơn mọi số đã cài (cả 8 lẫn 9 chữ số) nên mọi bản cũ đều hiện hộp thoại. Bản cũ lưu `toiThieu` nhân 10 vào máy; bản mới cài đè đọc qua
 `releaseBuild` nên không tự khoá. `website/scripts/check-dist.mjs` chặn hai tệp lệch nhau. Bản cũ chỉ mở trang Tải về, người dùng tự cài.
+Giới hạn: `toiThieu` = 26111901 không ép được APK tách ABI 26.11.1801 (`261118011`), nó chỉ thấy "có bản mới"; muốn khoá mọi bản cũ thì đặt cao
+hơn 26111901.
 
 ## 2. Khi nào nâng `toiThieu`
 
@@ -63,6 +65,9 @@ APK tách ABI 26.11.1901 mang versionCode 9 chữ số (`261119013`) và mã cũ
 
 ## 4. Giới hạn
 
+- Modal khoá bị đóng bởi điều hướng (chọn tệp xong, gửi xong) thì hiện lại (`persistent_dialog.dart`). Khoá lúc mở app nên lượt NHẬN vừa bắt đầu
+  trong vài giây đầu bị cắt, lượt gửi chạy nốt; làm kiểm định kỳ thì phải chờ truyền xong. Khởi động ẩn (`--hidden`): máy ngừng nhận tệp
+  khi modal còn nằm ở cửa sổ ẩn, chỉ thấy huy hiệu ở khay.
 - Ứng dụng chỉ kiểm lúc mở, không kiểm lại sau >= 30 phút hay mỗi 6 giờ (APP_INTEGRITY.md 2.2) và không đệm tệp: tiến trình
   chạy lâu trong khay không thấy huy hiệu của bản ra sau lúc mở. Bị khoá theo mức tối thiểu đã lưu (ngoại tuyến) ⇒ huy
   hiệu luôn vàng (không biết chậm mấy bản). Đổi tương phản cao lúc đang chạy: khay/thanh tác vụ đổi khi cửa sổ hiện lại
