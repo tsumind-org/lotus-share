@@ -87,7 +87,8 @@ Phản hồi `200`: [`info-response.json`](giao-thuc-mau/info-response.json). D�
 Body: [`prepare-upload-request.json`](giao-thuc-mau/prepare-upload-request.json): `info` (như 4.1) + `files` (khóa =
 `id` của tệp). Mỗi tệp: `id`, `fileName`, `size` (byte), `fileType` (MIME), tùy chọn `sha256` (hex của nội dung - bên
 nhận kiểm, lệch => `422` ở bước upload), `preview` (văn bản xem trước), `metadata.modified`/`metadata.accessed`
-(ISO 8601). Tên tệp được chuẩn hóa NFC.
+(ISO 8601). Một tệp văn bản duy nhất có `preview` là **tin nhắn**; `preview` quá 64.000 byte UTF-8 thì bên nhận coi như
+tệp thường (tải nội dung qua `upload`), bên gửi không nên nhúng. Tên tệp được chuẩn hóa NFC.
 
 Yêu cầu **treo** đến khi người dùng bên nhận quyết định (không có thời hạn phía máy chủ).
 
