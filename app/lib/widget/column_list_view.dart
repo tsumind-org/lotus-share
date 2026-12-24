@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// Behaves like a [Column] if there is enough space, otherwise like a [ListView].

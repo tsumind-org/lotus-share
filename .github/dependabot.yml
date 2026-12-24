@@ -27,12 +27,12 @@ updates:
     ignore:
       - dependency-name: flutter_rust_bridge
       # test >= 1.32 cần test_api 0.7.14+, flutter_test của Flutter ghim (.fvmrc) khóa 0.7.12 => không giải được (#65, #90).
-      # Nâng cùng lúc nâng Flutter.
+      # Xem ghi chú ở nhóm dưới.
       - dependency-name: test
         versions: [">=1.32"]
       # build_runner >= 2.16.2, freezed >= 4.0.2 cần analyzer 14; test 1.31 (bản duy nhất giải được) chỉ nhận analyzer < 14
       # => cùng gốc với test ở trên (#95). dynamic_color 2 dùng gói material_ui tách khỏi Flutter, ColorScheme lệch kiểu
-      # với Flutter 3.47.9 (#96). Nâng cả nhóm cùng lúc nâng Flutter.
+      # với Flutter 3.47.9 (#96). Flutter đã lên 3.50.3 (HD-0241): gỡ các mục bỏ qua này trong task riêng, nâng cả nhóm một lượt.
       - dependency-name: build_runner
         versions: [">=2.16.2"]
       - dependency-name: freezed

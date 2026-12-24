@@ -8,6 +8,7 @@ import 'package:system_date_time_format/system_date_time_format.dart';
 
 void main() {
   // Loads the same date symbols as the app; intl's initializeDateFormatting() has more locales and hides fallback bugs.
+  // ignore: deprecated_member_use
   setUpAll(() => GlobalMaterialLocalizations.delegate.load(const Locale('en')));
 
   setUp(() => LocaleSettings.setLocale(AppLocale.en));

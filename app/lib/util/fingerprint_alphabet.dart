@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:crypto/crypto.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// The icon alphabet used to visualize fingerprints.

@@ -1,5 +1,6 @@
 // lotus-share: PRODUCT_POLICY mục 1.4 - người dùng mới nhận ngôn ngữ + giao diện theo hệ thống; ngôn ngữ chưa có bản
 // dịch => tiếng Anh; máy đã cài trước 26.11 giữ nguyên mặc định cũ (tiếng Việt, Tối).
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:localsend_app/config/theme.dart';
