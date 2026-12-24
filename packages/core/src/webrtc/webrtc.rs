@@ -896,7 +896,7 @@ pub async fn accept_offer(
                                 if result.success {
                                     None
                                 } else {
-                                    Some(result.error.map_or("Unknown error".to_string(), |e| e))
+                                    Some(result.error.unwrap_or("Unknown error".to_string()))
                                 }
                             }
                             None => Some("Failed to receive file result".to_string()),
