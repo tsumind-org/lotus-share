@@ -27,7 +27,7 @@ dependencies:
     path: rust_builder
   typed_isolates:
     path: ../typed_isolates
-  uuid: ^4.5.3
+  uuid: 4.7.0
 
 dev_dependencies:
   build_runner: ^2.16.1
