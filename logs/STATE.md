@@ -20,8 +20,14 @@
       agent kiểm job Android xanh, gồm cổng `versionCode`; (2) thử khay Windows/Linux với `tray_manager` 0.9.2 và cập nhật một chạm trên máy
       thật; (3) nâng phiên bản 4 chỗ (`docs/vi/PHAT-HANH.md` mục 2) + CHANGELOG + gắn thẻ; (4) `phien-ban.json` SAU khi Publish. Ghi chú phát
       hành phải dặn máy cài APK tách ABI 26.11.1901 tải tay (STATE 15/12).
-- [ ] Dependabot 24/12: #218-#224 (bản lớn: `walkdir` 3, `system_date_time_format` 2). Việc nhỏ từ lượt rà #216: gỡ khối `tray_manager_plugin` chết ở
-      `app/linux/CMakeLists.txt`, nâng `flutter: ^3.47.0` ở 2 `pubspec.yaml`, bỏ `newDsl=false`/`builtInKotlin=false` trước AGP 10.
+- [x] Dependabot 24/12 (nhánh `chore/dependabot-24-12`): gom #218-#221, #223 vào một PR của máy; HOÃN MAJOR có luật bỏ qua kèm lý do:
+      #222 `walkdir` 3 (viết lại toàn bộ, mới ra), #224 `system_date_time_format` 2 (gói Linux phải khớp bản ICU); `cooldown` 3 ngày. Rà sâu
+      17:33 còn 1 vi phạm = Pillow GHSA-rr9w-vmjp-9cg9, chưa có bản vá, lý do ở THREAT_MODEL mục 3. Gộp xong ⇒ build thử lại `main`.
+      Rà opus bắt rustls 0.23.48 đổi mặc định nhóm khoá ⇒ ghim `kx_groups` trong `tls_provider()` + test, sửa đặc tả v2 và ADR-0005.
+- [ ] `server/Dockerfile`: dựng trên `rust:1.100` (trixie) nhưng chạy trên `debian:bookworm` (glibc cũ hơn) - có thể không chạy; đổi sang
+      thẻ `-bookworm` và dựng thử. Trước 31/01/2027 xem lại `walkdir` 3 (vá đua symlink).
+- [ ] Việc nhỏ từ lượt rà #216: gỡ khối `tray_manager_plugin` chết ở `app/linux/CMakeLists.txt`, nâng `flutter: ^3.47.0` ở 2 `pubspec.yaml`,
+      bỏ `newDsl=false`/`builtInKotlin=false` trước AGP 10.
 - [ ] Phiếu mở mới 23/12: HD-0243 (dòng bản quyền), HD-0245 (đường dẫn website tiếng Anh + 301), HD-0248 (gỡ GitHub khỏi trang, hạn 31/01/2027).
       HD-0227 hết hiệu lực (ADR-0047 gỡ hẳn ủng hộ, #214). HD-0233/0234/0235 đi cùng HD-0148.
 - [ ] **ƯU TIÊN CAO - phiếu HD-0222** (ĐÃ VÁ #201; 24/12 thêm workflow theo dõi + vá lộ PIN trong lỗi + giới hạn tin nhắn, #217, workflow chạy thật xanh run 51572696471; CÒN phát hành bản vá, xem mục Kết quả của phiếu): rà 10 advisory đã công bố của LocalSend với mã còn giữ (vá hoặc ghi

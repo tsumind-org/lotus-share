@@ -29,9 +29,12 @@ lượng hôm nay có thể giải mã sau này nếu trao đổi khoá chỉ l�
 ## 3. Tương thích
 
 - Bản Lotus Share cũ, TsuFiles, trình duyệt (chia sẻ qua link): ClientHello của rustls gửi sẵn HAI key share (`X25519MLKEM768` + X25519)
-  ⇒ máy chủ cũ chỉ có X25519 chọn luôn X25519, không HelloRetryRequest (HRR chỉ khi bên kia không có cả X25519). Máy chủ rustls chọn nhóm
-  theo thứ tự client: client cũ ⇒ X25519, Chrome/Firefox ⇒ `X25519MLKEM768`. Test tích hợp `packages/core/tests/` (mẫu giao thức, ghim
+  ⇒ máy chủ cũ chỉ có X25519 chọn luôn X25519, không HelloRetryRequest (HRR chỉ khi bên kia không có cả X25519). Test tích hợp `packages/core/tests/` (mẫu giao thức, ghim
   vân tay mTLS) chạy với provider mới.
+- **Bổ sung 24/12/2026 (rustls 0.23.49, PR #227)**: rustls 0.23.48 đổi mặc định, đưa P-384 lên trước X25519 (ClientHello thôi gửi key
+  share X25519) ⇒ `tls_provider()` ghim cả danh sách nhóm theo hợp đồng v2 (`X25519MLKEM768`, X25519, P-256, P-384), test khoá thứ tự.
+  Máy chủ rustls nay chọn theo mức bảo mật (hậu lượng tử, P-384, rồi X25519/P-256), chỉ dùng thứ tự client khi ngang mức: Chrome/Firefox ⇒
+  `X25519MLKEM768`; client cũ không có nhóm lai mà khai P-384 ⇒ P-384 qua một HRR. Giữ P-384 để không thu hẹp hợp đồng v2.
 - Đặc tả `docs/GIAO-THUC-LOTUS-V2.md` mục 5.1 ghi nhóm ưu tiên (thông tin, không bắt buộc với client khác).
 
 ## 4. Hệ quả

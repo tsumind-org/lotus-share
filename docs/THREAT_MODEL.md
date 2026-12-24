@@ -113,6 +113,11 @@ Theo `SECURITY_BASELINE.md` mục 4.5: chỉ dismiss khi có lý do ở đây; *
 | Scorecard `Vulnerabilities` | Chỉ còn các mã đã chấp nhận có hạn trong `tools/osv_scan.py` (`ACCEPTED`, xem `vi/KIEN-TRUC-BAO-MAT.md` mục 5): WebRTC đang tắt, `rsa` 0.9 chỉ sinh khóa/xác minh, cảnh báo "ngừng bảo trì". Scorecard không đọc danh sách chấp nhận | 31/03/2027 |
 | Scorecard `Code-Review`, `Branch-Protection` | KHÔNG dismiss - phiên điều phối áp ruleset 1 người duyệt (ADR-0011) | - |
 
+**Cảnh báo Dependabot để mở có lý do** (rà sâu 24/12/2026): GHSA-rr9w-vmjp-9cg9 (`pillow` <= 13.0.0, mức trung bình, chưa có bản vá) -
+`ImageMath` chia/lấy dư số nguyên làm sập tiến trình. Pillow chỉ có ở `tools/requirements-kiem-kieu.txt` (job kiểm kiểu của CI) và công cụ
+logo chạy tay trên ảnh của chính repo; không mã nào gọi `ImageMath`, không đi vào sản phẩm. KHÔNG dismiss: tự đóng khi nâng bản vá.
+Xem lại 31/03/2027.
+
 **Workflow đỏ chấp nhận tạm** (rà sâu 10/12/2026): lượt `Dependabot Updates` 48475129598 (`css-what`, 10/12 11:51) đỏ vì Dependabot
 không tự nâng được phụ thuộc bắc cầu (`security_update_not_possible`); lỗ hổng đã vá bằng `overrides` ở `website/package.json`
 (#170), Dependabot alerts mở = 0, `npm audit` = 0. Lượt cũ không chạy lại được; tự hết khi có lượt Dependabot kế (lịch hằng tháng).
