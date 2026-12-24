@@ -2,6 +2,7 @@
 //! active receive session.
 
 use super::App;
+use super::sending::MAX_MESSAGE_BYTES;
 use super::web_link::WebMode;
 use crate::sanitize;
 use crate::ui::Category;
@@ -91,6 +92,9 @@ impl ReceiveSession {
 
 /// Returns the text of a "message request": a single text file whose content
 /// is already included as a preview, so there is nothing left to transfer.
+///
+/// A longer preview than we would send ourselves is not a message: it would be
+/// printed without asking, so the request goes through the usual file prompt.
 fn message_of(files: &HashMap<String, FileDto>) -> Option<&str> {
     if files.len() != 1 {
         return None;
@@ -99,7 +103,9 @@ fn message_of(files: &HashMap<String, FileDto>) -> Option<&str> {
     if file.file_type != "text" && !file.file_type.starts_with("text/") {
         return None;
     }
-    file.preview.as_deref()
+    file.preview
+        .as_deref()
+        .filter(|preview| preview.len() <= MAX_MESSAGE_BYTES)
 }
 
 /// Maximum number of files listed in an incoming request prompt.
@@ -510,5 +516,48 @@ impl App {
                 ));
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{MAX_MESSAGE_BYTES, message_of};
+    use localsend::model::transfer::FileDto;
+    use std::collections::HashMap;
+
+    fn request(file_type: &str, preview: Option<String>) -> HashMap<String, FileDto> {
+        let file = FileDto {
+            id: "1".to_string(),
+            file_name: "1.txt".to_string(),
+            // Claimed by the sender, so it must not decide anything.
+            size: 1,
+            file_type: file_type.to_string(),
+            sha256: None,
+            preview,
+            metadata: None,
+        };
+        HashMap::from([(file.id.clone(), file)])
+    }
+
+    #[test]
+    fn short_text_is_a_message() {
+        let files = request("text/plain", Some("xin chào".to_string()));
+        assert_eq!(message_of(&files), Some("xin chào"));
+        let longest = "a".repeat(MAX_MESSAGE_BYTES);
+        let files = request("text/plain", Some(longest.clone()));
+        assert_eq!(message_of(&files), Some(longest.as_str()));
+    }
+
+    #[test]
+    fn oversized_preview_is_offered_as_a_file() {
+        let files = request("text/plain", Some("a".repeat(MAX_MESSAGE_BYTES + 1)));
+        assert_eq!(message_of(&files), None);
+    }
+
+    #[test]
+    fn files_without_text_preview_are_not_messages() {
+        assert_eq!(message_of(&request("text/plain", None)), None);
+        let image = request("image/png", Some("x".to_string()));
+        assert_eq!(message_of(&image), None);
     }
 }

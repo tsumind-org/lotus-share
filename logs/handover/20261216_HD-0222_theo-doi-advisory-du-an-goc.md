@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0222
 - **Từ**: tsumind-org/tsumind-standards (phiếu cha KN-0064 của tsufiles) - **Đến**: tsumind-org/lotus-share
 - **Thời điểm**: 16/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: MỞ (workflow xong 24/12/2026, chờ bản phát hành)
 - **Ưu tiên / hạn**: CAO - LocalSend đã công bố 10 advisory, 6 trong số đó ngày 11-14/12/2026
 
 ## 1. Bối cảnh
@@ -73,7 +73,19 @@ Không áp dụng.
 | GHSA-w25f-p33v-mqf4 | Có trong `server/` (không triển khai) - đã vá |
 | GHSA-53x4-9v7p-v8cg | Không ảnh hưởng: CLI lọc ký tự điều khiển (`sanitize.rs`) |
 
-- **Còn**: phát hành bản vá; đồng bộ quy ước >= 13.100.0 rồi chép workflow + `docs/upstream-advisories.json` (lấy bảng trên).
+- **24/12/2026** (nhánh `ci/advisory-goc`): workflow `advisory-goc.yml`, `tools/kiem-advisory-goc.py`, `docs/upstream-advisories.json` (10 mã,
+  `ban_goc_da_ra` = `v1.19.1`), ngoại lệ ở AGENTS.md B.5. Rà commit gốc từ lần gộp cuối (12/11/2026, `2e7ef197`) tới `v1.19.1`:
+
+| Commit gốc không có advisory | Kết luận |
+| --- | --- |
+| #3724 lỗi HTTP kèm URL có mã PIN | CÓ ẢNH HƯỞNG - tự vá ở `ClientError` (app + CLI + nhật ký, cả token tải lên) |
+| #3737 tin nhắn quá dài làm đứng giao diện | CÓ ẢNH HƯỞNG - tự vá: quá 64.000 byte thì hiện như tệp (app + CLI) |
+| #3754, #3850 danh tính người gửi, Yêu thích | Đã vá ở #201 |
+| #3738 biểu tượng RPM có setuid | Không ảnh hưởng: gói RPM dựng ở `linux-packages`, không dùng flutter_distributor |
+| #3801 CLI để lại tệp dở khi tải lên đứt | Có, không phải lỗ hổng - chưa làm |
+| #3726 thời hạn nối 5 giây cho client đã ghim | Có, không phải lỗ hổng - chưa làm |
+
+- **Còn**: phát hành bản vá (HD-0222 chỉ đóng khi bản có #201 đã ra).
 - **Lỗi nhỏ có sẵn, chưa làm** (rà độc lập): thêm Yêu thích bằng IP nhập tay là tin lần đầu; chế độ HTTP máy khai `protocol: https`
   giả làm thiết bị thật không dùng được tới khi khởi động lại; so vân tay chưa chuẩn hoá hoa/thường; app chưa giới hạn tin nhắn
   văn bản (> 16 MiB nay nhận `413`).

@@ -1,0 +1,58 @@
+{
+  "_ghi_chu": "Advisory đã công bố của dự án gốc và cách repo này xử lý (SECURITY_BASELINE.md mục 5, AGENTS.md B.5). Chỉ thêm mã khi đã tự vá hoặc xác nhận không ảnh hưởng, trong chính PR đó. `ban_goc_da_ra` = bản gốc mới nhất đã rà commit bảo mật.",
+  "goc": "localsend/localsend",
+  "theo_ban": true,
+  "ban_goc_da_ra": "v1.19.1",
+  "advisories": [
+    {
+      "ghsa": "GHSA-424h-5f6m-x63f",
+      "muc": "critical",
+      "xu_ly": "có sẵn trong nền kế thừa (gốc 1.18.0: TLS ghim chứng thư)"
+    },
+    {
+      "ghsa": "GHSA-f7jp-p6j4-3522",
+      "muc": "high",
+      "xu_ly": "không ảnh hưởng: tên tệp qua sanitizeRelativeName (app) và unique_path (CLI), không thoát được thư mục lưu"
+    },
+    {
+      "ghsa": "GHSA-hxmj-fjxh-v795",
+      "muc": "high",
+      "xu_ly": "tự vá PR #201 (HD-0222)"
+    },
+    {
+      "ghsa": "GHSA-g8j5-p8c8-3chp",
+      "muc": "high",
+      "xu_ly": "không ảnh hưởng: dbus-send nhận danh sách đối số, OpenFile.open trên Linux dùng Process.run (không qua shell)"
+    },
+    {
+      "ghsa": "GHSA-34v6-52hh-x4r4",
+      "muc": "medium",
+      "xu_ly": "không ảnh hưởng: trang chia sẻ web thoát tên tệp bằng escapeHtml"
+    },
+    {
+      "ghsa": "GHSA-7f73-vp29-vq5m",
+      "muc": "medium",
+      "xu_ly": "có sẵn trong nền kế thừa (gốc 1.16.0)"
+    },
+    {
+      "ghsa": "GHSA-g5c4-q232-hhq8",
+      "muc": "medium",
+      "xu_ly": "tự vá PR #201 (HD-0222)"
+    },
+    {
+      "ghsa": "GHSA-8873-jx33-49rq",
+      "muc": "medium",
+      "xu_ly": "tự vá PR #201 (HD-0222): giới hạn thân yêu cầu 64 KiB / 16 MiB"
+    },
+    {
+      "ghsa": "GHSA-w25f-p33v-mqf4",
+      "muc": "medium",
+      "xu_ly": "tự vá PR #201 (HD-0222) (server/, không triển khai)"
+    },
+    {
+      "ghsa": "GHSA-53x4-9v7p-v8cg",
+      "muc": "medium",
+      "xu_ly": "không ảnh hưởng: CLI lọc ký tự điều khiển (cli/src/sanitize.rs)"
+    }
+  ]
+}

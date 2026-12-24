@@ -34,7 +34,7 @@ pub enum ClientError {
     StatusCode(StatusCodeError),
 
     #[error(transparent)]
-    Reqwest(#[from] reqwest::Error),
+    Reqwest(reqwest::Error),
 
     #[error(transparent)]
     Json(#[from] serde_json::Error),
@@ -47,6 +47,14 @@ pub enum ClientError {
 
     #[error("Upload cancelled")]
     Cancelled,
+}
+
+// lotus-share: lỗi của reqwest in kèm URL yêu cầu, mà URL mang mã PIN, `sessionId` và token tải lên. Bỏ URL ngay tại
+// chỗ chuyển đổi duy nhất này để không nơi nào (giao diện, CLI, nhật ký) lộ ra được.
+impl From<reqwest::Error> for ClientError {
+    fn from(e: reqwest::Error) -> Self {
+        ClientError::Reqwest(e.without_url())
+    }
 }
 
 impl LsHttpClient {

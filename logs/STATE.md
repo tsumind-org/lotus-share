@@ -13,7 +13,12 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] **ƯU TIÊN CAO - phiếu HD-0222** (16/12/2026: ĐÃ VÁ mã, PR nhánh `fix/danh-tinh-thiet-bi`; CÒN phát hành bản vá + workflow theo dõi, xem mục Kết quả của phiếu): rà 10 advisory đã công bố của LocalSend với mã còn giữ (vá hoặc ghi
+- [ ] **ƯU TIÊN 1 - PHÁT HÀNH bản kế** (rà sâu 24/12: 7 bản vá bảo mật chờ, quá trần 24 giờ; gồm GHSA-hxmj mức cao ở #201). Điều kiện: #216
+      (Flutter 3.50.3, phiên khác đang giữ) gộp xong + build thử `main` có Android; rồi nâng phiên bản 4 chỗ (`docs/vi/PHAT-HANH.md` mục 2),
+      CHANGELOG, `phien-ban.json` SAU khi Publish. Ghi chú phát hành phải dặn máy cài APK tách ABI 26.11.1901 tải tay (STATE 15/12).
+- [ ] Phiếu mở mới 23/12: HD-0243 (dòng bản quyền), HD-0245 (đường dẫn website tiếng Anh + 301), HD-0248 (gỡ GitHub khỏi trang, hạn 31/01/2027).
+      HD-0227 hết hiệu lực (ADR-0047 gỡ hẳn ủng hộ, #214). HD-0233/0234/0235 đi cùng HD-0148.
+- [ ] **ƯU TIÊN CAO - phiếu HD-0222** (ĐÃ VÁ #201; 24/12 thêm workflow theo dõi + vá lộ PIN trong lỗi + giới hạn tin nhắn, nhánh `ci/advisory-goc`; CÒN phát hành bản vá, xem mục Kết quả của phiếu): rà 10 advisory đã công bố của LocalSend với mã còn giữ (vá hoặc ghi
       "không ảnh hưởng: <lý do>"; mức cao chạm mã còn giữ ⇒ vá + phát hành theo `SECURITY.md`), rồi áp workflow theo dõi advisory (cần đồng bộ
       quy ước >= 13.100.0). Làm TRƯỚC trang Ủng hộ website và TRƯỚC bản phát hành kế. `logs/handover/20261216_HD-0222_*.md`.
 - [x] **Phiên 09/12/2026**: XD-0035 - chủ dự án chốt danh tính commit agent `Tsu MIND <291851597+tsumind-tsudev@users.noreply.github.com>`
