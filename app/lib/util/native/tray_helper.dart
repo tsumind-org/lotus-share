@@ -18,7 +18,7 @@ enum TrayEntry {
   close,
 }
 
-// lotus-share: tray_manager 0.8 (API gốc nativeapi). Giữ tham chiếu tới icon, menu, mục menu suốt đời ứng dụng: đối
+// lotus-share: tray_manager 0.9 (API gốc nativeapi). Giữ tham chiếu tới icon, menu, mục menu suốt đời ứng dụng: đối
 // tượng bị thu gom là icon biến mất.
 ({tm.TrayIcon icon, tm.Menu menu, List<tm.MenuItem> items})? _tray;
 
