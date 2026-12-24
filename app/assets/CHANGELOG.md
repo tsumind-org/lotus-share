@@ -1,6 +1,6 @@
 # Nhật ký thay đổi - Lotus Share
 
-## Chưa phát hành
+## 26.12.2501 - 25/12/2026
 
 - **Lần này cần tải và cài tay một lần**: bản 26.11.1901 chỉ báo có bản mới và mở trang tải, chưa tự cài được. Từ bản này
   trở đi, bản Windows cài bằng bộ cài hoặc Scoop và bản Android tự cập nhật được; bản khác mở trang tải.

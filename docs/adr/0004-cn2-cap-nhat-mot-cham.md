@@ -136,6 +136,10 @@ GET không kèm định danh/cookie, tôn trọng proxy hệ thống, thời h�
   modal khoá) và test "bản cũ thấy yêu cầu cập nhật" - SEC3/INT1 phải xong cùng đợt phát hành, không tách sau.
   24/12/2026: modal khoá XONG (có bản mới là khoá, bỏ Để sau, `locksApp`), nguồn vẫn là `phien-ban-v2.json` chưa ký; đọc bản kê chung có chữ
   ký và kiểm lại định kỳ (30 phút/6 giờ) CHƯA có.
+  **Quyết định cho 26.12.2501 (chủ dự án ủy quyền agent chọn phương án, 24/12/2026)**: phát hành TRƯỚC, đọc bản kê chung có chữ ký + kiểm lại
+  định kỳ làm ở bản kế. Lý do: bản này mang các bản vá bảo mật đã quá trần 24 giờ (có mục mức cao). Phần thiếu không mở đường cài gói giả: gói
+  chỉ được cài khi mô tả gói ký hợp lệ (mục 2). Rủi ro còn lại: ai sửa được `phien-ban-v2.json` có thể khoá ứng dụng hoặc giấu bản mới; máy
+  để ứng dụng chạy lâu không mở lại thì không thấy bản mới.
 
 - Người dùng bản theo máy (≤ 26.11.1901) phải cài tay bản đầu tiên có CN2 một lần (bản cũ không có mã tự cài - `APP_INTEGRITY.md` 2.4);
   website + ghi chú phát hành nói rõ. Từ đó về sau một chạm.

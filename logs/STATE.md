@@ -17,11 +17,15 @@
       Flutter 3.50.3 (Windows x64/ARM64, Linux x64/ARM64, CLI dựng được ở run 51564575498; job Android đỏ vì `ky-android` không nhận nhánh), #217.
       #225 sửa `versionCode` APK tách ABI sai do Flutter 3.50 + cổng `aapt2`. #232 (rà opus 2 lượt, lượt 2 ĐẠT): có bản mới là KHOÁ
       ngay, bỏ Để sau, modal bị điều hướng đóng thì hiện lại; `phien-ban.json` chỉ cho bản 26.11.1901 trở về trước (số nhân 10), bản mới đọc
-      `phien-ban-v2.json` (`docs/vi/CAP-NHAT-BAT-BUOC.md` mục 1.1). Thứ tự: (1) build thử run 51606364260 (`main` fe84e798), 👤 duyệt `ky-android`;
-      (2) 👤 thử máy bằng tệp của run này (cài đè, gửi/nhận hai chiều, khay Windows/Linux; cập nhật một chạm chỉ thử được từ bản sau bản này);
-      (3) ADR-0004 mục 3 còn đòi đọc bản kê chung có chữ ký + kiểm lại định kỳ (SEC3/INT1), CHƯA có: 👤 chủ dự án chấp nhận hoãn, hoặc làm xong
-      mới gắn thẻ; (4) nâng phiên bản 4 chỗ (`docs/vi/PHAT-HANH.md` mục 2), chốt CHANGELOG (đã có nháp), gắn thẻ; (5) sau khi Publish VÀ Scoop +
-      pkg.tsumind.com đã có bản mới: sửa CẢ HAI tệp phiên bản.
+      `phien-ban-v2.json` (`docs/vi/CAP-NHAT-BAT-BUOC.md` mục 1.1). Đã xong: build thử run 51606364260 xanh mọi đích, 4 APK ký
+      đúng `versionCode`; thử Linux thật trong mạng cách ly 24/12 (tar.gz + AppImage mở trên cài đặt của 26.11.1901, giữ khoá TLS + tên máy, nhận tệp
+      từ CLI mới và CLI 26.11.1901 đúng SHA-256, khoá khi dưới mức tối thiểu; CLI gửi/nhận hai chiều không Internet); hoãn SEC3/INT1 sang bản
+      kế (ADR-0004 mục 3). Còn: (1) gộp PR nâng 26.12.2501 rồi gắn thẻ `v26.12.2501`; (2) 👤 duyệt `ky-android` + `release` ở run của thẻ; (3) 👤
+      thử tệp trong Release NHÁP trên Windows + Android thật (cài đè, gửi/nhận, khay) rồi bấm Publish; (4) khi Scoop + pkg.tsumind.com đã có bản mới: sửa CẢ
+      HAI tệp phiên bản, chụp lại `ban-quyen.json`, điền `relaunch.device_check` ở lần cập nhật N-1 đầu tiên (từ bản sau).
+- [ ] BẢN KẾ (ưu tiên cao, ADR-0004 mục 3): đọc bản kê chung có chữ ký + kiểm lại khi ứng dụng đang chạy (30 phút ở nền/6 giờ).
+- [ ] AppImage và tar.gz Linux không kèm `libGLESv2.so.2` (bản 26.11.1901 cũng vậy): máy thiếu gói `libgles2` thì ứng dụng dừng ngay khi mở. Gói `.deb`
+      đã khai phụ thuộc. Sửa: đưa vào AppImage hoặc ghi ở trang Hướng dẫn.
 - [ ] Điểm thấp từ lượt rà #232 (làm cùng kiểm định kỳ SEC3/INT1): giữ `UpdateFlow` ngoài widget để modal dựng lại không mất lượt tải; cờ khoá trong
       `startServer` (trang Chia sẻ qua liên kết có thể bật lại máy chủ sau 500 ms); chờ truyền xong rồi mới khoá; test nối `runUpdateCheck` → modal;
       đo lại host cũ rồi sửa câu miễn trừ 301 của `/tai-ve/`, `/tai/*` ở `CAP-NHAT-BAT-BUOC.md` mục 1.
