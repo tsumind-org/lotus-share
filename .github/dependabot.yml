@@ -17,7 +17,8 @@ updates:
       - dependency-name: tokio-cron-scheduler
         versions: [">=0.14"]
       # walkdir 3.0.0 ra 08/12/2026, viết lại toàn bộ (mã hệ thống riêng từng hệ điều hành, 3 bản trong 4 ngày); CLI chỉ cần duyệt
-      # thư mục, 2.5.1 đủ dùng và vẫn bị crate khác kéo theo (#222) - xem lại từ 31/03/2027.
+      # thư mục người dùng tự chọn, 2.5.1 chưa có advisory và vẫn bị crate khác kéo theo (#222). Bản 3 có vá đua symlink (TOCTOU)
+      # khi duyệt => xem lại sớm, muộn nhất 31/01/2027, hoặc ngay khi 2.x có advisory.
       - dependency-name: walkdir
         versions: [">=3"]
     # Chỉ gom minor/patch; bản major mở PR riêng từng gói (19/11/2026: #82/#83 gộp major hàng loạt => đỏ, không gộp được).
@@ -48,8 +49,8 @@ updates:
         versions: [">=2"]
       # pasteboard đang dùng bản git vá (dependency_overrides trong app/pubspec.yaml) - bỏ bản vá là task riêng.
       - dependency-name: pasteboard
-      # system_date_time_format 2 liên kết động ICU trên Linux (libicui18n đúng bản lúc dựng) => DEB/RPM/AppImage không chạy trên
-      # bản phân phối có ICU khác; bỏ SDTFScope (#224) - chỉ nâng cùng phương án ICU cho gói Linux.
+      # system_date_time_format 2 liên kết động ICU trên Linux (cần ICU đúng bản lúc dựng) => gói DEB/RPM/AppImage có thể lỗi
+      # định dạng giờ trên bản phân phối có ICU khác; bỏ SDTFScope (#224) - chỉ nâng cùng phương án ICU cho gói Linux.
       - dependency-name: system_date_time_format
         versions: [">=2"]
     # Chỉ gom minor/patch; bản major mở PR riêng từng gói (19/11/2026: #82/#83 gộp major hàng loạt => đỏ, không gộp được).

@@ -139,7 +139,9 @@ Phục vụ trang web "Chia sẻ qua liên kết" cho trình duyệt; client ứ
   xem `packages/core/tests/v2_tls_pinning.rs` (chứng thư lạ bị từ chối).
 - TLS 1.2/1.3. Từ bản có ADR-0005, Lotus Share đề xuất nhóm trao đổi khoá hậu lượng tử lai `X25519MLKEM768` trước, vẫn nhận
   X25519/secp256r1 cổ điển: client khác KHÔNG bắt buộc hỗ trợ (ClientHello của Lotus Share gửi sẵn cả key share X25519, máy chủ chỉ có
-  X25519 chọn luôn - không thêm vòng bắt tay), nhưng nên bật nếu thư viện TLS có.
+  X25519 chọn luôn - không thêm vòng bắt tay), nhưng nên bật nếu thư viện TLS có. Chiều ngược lại, từ rustls 0.23.48 máy chủ Lotus Share
+  chọn nhóm theo mức bảo mật (hậu lượng tử, rồi P-384, rồi X25519/P-256): client không có `X25519MLKEM768` mà khai P-384 nhưng không
+  gửi key share P-384 sẽ nhận HelloRetryRequest (thêm một vòng, vẫn nối được) - client PHẢI xử lý được HRR như chuẩn TLS 1.3.
 - Không có lớp mã hóa nào ngoài TLS. "Mã hóa đầu-cuối" nghĩa là kênh TLS đi **thẳng** giữa hai thiết bị trong mạng
   nội bộ, không qua máy chủ trung gian; vân tay ghim là thứ chống người đứng giữa.
 
@@ -168,7 +170,7 @@ phần hợp đồng v2: đổi bất kỳ dòng nào làm client cũ không ghi
 | Khoá thiết bị | RSA 2048 bit, khoá riêng PKCS#8 | `packages/core/src/crypto/cert.rs` `generate_self_signed` |
 | Chữ ký chứng thư tự ký | `sha256WithRSAEncryption` (PKCS#1 v1.5 + SHA-256), X.509 v3, `CN=Lotus Share`, không SAN | như trên (rcgen 0.14) |
 | Vân tay thiết bị | SHA-256 trên chứng thư DER, hex chữ HOA 64 ký tự | `fingerprint_from_cert_der` |
-| Kênh truyền | TLS 1.3 và TLS 1.2, bộ mã mặc định của rustls 0.23 + nhà cung cấp `aws-lc-rs` (ADR-0005): trao đổi khoá theo thứ tự ưu tiên `X25519MLKEM768` (lai hậu lượng tử), X25519, P-256, P-384 - thêm nhóm hậu lượng tử là thay đổi tương thích ngược, không cần `/v3` + AEAD (AES-128/256-GCM, ChaCha20-Poly1305); mTLS bắt buộc khi tắt chia sẻ qua trình duyệt (mục 5.1). Chế độ `http` (mục 5.2): không TLS, `fingerprint` là chuỗi ngẫu nhiên | `http/server/mod.rs` `create_tls_config`, `http/client/mod.rs` |
+| Kênh truyền | TLS 1.3 và TLS 1.2, bộ mã mặc định của rustls 0.23 + nhà cung cấp `aws-lc-rs` (ADR-0005): trao đổi khoá theo thứ tự ưu tiên `X25519MLKEM768` (lai hậu lượng tử), X25519, P-256, P-384 (danh sách ghim ở `http/mod.rs` `tls_provider`, có test khoá) - thêm nhóm hậu lượng tử là thay đổi tương thích ngược, không cần `/v3` + AEAD (AES-128/256-GCM, ChaCha20-Poly1305); mTLS bắt buộc khi tắt chia sẻ qua trình duyệt (mục 5.1). Chế độ `http` (mục 5.2): không TLS, `fingerprint` là chuỗi ngẫu nhiên | `http/server/mod.rs` `create_tls_config`, `http/client/mod.rs` |
 | Kiểm nội dung tệp (tuỳ chọn) | SHA-256, hex (bên nhận so không phân biệt hoa thường), trường `sha256` ở 4.3 | `crypto/hash.rs` |
 | Mã phiên/tệp (`sessionId`, `token`) | UUID v4 (122 bit ngẫu nhiên từ CSPRNG hệ điều hành) | `http/server/v2.rs` |
 

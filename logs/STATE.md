@@ -23,6 +23,9 @@
 - [x] Dependabot 24/12 (nhánh `chore/dependabot-24-12`): gom #218-#221, #223 vào một PR của máy; HOÃN MAJOR có luật bỏ qua kèm lý do:
       #222 `walkdir` 3 (viết lại toàn bộ, mới ra), #224 `system_date_time_format` 2 (gói Linux phải khớp bản ICU); `cooldown` 3 ngày. Rà sâu
       17:33 còn 1 vi phạm = Pillow GHSA-rr9w-vmjp-9cg9, chưa có bản vá, lý do ở THREAT_MODEL mục 3. Gộp xong ⇒ build thử lại `main`.
+      Rà opus bắt rustls 0.23.48 đổi mặc định nhóm khoá ⇒ ghim `kx_groups` trong `tls_provider()` + test, sửa đặc tả v2 và ADR-0005.
+- [ ] `server/Dockerfile`: dựng trên `rust:1.100` (trixie) nhưng chạy trên `debian:bookworm` (glibc cũ hơn) - có thể không chạy; đổi sang
+      thẻ `-bookworm` và dựng thử. Trước 31/01/2027 xem lại `walkdir` 3 (vá đua symlink).
 - [ ] Việc nhỏ từ lượt rà #216: gỡ khối `tray_manager_plugin` chết ở `app/linux/CMakeLists.txt`, nâng `flutter: ^3.47.0` ở 2 `pubspec.yaml`,
       bỏ `newDsl=false`/`builtInKotlin=false` trước AGP 10.
 - [ ] Phiếu mở mới 23/12: HD-0243 (dòng bản quyền), HD-0245 (đường dẫn website tiếng Anh + 301), HD-0248 (gỡ GitHub khỏi trang, hạn 31/01/2027).
