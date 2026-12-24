@@ -1828,10 +1828,10 @@ packages:
     dependency: transitive
     description:
       name: uri_content
-      sha256: b1de935b89677192282f312188aa07e8f96df91daa735f19f6404aa781b5141e
+      sha256: "6d10ec315fc737dd8395660826518b7460fbf0cd56527a9cdc807c232c8a6185"
       url: "https://pub.dev"
     source: hosted
-    version: "3.1.1"
+    version: "4.0.1"
   url_launcher:
     dependency: transitive
     description:
