@@ -440,6 +440,20 @@ jobs:
             fi
             cp "$src" "$dst"
           done
+      # App đọc số build từ versionCode (`releaseBuild`, update_check.dart): sai số này là bỏ sót cập nhật, kể cả bắt buộc.
+      - name: Kiểm versionCode từng APK = số build * 10 + mã ABI
+        run: |
+          set -euo pipefail
+          aapt2="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/aapt2"
+          build="$(sed -n 's/^version: [0-9.]*+\([0-9][0-9]*\)[[:space:]]*$/\1/p' app/pubspec.yaml)"
+          test -n "$build"
+          for pair in universal:0 x64:1 armv7:2 arm64:3; do
+            apk="dist/lotus-share_${V}_android-${pair%%:*}.apk"; want=$(( build * 10 + ${pair##*:} ))
+            info="$("$aapt2" dump badging "$apk")"
+            got="$(sed -n "s/^package: .* versionCode='\([0-9]*\)'.*/\1/p" <<< "$info")"
+            [[ "$got" == "$want" ]] || { echo "::error::$apk có versionCode '$got', cần $want"; exit 1; }
+            echo "$apk: versionCode $got"
+          done
       - name: Xóa khóa khỏi máy chạy
         if: always()
         run: rm -f "$RUNNER_TEMP/release.jks" app/android/key.properties

@@ -73,7 +73,7 @@ Không áp dụng.
 | GHSA-w25f-p33v-mqf4 | Có trong `server/` (không triển khai) - đã vá |
 | GHSA-53x4-9v7p-v8cg | Không ảnh hưởng: CLI lọc ký tự điều khiển (`sanitize.rs`) |
 
-- **24/12/2026** (nhánh `ci/advisory-goc`): workflow `advisory-goc.yml`, `tools/kiem-advisory-goc.py`, `docs/upstream-advisories.json` (10 mã,
+- **24/12/2026** (#217, chạy thật xanh run 51572696471): workflow `advisory-goc.yml`, `tools/kiem-advisory-goc.py`, `docs/upstream-advisories.json` (10 mã,
   `ban_goc_da_ra` = `v1.19.1`), ngoại lệ ở AGENTS.md B.5. Rà commit gốc từ lần gộp cuối (12/11/2026, `2e7ef197`) tới `v1.19.1`:
 
 | Commit gốc không có advisory | Kết luận |

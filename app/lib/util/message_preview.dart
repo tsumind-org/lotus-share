@@ -32,7 +32,8 @@ String createMessageLabel(List<int> bytes) {
   return '${label.replaceFirst(RegExp('\u{FFFD}+\$', unicode: true), '')}…';
 }
 
-/// Yêu cầu là tin nhắn, kể cả khi quá dài để hiện ngay ([extractMessage] trả null). Loại này không bao giờ được tự nhận.
+/// Yêu cầu có `preview` là tin nhắn, kể cả khi quá dài để hiện ngay ([extractMessage] trả null). Ứng dụng luôn hỏi, không
+/// tự nhận loại này (CLI vẫn tự nhận từ thiết bị đã ghép đôi).
 bool isMessageRequestOf(Iterable<FileDto> files) {
   return files.length == 1 && files.first.fileType == FileType.text && files.first.preview != null;
 }

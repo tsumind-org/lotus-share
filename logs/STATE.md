@@ -13,12 +13,17 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] **ƯU TIÊN 1 - PHÁT HÀNH bản kế** (rà sâu 24/12: 7 bản vá bảo mật chờ, quá trần 24 giờ; gồm GHSA-hxmj mức cao ở #201). Điều kiện: #216
-      (Flutter 3.50.3) đã gộp 24/12, mọi đích trừ Android dựng được (run 51564575498); còn build thử `main` có Android; rồi nâng phiên bản 4 chỗ (`docs/vi/PHAT-HANH.md` mục 2),
-      CHANGELOG, `phien-ban.json` SAU khi Publish. Ghi chú phát hành phải dặn máy cài APK tách ABI 26.11.1901 tải tay (STATE 15/12).
+- [ ] **ƯU TIÊN 1 - PHÁT HÀNH bản kế** (rà sâu 24/12: bản vá bảo mật chờ quá trần 24 giờ; gồm GHSA-hxmj mức cao ở #201). Đã gộp 24/12: #216
+      Flutter 3.50.3 (Windows x64/ARM64, Linux x64/ARM64, CLI dựng được ở run 51564575498; job Android đỏ vì `ky-android` không nhận nhánh), #217.
+      #225 sửa `versionCode` APK tách ABI sai do Flutter 3.50 + cổng `aapt2`. Thứ tự: (1) chạy tay workflow Phát hành trên `main`, job Android
+      phải xanh (duyệt `ky-android` bằng `duyet-moi-truong.py`); (2) thử khay Windows/Linux với `tray_manager` 0.9.2 và cập nhật một chạm trên máy
+      thật; (3) nâng phiên bản 4 chỗ (`docs/vi/PHAT-HANH.md` mục 2) + CHANGELOG + gắn thẻ; (4) `phien-ban.json` SAU khi Publish. Ghi chú phát
+      hành phải dặn máy cài APK tách ABI 26.11.1901 tải tay (STATE 15/12).
+- [ ] Dependabot 24/12: #218-#224 (bản lớn: `walkdir` 3, `system_date_time_format` 2). Việc nhỏ từ lượt rà #216: gỡ khối `tray_manager_plugin` chết ở
+      `app/linux/CMakeLists.txt`, nâng `flutter: ^3.47.0` ở 2 `pubspec.yaml`, bỏ `newDsl=false`/`builtInKotlin=false` trước AGP 10.
 - [ ] Phiếu mở mới 23/12: HD-0243 (dòng bản quyền), HD-0245 (đường dẫn website tiếng Anh + 301), HD-0248 (gỡ GitHub khỏi trang, hạn 31/01/2027).
       HD-0227 hết hiệu lực (ADR-0047 gỡ hẳn ủng hộ, #214). HD-0233/0234/0235 đi cùng HD-0148.
-- [ ] **ƯU TIÊN CAO - phiếu HD-0222** (ĐÃ VÁ #201; 24/12 thêm workflow theo dõi + vá lộ PIN trong lỗi + giới hạn tin nhắn, nhánh `ci/advisory-goc`; CÒN phát hành bản vá, xem mục Kết quả của phiếu): rà 10 advisory đã công bố của LocalSend với mã còn giữ (vá hoặc ghi
+- [ ] **ƯU TIÊN CAO - phiếu HD-0222** (ĐÃ VÁ #201; 24/12 thêm workflow theo dõi + vá lộ PIN trong lỗi + giới hạn tin nhắn, #217, workflow chạy thật xanh run 51572696471; CÒN phát hành bản vá, xem mục Kết quả của phiếu): rà 10 advisory đã công bố của LocalSend với mã còn giữ (vá hoặc ghi
       "không ảnh hưởng: <lý do>"; mức cao chạm mã còn giữ ⇒ vá + phát hành theo `SECURITY.md`), rồi áp workflow theo dõi advisory (cần đồng bộ
       quy ước >= 13.100.0). Làm TRƯỚC trang Ủng hộ website và TRƯỚC bản phát hành kế. `logs/handover/20261216_HD-0222_*.md`.
 - [x] **Phiên 09/12/2026**: XD-0035 - chủ dự án chốt danh tính commit agent `Tsu MIND <291851597+tsumind-tsudev@users.noreply.github.com>`
