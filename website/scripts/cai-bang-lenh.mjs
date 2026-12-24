@@ -43,12 +43,19 @@ const chuan = (u) => String(u || '').replace(/\/+$/, '');
  * @returns {Promise<{ cat: any, goi: any[] }>} catalog là JSON bên ngoài, kiểm từng trường bên dưới
  */
 async function tai(kho, url) {
-  let res;
-  try {
-    res = await fetch(url, { signal: AbortSignal.timeout(20000), headers: { 'User-Agent': 'lotus-share-website' } });
-  } catch (e) {
-    loi(`không tải được catalog ${kho} (${url}): ${thongDiep(e)}`);
-  }
+  // raw.githubusercontent.com cũng trả 429/5xx tạm thời (24/12/2026 làm hỏng một lượt deploy): thử lại tối đa 3 lần, giãn 5-30 giây.
+  /** @param {number} lan @returns {Promise<Response>} */
+  const hoi = async (lan) => {
+    const r = await fetch(url, { signal: AbortSignal.timeout(20000), headers: { 'User-Agent': 'lotus-share-website' } }).catch((e) =>
+      loi(`không tải được catalog ${kho} (${url}): ${thongDiep(e)}`),
+    );
+    if ((r.status !== 429 && r.status < 500) || lan >= 3) return r;
+    const cho = Math.min(30, Math.max(5 * (lan + 1), Number(r.headers.get('retry-after')) || 0));
+    console.log(`[cai-bang-lenh] catalog ${kho} trả HTTP ${r.status} - thử lại sau ${cho} giây`);
+    await new Promise((xong) => setTimeout(xong, cho * 1000));
+    return hoi(lan + 1);
+  };
+  const res = await hoi(0);
   if (!res.ok) loi(`catalog ${kho} trả HTTP ${res.status} (${url})`);
   const cat = await res.json().catch(() => loi(`catalog ${kho} không phải JSON (${url})`));
   if (cat.schema !== 1) loi(`catalog ${kho}: schema ${cat.schema}, script chỉ hiểu schema 1`);
