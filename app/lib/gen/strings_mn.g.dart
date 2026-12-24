@@ -952,10 +952,6 @@ class _Translations$settingsTab$other$mn extends Translations$settingsTab$other$
   @override
   String get title => 'Бусад';
   @override
-  String get support => 'lotus-share-г дэмжих';
-  @override
-  String get donate => 'Хандив өгөх';
-  @override
   String get privacyPolicy => 'Нууцлалын бодлого';
   @override
   String get termsOfUse => 'Ашиглах нөхцөл';

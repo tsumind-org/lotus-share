@@ -132,7 +132,7 @@ Slang, source files in `app/assets/i18n/` (`<locale>.json` plus `_missing_transl
 
 ### FOSS build
 
-The app has no in-app purchase and no donation page (removed; support is one dialog that links to `tsumind.com/ung-ho`, ADR-0006). `support/scripts/remove_proprietary_dependencies.sh` still honours the `# [FOSS_REMOVE]` pubspec marker and `// [FOSS_REMOVE_START]` / `// [FOSS_REMOVE_END]` comment pairs in `lib/config/init.dart`; keep them. Every link that leaves the app goes through `lib/widget/dialogs/open_external_dialog.dart` (the only file allowed to import `url_launcher`).
+The app has no in-app purchase and no donation page (removed, ADR-0007). `support/scripts/remove_proprietary_dependencies.sh` still honours the `# [FOSS_REMOVE]` pubspec marker and `// [FOSS_REMOVE_START]` / `// [FOSS_REMOVE_END]` comment pairs in `lib/config/init.dart`; keep them. Every link that leaves the app goes through `lib/widget/dialogs/open_external_dialog.dart` (the only file allowed to import `url_launcher`).
 
 ## Release notes
 

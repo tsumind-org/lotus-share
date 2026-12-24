@@ -952,10 +952,6 @@ class _Translations$settingsTab$other$id extends Translations$settingsTab$other$
   @override
   String get title => 'Lainnya';
   @override
-  String get support => 'Dukung Lotus Share';
-  @override
-  String get donate => 'Donasi';
-  @override
   String get privacyPolicy => 'Kebijakan Privasi';
   @override
   String get termsOfUse => 'Syarat dan Ketentuan Penggunaan';

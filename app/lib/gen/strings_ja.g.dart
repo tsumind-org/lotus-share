@@ -948,10 +948,6 @@ class _Translations$settingsTab$other$ja extends Translations$settingsTab$other$
   @override
   String get title => 'その他';
   @override
-  String get support => 'Lotus Shareを支援';
-  @override
-  String get donate => '寄付';
-  @override
   String get privacyPolicy => 'プライバシーポリシー';
   @override
   String get termsOfUse => '利用規約';

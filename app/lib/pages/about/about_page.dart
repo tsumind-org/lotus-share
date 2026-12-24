@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:localsend_app/config/fork_config.dart';
 import 'package:localsend_app/gen/strings.g.dart';
 import 'package:localsend_app/pages/debug/debug_page.dart';
-import 'package:localsend_app/util/native/platform_check.dart';
 import 'package:localsend_app/widget/dialogs/open_external_dialog.dart';
 import 'package:localsend_app/widget/lotus_share_logo.dart';
 import 'package:localsend_app/widget/responsive_list_view.dart';
@@ -47,12 +46,6 @@ class AboutPage extends StatelessWidget {
                 onPressed: () async => openExternal(context, forkEcosystemUrl, destination: t.lotus.openExternal.homepage),
                 child: const Text(forkEcosystemHost),
               ),
-              if (forkSupportEnabled && !checkPlatform([TargetPlatform.iOS]))
-                TextButton.icon(
-                  onPressed: () async => showSupportDialog(context),
-                  icon: const Icon(Icons.favorite_border),
-                  label: Text(t.settingsTab.other.donate),
-                ),
               // Giấy phép Apache 2.0 + thông báo NOTICE (nghĩa vụ giấy phép, đăng ký ở config/init.dart).
               TextButton(
                 onPressed: () async {

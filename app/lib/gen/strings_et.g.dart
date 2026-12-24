@@ -953,10 +953,6 @@ class _Translations$settingsTab$other$et extends Translations$settingsTab$other$
   @override
   String get title => 'Muu teave';
   @override
-  String get support => 'Toeta Lotus Share-i';
-  @override
-  String get donate => 'Toeta rahaliselt';
-  @override
   String get privacyPolicy => 'Andmekaitsepõhimõtted';
   @override
   String get termsOfUse => 'Kasutustingimused';

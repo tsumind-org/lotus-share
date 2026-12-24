@@ -53,7 +53,7 @@ const _outside = [
 void main() {
   test('lối ra của app: qua và mở chuỗi tuần tự hoá lại', () {
     final cases = {
-      'https://tsumind.com/ung-ho?app=x': 'https://tsumind.com/ung-ho?app=x',
+      'https://tsumind.com/apps?app=x': 'https://tsumind.com/apps?app=x',
       'HTTPS://TSUMIND.COM/': 'https://tsumind.com/',
       'https://lotus.tsumind.com/tai-ve/': 'https://lotus.tsumind.com/tai-ve/',
       'https://tsumind.com:443/': 'https://tsumind.com/',

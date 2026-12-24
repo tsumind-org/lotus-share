@@ -961,10 +961,6 @@ class _Translations$settingsTab$other$ga extends Translations$settingsTab$other$
   @override
   String get title => 'Eile';
   @override
-  String get support => 'Tacaigh le Lotus Share';
-  @override
-  String get donate => 'Tabhair Síntiús';
-  @override
   String get privacyPolicy => 'Polasaí Príobháideachais';
   @override
   String get termsOfUse => 'Téarmaí Úsáide';
