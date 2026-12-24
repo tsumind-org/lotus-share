@@ -14,6 +14,7 @@ use localsend::http::server::{start_with_port, ServerConfigV2, TlsConfig};
 use localsend::http::state::ClientInfo;
 use localsend::model::discovery::ProtocolType;
 use localsend::model::transfer::FileDto;
+use localsend::util::error::ErrorChain;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Arc;
 use tokio::sync::{mpsc, oneshot, Mutex};
@@ -316,6 +317,50 @@ async fn test_prepare_upload_rejected_on_fingerprint_mismatch() {
         server.prepare_uploads.lock().await.is_empty(),
         "the impostor must not receive the file metadata"
     );
+}
+
+/// lotus-share: lỗi kết nối hiện lên giao diện và nhật ký, nên không được kèm URL (mang mã PIN, phiên, token).
+#[tokio::test]
+async fn test_transport_errors_do_not_expose_pin_or_token() {
+    let server_identity = generate_identity();
+    let sender = generate_identity();
+    let server = start_tls_server(&server_identity).await;
+    let expected = generate_identity();
+    let client = client(&sender, Some(&expected.fingerprint));
+
+    let prepare = client
+        .prepare_upload(
+            ProtocolType::Https,
+            "127.0.0.1",
+            server.port,
+            None,
+            prepare_upload_request(&sender, &[file_dto("file-1", 10)]),
+            Some("ma-pin-thu-112233"),
+            CancellationToken::new(),
+        )
+        .await
+        .err()
+        .expect("handshake must fail");
+    let (upload, _) = upload_bytes(
+        &client,
+        server.port,
+        "phien-thu",
+        "file-1",
+        "token-thu-khong-that",
+        b"x",
+    )
+    .await;
+    let upload = upload.expect_err("handshake must fail");
+
+    for err in [prepare, upload] {
+        let message = format!("{} | {err:?}", ErrorChain(&err));
+        for (i, part) in ["ma-pin-thu", "phien-thu", "token-thu", "127.0.0.1"]
+            .iter()
+            .enumerate()
+        {
+            assert!(!message.contains(part), "phần thứ {i} của URL lộ trong lỗi");
+        }
+    }
 }
 
 /// The file content must not be streamed to a peer that fails the pin check.

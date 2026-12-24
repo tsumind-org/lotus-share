@@ -134,15 +134,15 @@ class ReceiveController {
           statuses: {for (final file in files.values) file.id: FileStatus.queue},
         );
 
-    bool quickSave = settings.quickSave && server.getState().session?.message == null;
-    final quickSaveFromFavorites = settings.quickSaveFromFavorites && server.getState().session?.message == null;
+    bool quickSave = settings.quickSave && server.getState().session?.isMessageRequest != true;
+    final quickSaveFromFavorites = settings.quickSaveFromFavorites && server.getState().session?.isMessageRequest != true;
     if (quickSaveFromFavorites) {
       final bool isFavorite = trustedFavorite != null; // lotus-share
       if (isFavorite) {
         quickSave = true;
       }
     }
-    if (server.getState().webUpload && settings.receiveViaLinkAutoAccept && server.getState().session?.message == null) {
+    if (server.getState().webUpload && settings.receiveViaLinkAutoAccept && server.getState().session?.isMessageRequest != true) {
       // The upload page (receive via link) is being served and requests should be accepted automatically.
       quickSave = true;
     }
@@ -422,8 +422,8 @@ class ReceiveController {
       // Only auto-close fully successful sessions: a failed file may still be
       // retried by the sender (e.g. after a checksum mismatch), which requires
       // the session to stay open.
-      bool quickSave = settings.quickSave && !hasError && server.getState().session?.message == null;
-      final quickSaveFromFavorites = settings.quickSaveFromFavorites && !hasError && server.getState().session?.message == null;
+      bool quickSave = settings.quickSave && !hasError && server.getState().session?.isMessageRequest != true;
+      final quickSaveFromFavorites = settings.quickSaveFromFavorites && !hasError && server.getState().session?.isMessageRequest != true;
       if (quickSaveFromFavorites) {
         final bool isFavorite = _trustedFavoriteSessionId == session.sessionId; // lotus-share
         if (isFavorite) {
