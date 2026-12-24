@@ -29,7 +29,7 @@
       "test": "app/test/unit/util/update_badge_test.dart"
     }
   },
-  "legacy_mechanism": "https://lotus.tsumind.com/phien-ban.json (docs/vi/CAP-NHAT-BAT-BUOC.md; giữ tới khi có bản kê chung - SEC3/INT1)",
+  "legacy_mechanism": "https://lotus.tsumind.com/phien-ban-v2.json (docs/vi/CAP-NHAT-BAT-BUOC.md; giữ tới khi có bản kê chung - SEC3/INT1)",
   "install_scope": "per-user",
   "silent_update": true,
   "install_scope_ghi_chu": "per-user áp cho Windows (bộ cài Inno, CN2). Linux APT/RPM (/opt, cần sudo) và macOS (/Applications) là kênh cũ giữ nguyên tới Phase Linux sau CN2 (ADR-0004 mục 4); macOS dừng theo ADR-0009",
@@ -45,5 +45,5 @@
   "version_raise_ghi_chu": "Release tạo ở dạng nháp và chủ dự án bấm Publish bằng tay ⇒ sự kiện release: published kích hoạt kenh-phat-hanh.yml (nâng github); release-lotus.yml không có job nang-latest vì không có job xuất bản tự động. Cổng --kiem-da-noi chạy ở job prepare khi đẩy nhãn.",
   "silent_update_ghi_chu": "Windows: bộ cài Inno theo người dùng chạy ngầm từ lõi Rust (/VERYSILENT, /MOLAI=1 tự mở lại) - kiểm cài thật ở CI `inno` (support/scripts/kiem-bo-cai-windows.ps1 ca 2, 6, 7); Scoop: scoop update ngầm; Android: PackageInstaller + UpdateStatusActivity/Relaunch.kt. relaunch.device_check còn trống tới đợt thử máy thật CN2 (👤 Windows + Android, cập nhật từ bản N-1) - điền trước bản phát hành có CN2. Android 15+: hệ điều hành chặn tự mở lại sau khi cài (đo máy ảo Android 16, 15/12/2026) ⇒ thông báo \"chạm để mở lại\" (giới hạn nền tảng, ADR-0004 mục 2.6).",
   "update_gate_ghi_chu_unofficial": "unofficial_test áp cho Android (so chứng thư APK với vân tay ghim PINNED_CERT_SHA256 = ANDROID_CERT_SHA256 của release-lotus.yml, chỉ bản release). Windows: bản chưa ký Authenticode (SignPath đang chờ, docs/PLAN.md) nên chưa có modal - thêm khi có ký mã.",
-  "update_gate_ghi_chu_badge": "Huy hiệu bản cũ (APP_INTEGRITY 2.6): k đếm từ trường ganDay của phien-ban.json (cơ chế chuyển tiếp, chưa ký - tương đương recent của bản kê chung); hiện ở góc logo trang Cài đặt + Giới thiệu, Windows: biểu tượng khay đã ghép + overlay nút thanh tác vụ (windows_taskbar SetOverlayIcon kèm nhãn trợ năng), tương phản cao dùng bản -hc. Launcher Android/Start menu tĩnh ⇒ không áp; app không gửi thông báo hệ điều hành về bản mới. CLI in nhãn trợ năng ở dòng nhắc. Tài sản: tools/gen_update_badge.sh."
+  "update_gate_ghi_chu_badge": "Huy hiệu bản cũ (APP_INTEGRITY 2.6): k đếm từ trường ganDay của phien-ban-v2.json (cơ chế chuyển tiếp, chưa ký - tương đương recent của bản kê chung); hiện ở góc logo trang Cài đặt + Giới thiệu, Windows: biểu tượng khay đã ghép + overlay nút thanh tác vụ (windows_taskbar SetOverlayIcon kèm nhãn trợ năng), tương phản cao dùng bản -hc. Launcher Android/Start menu tĩnh ⇒ không áp; app không gửi thông báo hệ điều hành về bản mới. CLI in nhãn trợ năng ở dòng nhắc. Tài sản: tools/gen_update_badge.sh."
 }

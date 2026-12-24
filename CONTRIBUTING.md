@@ -17,7 +17,7 @@ theo giấy phép Apache-2.0. Trang sản phẩm: <https://lotus.tsumind.com>.
 3. Sửa chuỗi giao diện: `app/assets/i18n/vi.json` + `en.json`, rồi `dart run slang` và
    `python3 -I tools/fix_slang_format.py`.
 4. Đổi giao thức mạng (cổng, nhóm multicast, đường dẫn API, định dạng gói tin) là thay đổi phá vỡ: cần chủ dự án
-   duyệt và nâng phiên bản tối thiểu ở `website/public/phien-ban.json` để bản cũ được yêu cầu cập nhật.
+   duyệt và nâng phiên bản tối thiểu ở `website/public/phien-ban-v2.json` để bản cũ được yêu cầu cập nhật.
 
 ## Contributing in English
 

@@ -1,7 +1,7 @@
 //! lotus-share: kiểm phiên bản lúc khởi động, giống ứng dụng (`app/lib/util/update_check.dart`,
 //! `docs/vi/CAP-NHAT-BAT-BUOC.md`).
 //!
-//! Đọc `phien-ban.json` với thời hạn ngắn; mất mạng, quá giờ hay tệp sai định dạng đều coi như "không có thông tin" và
+//! Đọc `phien-ban-v2.json` (`/phien-ban.json` chỉ dành cho bản cũ, số build nhân 10) với thời hạn ngắn; mất mạng, quá giờ hay tệp sai định dạng đều coi như "không có thông tin" và
 //! KHÔNG chặn. Địa chỉ tệp và trang tải về cố định trong mã - không bao giờ lấy URL từ nội dung tệp.
 
 use serde::Deserialize;
@@ -13,7 +13,7 @@ macro_rules! trang_san_pham {
         "https://lotus.tsumind.com"
     };
 }
-/// Host cũ: dự phòng đọc `phien-ban.json` tới TM11 (đường này miễn trừ 301 khi tên miền cũ chuyển hướng).
+/// Host cũ: dự phòng đọc `phien-ban-v2.json` tới TM11.
 macro_rules! trang_san_pham_cu {
     () => {
         "https://lotus.tsudev.com" // TMNC-EXCEPTION: dự phòng tới TM11
@@ -22,8 +22,8 @@ macro_rules! trang_san_pham_cu {
 
 /// Thử lần lượt: host mới trước, lỗi thì host cũ.
 pub const MANIFEST_URLS: [&str; 2] = [
-    concat!(trang_san_pham!(), "/phien-ban.json"),
-    concat!(trang_san_pham_cu!(), "/phien-ban.json"),
+    concat!(trang_san_pham!(), "/phien-ban-v2.json"),
+    concat!(trang_san_pham_cu!(), "/phien-ban-v2.json"),
 ];
 pub const DOWNLOAD_URL: &str = concat!(trang_san_pham!(), "/tai-ve/");
 const TIMEOUT: Duration = Duration::from_secs(3);
@@ -243,7 +243,7 @@ mod tests {
     fn parses_the_published_shape() {
         assert_eq!(Manifest::parse(OK), Some(manifest(26111801, 65)));
         // Tệp đang phát hành ở website phải luôn đọc được.
-        let published = include_str!("../../website/public/phien-ban.json");
+        let published = include_str!("../../website/public/phien-ban-v2.json");
         assert!(Manifest::parse(published).is_some());
     }
 

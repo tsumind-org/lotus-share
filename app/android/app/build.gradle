@@ -99,7 +99,7 @@ android.applicationVariants.all { variant ->
     variant.outputs.each { output ->
         def abiVersionCode = project.ext.abiCodes.get(output.getFilter(OutputFile.ABI))
         // lotus-share: APK phổ thông cùng thang số (đuôi 0), nếu không cài đè lên bản tách ABI bị coi là hạ cấp.
-        // `releaseBuild` (update_check.dart) bỏ chữ số cuối trước khi so với phien-ban.json.
+        // `releaseBuild` (update_check.dart) bỏ chữ số cuối trước khi so với phien-ban-v2.json.
         // Lấy số gốc ở defaultConfig: từ Flutter 3.50 `variant.versionCode` của bản tách ABI đã bị cộng sẵn ABI*1000.
         output.versionCodeOverride = android.defaultConfig.versionCode * 10 + (abiVersionCode ?: 0)
     }

@@ -63,7 +63,7 @@ void main() {
 
     tearDown(() => server.close(force: true));
 
-    Uri uri() => Uri.parse('http://127.0.0.1:${server.port}/phien-ban.json');
+    Uri uri() => Uri.parse('http://127.0.0.1:${server.port}/phien-ban-v2.json');
 
     test('tải được tệp', () async {
       final m = await fetchUpdateManifest(uris: [uri()]);
@@ -80,7 +80,7 @@ void main() {
 
     test('host mới lỗi thì đọc host cũ (dự phòng tới TM11)', () async {
       final dead = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
-      final deadUri = Uri.parse('http://127.0.0.1:${dead.port}/phien-ban.json');
+      final deadUri = Uri.parse('http://127.0.0.1:${dead.port}/phien-ban-v2.json');
       await dead.close(force: true);
       final m = await fetchUpdateManifest(uris: [deadUri, uri()], timeout: const Duration(seconds: 2));
       expect(m?.minimumBuild, 65);
@@ -94,13 +94,13 @@ void main() {
         await request.response.close();
       });
       addTearDown(() => fallback.close(force: true));
-      final m = await fetchUpdateManifest(uris: [uri(), Uri.parse('http://127.0.0.1:${fallback.port}/phien-ban.json')]);
+      final m = await fetchUpdateManifest(uris: [uri(), Uri.parse('http://127.0.0.1:${fallback.port}/phien-ban-v2.json')]);
       expect(m?.minimumBuild, 65);
       expect(fallbackHits, 0);
     });
 
-    test('địa chỉ mặc định: host mới trước, host cũ sau, cùng đường /phien-ban.json', () {
-      expect(updateManifestUrls, ['https://lotus.tsumind.com/phien-ban.json', 'https://lotus.tsudev.com/phien-ban.json']); // TMNC-EXCEPTION
+    test('địa chỉ mặc định: host mới trước, host cũ sau, cùng đường /phien-ban-v2.json', () {
+      expect(updateManifestUrls, ['https://lotus.tsumind.com/phien-ban-v2.json', 'https://lotus.tsudev.com/phien-ban-v2.json']); // TMNC-EXCEPTION
       expect(updateDownloadUrl, 'https://lotus.tsumind.com/tai-ve/');
     });
 
@@ -111,11 +111,33 @@ void main() {
     });
   });
 
-  test('APK Android mang build * 10 + mã ABI: vẫn so được với phien-ban.json', () {
+  test('APK Android mang build * 10 + mã ABI: vẫn so được với phien-ban-v2.json', () {
     expect(releaseBuild(261119013), 26111901);
     expect(releaseBuild(261119010), 26111901);
     expect(releaseBuild(26111901), 26111901);
     expect(releaseBuild(null), isNull);
     expect(decideUpdate(currentBuild: releaseBuild(261119013), minimumBuild: 26111902, latestBuild: 26111902), UpdateDecision.required);
+  });
+
+  test('có bản mới là khoá, kể cả khi chưa dưới mức tối thiểu (APP_INTEGRITY I2)', () {
+    UpdateDecision at(int build) => decideUpdate(currentBuild: build, minimumBuild: 65, latestBuild: 26122501);
+    expect(locksApp(at(26111901)), isTrue);
+    expect(locksApp(at(26122501)), isFalse);
+    expect(locksApp(at(26122502)), isFalse);
+    expect(locksApp(decideUpdate(currentBuild: 26111901, minimumBuild: null, latestBuild: null)), isFalse);
+  });
+
+  test('mức tối thiểu nhân 10 do bản cũ lưu không khoá bản mới, vẫn khoá bản thấp hơn', () {
+    final stored = releaseBuild(261225010);
+    expect(stored, 26122501);
+    expect(decideUpdate(currentBuild: 26122501, minimumBuild: stored, latestBuild: null), UpdateDecision.upToDate);
+    expect(decideUpdate(currentBuild: 26111901, minimumBuild: stored, latestBuild: null), UpdateDecision.required);
+  });
+
+  test('số nhân 10 ở tệp cho bản cũ: mọi versionCode 26.11.1901 đều thấy bản mới', () {
+    // Bản cũ so thẳng số của nền tảng, không qua releaseBuild.
+    for (final installed in [65, 26111801, 26111901, 261119011, 261119012, 261119013]) {
+      expect(decideUpdate(currentBuild: installed, minimumBuild: 65, latestBuild: 261225010), UpdateDecision.optional, reason: '$installed');
+    }
   });
 }

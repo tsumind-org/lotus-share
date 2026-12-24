@@ -2,9 +2,10 @@
 
 ## Chưa phát hành
 
-- **Lần này cần tải và cài tay một lần**: bản 26.11.1901 chưa có cập nhật một chạm. Điện thoại Android cài từ tệp APK riêng theo kiến
-  trúc sẽ không tự thấy bản mới, hãy tải tại lotus.tsumind.com. Từ bản này trở đi ứng dụng tự cập nhật được.
-- **Cập nhật một chạm** (Windows, Android): có bản mới thì ứng dụng hỏi, tự tải, kiểm chữ ký rồi cài và mở lại; trên Android có thể
+- **Lần này cần tải và cài tay một lần**: bản 26.11.1901 chỉ báo có bản mới và mở trang tải, chưa tự cài được. Từ bản này
+  trở đi ứng dụng tự cập nhật được.
+- **Bắt buộc cập nhật**: khi có Internet và đã có bản mới, bản cũ dừng lại cho tới khi cập nhật; vẫn xuất được dữ liệu.
+- **Cập nhật một chạm** (Windows, Android): bấm Cập nhật ngay, ứng dụng tự tải, kiểm chữ ký rồi cài và mở lại; trên Android có thể
   cần chạm thông báo để mở lại. Gói bị sửa hoặc cũ hơn bản đang chạy bị từ chối. Bản quá cũ có huy hiệu nhắc trên biểu tượng.
 - CLI: thêm lệnh `lotus-share-cli update`, cùng cách kiểm chữ ký.
 - **Windows**: bộ cài mới không cần quyền quản trị, cài vào thư mục `TsuMIND` của người dùng; cài đặt, thiết bị yêu thích và danh tính

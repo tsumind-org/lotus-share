@@ -18,8 +18,11 @@
       #225 sửa `versionCode` APK tách ABI sai do Flutter 3.50 + cổng `aapt2`. Thứ tự: (1) XONG 24/12: build thử
       run 51592532697 (`main` 73ebf22d) xanh mọi đích, `versionCode` 4 APK đúng (261119010-261119013); (2) 👤 thử máy bằng tệp của run này - thử khay Windows/Linux với `tray_manager` 0.9.2 và cập nhật một chạm trên máy
       thật; (cập nhật một chạm chỉ thử được từ bản có mô tả gói
-      ký, tức sau bản phát hành này); (3) nhánh `chore/phat-hanh-ke` đã có CHANGELOG nháp: nâng phiên bản 4 chỗ (`docs/vi/PHAT-HANH.md` mục 2) + CHANGELOG + gắn thẻ; (4) `phien-ban.json` SAU khi Publish. Ghi chú phát
-      hành phải dặn máy cài APK tách ABI 26.11.1901 tải tay (STATE 15/12).
+      ký, tức sau bản phát hành này); (3) nhánh `chore/phat-hanh-ke` đã có CHANGELOG nháp: nâng phiên bản 4 chỗ (`docs/vi/PHAT-HANH.md` mục 2) + CHANGELOG + gắn thẻ; (4) `phien-ban.json` SAU khi Publish. Máy cài APK tách
+      ABI 26.11.1901 thấy được bản mới nhờ `phien-ban.json` mang số nhân 10, bản mới đọc `phien-ban-v2.json` (24/12,
+      `docs/vi/CAP-NHAT-BAT-BUOC.md` mục 1.1): sửa CẢ HAI tệp sau khi Publish; build thử lại sau khi gộp.
+      Có bản mới là KHOÁ ngay, bỏ Để sau (APP_INTEGRITY I2). ADR-0004 mục 3 còn đòi đọc bản kê chung có chữ ký + kiểm lại định kỳ (SEC3/INT1):
+      CHƯA có - xong mới được gắn thẻ, hoặc chủ dự án chấp nhận hoãn.
 - [x] Dependabot 24/12 (#227 ĐÃ GỘP, rà opus lượt 2 ĐẠT): gom #218-#221, #223 vào một PR của máy; HOÃN MAJOR có luật bỏ qua kèm lý do:
       #222 `walkdir` 3 (viết lại toàn bộ, mới ra), #224 `system_date_time_format` 2 (gói Linux phải khớp bản ICU); `cooldown` 3 ngày. Rà sâu
       17:33 còn 1 vi phạm = Pillow GHSA-rr9w-vmjp-9cg9, chưa có bản vá, lý do ở THREAT_MODEL mục 3.

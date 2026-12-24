@@ -238,14 +238,13 @@ void main() {
   });
 
   group('UpdateDialog', () {
-    Future<void> pump(WidgetTester tester, {required bool required, UpdateFlow Function()? createFlow}) async {
+    Future<void> pump(WidgetTester tester, {UpdateFlow Function()? createFlow}) async {
       await tester.runAsync(() => LocaleSettings.setLocale(AppLocale.vi));
       await tester.pumpWidget(
         TranslationProvider(
           child: MaterialApp(
             home: Scaffold(
               body: UpdateDialog(
-                required: required,
                 current: '26.11.1901',
                 latest: '26.12.1501',
                 channel: createFlow == null ? UpdateChannel.manual : UpdateChannel.innoUser,
@@ -258,18 +257,24 @@ void main() {
     }
 
     testWidgets('bản cũ bị chặn: có Cập nhật ngay + Tải thủ công, không có Để sau', (tester) async {
-      await pump(tester, required: true, createFlow: () => flowFor(UpdateChannel.innoUser));
+      await pump(tester, createFlow: () => flowFor(UpdateChannel.innoUser));
       final s = t.lotus.updateFlow;
       expect(find.text(t.lotus.updateRequired.title), findsOneWidget);
       expect(find.text(s.updateNow), findsOneWidget);
       expect(find.text(s.manual), findsOneWidget);
+      expect(find.text(t.lotus.updateRequired.export), findsOneWidget);
       expect(find.text(t.lotus.updateAvailable.later), findsNothing);
     });
 
+    testWidgets('nút Back không đóng được modal', (tester) async {
+      await pump(tester);
+      final scope = tester.widget<PopScope>(find.descendant(of: find.byType(UpdateDialog), matching: find.byWidgetPredicate((w) => w is PopScope)));
+      expect(scope.canPop, isFalse);
+    });
+
     testWidgets('Cập nhật ngay ⇒ thanh tiến trình % + Hủy; lỗi ⇒ một câu + Thử lại + Tải thủ công', (tester) async {
-      await pump(tester, required: false, createFlow: () => flowFor(UpdateChannel.innoUser));
+      await pump(tester, createFlow: () => flowFor(UpdateChannel.innoUser));
       final s = t.lotus.updateFlow;
-      expect(find.text(t.lotus.updateAvailable.later), findsOneWidget);
       await tester.tap(find.text(s.updateNow));
       await tester.pump();
       backend.last.add(_progress(50, 200));
@@ -285,7 +290,7 @@ void main() {
     });
 
     testWidgets('kênh không tự cập nhật ⇒ chỉ Tải bản mới', (tester) async {
-      await pump(tester, required: true);
+      await pump(tester);
       expect(find.text(t.lotus.updateFlow.updateNow), findsNothing);
       expect(find.text(t.lotus.updateRequired.download), findsOneWidget);
     });

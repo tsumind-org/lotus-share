@@ -1870,13 +1870,13 @@ class Translations$lotus$updateRequired$en {
   /// en: 'Lotus Share needs an update'
   String get title => 'Lotus Share needs an update';
 
-  /// en: 'Version {current} is no longer supported and cannot connect to other devices. Install Lotus Share {latest} to continue.'
-  String body({required Object current, required Object latest}) =>
-      'Version ${current} is no longer supported and cannot connect to other devices. Install Lotus Share ${latest} to continue.';
+  /// en: 'Version {latest} is available. To keep you and the system safe, version {current} can no longer be used. Please update to the latest version.'
+  String body({required Object latest, required Object current}) =>
+      'Version ${latest} is available. To keep you and the system safe, version ${current} can no longer be used. Please update to the latest version.';
 
-  /// en: 'Version {current} is no longer supported and cannot connect to other devices. Install the latest Lotus Share to continue.'
+  /// en: 'A new version is available. To keep you and the system safe, version {current} can no longer be used. Please update to the latest version.'
   String bodyLatest({required Object current}) =>
-      'Version ${current} is no longer supported and cannot connect to other devices. Install the latest Lotus Share to continue.';
+      'A new version is available. To keep you and the system safe, version ${current} can no longer be used. Please update to the latest version.';
 
   /// en: 'Download'
   String get download => 'Download';

@@ -592,8 +592,8 @@
     },
     "updateRequired": {
       "title": "Cần cập nhật Lotus Share",
-      "body": "Phiên bản {current} đã ngừng hỗ trợ và không còn kết nối được với các thiết bị khác. Hãy cài Lotus Share {latest} để tiếp tục sử dụng.",
-      "bodyLatest": "Phiên bản {current} đã ngừng hỗ trợ và không còn kết nối được với các thiết bị khác. Hãy cài bản Lotus Share mới nhất để tiếp tục sử dụng.",
+      "body": "Đã có phiên bản {latest}. Để bảo vệ an toàn cho bạn và hệ thống, phiên bản {current} không còn được sử dụng. Vui lòng cập nhật lên phiên bản mới nhất.",
+      "bodyLatest": "Đã có phiên bản mới. Để bảo vệ an toàn cho bạn và hệ thống, phiên bản {current} không còn được sử dụng. Vui lòng cập nhật lên phiên bản mới nhất.",
       "download": "Tải bản mới",
       "exit": "Thoát",
       "export": "Xuất dữ liệu"

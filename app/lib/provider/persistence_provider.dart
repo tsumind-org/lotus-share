@@ -23,6 +23,7 @@ import 'package:localsend_app/util/shared_preferences/shared_preferences_file.da
 import 'package:localsend_app/util/shared_preferences/shared_preferences_portable.dart';
 import 'package:localsend_app/util/shared_preferences/windows_settings_path.dart';
 import 'package:localsend_app/util/ui/animations_status.dart';
+import 'package:localsend_app/util/update_check.dart';
 import 'package:localsend_isolates/constants.dart';
 import 'package:localsend_isolates/model/device.dart';
 import 'package:localsend_isolates/model/stored_security_context.dart';
@@ -99,7 +100,6 @@ const _whatsNewKey = 'ls_whats_new';
 // lotus-share: bắt buộc cập nhật - số build tối thiểu lớn nhất từng biết (giữ khi mất Internet) và bản mới nhất
 // người dùng đã bấm "Để sau".
 const _updateMinBuildKey = 'ls_update_min_build';
-const _updateDismissedBuildKey = 'ls_update_dismissed_build';
 // lotus-share: màn hình đang mở lúc bấm Cập nhật ngay, dạng "<tab>|<build đích>" - lần mở đầu của bản mới mở lại đúng chỗ
 // (APP_INTEGRITY.md 2.7.2), rồi xoá.
 const _updateResumeKey = 'ls_update_resume';
@@ -294,19 +294,14 @@ class PersistenceService {
     return _prefs.getString(_aliasKey) ?? generateRandomAlias();
   }
 
-  int? getUpdateMinimumBuild() => _prefs.getInt(_updateMinBuildKey);
+  /// Bản 26.11.1901 trở về trước lưu số đọc từ `/phien-ban.json` (nhân 10) - đưa về số build 8 chữ số.
+  int? getUpdateMinimumBuild() => releaseBuild(_prefs.getInt(_updateMinBuildKey));
 
   /// Chỉ tăng, không giảm: tệp phiên bản cũ trong bộ nhớ đệm không mở khóa được bản đã bị chặn.
   Future<void> raiseUpdateMinimumBuild(int build) async {
     if (build > (getUpdateMinimumBuild() ?? 0)) {
       await _prefs.setInt(_updateMinBuildKey, build);
     }
-  }
-
-  int? getUpdateDismissedBuild() => _prefs.getInt(_updateDismissedBuildKey);
-
-  Future<void> setUpdateDismissedBuild(int build) async {
-    await _prefs.setInt(_updateDismissedBuildKey, build);
   }
 
   Future<void> setUpdateResume(String value) async {
