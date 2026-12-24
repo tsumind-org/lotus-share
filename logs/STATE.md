@@ -16,14 +16,16 @@
 - [ ] **ƯU TIÊN 1 - PHÁT HÀNH bản kế** (rà sâu 24/12: bản vá bảo mật chờ quá trần 24 giờ; gồm GHSA-hxmj mức cao ở #201). Đã gộp 24/12: #216
       Flutter 3.50.3 (Windows x64/ARM64, Linux x64/ARM64, CLI dựng được ở run 51564575498; job Android đỏ vì `ky-android` không nhận nhánh), #217.
       #225 sửa `versionCode` APK tách ABI sai do Flutter 3.50 + cổng `aapt2`. Thứ tự: (1) 👤 chủ dự án bấm Review deployments cho
-      `ky-android` ở run 51574520234 (build thử `main` 2bdcc394, không phát hành; Environment ký chỉ chủ dự án duyệt, ADR-0022 mục 2.2.1), rồi
+      `ky-android` ở run 51592532697 (build thử `main` 73ebf22d sau #227, không phát hành; đang xếp hàng sau run cũ 51574520234 - huỷ hoặc
+      từ chối run cũ trước; Environment ký chỉ chủ dự án duyệt, ADR-0022 mục 2.2.1), rồi
       agent kiểm job Android xanh, gồm cổng `versionCode`; (2) thử khay Windows/Linux với `tray_manager` 0.9.2 và cập nhật một chạm trên máy
       thật; (3) nâng phiên bản 4 chỗ (`docs/vi/PHAT-HANH.md` mục 2) + CHANGELOG + gắn thẻ; (4) `phien-ban.json` SAU khi Publish. Ghi chú phát
       hành phải dặn máy cài APK tách ABI 26.11.1901 tải tay (STATE 15/12).
-- [x] Dependabot 24/12 (nhánh `chore/dependabot-24-12`): gom #218-#221, #223 vào một PR của máy; HOÃN MAJOR có luật bỏ qua kèm lý do:
+- [x] Dependabot 24/12 (#227 ĐÃ GỘP, rà opus lượt 2 ĐẠT): gom #218-#221, #223 vào một PR của máy; HOÃN MAJOR có luật bỏ qua kèm lý do:
       #222 `walkdir` 3 (viết lại toàn bộ, mới ra), #224 `system_date_time_format` 2 (gói Linux phải khớp bản ICU); `cooldown` 3 ngày. Rà sâu
-      17:33 còn 1 vi phạm = Pillow GHSA-rr9w-vmjp-9cg9, chưa có bản vá, lý do ở THREAT_MODEL mục 3. Gộp xong ⇒ build thử lại `main`.
-      Rà opus bắt rustls 0.23.48 đổi mặc định nhóm khoá ⇒ ghim `kx_groups` trong `tls_provider()` + test, sửa đặc tả v2 và ADR-0005.
+      17:33 còn 1 vi phạm = Pillow GHSA-rr9w-vmjp-9cg9, chưa có bản vá, lý do ở THREAT_MODEL mục 3.
+      Rà opus bắt rustls 0.23.48 đổi mặc định nhóm khoá ⇒ ghim `kx_groups` trong `tls_provider()` + test, sửa đặc tả v2 và ADR-0005;
+      phiếu HD-0259 gửi tsufiles; AKB LES-20261224-2003-a8a4.
 - [ ] `server/Dockerfile`: dựng trên `rust:1.100` (trixie) nhưng chạy trên `debian:bookworm` (glibc cũ hơn) - có thể không chạy; đổi sang
       thẻ `-bookworm` và dựng thử. Trước 31/01/2027 xem lại `walkdir` 3 (vá đua symlink).
 - [ ] Việc nhỏ từ lượt rà #216: gỡ khối `tray_manager_plugin` chết ở `app/linux/CMakeLists.txt`, nâng `flutter: ^3.47.0` ở 2 `pubspec.yaml`,
