@@ -952,10 +952,6 @@ class _Translations$settingsTab$other$uz extends Translations$settingsTab$other$
   @override
   String get title => 'Boshqa';
   @override
-  String get support => 'Lotus Share-ni qoʻllab-quvvatlash';
-  @override
-  String get donate => 'Xayriya';
-  @override
   String get privacyPolicy => 'Maxfiylik siyosati';
   @override
   String get termsOfUse => 'Foydalanish shartlari';

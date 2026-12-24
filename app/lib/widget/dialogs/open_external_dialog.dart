@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:localsend_app/config/fork_config.dart';
 import 'package:localsend_app/gen/strings.g.dart';
 import 'package:localsend_app/util/link_policy.dart';
 import 'package:logging/logging.dart';
@@ -121,28 +120,5 @@ class OpenExternalDialog extends StatelessWidget {
         ),
       ],
     );
-  }
-}
-
-/// Modal "Ủng hộ tính năng mới" (PRODUCT_POLICY 3.7). Chỉ dẫn tới trang ủng hộ của TsuMIND, không có số tài khoản, mã QR hay số tiền.
-Future<void> showSupportDialog(BuildContext context, {LaunchExternal launch = _launch}) async {
-  final strings = t.lotus.support;
-  final open = await showDialog<bool>(
-    context: context,
-    builder: (dialogContext) => AlertDialog(
-      title: Text(strings.title),
-      scrollable: true,
-      content: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
-        child: Text([strings.intro, strings.reason, strings.channel].join('\n\n')),
-      ),
-      actions: [
-        TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: Text(t.general.close)),
-        FilledButton(onPressed: () => Navigator.of(dialogContext).pop(true), child: Text(strings.open)),
-      ],
-    ),
-  );
-  if (open == true && context.mounted) {
-    await openExternal(context, forkSupportPageUrl, destination: t.lotus.openExternal.support, launch: launch);
   }
 }

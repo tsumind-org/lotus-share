@@ -61,8 +61,7 @@ Lotus Share is open-source software (Apache 2.0) by TsuMIND.
 **Keywords en:** `file transfer,share files,wifi,lan,send photos,offline,nearby,windows,android,local network`
 ⚠ Không dùng nhãn hiệu người khác làm từ khóa nếu App Review từ chối (`airdrop`) - bỏ ngay khi bị nhắc.
 
-Không ghi số tài khoản, QR, lời kêu gọi ủng hộ, liên kết thanh toán ngoài trong mô tả/ứng dụng bản iOS (PRODUCT_POLICY
-mục 3.3: App Store chỉ dùng In-App Purchase; Ủng hộ trên iOS là IAP hoặc ẩn hẳn theo phiếu `20261112-02`).
+Mô tả và ứng dụng không có lối góp tiền hay liên kết thanh toán (ADR-0047 bộ quy ước).
 Không nhắc tên sản phẩm/dự án khác (AGENTS.md B.5); thông báo bản quyền gốc chỉ ở Giới thiệu > Giấy phép.
 
 ## 3. Quyền riêng tư (App Privacy)

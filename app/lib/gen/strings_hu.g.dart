@@ -952,10 +952,6 @@ class _Translations$settingsTab$other$hu extends Translations$settingsTab$other$
   @override
   String get title => 'Egyéb';
   @override
-  String get support => 'Lotus Share támogatás';
-  @override
-  String get donate => 'Adomány';
-  @override
   String get privacyPolicy => 'Adatvédelmi irányelvek';
   @override
   String get termsOfUse => 'Használati feltételek';

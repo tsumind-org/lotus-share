@@ -1,15 +1,11 @@
-// lotus-share: modal trước khi ra ngoài app + modal Ủng hộ (PRODUCT_POLICY 3.7, 3.9, HD-0101).
-// Bản cửa hàng: CI chạy lại tệp này với `--dart-define=TSU_KENH=play` để kiểm nút Ủng hộ bị bỏ.
+// lotus-share: modal trước khi ra ngoài app (PRODUCT_POLICY 3.9, HD-0101).
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:localsend_app/config/fork_config.dart';
 import 'package:localsend_app/gen/strings.g.dart';
 import 'package:localsend_app/pages/about/about_page.dart';
 import 'package:localsend_app/widget/dialogs/open_external_dialog.dart';
 import 'package:refena_flutter/refena_flutter.dart';
-
-const _kenh = String.fromEnvironment('TSU_KENH');
 
 Future<void> _pump(WidgetTester tester, Widget home) async {
   await tester.runAsync(() => LocaleSettings.setLocale(AppLocale.vi));
@@ -92,31 +88,8 @@ void main() {
     expect(opened.map((u) => u.toString()), ['https://example.com/a']);
   });
 
-  testWidgets('modal Ủng hộ đúng nguyên văn; nút chính qua modal xác nhận', (tester) async {
-    await _open(tester, (c) => showSupportDialog(c, launch: launch));
-    expect(find.text('Ủng hộ tính năng mới'), findsOneWidget);
-    expect(
-      find.text(
-        'Lotus Share được tác giả xây dựng từ nhu cầu thực tế hằng ngày và phát hành miễn phí, không quảng cáo, không thu thập dữ liệu.\n\n'
-        'Nếu Lotus Share có ích với bạn, khoản ủng hộ giúp tác giả có thêm thời gian phát triển tính năng mới cho Lotus Share. '
-        'Ủng hộ là tự nguyện và không mở khoá gì thêm: mọi tính năng vẫn miễn phí cho tất cả mọi người.\n\n'
-        'Kênh ủng hộ được công bố duy nhất tại tsumind.com.',
-      ),
-      findsOneWidget,
-    );
-    await tester.tap(find.widgetWithText(FilledButton, 'Mở trang ủng hộ'));
-    await tester.pumpAndSettle();
-    expect(opened, isEmpty);
-    expect(find.text('Mở trang ủng hộ trên tsumind.com?'), findsOneWidget);
-    await tester.tap(find.widgetWithText(FilledButton, 'Mở trang ủng hộ'));
-    await tester.pumpAndSettle();
-    expect(opened.map((u) => u.toString()), [forkSupportPageUrl]);
-  });
-
-  testWidgets('nút Ủng hộ ở Giới thiệu có ở bản thường, không có ở bản play/appstore', (tester) async {
+  testWidgets('trang Giới thiệu không có lối góp tiền (ADR-0047)', (tester) async {
     await _pump(tester, const AboutPage());
-    const store = _kenh == 'play' || _kenh == 'appstore';
-    expect(forkSupportEnabled, !store);
-    expect(find.text('Ủng hộ', skipOffstage: false), store ? findsNothing : findsOneWidget);
+    expect(find.byIcon(Icons.favorite_border, skipOffstage: false), findsNothing);
   });
 }

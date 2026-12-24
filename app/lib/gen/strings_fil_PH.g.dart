@@ -1046,10 +1046,6 @@ class _Translations$settingsTab$other$fil_PH extends Translations$settingsTab$ot
   @override
   String get title => 'Iba Pa';
   @override
-  String get support => 'Suportahan ang Lotus Share';
-  @override
-  String get donate => 'Mag-donate';
-  @override
   String get privacyPolicy => 'Patakaran sa Privacy';
   @override
   String get termsOfUse => 'Mga Tuntunin sa Paggamit';

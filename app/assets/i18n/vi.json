@@ -154,8 +154,6 @@
     },
     "other": {
       "title": "Khác",
-      "support": "Ủng hộ Lotus Share",
-      "donate": "Ủng hộ",
       "privacyPolicy": "Chính sách quyền riêng tư",
       "termsOfUse": "Điều khoản sử dụng"
     },
@@ -668,15 +666,7 @@
       "privacy": "chính sách quyền riêng tư",
       "terms": "điều khoản sử dụng",
       "download": "trang tải về",
-      "support": "trang ủng hộ",
       "link": "liên kết"
-    },
-    "support": {
-      "title": "Ủng hộ tính năng mới",
-      "intro": "Lotus Share được tác giả xây dựng từ nhu cầu thực tế hằng ngày và phát hành miễn phí, không quảng cáo, không thu thập dữ liệu.",
-      "reason": "Nếu Lotus Share có ích với bạn, khoản ủng hộ giúp tác giả có thêm thời gian phát triển tính năng mới cho Lotus Share. Ủng hộ là tự nguyện và không mở khoá gì thêm: mọi tính năng vẫn miễn phí cho tất cả mọi người.",
-      "channel": "Kênh ủng hộ được công bố duy nhất tại tsumind.com.",
-      "open": "Mở trang ủng hộ"
     }
   }
 }

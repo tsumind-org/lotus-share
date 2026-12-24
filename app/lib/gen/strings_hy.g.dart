@@ -1035,10 +1035,6 @@ class _Translations$settingsTab$other$hy extends Translations$settingsTab$other$
   @override
   String get title => 'Այլ';
   @override
-  String get support => 'Աջակցել lotus-share-ին';
-  @override
-  String get donate => 'Նվիրաբերել';
-  @override
   String get privacyPolicy => 'Գաղտնիության քաղաքականություն';
   @override
   String get termsOfUse => 'Օգտագործման պայմաններ';

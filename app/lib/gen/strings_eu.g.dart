@@ -952,10 +952,6 @@ class _Translations$settingsTab$other$eu extends Translations$settingsTab$other$
   @override
   String get title => 'Besteak';
   @override
-  String get support => 'Lotus Share Lagundu';
-  @override
-  String get donate => 'Dohaintza egin';
-  @override
   String get privacyPolicy => 'Pribatutasun politika';
   @override
   String get termsOfUse => 'Erabilera baldintzak';

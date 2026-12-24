@@ -1037,10 +1037,6 @@ class _Translations$settingsTab$other$hi extends Translations$settingsTab$other$
   @override
   String get title => 'अन्य';
   @override
-  String get support => 'Lotus Share का समर्थन करें';
-  @override
-  String get donate => 'दान करें';
-  @override
   String get privacyPolicy => 'गोपनीयता नीति';
   @override
   String get termsOfUse => 'उपयोग की शर्तें';

@@ -1,7 +1,6 @@
 # Phụ thuộc job "Kiểu Python (mypy --strict)" trong .github/workflows/fork-ci.yml - ghim bản + mã băm (pip --require-hashes).
 # Chạy trên CPython 3.12 manylinux x86_64 (runner ubuntu-24.04); pillow ghim mã băm mọi wheel của bản (Dependabot sinh). Nâng tay:
 # pip download lại rồi pip hash.
-# Miễn: tools/ung-ho/tao-vietqr.py (chạy tay, cần OpenCV + numpy ~100 MB chỉ để đọc lại QR; xem tools/ung-ho/requirements.txt).
 ast-serialize==0.13.1 --hash=sha256:9f99786e0d62082a5b121b3437f3167562133711df22128de1e9886f57f0b226
 librt==0.17.0 --hash=sha256:afa8a6a1916f155e6f35c48d6cb547849af79e07060e36b6aaec1d1c63dc3c7e
 mypy==2.4.1 --hash=sha256:a20ff6cd2af7a670c64f089bfa5fbcebe8ff3bf896c5e6ac7c9862c7960e4494

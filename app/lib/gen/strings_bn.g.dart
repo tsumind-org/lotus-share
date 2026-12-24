@@ -1037,10 +1037,6 @@ class _Translations$settingsTab$other$bn extends Translations$settingsTab$other$
   @override
   String get title => 'অন্যান্য';
   @override
-  String get support => 'লোকাল সেন্ডকে সাপোর্ট করুন';
-  @override
-  String get donate => 'ডোনেট';
-  @override
   String get privacyPolicy => 'গোপনীয়তা নীতি';
   @override
   String get termsOfUse => 'ব্যবহারের শর্তাবলী';

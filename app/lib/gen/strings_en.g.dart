@@ -974,7 +974,6 @@ class Translations$lotus$en {
   late final Translations$lotus$backup$en backup = Translations$lotus$backup$en.internal(_root);
   late final Translations$lotus$messageInput$en messageInput = Translations$lotus$messageInput$en.internal(_root);
   late final Translations$lotus$openExternal$en openExternal = Translations$lotus$openExternal$en.internal(_root);
-  late final Translations$lotus$support$en support = Translations$lotus$support$en.internal(_root);
 }
 
 // Path: receiveTab.infoBox
@@ -1259,12 +1258,6 @@ class Translations$settingsTab$other$en {
 
   /// en: 'Other'
   String get title => 'Other';
-
-  /// en: 'Support Lotus Share'
-  String get support => 'Support Lotus Share';
-
-  /// en: 'Donate'
-  String get donate => 'Donate';
 
   /// en: 'Privacy Policy'
   String get privacyPolicy => 'Privacy Policy';
@@ -2123,36 +2116,8 @@ class Translations$lotus$openExternal$en {
   /// en: 'download page'
   String get download => 'download page';
 
-  /// en: 'support page'
-  String get support => 'support page';
-
   /// en: 'link'
   String get link => 'link';
-}
-
-// Path: lotus.support
-class Translations$lotus$support$en {
-  Translations$lotus$support$en.internal(this._root);
-
-  final Translations _root; // ignore: unused_field
-
-  // Translations
-
-  /// en: 'Support new features'
-  String get title => 'Support new features';
-
-  /// en: 'Lotus Share is built from real everyday needs and released for free, with no ads and no data collection.'
-  String get intro => 'Lotus Share is built from real everyday needs and released for free, with no ads and no data collection.';
-
-  /// en: 'If Lotus Share is useful to you, your support gives the author more time to develop new features for it. Support is voluntary and unlocks nothing: every feature stays free for everyone.'
-  String get reason =>
-      'If Lotus Share is useful to you, your support gives the author more time to develop new features for it. Support is voluntary and unlocks nothing: every feature stays free for everyone.';
-
-  /// en: 'Support channels are only published at tsumind.com.'
-  String get channel => 'Support channels are only published at tsumind.com.';
-
-  /// en: 'Open the support page'
-  String get open => 'Open the support page';
 }
 
 // Path: settingsTab.general.brightnessOptions

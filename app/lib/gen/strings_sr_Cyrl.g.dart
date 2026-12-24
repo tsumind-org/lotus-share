@@ -1045,10 +1045,6 @@ class _Translations$settingsTab$other$sr_Cyrl extends Translations$settingsTab$o
   @override
   String get title => 'Остало';
   @override
-  String get support => 'Подржите Lotus Share';
-  @override
-  String get donate => 'Донирај';
-  @override
   String get privacyPolicy => 'Политика приватности';
   @override
   String get termsOfUse => 'Услови коришћења';

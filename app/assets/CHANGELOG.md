@@ -2,6 +2,7 @@
 
 ## Chưa phát hành
 
+- Gỡ nút và trang Ủng hộ khỏi ứng dụng và website. Lotus Share miễn phí, không nhận góp tiền.
 - **Bảo mật** (rà theo các advisory công khai của dự án gốc): thiết bị khác trong mạng không còn mạo danh được thiết bị
   yêu thích / đã ghép đôi qua kênh không mã hóa hoặc khi đang chia sẻ qua trình duyệt; hộp thoại Yêu thích và nhập địa
   chỉ lấy danh tính từ chứng chỉ; yêu cầu quá lớn bị từ chối; máy chủ signaling không còn tin `X-Forwarded-For`.

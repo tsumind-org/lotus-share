@@ -1034,10 +1034,6 @@ class _Translations$settingsTab$other$lo extends Translations$settingsTab$other$
   @override
   String get title => 'ອື່ນໆ';
   @override
-  String get support => 'ສະໜັບສະໜູນ Lotus Share';
-  @override
-  String get donate => 'ບໍລິຈາກ';
-  @override
   String get privacyPolicy => 'ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ';
   @override
   String get termsOfUse => 'ເງື່ອນໄຂການໃຊ້ງານ';

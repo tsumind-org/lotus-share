@@ -877,8 +877,6 @@ class _Translations$lotus$vi extends Translations$lotus$en {
   late final _Translations$lotus$messageInput$vi messageInput = _Translations$lotus$messageInput$vi._(_root);
   @override
   late final _Translations$lotus$openExternal$vi openExternal = _Translations$lotus$openExternal$vi._(_root);
-  @override
-  late final _Translations$lotus$support$vi support = _Translations$lotus$support$vi._(_root);
 }
 
 // Path: receiveTab.infoBox
@@ -1101,10 +1099,6 @@ class _Translations$settingsTab$other$vi extends Translations$settingsTab$other$
   // Translations
   @override
   String get title => 'Khác';
-  @override
-  String get support => 'Ủng hộ Lotus Share';
-  @override
-  String get donate => 'Ủng hộ';
   @override
   String get privacyPolicy => 'Chính sách quyền riêng tư';
   @override
@@ -1812,30 +1806,7 @@ class _Translations$lotus$openExternal$vi extends Translations$lotus$openExterna
   @override
   String get download => 'trang tải về';
   @override
-  String get support => 'trang ủng hộ';
-  @override
   String get link => 'liên kết';
-}
-
-// Path: lotus.support
-class _Translations$lotus$support$vi extends Translations$lotus$support$en {
-  _Translations$lotus$support$vi._(TranslationsVi root) : this._root = root, super.internal(root);
-
-  final TranslationsVi _root; // ignore: unused_field
-
-  // Translations
-  @override
-  String get title => 'Ủng hộ tính năng mới';
-  @override
-  String get intro =>
-      'Lotus Share được tác giả xây dựng từ nhu cầu thực tế hằng ngày và phát hành miễn phí, không quảng cáo, không thu thập dữ liệu.';
-  @override
-  String get reason =>
-      'Nếu Lotus Share có ích với bạn, khoản ủng hộ giúp tác giả có thêm thời gian phát triển tính năng mới cho Lotus Share. Ủng hộ là tự nguyện và không mở khoá gì thêm: mọi tính năng vẫn miễn phí cho tất cả mọi người.';
-  @override
-  String get channel => 'Kênh ủng hộ được công bố duy nhất tại tsumind.com.';
-  @override
-  String get open => 'Mở trang ủng hộ';
 }
 
 // Path: settingsTab.general.brightnessOptions

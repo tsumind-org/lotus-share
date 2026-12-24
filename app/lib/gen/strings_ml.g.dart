@@ -951,10 +951,6 @@ class _Translations$settingsTab$other$ml extends Translations$settingsTab$other$
   @override
   String get title => 'മറ്റുള്ളവ';
   @override
-  String get support => 'ലോക്കൽ സെൻഡ് പിന്തുണ നൽകുക';
-  @override
-  String get donate => 'സംഭാവന ചെയ്യുക';
-  @override
   String get privacyPolicy => 'സ്വകാര്യത നയം';
   @override
   String get termsOfUse => 'ഉപയോഗ നിബന്ധനകൾ';
