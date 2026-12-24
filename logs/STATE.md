@@ -15,8 +15,9 @@
 
 - [ ] **ƯU TIÊN 1 - PHÁT HÀNH bản kế** (rà sâu 24/12: bản vá bảo mật chờ quá trần 24 giờ; gồm GHSA-hxmj mức cao ở #201). Đã gộp 24/12: #216
       Flutter 3.50.3 (Windows x64/ARM64, Linux x64/ARM64, CLI dựng được ở run 51564575498; job Android đỏ vì `ky-android` không nhận nhánh), #217.
-      #225 sửa `versionCode` APK tách ABI sai do Flutter 3.50 + cổng `aapt2`. Thứ tự: (1) chạy tay workflow Phát hành trên `main`, job Android
-      phải xanh (duyệt `ky-android` bằng `duyet-moi-truong.py`); (2) thử khay Windows/Linux với `tray_manager` 0.9.2 và cập nhật một chạm trên máy
+      #225 sửa `versionCode` APK tách ABI sai do Flutter 3.50 + cổng `aapt2`. Thứ tự: (1) 👤 chủ dự án bấm Review deployments cho
+      `ky-android` ở run 51574520234 (build thử `main` 2bdcc394, không phát hành; Environment ký chỉ chủ dự án duyệt, ADR-0022 mục 2.2.1), rồi
+      agent kiểm job Android xanh, gồm cổng `versionCode`; (2) thử khay Windows/Linux với `tray_manager` 0.9.2 và cập nhật một chạm trên máy
       thật; (3) nâng phiên bản 4 chỗ (`docs/vi/PHAT-HANH.md` mục 2) + CHANGELOG + gắn thẻ; (4) `phien-ban.json` SAU khi Publish. Ghi chú phát
       hành phải dặn máy cài APK tách ABI 26.11.1901 tải tay (STATE 15/12).
 - [ ] Dependabot 24/12: #218-#224 (bản lớn: `walkdir` 3, `system_date_time_format` 2). Việc nhỏ từ lượt rà #216: gỡ khối `tray_manager_plugin` chết ở
