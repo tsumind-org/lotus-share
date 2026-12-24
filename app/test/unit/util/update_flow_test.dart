@@ -2,6 +2,7 @@
 // lượt cũ không đè lượt mới (rà #164, #175). Backend giả thay lõi Rust + trình cài.
 import 'dart:async';
 
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:localsend_app/gen/strings.g.dart';

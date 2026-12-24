@@ -57,7 +57,7 @@ xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 
 ### B.2. Chạy trong 5 phút
 
-Flutter ghim ở `.fvmrc` (3.47.9). Máy này cài sẵn tại `~/.local/share/flutter-sdk` (không dùng fvm):
+Flutter ghim ở `.fvmrc` (3.50.3). Máy này cài sẵn tại `~/.local/share/flutter-sdk` (không dùng fvm):
 
 ```bash
 export PATH=$HOME/.local/share/flutter-sdk/bin:$PATH

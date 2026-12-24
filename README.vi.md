@@ -35,7 +35,7 @@ Xem [AGENTS.md](AGENTS.md) mục B.2 (lệnh chạy, kiểm tra) và [docs/KIEN-
 (kiến trúc kỹ thuật). Trạng thái công việc: [logs/STATE.md](logs/STATE.md).
 
 ```bash
-cd app && flutter pub get && flutter run          # Flutter 3.47.9 (ghim trong .fvmrc)
+cd app && flutter pub get && flutter run          # Flutter 3.50.3 (ghim trong .fvmrc)
 python3 -I tools/check_i18n_vi.py                 # kiểm bản dịch tiếng Việt
 python3 -I tools/osv_scan.py                      # soát lỗ hổng phụ thuộc
 ```

@@ -354,8 +354,11 @@ async fn test_transport_errors_do_not_expose_pin_or_token() {
 
     for err in [prepare, upload] {
         let message = format!("{} | {err:?}", ErrorChain(&err));
-        for secret in ["ma-pin-thu", "phien-thu", "token-thu", "127.0.0.1"] {
-            assert!(!message.contains(secret), "{secret} lộ trong lỗi: {message}");
+        for (i, part) in ["ma-pin-thu", "phien-thu", "token-thu", "127.0.0.1"]
+            .iter()
+            .enumerate()
+        {
+            assert!(!message.contains(part), "phần thứ {i} của URL lộ trong lỗi");
         }
     }
 }

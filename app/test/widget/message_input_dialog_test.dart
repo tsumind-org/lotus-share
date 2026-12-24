@@ -1,6 +1,7 @@
 // lotus-share (LS1 mục A): nút Dán trong hộp thoại gửi văn bản - chèn tại con trỏ, thay vùng chọn, giữ nguyên văn bản.
 import 'dart:convert';
 
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:localsend_app/gen/strings.g.dart';

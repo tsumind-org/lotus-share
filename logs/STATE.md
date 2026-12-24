@@ -14,7 +14,7 @@
 ## Hàng đợi task (làm từ trên xuống)
 
 - [ ] **ƯU TIÊN 1 - PHÁT HÀNH bản kế** (rà sâu 24/12: 7 bản vá bảo mật chờ, quá trần 24 giờ; gồm GHSA-hxmj mức cao ở #201). Điều kiện: #216
-      (Flutter 3.50.3, phiên khác đang giữ) gộp xong + build thử `main` có Android; rồi nâng phiên bản 4 chỗ (`docs/vi/PHAT-HANH.md` mục 2),
+      (Flutter 3.50.3) đã gộp 24/12, mọi đích trừ Android dựng được (run 51564575498); còn build thử `main` có Android; rồi nâng phiên bản 4 chỗ (`docs/vi/PHAT-HANH.md` mục 2),
       CHANGELOG, `phien-ban.json` SAU khi Publish. Ghi chú phát hành phải dặn máy cài APK tách ABI 26.11.1901 tải tay (STATE 15/12).
 - [ ] Phiếu mở mới 23/12: HD-0243 (dòng bản quyền), HD-0245 (đường dẫn website tiếng Anh + 301), HD-0248 (gỡ GitHub khỏi trang, hạn 31/01/2027).
       HD-0227 hết hiệu lực (ADR-0047 gỡ hẳn ủng hộ, #214). HD-0233/0234/0235 đi cùng HD-0148.
