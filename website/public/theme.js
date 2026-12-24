@@ -91,7 +91,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ganNut);
   else ganNut();
 
-  // Nút "Chép" ở trang Ủng hộ (components/KhoiUngHo.astro): gắn ở đây vì theme.js là script DUY NHẤT của site.
+  // Nút "Chép" ở khối "Cài bằng lệnh": gắn ở đây vì theme.js là script DUY NHẤT của site.
   function ganNutChep() {
     Array.prototype.slice.call(document.querySelectorAll('[data-chep]')).forEach(function (n) {
       n.addEventListener('click', function () {

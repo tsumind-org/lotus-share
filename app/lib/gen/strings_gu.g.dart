@@ -1036,10 +1036,6 @@ class _Translations$settingsTab$other$gu extends Translations$settingsTab$other$
   @override
   String get title => 'અન્ય';
   @override
-  String get support => 'લોકલસેન્ડને સપોર્ટ કરો';
-  @override
-  String get donate => 'દાન આપો';
-  @override
   String get privacyPolicy => 'ગોપનીયતા નીતિ';
   @override
   String get termsOfUse => 'વાપરવા માટેની શરતો';

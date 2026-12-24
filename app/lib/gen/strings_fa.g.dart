@@ -1037,10 +1037,6 @@ class _Translations$settingsTab$other$fa extends Translations$settingsTab$other$
   @override
   String get title => 'سایر';
   @override
-  String get support => 'حمایت از لوکال‌سند';
-  @override
-  String get donate => 'کمک مالی';
-  @override
   String get privacyPolicy => 'سیاست حفظ حریم خصوصی';
   @override
   String get termsOfUse => 'شرایط استفاده';

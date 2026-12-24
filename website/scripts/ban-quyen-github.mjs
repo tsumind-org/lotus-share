@@ -17,7 +17,7 @@
 //
 // Lọc (AKB LES-20261125-1630-f807): bot (`type: Bot`, đuôi `[bot]`), tài khoản tự động GitHub không gắn `Bot`
 // (weblate, claude...), tài khoản của chủ dự án (đã là "Tác giả"). Commit không gắn tài khoản GitHub (anon) không
-// tính. Có `GITHUB_TOKEN` thì dùng (CI; máy cục bộ: `GITHUB_TOKEN=$(gh auth token --user tsumind-tsudev) node ...`).
+// tính. Có `GITHUB_TOKEN` thì dùng (CI; máy cục bộ: `GITHUB_TOKEN=$(gh auth token --user tsumind-dev) node ...`).
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,7 +31,7 @@ const REPO = 'tsumind-org/lotus-share';
 const REPO_GOC = 'localsend/localsend';
 const TAC_GIA_GOC = 'Tienisto';
 /** Tài khoản GitHub của chủ dự án (TsuMIND) - hiện chung một chữ "Tác giả", không tính là contributor. */
-const CHU_DU_AN = ['tsumind-tsudev', 'tsudev-tsudev', 'nguyentrangtinhsu', 'b4djl1h']; // TMNC-EXCEPTION: tên tài khoản cũ
+const CHU_DU_AN = ['tsumind-dev', 'tsumind-tsudev', 'tsudev-tsudev', 'nguyentrangtinhsu', 'b4djl1h']; // TMNC-EXCEPTION: tên tài khoản cũ
 /** Tài khoản tự động không phải người (GitHub không gắn `type: Bot`). */
 const TU_DONG = ['imgbotapp', 'claude', 'copilot', 'github-actions', 'web-flow', 'actions-user', 'weblate', 'dependabot'];
 const BO_QUA = new Set([...CHU_DU_AN, ...TU_DONG].map((l) => l.toLowerCase()));

@@ -1037,10 +1037,6 @@ class _Translations$settingsTab$other$ky extends Translations$settingsTab$other$
   @override
   String get title => 'Башка';
   @override
-  String get support => 'Lotus Share\'ди колдоо';
-  @override
-  String get donate => 'Кайрымдуулук кылуу';
-  @override
   String get privacyPolicy => 'Купуялуулук саясаты';
   @override
   String get termsOfUse => 'Колдонуу шарттары';

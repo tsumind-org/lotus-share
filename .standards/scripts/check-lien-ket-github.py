@@ -39,6 +39,7 @@ Miễn trừ theo dòng (đặt trên chính dòng hoặc dòng ngay trước):
 Miễn trừ theo tệp: `.standards-lien-ket-github-bo-qua` ở gốc repo, mỗi dòng `<glob>[ :: <chuỗi>]  # <lý do>`; lý do bắt đầu `máy:` (lớp máy,
 vĩnh viễn - CHỈ cho đường dẫn tệp cụ thể, không ký tự đại diện) hoặc có `hạn DD/MM/YYYY` (tạm, <= 180 ngày). Thiếu cả hai, quá hạn, `máy:` với
 glob, glob chỉ gồm ký tự đại diện, chuỗi không chứa tên chủ = VI PHẠM.
+Không còn ngoại lệ GitHub Sponsors (ADR-0046 mục 2.1). Trang đang chạy kiểm bằng quet-lien-ket-web.py.
 Cổng in LƯU Ý số tệp/dòng được miễn (miễn trừ không bao giờ vô hình).
 
 --han YYYYMMDD: trước ngày này có vi phạm ⇒ mã 3 (LƯU Ý); từ ngày này ⇒ mã 1 (TRƯỢT). Ngày hôm nay chỉ ghi đè được bằng STANDARDS_TODAY
@@ -58,7 +59,7 @@ import unicodedata
 from datetime import date
 from pathlib import Path, PurePosixPath
 
-DS_CHU = ("tsumind-org", "tsudev-org", "tsudev-tsudev", "tsumind-tsudev", "nguyentrangtinhsu", "TsuGameLabs", "TsuTmyLINK")
+DS_CHU = ("tsumind-org", "tsudev-org", "tsudev-tsudev", "tsumind-tsudev", "tsumind-dev", "nguyentrangtinhsu", "TsuGameLabs", "TsuTmyLINK")
 LENH_CAI = re.compile(
     r"\bwinget\s+(install|upgrade)\b|\bscoop\s+(install|bucket\s+add)\b|\bapt(-get)?\s+install\b|\b(dnf|yum|zypper)\s+install\b"
     r"|\bbrew\s+(install|tap)\b|\bchoco\s+install\b|\b(irm|iwr|Invoke-RestMethod|Invoke-WebRequest)\b[^|\n]{0,300}\|\s*iex\b|\b(curl|wget)\b[^|\n]{0,300}\|\s*(sudo\s+)?(ba)?sh\b",
@@ -201,7 +202,7 @@ def xet_dau(dong: str) -> tuple[bool, str]:
     if m and HREF.search(dong[: m.start()]):
         return False, "`GHLINK-MAY:` trên dòng có liên kết bấm được - lớp máy không có liên kết người dùng bấm"
     if m:
-        ly_do = re.sub(r"(-->|\*/|\}|#>)\s*$", "", m.group(1)).strip()
+        ly_do = re.sub(r"(--!?>|\*/|\}|#>)\s*$", "", m.group(1)).strip()  # `--!>` cũng đóng chú thích HTML (LO-0045)
         return (True, "") if len(ly_do) >= 8 else (False, "`GHLINK-MAY:` thiếu lý do (URL dùng vào việc gì)")
     m = NGOAI_LE.search(dong)
     if m:

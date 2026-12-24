@@ -98,7 +98,7 @@ Ba loại thư mục thật theo mã hiện tại (chương trình thay được
   Nhẹn") trong ảnh chụp; trang `/tai-ve/` có bảng SHA-256 và lệnh cài từng hệ điều hành; tiêu đề Quicksand + bo góc tròn
   (`tokens/products/lotus`).
 - **Trang khác**: `/tai-ve/`, `/huong-dan/`, `/nhat-ky/` (nhật ký phiên bản), `/bao-mat/` + `/bao-mat/kien-truc/`,
-  `/chinh-sach-ky-ma/`, `/ban-quyen/`, `/ung-ho/`, `/privacy/`, `/terms/`, `/phien-ban.json` (bắt buộc cập nhật), `/tai/*` (chuyển hướng tải).
+  `/chinh-sach-ky-ma/`, `/ban-quyen/`, `/privacy/`, `/terms/`, `/phien-ban.json` (bắt buộc cập nhật), `/tai/*` (chuyển hướng tải).
 
 **Đối chiếu `PRODUCT_POLICY.md` 5.1** (02/12/2026, cập nhật 09/12/2026 - Phase NN1c):
 

@@ -17,7 +17,7 @@ thiết bị khác gửi tới, với mọi scheme (`file:`, `intent:`, `ms-msdt
    pháp trên chuỗi gốc như mẫu mục 3 điểm 5; mở chuỗi tuần tự hoá lại. App chưa có trang cửa hàng nên chưa có đích cửa hàng.
 2. Mọi lối ra hiện modal xác nhận (focus Huỷ; Esc, quay lại, chạm ngoài = Huỷ; không "Đừng hỏi lại"). Ngoại lệ đúng mục 3.9 điểm 3: nút
    "Tải bản mới" của modal khoá cập nhật không hỏi thêm, vẫn qua danh sách trắng. "Tải thủ công" ở các bước khác có hỏi.
-3. Trang "Ủng hộ" cũ bỏ; nút Ủng hộ chỉ ở Cài đặt + Giới thiệu, mở modal nguyên văn của mẫu. Bản dựng `--dart-define=TSU_KENH=play|appstore`
+3. (Bị ADR-0007 thay ngày 24/12/2026: gỡ mọi lối Ủng hộ.) Trang "Ủng hộ" cũ bỏ; nút Ủng hộ chỉ ở Cài đặt + Giới thiệu, mở modal nguyên văn của mẫu. Bản dựng `--dart-define=TSU_KENH=play|appstore`
    bỏ nút lúc biên dịch (`forkSupportEnabled` là hằng, nhánh chết bị loại khỏi mã máy); iOS vẫn ẩn như trước. Chuỗi
    của modal vẫn nằm trong tệp chuỗi slang chung (không ai hiện được nó trong bản cửa hàng) - tách chuỗi theo kênh khi thật sự nộp cửa hàng. Mã sản phẩm `lotus` theo `tokens/products/lotus.json`.
 4. "Điều khoản sử dụng" (chỉ macOS/iOS) trỏ `lotus.tsumind.com/terms/` thay trang của Apple (ngoài danh sách trắng).

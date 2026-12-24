@@ -955,10 +955,6 @@ class _Translations$settingsTab$other$he extends Translations$settingsTab$other$
   @override
   String get title => 'אחר';
   @override
-  String get support => 'תמיכה ב-Lotus Share';
-  @override
-  String get donate => 'תרומה';
-  @override
   String get privacyPolicy => 'מדיניות פרטיות';
   @override
   String get termsOfUse => 'תנאי השימוש';

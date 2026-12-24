@@ -43,13 +43,3 @@ const forkDefaultSignalingServers = <String>[];
 
 /// Máy chủ STUN mặc định: KHÔNG có (cùng lý do với máy chủ tín hiệu).
 const forkDefaultStunServers = <String>[];
-
-/// Trang Ủng hộ chung của hệ sinh thái - kênh duy nhất (PRODUCT_POLICY 3.7, HD-0101). App chỉ MỞ trang này qua modal xác nhận,
-/// không hiển thị số tài khoản/QR, không kèm tham số nào ngoài `app`.
-const forkSupportPageUrl = '$forkEcosystemUrl/ung-ho?app=lotus';
-
-/// Kênh cửa hàng của bản dựng (`--dart-define=TSU_KENH=play|appstore`); để trống ở mọi bản tải trực tiếp, winget, Scoop.
-const _storeChannel = String.fromEnvironment('TSU_KENH');
-
-/// Bản Google Play/App Store không có nút Ủng hộ (ADR-0030 mục 3.3). Hằng lúc biên dịch nên mã nút bị bỏ hẳn khỏi bản đó.
-const forkSupportEnabled = _storeChannel != 'play' && _storeChannel != 'appstore';

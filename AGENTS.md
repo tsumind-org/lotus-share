@@ -28,7 +28,7 @@ Bản quy ước repo này đang dùng: xem [`.standards-version`](.standards-ve
 | Tìm kiếm và lọc tiếng Việt | `.standards/docs/SEARCH_AND_FILTER.md` |
 | Kiểm thử và chất lượng mã | `.standards/docs/TESTING_QUALITY.md` |
 | Khả năng truy cập | `.standards/docs/ACCESSIBILITY.md` |
-| Chính sách sản phẩm (không quảng cáo, Pro/Ủng hộ, ngôn ngữ + giao diện theo hệ thống) | `.standards/docs/PRODUCT_POLICY.md` |
+| Chính sách sản phẩm (không quảng cáo, không nhận góp tiền, ngôn ngữ + giao diện theo hệ thống) | `.standards/docs/PRODUCT_POLICY.md` |
 | Nộp kho ứng dụng (Microsoft Store, Google Play, App Store) | `.standards/docs/STORE_SUBMISSION.md` |
 
 `MUST NOT` sửa bất kỳ file nào trong `.standards/`. Cần đổi quy ước thì mở đề
@@ -43,7 +43,7 @@ xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
   (giao thức, cấu hình, định danh riêng). Kiến trúc: [`docs/KIEN-TRUC-KY-THUAT.md`](docs/KIEN-TRUC-KY-THUAT.md); bảo mật:
   [`docs/vi/KIEN-TRUC-BAO-MAT.md`](docs/vi/KIEN-TRUC-BAO-MAT.md)
 - **Mức phân loại dữ liệu cao nhất**: D3 (tệp người dùng truyền giữa các thiết bị; khóa TLS riêng của thiết bị)
-- **Người liên hệ khi có sự cố**: team `@tsumind-org/chu-so-huu` (tài khoản chủ dự án `tsumind-tsudev`)
+- **Người liên hệ khi có sự cố**: team `@tsumind-org/chu-so-huu` (tài khoản chủ dự án `tsumind-dev`)
 - **Trang sản phẩm**: `https://lotus.tsumind.com` (mã nguồn ở `website/`)
 - **Nền tảng theo giai đoạn** (`LANGUAGE_SELECTION.md` 5.3): GĐ1 Windows + Android → GĐ2 Linux → GĐ3 macOS/iOS; đang ở GĐ1
   (Linux + macOS đã phát hành từ trước - giữ nguyên); cổng chuyển ở `docs/ARCHITECTURE.md`

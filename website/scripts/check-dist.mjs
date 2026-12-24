@@ -11,7 +11,7 @@ const dist = join(dirname(fileURLToPath(import.meta.url)), '../dist');
 const TEN_MIEN = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../ten-mien.json'), 'utf8'));
 const SITE = TEN_MIEN.trangSanPham;
 // Tài khoản/Org GitHub của hệ - giữ khớp CHU_HE ở src/lib/noi-dung.ts.
-const CHU_HE = 'tsumind-org|tsudev-org|tsudev-tsudev|tsumind-tsudev|nguyentrangtinhsu|tsugamelabs|tsutmylink';
+const CHU_HE = 'tsumind-org|tsudev-org|tsudev-tsudev|tsumind-tsudev|tsumind-dev|nguyentrangtinhsu|tsugamelabs|tsutmylink';
 const GH_HE = new RegExp(`(?:github\\.com/(?:orgs/|sponsors/|users/)?|gist\\.github\\.com/|raw\\.githubusercontent\\.com/|codeload\\.github\\.com/|api\\.github\\.com/(?:repos|orgs|users)/)(?:${CHU_HE})(?![\\w-])|(?<![\\w.-])(?:${CHU_HE})\\.github\\.io`, 'i');
 const GH_DIA_CHI = new RegExp(`(?<![\\w.-])(?:${CHU_HE})/[\\w.-]+`, 'i');
 const GH_TEN = new RegExp(`@(?:${CHU_HE})(?![\\w-])`, 'i');

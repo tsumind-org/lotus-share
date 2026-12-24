@@ -547,12 +547,6 @@ class SettingsTab extends StatelessWidget {
                     await context.push(() => const SettingsBackupPage());
                   },
                 ),
-                if (forkSupportEnabled && !checkPlatform([TargetPlatform.iOS]))
-                  _ButtonEntry(
-                    label: t.settingsTab.other.support,
-                    buttonLabel: t.settingsTab.other.donate,
-                    onTap: () async => showSupportDialog(context),
-                  ),
                 _ButtonEntry(
                   label: t.settingsTab.other.privacyPolicy,
                   buttonLabel: t.general.open,

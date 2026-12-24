@@ -262,11 +262,6 @@ kbd { border: 1px solid var(--border-strong); border-bottom-width: 2px; border-r
   .the--lon, .the--rong { grid-column: auto; }
 }
 
-/* Trang Ủng hộ (chép từ tsufiles): thẻ kênh, ảnh QR luôn trên nền trắng để máy quét đọc được ở chế độ Tối */
-.kenh-ung-ho { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
-.kenh-ung-ho > li { display: flex; flex-direction: column; gap: 0.4rem; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-surface); }
-.kenh-ung-ho__chi-tiet { display: flex; flex-direction: column; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
-.kenh-ung-ho img { width: 200px; max-width: 100%; height: auto; border-radius: var(--radius-md); background: #fff; padding: 0.5rem; align-self: flex-start; }   /* nền trắng cố định: mã QR cần vùng sáng để quét ở mọi chế độ */
 
 /* Khối "Cài bằng lệnh" (trang Tải về) - dữ liệu sinh lúc build, nút Chép do theme.js gắn. */
 .cai-lenh { margin: 1rem 0 1.25rem; }

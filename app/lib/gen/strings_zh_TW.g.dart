@@ -955,10 +955,6 @@ class Translations$settingsTab$other$zh_TW extends Translations$settingsTab$othe
   @override
   String get title => '其他';
   @override
-  String get support => '支持 Lotus Share';
-  @override
-  String get donate => '贊助';
-  @override
   String get privacyPolicy => '隱私權政策';
   @override
   String get termsOfUse => '使用條款';
