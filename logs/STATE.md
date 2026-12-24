@@ -15,14 +15,18 @@
 
 - [ ] **ƯU TIÊN 1 - PHÁT HÀNH bản kế** (rà sâu 24/12: bản vá bảo mật chờ quá trần 24 giờ; gồm GHSA-hxmj mức cao ở #201). Đã gộp 24/12: #216
       Flutter 3.50.3 (Windows x64/ARM64, Linux x64/ARM64, CLI dựng được ở run 51564575498; job Android đỏ vì `ky-android` không nhận nhánh), #217.
-      #225 sửa `versionCode` APK tách ABI sai do Flutter 3.50 + cổng `aapt2`. Thứ tự: (1) XONG 24/12: build thử
-      run 51592532697 (`main` 73ebf22d) xanh mọi đích, `versionCode` 4 APK đúng (261119010-261119013); (2) 👤 thử máy bằng tệp của run này - thử khay Windows/Linux với `tray_manager` 0.9.2 và cập nhật một chạm trên máy
-      thật; (cập nhật một chạm chỉ thử được từ bản có mô tả gói
-      ký, tức sau bản phát hành này); (3) nhánh `chore/phat-hanh-ke` đã có CHANGELOG nháp: nâng phiên bản 4 chỗ (`docs/vi/PHAT-HANH.md` mục 2) + CHANGELOG + gắn thẻ; (4) `phien-ban.json` SAU khi Publish. Máy cài APK tách
-      ABI 26.11.1901 thấy được bản mới nhờ `phien-ban.json` mang số nhân 10, bản mới đọc `phien-ban-v2.json` (24/12,
-      `docs/vi/CAP-NHAT-BAT-BUOC.md` mục 1.1): sửa CẢ HAI tệp sau khi Publish; build thử lại sau khi gộp.
-      Có bản mới là KHOÁ ngay, bỏ Để sau (APP_INTEGRITY I2). ADR-0004 mục 3 còn đòi đọc bản kê chung có chữ ký + kiểm lại định kỳ (SEC3/INT1):
-      CHƯA có - xong mới được gắn thẻ, hoặc chủ dự án chấp nhận hoãn.
+      #225 sửa `versionCode` APK tách ABI sai do Flutter 3.50 + cổng `aapt2`. #232 (rà opus 2 lượt, lượt 2 ĐẠT): có bản mới là KHOÁ
+      ngay, bỏ Để sau, modal bị điều hướng đóng thì hiện lại; `phien-ban.json` chỉ cho bản 26.11.1901 trở về trước (số nhân 10), bản mới đọc
+      `phien-ban-v2.json` (`docs/vi/CAP-NHAT-BAT-BUOC.md` mục 1.1). Thứ tự: (1) build thử run 51606364260 (`main` fe84e798), 👤 duyệt `ky-android`;
+      (2) 👤 thử máy bằng tệp của run này (cài đè, gửi/nhận hai chiều, khay Windows/Linux; cập nhật một chạm chỉ thử được từ bản sau bản này);
+      (3) ADR-0004 mục 3 còn đòi đọc bản kê chung có chữ ký + kiểm lại định kỳ (SEC3/INT1), CHƯA có: 👤 chủ dự án chấp nhận hoãn, hoặc làm xong
+      mới gắn thẻ; (4) nâng phiên bản 4 chỗ (`docs/vi/PHAT-HANH.md` mục 2), chốt CHANGELOG (đã có nháp), gắn thẻ; (5) sau khi Publish VÀ Scoop +
+      pkg.tsumind.com đã có bản mới: sửa CẢ HAI tệp phiên bản.
+- [ ] Điểm thấp từ lượt rà #232 (làm cùng kiểm định kỳ SEC3/INT1): giữ `UpdateFlow` ngoài widget để modal dựng lại không mất lượt tải; cờ khoá trong
+      `startServer` (trang Chia sẻ qua liên kết có thể bật lại máy chủ sau 500 ms); chờ truyền xong rồi mới khoá; test nối `runUpdateCheck` → modal;
+      đo lại host cũ rồi sửa câu miễn trừ 301 của `/tai-ve/`, `/tai/*` ở `CAP-NHAT-BAT-BUOC.md` mục 1.
+- [ ] Phiếu HD-0261 (gửi phiên điều phối 24/12): rà quy ước bắt buộc cập nhật + chặn khi bị can thiệp/công cụ thứ ba/chế độ nhà phát triển. Chờ ADR; tới lúc
+      đó KHÔNG tự thêm mã chặn.
 - [x] Dependabot 24/12 (#227 ĐÃ GỘP, rà opus lượt 2 ĐẠT): gom #218-#221, #223 vào một PR của máy; HOÃN MAJOR có luật bỏ qua kèm lý do:
       #222 `walkdir` 3 (viết lại toàn bộ, mới ra), #224 `system_date_time_format` 2 (gói Linux phải khớp bản ICU); `cooldown` 3 ngày. Rà sâu
       17:33 còn 1 vi phạm = Pillow GHSA-rr9w-vmjp-9cg9, chưa có bản vá, lý do ở THREAT_MODEL mục 3.
