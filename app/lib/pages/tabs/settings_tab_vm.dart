@@ -1,4 +1,5 @@
 import 'package:dart_mappable/dart_mappable.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:localsend_app/model/persistence/color_mode.dart';
 import 'package:localsend_app/model/state/server/server_state.dart';

@@ -12,6 +12,7 @@ void main() {
 
     test('All locales should be supported by Flutter', () {
       for (final locale in AppLocale.values) {
+        // ignore: deprecated_member_use
         expect(kMaterialSupportedLanguages, contains(locale.languageCode));
       }
     });

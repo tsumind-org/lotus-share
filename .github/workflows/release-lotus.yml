@@ -29,8 +29,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  FLUTTER_VERSION: '3.47.9'
-  FLUTTER_COMMIT: 'c197ca5199e9ee5661e865596c9c07294dfab51c'
+  FLUTTER_VERSION: '3.50.3'
+  FLUTTER_COMMIT: '493b58a7f990b9f69491a0116208c713946ece77'
   # SHA-256 chứng thư ký APK (keytool -list -v). Đổi khóa ký = đổi dòng này + công bố trên trang Tải về.
   ANDROID_CERT_SHA256: 'ad1be603b39b0c211c3ac4c4f890e1c85509209807a029380738089399be1f45'
   # Máy chạy ARM64 có thể chưa cài Rust: rustup-init ghim phiên bản + SHA-256 (static.rust-lang.org/rustup/archive).

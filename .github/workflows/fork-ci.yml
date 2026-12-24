@@ -22,8 +22,8 @@ jobs:
     timeout-minutes: 20
     env:
       # Phải khớp .fvmrc và commit submodule support/submodules/flutter.
-      FLUTTER_VERSION: '3.47.9'
-      FLUTTER_COMMIT: 'c197ca5199e9ee5661e865596c9c07294dfab51c'
+      FLUTTER_VERSION: '3.50.3'
+      FLUTTER_COMMIT: '493b58a7f990b9f69491a0116208c713946ece77'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:

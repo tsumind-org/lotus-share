@@ -51,7 +51,7 @@ Windows builds are not Authenticode-signed yet; see [CODE_SIGNING.md](CODE_SIGNI
 
 ## Development
 
-Flutter is pinned in `.fvmrc` (3.47.9); the core (protocol, HTTPS, crypto) is Rust in `packages/core`.
+Flutter is pinned in `.fvmrc` (3.50.3); the core (protocol, HTTPS, crypto) is Rust in `packages/core`.
 
 ```bash
 cd app && flutter pub get && flutter run
