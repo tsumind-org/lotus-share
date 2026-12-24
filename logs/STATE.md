@@ -15,11 +15,10 @@
 
 - [ ] **ƯU TIÊN 1 - PHÁT HÀNH bản kế** (rà sâu 24/12: bản vá bảo mật chờ quá trần 24 giờ; gồm GHSA-hxmj mức cao ở #201). Đã gộp 24/12: #216
       Flutter 3.50.3 (Windows x64/ARM64, Linux x64/ARM64, CLI dựng được ở run 51564575498; job Android đỏ vì `ky-android` không nhận nhánh), #217.
-      #225 sửa `versionCode` APK tách ABI sai do Flutter 3.50 + cổng `aapt2`. Thứ tự: (1) 👤 chủ dự án bấm Review deployments cho
-      `ky-android` ở run 51592532697 (build thử `main` 73ebf22d sau #227, không phát hành; đang xếp hàng sau run cũ 51574520234 - huỷ hoặc
-      từ chối run cũ trước; Environment ký chỉ chủ dự án duyệt, ADR-0022 mục 2.2.1), rồi
-      agent kiểm job Android xanh, gồm cổng `versionCode`; (2) thử khay Windows/Linux với `tray_manager` 0.9.2 và cập nhật một chạm trên máy
-      thật; (3) nâng phiên bản 4 chỗ (`docs/vi/PHAT-HANH.md` mục 2) + CHANGELOG + gắn thẻ; (4) `phien-ban.json` SAU khi Publish. Ghi chú phát
+      #225 sửa `versionCode` APK tách ABI sai do Flutter 3.50 + cổng `aapt2`. Thứ tự: (1) XONG 24/12: build thử
+      run 51592532697 (`main` 73ebf22d) xanh mọi đích, `versionCode` 4 APK đúng (261119010-261119013); (2) 👤 thử máy bằng tệp của run này - thử khay Windows/Linux với `tray_manager` 0.9.2 và cập nhật một chạm trên máy
+      thật; (cập nhật một chạm chỉ thử được từ bản có mô tả gói
+      ký, tức sau bản phát hành này); (3) nhánh `chore/phat-hanh-ke` đã có CHANGELOG nháp: nâng phiên bản 4 chỗ (`docs/vi/PHAT-HANH.md` mục 2) + CHANGELOG + gắn thẻ; (4) `phien-ban.json` SAU khi Publish. Ghi chú phát
       hành phải dặn máy cài APK tách ABI 26.11.1901 tải tay (STATE 15/12).
 - [x] Dependabot 24/12 (#227 ĐÃ GỘP, rà opus lượt 2 ĐẠT): gom #218-#221, #223 vào một PR của máy; HOÃN MAJOR có luật bỏ qua kèm lý do:
       #222 `walkdir` 3 (viết lại toàn bộ, mới ra), #224 `system_date_time_format` 2 (gói Linux phải khớp bản ICU); `cooldown` 3 ngày. Rà sâu
