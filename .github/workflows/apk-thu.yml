@@ -13,6 +13,8 @@ on:
       - Cargo.lock
       - packages/**/Cargo.toml
       - packages/localsend_isolates/rust_builder/**
+      - packages/vendor/**
+      - support/scripts/**
       - .github/workflows/apk-thu.yml
   workflow_dispatch:
 
