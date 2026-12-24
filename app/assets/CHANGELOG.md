@@ -2,6 +2,20 @@
 
 ## Chưa phát hành
 
+- **Lần này cần tải và cài tay một lần**: bản 26.11.1901 chưa có cập nhật một chạm. Điện thoại Android cài từ tệp APK riêng theo kiến
+  trúc sẽ không tự thấy bản mới, hãy tải tại lotus.tsumind.com. Từ bản này trở đi ứng dụng tự cập nhật được.
+- **Cập nhật một chạm** (Windows, Android): có bản mới thì ứng dụng hỏi, tự tải, kiểm chữ ký rồi cài và mở lại; trên Android có thể
+  cần chạm thông báo để mở lại. Gói bị sửa hoặc cũ hơn bản đang chạy bị từ chối. Bản quá cũ có huy hiệu nhắc trên biểu tượng.
+- CLI: thêm lệnh `lotus-share-cli update`, cùng cách kiểm chữ ký.
+- **Windows**: bộ cài mới không cần quyền quản trị, cài vào thư mục `TsuMIND` của người dùng; cài đặt, thiết bị yêu thích và danh tính
+  thiết bị được chép sang. Chỉ hỏi quyền quản trị khi phải gỡ bản cũ cài cho cả máy.
+- Android: báo khi ứng dụng đang chạy không phải bản chính thức.
+- Nút Dán, Xoá và đếm ký tự khi gửi văn bản; tự tìm lại thiết bị sau khi đổi mạng.
+- Sao lưu ra tệp: xuất và nhập thiết bị yêu thích cùng cài đặt không gắn với máy.
+- Hỏi trước khi mở liên kết ra ngoài ứng dụng; liên kết do máy khác gửi chỉ mở được khi là `https`.
+- Kênh truyền ưu tiên trao đổi khoá chống máy tính lượng tử (`X25519MLKEM768`), vẫn nói chuyện được với bản 26.11.1901.
+- Giao diện và logo Lotus mới; tên thương hiệu đổi từ TsuDEV thành TsuMIND, website chuyển sang lotus.tsumind.com.
+- Tạm dừng bản macOS và iOS.
 - Gỡ nút và trang Ủng hộ khỏi ứng dụng và website. Lotus Share miễn phí, không nhận góp tiền.
 - **Bảo mật** (rà theo các advisory công khai của dự án gốc): thiết bị khác trong mạng không còn mạo danh được thiết bị
   yêu thích / đã ghép đôi qua kênh không mã hóa hoặc khi đang chia sẻ qua trình duyệt; hộp thoại Yêu thích và nhập địa
