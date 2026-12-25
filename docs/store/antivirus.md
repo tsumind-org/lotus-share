@@ -19,9 +19,9 @@ bộ cài. Bản `.zip` Windows chứa cùng ứng dụng: 0 cờ.
 
 | Engine | Tệp | Ngày nộp | Mã hồ sơ | Ngày gỡ |
 | --- | --- | --- | --- | --- |
-| SecureAge (APEX) | bộ cài Windows x64 | | | |
-| Deep Instinct | bộ cài Windows x64 | | | |
-| Arctic Wolf (Cylance) | bộ cài Windows x64 | | | |
+| SecureAge (APEX) | bộ cài Windows x64 | 25/12/2026 | trang báo đã nhận, không cấp mã | |
+| Deep Instinct | bộ cài Windows x64 | 25/12/2026 | email, không có mã | |
+| Arctic Wolf (Cylance) | bộ cài Windows x64 | 25/12/2026 | email, không có mã | |
 
 ## 1b. Bản 26.12.2501 (KHÔNG phát hành, KHÔNG nộp; giữ để đối chiếu)
 
