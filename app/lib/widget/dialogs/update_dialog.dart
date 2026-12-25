@@ -13,6 +13,7 @@ import 'package:localsend_app/provider/network/send_provider.dart';
 import 'package:localsend_app/provider/network/server/server_provider.dart';
 import 'package:localsend_app/provider/persistence_provider.dart';
 import 'package:localsend_app/provider/version_provider.dart';
+import 'package:localsend_app/util/app_lock.dart';
 import 'package:localsend_app/util/native/android_installer.dart';
 import 'package:localsend_app/util/native/app_signature.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
@@ -37,13 +38,13 @@ final _logger = Logger('UpdateDialog');
 ///
 /// 1. Bản Android phát hành ký bằng chứng thư khác chứng thư ghim ⇒ modal "Phiên bản không chính thức" (HD-0211).
 /// 2. Lần mở đầu sau khi cập nhật: xoá gói còn sót, mở lại đúng tab đang dùng lúc bấm Cập nhật ngay (đúng một lần).
-/// 3. [UpdateGate]: bản kê chung có chữ ký cho biết có bản mới ⇒ dừng máy chủ nhận tệp và hiện modal không bỏ qua được.
+/// 3. [UpdateGate]: bản kê chung có chữ ký cho biết có bản mới ⇒ dừng mọi chức năng ([lockApp]) và hiện modal không bỏ qua được.
 Future<void> runUpdateCheck(Ref ref) async {
   // Bản debug/profile ký bằng khoá gỡ lỗi: không phải bản phát hành nên không kiểm.
   if (kReleaseMode && checkPlatform([TargetPlatform.android])) {
     final blocked = await blockIfUnofficial(
       read: readAppSignatureAndroid,
-      onUnofficial: () => _lockServer(ref),
+      onUnofficial: () => lockApp(ref),
     );
     if (blocked) {
       return;
@@ -81,7 +82,7 @@ Future<void> runUpdateCheck(Ref ref) async {
     onPendingLock: () => ref.notifier(serverProvider).declineNewSessions(),
     onLock: (latest) async {
       _logger.warning('App version ${version.version} is outdated, blocking.');
-      await _lockServer(ref);
+      await lockApp(ref);
       await _showUpdateDialog(ref, env: env, current: version.version, latest: latest, incomplete: incomplete);
     },
   ).start();
@@ -144,15 +145,6 @@ Future<void> _showUpdateDialog(
       ),
     ),
   );
-}
-
-/// Bản bị khoá không nhận tệp nữa, kể cả khi trang đang mở muốn bật lại máy chủ.
-Future<void> _lockServer(Ref ref) async {
-  try {
-    await ref.notifier(serverProvider).lock();
-  } catch (e) {
-    _logger.warning('Could not stop server', e);
-  }
 }
 
 bool _transferActive(Ref ref) {

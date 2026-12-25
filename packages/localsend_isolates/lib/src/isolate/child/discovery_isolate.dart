@@ -40,6 +40,10 @@ class DiscoveryAnnouncementTask implements DiscoveryTask {}
 /// Restarts the discovery, e.g. after the port or the network settings changed.
 class DiscoveryRestartTask implements DiscoveryTask {}
 
+/// lotus-share: stops the discovery until the application is started again.
+/// Completes (without events) once all sockets are closed.
+class DiscoveryStopTask implements DiscoveryTask {}
+
 /// Scans the subnet of one network interface over HTTP.
 /// Completes (without events) when the scan is finished; the found devices
 /// arrive on the [DiscoveryListenTask] stream.
@@ -125,6 +129,9 @@ Future<void> setupDiscoveryIsolate(
           break;
         case DiscoveryRestartTask():
           ref.read(discoveryProvider).restartListener();
+          break;
+        case DiscoveryStopTask():
+          await ref.read(discoveryProvider).stopListener();
           break;
         case DiscoverySubnetScanTask data:
           await ref

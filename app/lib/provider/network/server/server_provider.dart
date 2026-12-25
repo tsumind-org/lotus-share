@@ -5,6 +5,7 @@ import 'package:localsend_app/gen/strings.g.dart';
 import 'package:localsend_app/model/cross_file.dart';
 import 'package:localsend_app/model/state/server/server_state.dart';
 import 'package:localsend_app/model/state/server/web_share_state.dart';
+import 'package:localsend_app/provider/app_lock_provider.dart';
 import 'package:localsend_app/provider/network/server/controller/receive_controller.dart';
 import 'package:localsend_app/provider/network/server/controller/send_controller.dart';
 import 'package:localsend_app/provider/network/server/server_utils.dart';
@@ -14,6 +15,7 @@ import 'package:localsend_app/util/native/web_pages_loader.dart';
 import 'package:localsend_isolates/constants.dart';
 import 'package:localsend_isolates/isolate.dart';
 import 'package:localsend_isolates/model/dto/multicast_dto.dart';
+import 'package:localsend_isolates/model/session_status.dart';
 import 'package:localsend_isolates/rust/api/server.dart' show WebI18n, WebMode, WebParams;
 import 'package:localsend_isolates/util/rust.dart';
 import 'package:logging/logging.dart';
@@ -76,7 +78,7 @@ class ServerService extends Notifier<ServerState?> {
   StreamSubscription<HttpServerEvent>? _subscription;
 
   /// lotus-share: ứng dụng bị khoá (cần cập nhật, bản không chính thức) ⇒ không mở lại cổng (APP_INTEGRITY.md 2.2.1).
-  bool _locked = false;
+  bool get _locked => ref.read(appLockProvider);
 
   /// lotus-share: sắp khoá, đang chờ phiên hiện tại truyền xong ⇒ từ chối phiên mới.
   bool _declineNewSessions = false;
@@ -245,9 +247,18 @@ class ServerService extends Notifier<ServerState?> {
     return newServerState;
   }
 
-  /// Dừng và không cho bật lại tới khi mở lại ứng dụng.
+  /// Dừng và không cho bật lại tới khi mở lại ứng dụng. Phiên nhận còn dở (bị kẹt, đang chờ trả lời) được huỷ để máy kia biết và để gỡ
+  /// thông báo chạy nền trên Android. Gọi qua `lockApp`.
   Future<void> lock() async {
-    _locked = true;
+    ref.notifier(appLockProvider).lock();
+    switch (state?.session?.status) {
+      case SessionStatus.waiting:
+        declineFileRequest();
+      case SessionStatus.sending:
+        cancelSession();
+      default:
+        break;
+    }
     await stopServer();
   }
 

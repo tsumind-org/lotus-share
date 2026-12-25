@@ -61,7 +61,9 @@ Chỉ tác động ứng dụng tới 26.12.2502 và CLI. Ứng dụng mới hơ
 
 - Modal khoá bị đóng bởi điều hướng (chọn tệp xong, gửi xong) thì hiện lại (`persistent_dialog.dart`). Khởi động ẩn (`--hidden`): máy ngừng nhận tệp
   khi modal còn nằm ở cửa sổ ẩn, chỉ thấy huy hiệu ở khay.
-- Khoá mới dừng máy chủ nhận tệp. Chia sẻ từ ứng dụng khác, kéo thả tệp, khám phá thiết bị chưa dừng (APP_INTEGRITY.md 2.2.1, `logs/STATE.md`).
+- Khoá dừng cả việc chạy ngoài lớp phủ (`app/lib/util/app_lock.dart`, APP_INTEGRITY.md 2.2.1): huỷ phiên gửi/nhận còn dở, đóng cổng nhận tệp, dừng
+  hẳn khám phá thiết bị, bỏ qua chia sẻ từ ứng dụng khác, kéo thả, dán, mở kèm tệp và kết quả bộ chọn tệp mở từ trước. Lượt quét mạng con đang chạy
+  dở thì chạy nốt vài giây. Khoá đứng tới khi mở lại ứng dụng. Lối vào mới phải hỏi `appLockProvider`.
 - Khoá khi đang chạy cắt ngang lượt trình duyệt tải tệp qua liên kết chia sẻ: lõi chưa báo khi nào lượt tải web kết thúc nên chưa chờ được.
 - Cài qua APT/RPM hoặc `scoop install -g` cũng theo mục `github`, nên có thể bị khoá trước khi kho gói của họ có bản mới; lúc đó tải ở trang Tải về.
 - Không phân biệt được bản thử `-beta.N` với bản chính thức cùng số: gói thử mang cùng phiên bản trong `pubspec.yaml`.

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:localsend_app/provider/app_lock_provider.dart';
 import 'package:localsend_app/provider/favorites_provider.dart';
 import 'package:localsend_app/provider/local_ip_provider.dart';
 import 'package:localsend_app/provider/network/nearby_devices_provider.dart';
@@ -20,6 +21,9 @@ class StartSmartScan extends AsyncGlobalAction {
 
   @override
   Future<void> reduce() async {
+    if (ref.read(appLockProvider)) {
+      return;
+    }
     final favorites = ref.read(favoritesProvider);
     final settings = ref.read(settingsProvider);
     final networkInterfaces = ref.read(localIpProvider).localIps.take(maxInterfaces).toList();
@@ -48,6 +52,9 @@ class StartLegacySubnetScan extends AsyncGlobalAction {
 
   @override
   Future<void> reduce() async {
+    if (ref.read(appLockProvider)) {
+      return;
+    }
     final settings = ref.read(settingsProvider);
     final port = settings.port;
     final https = settings.https;
@@ -78,6 +85,9 @@ class NetworkChangedAction extends AsyncGlobalAction {
 
   @override
   Future<void> reduce() async {
+    if (ref.read(appLockProvider)) {
+      return;
+    }
     if (rebind) {
       try {
         ref.redux(parentIsolateProvider).dispatch(IsolateDiscoveryRestartAction());

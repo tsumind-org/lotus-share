@@ -188,6 +188,26 @@ class IsolateDiscoveryRestartAction extends ReduxAction<IsolateController, Paren
   }
 }
 
+/// lotus-share: stops the discovery until the application is started again.
+/// Completes once the UDP port is released; every later discovery action is a no-op.
+class IsolateDiscoveryStopAction extends AsyncReduxAction<IsolateController, ParentIsolateState> {
+  @override
+  Future<ParentIsolateState> reduce() async {
+    final connection = state.discovery;
+    if (connection == null) {
+      throw StateError('discovery is not initialized');
+    }
+
+    await connection
+        .sendWrappedTaskAndListenStream(
+          task: DiscoveryStopTask(),
+        )
+        .drain<void>();
+
+    return state;
+  }
+}
+
 /// Feeds a device confirmed outside of the discovery into the discovery store,
 /// e.g. one that registered with this device's HTTP server. The device comes
 /// back on the [IsolateDiscoveryListenAction] stream.
