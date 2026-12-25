@@ -3,10 +3,27 @@
 Chuẩn: `.standards/docs/DISTRIBUTION_TRUST.md` mục 3 và 3.1 (nộp trong 48 giờ kể từ khi phát hiện; Release giữ ở nháp tới khi
 gỡ cờ hoặc chủ dự án chấp nhận). Lần trước: `logs/handover/20261118-02_bao-nham-virustotal-26111801.md`.
 
-> **25/12/2026**: 26.12.2501 không phát hành (lỗi mở lại từ khay trên Windows), thay bằng 26.12.2502. Tệp mới có SHA-256 khác nên
-> KHÔNG nộp hồ sơ cho 26.12.2501; chờ kết quả quét 26.12.2502.
+## 1. Bản 26.12.2502 (quét và đọc tên engine 25/12/2026)
 
-## 1. Bản 26.12.2501 (quét 25/12/2026, đọc tên engine cùng ngày; đã thay)
+| Tệp | SHA-256 | Engine (nhãn) |
+| --- | --- | --- |
+| `lotus-share_26.12.2502_windows-x64-setup.exe` | `32bbd74080ee9af6cf0ef484220bfe1ea715da76a68eee9ec6b6f8b8c04b9e64` | APEX (`Malicious`), DeepInstinct (`MALICIOUS`), Cylance (`Unsafe`) - 3/74 |
+
+21 tệp còn lại trong bảng quét: 0 cờ, gồm cả hai tệp Linux ARM64 mà Microsoft gắn cờ ở 26.12.2501. Microsoft, Kaspersky, ESET, BitDefender không gắn cờ
+bộ cài. Bản `.zip` Windows chứa cùng ứng dụng: 0 cờ.
+
+Đánh giá: nhiều khả năng là báo nhầm. Cả ba chỉ trả nhãn chung, không tên họ mã độc, và đúng ba engine này đã gắn cờ bộ cài x64 của 26.11.1801
+(`logs/handover/20261118-02_bao-nham-virustotal-26111801.md`).
+
+### Theo dõi
+
+| Engine | Tệp | Ngày nộp | Mã hồ sơ | Ngày gỡ |
+| --- | --- | --- | --- | --- |
+| SecureAge (APEX) | bộ cài Windows x64 | | | |
+| Deep Instinct | bộ cài Windows x64 | | | |
+| Arctic Wolf (Cylance) | bộ cài Windows x64 | | | |
+
+## 1b. Bản 26.12.2501 (KHÔNG phát hành, KHÔNG nộp; giữ để đối chiếu)
 
 | Tệp | SHA-256 | Engine (nhãn) |
 | --- | --- | --- |
@@ -21,31 +38,24 @@ gắn cờ bộ cài Windows.
 họ mã độc, và đã gắn cờ bộ cài x64 của 26.11.1901 theo cùng kiểu. Bản Linux x64 dựng từ cùng mã nguồn không bị gắn cờ. Điểm mới so với
 các lần trước là Microsoft gắn cờ tệp Linux ARM64, nên cần nộp cho Microsoft.
 
-### Theo dõi
-
-| Engine | Tệp | Ngày nộp | Mã hồ sơ | Ngày gỡ |
-| --- | --- | --- | --- | --- |
-| Microsoft | CLI + AppImage Linux ARM64 | | | |
-| SecureAge (APEX) | bộ cài Windows x64 | | | |
-| Arctic Wolf (Cylance) | bộ cài Windows x64 | | | |
-
 ## 2. Nơi nộp (chủ dự án gửi, vì cần tài khoản hoặc email)
 
 - Microsoft: <https://www.microsoft.com/en-us/wdsi/filesubmission>, chọn **Software developer**, mỗi tệp một lượt, chọn báo nhầm
   ("incorrectly detected").
 - SecureAge (APEX): biểu mẫu "Report False Positive" ở <https://www.secureage.com/contact-us>.
+- Deep Instinct: email `vt-fps-requests@deepinstinct.com`.
 - Arctic Wolf (Cylance): email `virustotal@arcticwolf.com`.
 
-Release còn ở nháp nên hãng không mở được link tải: đính kèm chính tệp đó.
+Khi Release còn ở nháp, hãng không mở được link tải: đính kèm chính tệp đó.
 
 ## 3. Nội dung nộp (tiếng Anh, thay phần trong ngoặc nhọn theo bảng mục 1)
 
-> Product: Lotus Share 26.12.2501 (open source, Apache-2.0), a local network file sharing app by TsuMIND.
+> Product: Lotus Share 26.12.2502 (open source, Apache-2.0), a local network file sharing app by TsuMIND.
 > File: {file name}. SHA-256: {hash}. Detection: {engine and label}.
 > Report: `https://www.virustotal.com/gui/file/{hash}`
 >
 > We believe this is a false positive from a machine learning model on a new binary without an Authenticode signature. The
-> file is built by GitHub Actions from tag v26.12.2501 (commit 1906f36a8a7f2dca587a872569ebe5430db5baca) of
+> file is built by GitHub Actions from tag v26.12.2502 (commit d4045ba3b10c2c008027253839d07b42d1ea5245) of
 > <https://github.com/tsumind-org/lotus-share>. The release includes an SBOM, Sigstore-signed checksums and SLSA build provenance.
 >
 > Behaviour: transfers files that the user selects between devices on the local network over TLS (port 53420), with device
