@@ -161,6 +161,8 @@ class UpdateFlow extends ChangeNotifier {
   Future<void> detectNewApp() async {
     bool waiting() => _phase == UpdatePhase.idle || _phase == UpdatePhase.confirmNewApp || _phase == UpdatePhase.failed;
     if (channel == UpdateChannel.androidApk && waiting() && await _isNewAppInstalled() && waiting()) {
+      // Bản mới bị gỡ sau đó thì tải lại từ đầu, không dùng gói có thể đã bị từ chối.
+      _ready = null;
       _set(UpdatePhase.newAppInstalled);
     }
   }
@@ -225,7 +227,8 @@ class UpdateFlow extends ChangeNotifier {
     }
     final attempt = ++_attempt;
     await _sub?.cancel();
-    if (_disposed || attempt != _attempt) {
+    // Trong lúc chờ, [detectNewApp] có thể đã thấy bản mới trên máy: không tải/cài thêm lần nữa.
+    if (_disposed || attempt != _attempt || _phase == UpdatePhase.newAppInstalled) {
       return;
     }
     _sub = null;

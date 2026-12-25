@@ -376,6 +376,34 @@ void main() {
       expect(flow.phase, UpdatePhase.newAppInstalled);
     });
 
+    test('đang lỗi mà bản mới đã có trên máy ⇒ nhận ra; bản mới bị gỡ ⇒ tải lại từ đầu', () async {
+      final flow = await toConfirm();
+      await flow.start();
+      await _settle();
+      backend.installResult.complete(UpdateInstallOutcome.rejected);
+      await _settle();
+      expect(flow.failure, UpdateFailure.integrity);
+      backend.newAppInstalled = true;
+      await flow.detectNewApp();
+      expect(flow.phase, UpdatePhase.newAppInstalled);
+      backend.newAppInstalled = false;
+      await flow.openNewApp();
+      await flow.start();
+      expect(backend.downloads.length, 2);
+      expect(backend.installs.length, 1);
+    });
+
+    test('bấm cài đúng lúc nhận ra bản mới đã có ⇒ không cài thêm', () async {
+      final flow = await toConfirm();
+      backend.newAppInstalled = true;
+      final detecting = flow.detectNewApp();
+      final starting = flow.start();
+      await Future.wait([detecting, starting]);
+      await _settle();
+      expect(flow.phase, UpdatePhase.newAppInstalled);
+      expect(backend.installs, isEmpty);
+    });
+
     test('Windows không hỏi về ứng dụng mang tên mới', () async {
       backend.newAppInstalled = true;
       final flow = flowFor(UpdateChannel.innoUser);
@@ -480,6 +508,25 @@ void main() {
       await tester.pump();
       await tester.pump();
       expect(find.text(t.lotus.updateFlow.newAppConfirm), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('quay lại app sau khi tự cài bản mới ⇒ modal đổi bước, màn thấp không tràn', (tester) async {
+      tester.view
+        ..physicalSize = const Size(640, 360)
+        ..devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await pump(tester, createFlow: () => flowFor(UpdateChannel.androidApk), channel: UpdateChannel.androidApk);
+      expect(find.text(t.lotus.updateFlow.newAppInstalled), findsNothing);
+      backend.newAppInstalled = true;
+      for (final state in [AppLifecycleState.inactive, AppLifecycleState.resumed]) {
+        tester.binding.handleAppLifecycleStateChanged(state);
+      }
+      await tester.pump();
+      await tester.pump();
+      expect(find.text(t.lotus.updateFlow.newAppInstalled), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
