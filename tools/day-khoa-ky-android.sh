@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# lotus-share: đẩy khóa ký Android lên Environment `ky-android` của repo (chỉ main + thẻ v*; LO-0051, ADR-0003).
+# lotus-share: đẩy khóa ký Android lên Environment `release` của repo (chỉ thẻ v*, có người duyệt; HD-0278, ADR-0003).
 # Cần quyền admin repo. KHÔNG đặt ở secret cấp repo: workflow trên nhánh bất kỳ sẽ đọc được.
 # Khóa nằm NGOÀI repo: ~/.config/lotus-share/keys/android-release.jks (0600, thư mục 0700). Không bao giờ commit khóa.
 # Mật khẩu ở NƠI KHÁC khóa (MH1, SECURITY_BASELINE 12.2): ~/.config/tsumind/lotus-share-android.env (0600, KEY=VALUE)
@@ -9,7 +9,7 @@
 set -euo pipefail
 ENV_FILE="${LOTUS_SHARE_ANDROID_ENV:-$HOME/.config/tsumind/lotus-share-android.env}"
 R="tsumind-org/lotus-share"
-E="ky-android"
+E="release"
 
 test -f "$ENV_FILE" || { echo "Thiếu $ENV_FILE" >&2; exit 1; }
 case "$(stat -c '%a' "$ENV_FILE")" in 600|400) ;; *) echo "DỪNG: $ENV_FILE phải quyền 600" >&2; exit 1 ;; esac
