@@ -20,7 +20,7 @@
       `phien-ban-v2.json` (`docs/vi/CAP-NHAT-BAT-BUOC.md` mục 1.1). Đã xong: build thử run 51606364260 xanh mọi đích, 4 APK ký
       đúng `versionCode`; thử Linux thật trong mạng cách ly 24/12 (tar.gz + AppImage mở trên cài đặt của 26.11.1901, giữ khoá TLS + tên máy, nhận tệp
       từ CLI mới và CLI 26.11.1901 đúng SHA-256, khoá khi dưới mức tối thiểu; CLI gửi/nhận hai chiều không Internet); hoãn SEC3/INT1 sang bản
-      kế (ADR-0004 mục 3). Còn: (1) gộp PR nâng 26.12.2501 rồi gắn thẻ `v26.12.2501`; (2) 👤 duyệt HAI lần ở run của thẻ: `ky-android` ngay đầu, `release` khi
+      kế (ADR-0004 mục 3). Các bước: (1) gộp PR nâng phiên bản rồi gắn thẻ (26.12.2501 đã thay, xem dưới); (2) 👤 duyệt HAI lần ở run của thẻ: `ky-android` ngay đầu, `release` khi
       dựng xong; VirusTotal có thể đỏ vì báo nhầm (26.11.1901 đã gặp) ⇒ nộp báo nhầm, chủ dự án quyết Publish; (3) 👤
       thử tệp trong Release NHÁP trên Windows + Android thật (cài đè, gửi/nhận, khay) rồi bấm Publish; (4) khi Scoop + pkg.tsumind.com đã có bản mới: sửa CẢ
       HAI tệp phiên bản, chụp lại `ban-quyen.json`, điền `relaunch.device_check` ở lần cập nhật N-1 đầu tiên (từ bản sau).
@@ -29,6 +29,8 @@
       lại đạt: Windows giữ danh tính, gửi/nhận hai chiều với 26.11.1901, khoá cập nhật, thu về khay; Android 14 máy ảo cài đè 26.11.1901, giữ danh
       tính, nhận tệp. Nháp 26.12.2501 giữ nguyên để đối chiếu, KHÔNG Publish. Còn: thẻ `v26.12.2502` → ký → quét VirusTotal → thử lại →
       Publish → (4).
+- [ ] BẢN KẾ (rà opus #241): Windows nhận ra bản đang chạy chỉ qua cổng máy chủ, nên khi máy chủ đã dừng (bị khoá chờ cập nhật, hoặc người dùng tự dừng)
+      mở lại từ khay vẫn ra cửa sổ thứ hai. Dùng mutex có tên; thử cả lúc cập nhật một chạm (tiến trình thứ hai giữ `lotus_share.exe`).
 - [ ] BẢN KẾ: rà app theo APP_INTEGRITY 2.2.1 (v13.153.0): bị khoá thì dừng cả chia sẻ từ app khác, kéo thả tệp, chạy nền Android, cổng mạng; mỗi loại
       có ca test. Mới đo: Linux ngừng nhận tệp khi khoá.
 - [ ] BẢN KẾ (ưu tiên cao, ADR-0004 mục 3): đọc bản kê chung có chữ ký + kiểm lại khi ứng dụng đang chạy (30 phút ở nền/6 giờ).
