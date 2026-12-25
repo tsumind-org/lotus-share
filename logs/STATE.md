@@ -13,7 +13,7 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] **ƯU TIÊN 1 - PHÁT HÀNH bản kế** (rà sâu 24/12: bản vá bảo mật chờ quá trần 24 giờ; gồm GHSA-hxmj mức cao ở #201). Đã gộp 24/12: #216
+- [x] **ƯU TIÊN 1 - PHÁT HÀNH 26.12.2502 XONG 25/12/2026** (rà sâu 24/12: bản vá bảo mật chờ quá trần 24 giờ; gồm GHSA-hxmj mức cao ở #201). Đã gộp 24/12: #216
       Flutter 3.50.3 (Windows x64/ARM64, Linux x64/ARM64, CLI dựng được ở run 51564575498; job Android đỏ vì `ky-android` không nhận nhánh), #217.
       #225 sửa `versionCode` APK tách ABI sai do Flutter 3.50 + cổng `aapt2`. #232 (rà opus 2 lượt, lượt 2 ĐẠT): có bản mới là KHOÁ
       ngay, bỏ Để sau, modal bị điều hướng đóng thì hiện lại; `phien-ban.json` chỉ cho bản 26.11.1901 trở về trước (số nhân 10), bản mới đọc
@@ -31,7 +31,9 @@
       51728709645) đã ký và kiểm: 32/32 mã băm + chứng thực nguồn gốc, 7/7 mô tả gói, `versionCode` 261225020-023, đúng chứng thư APK. Windows thật (thư mục riêng)
       và Android 14 máy ảo ĐẠT, gồm gửi từ Android qua chia sẻ `content://` và bộ chọn tệp. VirusTotal: chỉ bộ cài Windows x64 bị gắn cờ 3/74
       (`docs/store/antivirus.md`). Chủ dự án thử bộ cài đè ổn và Publish 21:03 25/12. Scoop đã có
-      bản mới, mã băm khớp. PR nâng hai bản kê chỉ gộp SAU khi `pkg.tsumind.com` có bản mới (👤 duyệt `packages`). Còn: nộp báo nhầm trước 21:00 27/12, winget.
+      bản mới, mã băm khớp. `pkg.tsumind.com` có bản mới (run 51784583906, cài thử 8/8 hệ). #245 nâng hai bản kê, đã kiểm trên
+      `lotus.tsumind.com` và `lotus.tsudev.com`; bản kê chung đã nâng github + scoop. Phiếu WEB-0053 gửi website chính.
+- [ ] 👤 Nộp báo nhầm antivirus 26.12.2502 trước 21:00 27/12 theo `docs/store/antivirus.md` (APEX, DeepInstinct, Cylance).
 - [ ] BẢN KẾ (chủ dự án giao 25/12, phiếu HD-0278 gửi phiên điều phối): mỗi bản chỉ duyệt MỘT lần ở `release`. Job Android dựng APK chưa ký, không khai Environment;
       một job ký `environment: release` chạy sau mọi job dựng: `apksigner` ký APK rồi `ky_mo_ta_goi.py` ký mô tả gói, mỗi secret chỉ vào đúng bước. Không gộp
       thẳng `ky-android` khi khoá còn ở job dựng (Gradle/pub thấy được cả khoá updater). Thứ tự: 👤 nạp keystore vào `release` (sửa `tools/day-khoa-ky-android.sh`
@@ -62,7 +64,7 @@
       bỏ `newDsl=false`/`builtInKotlin=false` trước AGP 10.
 - [ ] Phiếu mở mới 23/12: HD-0243 (dòng bản quyền), HD-0245 (đường dẫn website tiếng Anh + 301), HD-0248 (gỡ GitHub khỏi trang, hạn 31/01/2027).
       HD-0227 hết hiệu lực (ADR-0047 gỡ hẳn ủng hộ, #214). HD-0233/0234/0235 đi cùng HD-0148.
-- [ ] **ƯU TIÊN CAO - phiếu HD-0222** (ĐÃ VÁ #201; 24/12 thêm workflow theo dõi + vá lộ PIN trong lỗi + giới hạn tin nhắn, #217, workflow chạy thật xanh run 51572696471; CÒN phát hành bản vá, xem mục Kết quả của phiếu): rà 10 advisory đã công bố của LocalSend với mã còn giữ (vá hoặc ghi
+- [x] **Phiếu HD-0222 XONG 25/12, bản vá đã ra ở 26.12.2502** (ĐÃ VÁ #201; 24/12 thêm workflow theo dõi + vá lộ PIN trong lỗi + giới hạn tin nhắn, #217, workflow chạy thật xanh run 51572696471; xem mục Kết quả của phiếu): rà 10 advisory đã công bố của LocalSend với mã còn giữ (vá hoặc ghi
       "không ảnh hưởng: <lý do>"; mức cao chạm mã còn giữ ⇒ vá + phát hành theo `SECURITY.md`), rồi áp workflow theo dõi advisory (cần đồng bộ
       quy ước >= 13.100.0). Làm TRƯỚC trang Ủng hộ website và TRƯỚC bản phát hành kế. `logs/handover/20261216_HD-0222_*.md`.
 - [x] **Phiên 09/12/2026**: XD-0035 - chủ dự án chốt danh tính commit agent `Tsu MIND <291851597+tsumind-tsudev@users.noreply.github.com>`
