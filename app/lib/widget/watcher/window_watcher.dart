@@ -114,6 +114,11 @@ class _WindowWatcherState extends State<WindowWatcher> with WindowListener, Refe
   void onWindowFocus() {
     // call set state according to window_manager README
     setState(() {});
+
+    // lotus-share: cửa sổ có thể được tiến trình thứ hai hiện lại từ khay, không qua showFromTray().
+    if (checkPlatform([TargetPlatform.windows]) && ref.read(sleepProvider)) {
+      unawaited(showFromTray());
+    }
   }
 
   @override

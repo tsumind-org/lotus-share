@@ -36,6 +36,7 @@ import 'package:localsend_app/util/native/device_info_helper.dart';
 import 'package:localsend_app/util/native/macos_channel.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
 import 'package:localsend_app/util/native/tray_helper.dart';
+import 'package:localsend_app/util/native/windows_single_instance.dart';
 import 'package:localsend_app/util/notification_strings.dart';
 import 'package:localsend_app/util/ui/dynamic_colors.dart';
 import 'package:localsend_app/util/ui/snackbar.dart';
@@ -123,6 +124,12 @@ Future<RefenaContainer> preInit(List<String> args) async {
       exit(0); // Another instance does exist
     }
 
+    // lotus-share: bản kia có thể đang chạy mà máy chủ đã dừng (bị khoá chờ cập nhật, người dùng tự dừng).
+    final windowsIdentity = checkPlatform([TargetPlatform.windows]) ? persistenceService.getSecurityContext().certificateHash : null;
+    if (windowsIdentity != null && await claimWindowsInstance(windowsIdentity) == InstanceClaim.shownOther) {
+      exit(0);
+    }
+
     // initialize tray AFTER i18n has been initialized
     try {
       await initTray();
@@ -132,6 +139,9 @@ Future<RefenaContainer> preInit(List<String> args) async {
 
     // initialize size and position
     await WindowManager.instance.ensureInitialized();
+    if (windowsIdentity != null) {
+      markWindowsInstance(await windowManager.getId(), windowsIdentity);
+    }
     if (checkPlatformIsNotWaylandDesktop()) {
       await windowManager.setAlwaysOnTop(persistenceService.getAlwaysOnTop());
     }
