@@ -1,9 +1,9 @@
 {
-  "chupNgay": "16/12/2026",
+  "chupNgay": "25/12/2026",
   "nguon": "GitHub REST /repos/{owner}/{repo}/contributors + /releases; website/scripts/ban-quyen-github.mjs",
   "tacGia": {
     "ten": "TsuMIND",
-    "commit": 356
+    "commit": 394
   },
   "dongTacGia": {
     "repo": "localsend/localsend",
@@ -650,7 +650,7 @@
         },
         {
           "login": "ArtemChikolaev",
-          "ten": "Artem Chikolaev",
+          "ten": "Artem Dev",
           "commit": 1,
           "anh": "90254026.jpg",
           "hoSo": "https://github.com/ArtemChikolaev"
@@ -1651,7 +1651,7 @@
         },
         {
           "login": "theguy000",
-          "ten": "TheGuy",
+          "ten": "Istiak Mahmud",
           "commit": 1,
           "anh": "52881001.png",
           "hoSo": "https://github.com/theguy000"
@@ -1798,9 +1798,15 @@
   ],
   "phienBan": [
     {
+      "tag": "v26.12.2502",
+      "ngay": "25/12/2026",
+      "moiNhat": true,
+      "thuNghiem": false
+    },
+    {
       "tag": "v26.11.1901",
       "ngay": "19/11/2026",
-      "moiNhat": true,
+      "moiNhat": false,
       "thuNghiem": false
     },
     {

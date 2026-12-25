@@ -30,7 +30,8 @@
       tính, nhận tệp. Nháp 26.12.2501 giữ nguyên để đối chiếu, KHÔNG Publish. Nháp `v26.12.2502` (run
       51728709645) đã ký và kiểm: 32/32 mã băm + chứng thực nguồn gốc, 7/7 mô tả gói, `versionCode` 261225020-023, đúng chứng thư APK. Windows thật (thư mục riêng)
       và Android 14 máy ảo ĐẠT, gồm gửi từ Android qua chia sẻ `content://` và bộ chọn tệp. VirusTotal: chỉ bộ cài Windows x64 bị gắn cờ 3/74
-      (`docs/store/antivirus.md`). Còn: 👤 thử bộ cài đè bản theo máy (UAC) → 👤 Publish → 👤 duyệt `packages` ở linux-packages → (4).
+      (`docs/store/antivirus.md`). Chủ dự án thử bộ cài đè ổn và Publish 21:03 25/12. Scoop đã có
+      bản mới, mã băm khớp. PR nâng hai bản kê chỉ gộp SAU khi `pkg.tsumind.com` có bản mới (👤 duyệt `packages`). Còn: nộp báo nhầm trước 21:00 27/12, winget.
 - [ ] BẢN KẾ (chủ dự án giao 25/12, phiếu HD-0278 gửi phiên điều phối): mỗi bản chỉ duyệt MỘT lần ở `release`. Job Android dựng APK chưa ký, không khai Environment;
       một job ký `environment: release` chạy sau mọi job dựng: `apksigner` ký APK rồi `ky_mo_ta_goi.py` ký mô tả gói, mỗi secret chỉ vào đúng bước. Không gộp
       thẳng `ky-android` khi khoá còn ở job dựng (Gradle/pub thấy được cả khoá updater). Thứ tự: 👤 nạp keystore vào `release` (sửa `tools/day-khoa-ky-android.sh`
