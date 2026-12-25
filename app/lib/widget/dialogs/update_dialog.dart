@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -138,7 +139,7 @@ Future<void> _showUpdateDialog(
                   current: current,
                   exitApp: () => _exitForUpdate(ref),
                 ),
-                beforeInstall: () => _beforeInstall(modalContext, ref, buildOfVersion(latest)),
+                beforeInstall: ({required newApp}) => _beforeInstall(modalContext, ref, buildOfVersion(latest), newApp: newApp),
                 // App còn chạy mà cài không xong (huỷ, lỗi): bỏ dấu, lần mở sau không báo "chưa hoàn tất" sai.
                 onInstallAborted: () => ref.read(persistenceProvider).takeUpdateResume(),
               ),
@@ -154,7 +155,7 @@ bool _transferActive(Ref ref) {
 }
 
 /// Trước khi cài (ADR-0004 mục 2.7): đang gửi/nhận tệp thì hỏi; lưu tab đang mở để bản mới mở lại đúng chỗ.
-Future<bool> _beforeInstall(BuildContext context, Ref ref, int? targetBuild) async {
+Future<bool> _beforeInstall(BuildContext context, Ref ref, int? targetBuild, {required bool newApp}) async {
   if (_transferActive(ref) && context.mounted) {
     final strings = t.lotus.updateFlow;
     final go = await showDialog<bool>(
@@ -171,6 +172,9 @@ Future<bool> _beforeInstall(BuildContext context, Ref ref, int? targetBuild) asy
     if (go != true) {
       return false;
     }
+  }
+  if (newApp) {
+    return true; // app này không bị thay: không có gì để mở lại
   }
   if (checkPlatform([TargetPlatform.android])) {
     // Android 15+ chặn tự mở lại app sau khi cài: thông báo "chạm để mở lại" là đường duy nhất - xin quyền khi app còn ở trên cùng.
@@ -235,6 +239,7 @@ class _UpdateDialogState extends State<UpdateDialog> {
   void initState() {
     super.initState();
     _flow = widget.createFlow?.call()?..addListener(_changed);
+    unawaited(_flow?.detectNewApp());
   }
 
   void _changed() => setState(() {});
@@ -263,6 +268,9 @@ class _UpdateDialogState extends State<UpdateDialog> {
 
   String _installingText() {
     final s = t.lotus.updateFlow;
+    if (_flow?.installsNewApp ?? false) {
+      return s.installingNewApp;
+    }
     return switch (widget.channel) {
       UpdateChannel.scoop => s.installingScoop,
       UpdateChannel.androidApk => s.installingAndroid,
@@ -297,6 +305,18 @@ class _UpdateDialogState extends State<UpdateDialog> {
         ];
       case UpdatePhase.downloading:
         actions = [TextButton(onPressed: flow!.cancel, child: Text(t.general.cancel))];
+      case UpdatePhase.confirmNewApp:
+        actions = [
+          exportButton,
+          manualButton,
+          FilledButton(onPressed: flow!.start, child: Text(strings.newAppInstall)),
+        ];
+      case UpdatePhase.newAppInstalled:
+        actions = [
+          exportButton,
+          TextButton(onPressed: () async => openOwnAppDetailsAndroid(), child: Text(strings.newAppRemoveOld)),
+          FilledButton(onPressed: flow!.openNewApp, child: Text(strings.newAppOpen)),
+        ];
       case UpdatePhase.installing:
         actions = [
           if (flow!.canRetryInstall) ...[
@@ -329,7 +349,11 @@ class _UpdateDialogState extends State<UpdateDialog> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(body),
+              Text(switch (phase) {
+                UpdatePhase.confirmNewApp => strings.newAppConfirm,
+                UpdatePhase.newAppInstalled => strings.newAppInstalled,
+                _ => body,
+              }),
               if (phase == UpdatePhase.idle && widget.previousIncomplete) ...[
                 const SizedBox(height: 16),
                 Text(strings.previousIncomplete),

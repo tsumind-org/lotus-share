@@ -26,6 +26,27 @@ Future<void> moveAppToBackAndroid() => _methodChannel.invokeMethod<void>('moveTo
 /// Kiến trúc của gói cập nhật cho máy này (`arm64`/`armv7`/`x64`); `null` ⇒ không tự cài được.
 Future<String?> getUpdateArchAndroid() => _methodChannel.invokeMethod<String>('getUpdateArch');
 
+/// Gói đã tải là gì so với app đang chạy (ADR-0004 mục 2.10).
+enum AndroidUpdateKind {
+  /// Cài đè chính app.
+  self,
+
+  /// Lotus Share mang tên gói mới: cài thành ứng dụng thứ hai, dữ liệu không tự sang.
+  successor,
+}
+
+/// `null` ⇒ gói không qua phép kiểm lần hai.
+Future<AndroidUpdateKind?> inspectUpdateAndroid(String path) async =>
+    AndroidUpdateKind.values.asNameMap()[await _methodChannel.invokeMethod<String>('inspectUpdate', {'path': path})];
+
+/// Lotus Share mang tên gói mới, đúng chứng thư, đã có trên máy.
+Future<bool> isSuccessorInstalledAndroid() async => await _methodChannel.invokeMethod<bool>('isSuccessorInstalled') ?? false;
+
+Future<bool> openSuccessorAndroid() async => await _methodChannel.invokeMethod<bool>('openSuccessor') ?? false;
+
+/// Trang thông tin ứng dụng của Android, nơi có nút Gỡ cài đặt.
+Future<bool> openOwnAppDetailsAndroid() async => await _methodChannel.invokeMethod<bool>('openOwnAppDetails') ?? false;
+
 /// Giao gói đã kiểm (đường dẫn và SHA-256 lấy từ `RsUpdateEvent.ready`) cho `PackageInstaller` (ADR-0004 mục 2.6).
 Future<AndroidInstallResult> installUpdateAndroid({required String path, required String sha256}) async {
   try {

@@ -50,6 +50,31 @@ void main() {
     }
   });
 
+  test('loại gói: đúng ba giá trị của Kotlin, giá trị lạ ⇒ null (không cài)', () async {
+    final cases = {'self': AndroidUpdateKind.self, 'successor': AndroidUpdateKind.successor, null: null, 'la': null};
+    final kotlin = File(_kotlin).readAsStringSync();
+    for (final entry in cases.entries) {
+      mock((call) async {
+        expect(call.method, 'inspectUpdate');
+        expect(call.arguments, {'path': 'p'});
+        return entry.key;
+      });
+      expect(await inspectUpdateAndroid('p'), entry.value);
+      if (entry.value != null) {
+        expect(kotlin, contains('"${entry.key}"'));
+      }
+    }
+  });
+
+  test('mọi lệnh gọi sang Kotlin đều có ở MainActivity', () {
+    final activity = File('android/app/src/main/kotlin/org/localsend/localsend_app/MainActivity.kt').readAsStringSync();
+    final methods = RegExp(r"invokeMethod<\w+>\('(\w+)'").allMatches(File('lib/util/native/android_installer.dart').readAsStringSync());
+    expect(methods.length, greaterThanOrEqualTo(7));
+    for (final m in methods) {
+      expect(activity, contains('"${m.group(1)}" ->'));
+    }
+  });
+
   test('vân tay chứng thư ghim trong Kotlin trùng release-lotus.yml', () {
     final pinned = RegExp(r'PINNED_CERT_SHA256 = "([0-9a-f]{64})"').firstMatch(File(_kotlin).readAsStringSync())?.group(1);
     final workflow = File('../.github/workflows/release-lotus.yml').readAsStringSync();

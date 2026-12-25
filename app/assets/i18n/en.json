@@ -621,7 +621,13 @@
       "transferBody": "Updating will stop the file transfer in progress. Do you want to wait until it finishes?",
       "transferWait": "Wait",
       "transferUpdate": "Update anyway",
-      "previousIncomplete": "The previous update did not finish. You are still using the old version; try again or download manually."
+      "previousIncomplete": "The previous update did not finish. You are still using the old version; try again or download manually.",
+      "installingNewApp": "Confirm the installation on the Android screen.",
+      "newAppConfirm": "From this version on, Lotus Share installs as a new app next to the one you are using. Favorite devices and settings do not move over by themselves: tap Export data first to save them to a file, then install the new app. Receive history cannot be moved, and devices that saved this one need to add it again.",
+      "newAppInstall": "Install new app",
+      "newAppInstalled": "The new app is on this device. Open it, go to Settings > Back up to a file > Import and choose the exported file. Once restored, come back here to remove the old app. If you have not exported your data yet, do so before removing it.",
+      "newAppOpen": "Open new app",
+      "newAppRemoveOld": "Remove old app"
     },
     "unofficial": {
       "title": "Unofficial version",
