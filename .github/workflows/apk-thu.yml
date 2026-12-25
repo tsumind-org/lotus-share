@@ -1,0 +1,63 @@
+# Dựng APK bản phát hành (không ký bằng khoá thật) khi đổi phụ thuộc hoặc mã Android.
+# ci.yml không dựng Android nên gói đòi compileSdk/AGP mới vẫn xanh ở PR rồi mới gãy lúc phát hành.
+name: APK thử
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - pubspec.lock
+      - pubspec.yaml
+      - app/pubspec.yaml
+      - app/android/**
+      - Cargo.lock
+      - packages/**/Cargo.toml
+      - packages/localsend_isolates/rust_builder/**
+      - packages/vendor/**
+      - support/scripts/**
+      - .github/workflows/apk-thu.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apk-thu-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    name: Dựng APK (không ký thật)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      FLUTTER_VERSION: '3.50.3'
+      FLUTTER_COMMIT: '493b58a7f990b9f69491a0116208c713946ece77'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Bỏ phụ thuộc độc quyền, như bản phát hành
+        run: sh support/scripts/remove_proprietary_dependencies.sh
+      - name: Cài Flutter (ghim tag + commit)
+        run: |
+          git clone --depth 1 -b "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$FLUTTER_COMMIT"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      # Khoá sinh tại chỗ, chỉ sống trong máy chạy này. MUST NOT dùng secret ký ở workflow của PR.
+      - name: Khoá ký tạm
+        run: |
+          set -euo pipefail
+          umask 077
+          pw="$(openssl rand -hex 16)"
+          "$JAVA_HOME_21_X64/bin/keytool" -genkeypair -keystore "$RUNNER_TEMP/thu.jks" -storepass "$pw" -keypass "$pw" \
+            -alias thu -keyalg RSA -keysize 2048 -validity 1 -dname CN=thu
+          printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=thu\nstoreFile=%s\n' "$pw" "$pw" "$RUNNER_TEMP/thu.jks" > app/android/key.properties
+      - name: Dựng APK arm64
+        working-directory: app
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          flutter config --no-analytics
+          flutter pub get
+          flutter build apk --release --target-platform android-arm64
+          ls -l build/app/outputs/flutter-apk/app-release.apk
