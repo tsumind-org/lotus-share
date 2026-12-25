@@ -1,5 +1,5 @@
 // lotus-share: khoá ứng dụng phải dừng cả việc chạy ngoài lớp phủ (APP_INTEGRITY.md 2.2.1). Phần khám phá thiết bị ở isolate:
-// `packages/localsend_isolates/test/task/discovery/discovery_stop_test.dart`.
+// `packages/localsend_isolates/test/task/discovery/discovery_lifecycle_test.dart`.
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';

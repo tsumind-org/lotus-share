@@ -38,15 +38,15 @@
       một job ký `environment: release` chạy sau mọi job dựng: `apksigner` ký APK rồi `ky_mo_ta_goi.py` ký mô tả gói, mỗi secret chỉ vào đúng bước. Không gộp
       thẳng `ky-android` khi khoá còn ở job dựng (Gradle/pub thấy được cả khoá updater). Thứ tự: 👤 nạp keystore vào `release` (sửa `tools/day-khoa-ky-android.sh`
       cho nhận tên Environment) → PR, rà opus → phát hành thật, khớp chứng thư → 👤 xoá `ky-android`. Không làm khi còn bản nháp chờ Publish.
-- [ ] BẢN KẾ (thử Android máy ảo 25/12): lượt dò thiết bị đầu sau khi khởi động lại đôi lúc không thấy gì tới khi bấm tìm lại. Đo lặp 16 lần mỗi bản:
-      26.11.1901 bị 1, 26.12.2502 bị 0; nhưng 26.12.2502 đã gặp ở lượt thử gửi tệp (run 51771407712, 51772703636). Không phải lỗi mới, chưa rõ nguyên nhân.
-      Nghi (đọc mã 26/12, chưa kiểm chứng): lượt quét đầu tới trước khi khám phá khởi động xong thì bị bỏ qua (`discovery.dart`, "skipping staged discovery").
+- [x] BẢN KẾ (thử Android máy ảo 25/12): lượt dò đầu sau khi khởi động đôi lúc không thấy gì (run 51771407712, 51772703636). Sửa 26/12: lượt quét tới
+      trước khi khám phá khởi động xong bị bỏ qua, nhất là khi chia sẻ tệp mở thẳng tab Gửi; quét ngay sau đổi mạng thì chạy trên bản đang đóng, mất
+      kết quả. Nay lượt quét chờ tối đa 10 giây (`discovery.dart`). Còn: đo lặp lại trên máy ảo ở bản phát hành kế.
 - [x] BẢN KẾ (rà opus #241): Windows nhận ra bản đang chạy cả khi máy chủ đã dừng, và khi mở hai lần gần như cùng lúc (`windows_single_instance.dart`: tên
       `Local\` theo vân tay chứng chỉ + đánh dấu cửa sổ). Thử Windows thật 25/12: 5/5 ca đạt, 26.12.2502 trượt 2 ca. Còn thử ở bản phát hành kế: cập nhật một chạm,
       cửa sổ lên trước mặt khi người dùng tự bấm biểu tượng (mở bằng script thì Windows không cho giành tiêu điểm).
 - [x] BẢN KẾ (26/12): khoá dừng cả việc chạy ngoài lớp phủ theo APP_INTEGRITY 2.2.1 (`app_lock.dart`, `appLockProvider`): phiên gửi/nhận, cổng nhận tệp,
       khám phá thiết bị, chia sẻ, kéo thả, dán, mở kèm tệp, bộ chọn tệp; kiểm bản kê đã lưu trước khi mở cổng. Test `app_lock_test.dart`,
-      `discovery_stop_test.dart`. Còn thử ở bản phát hành kế trên máy thật: chia sẻ vào ứng dụng đang khoá (Android), cổng UDP 53420 đóng (Windows).
+      `discovery_lifecycle_test.dart`. Còn thử ở bản phát hành kế trên máy thật: chia sẻ vào ứng dụng đang khoá (Android), cổng UDP 53420 đóng (Windows).
 - [x] BẢN KẾ (ADR-0004 mục 2.9, 25/12): ứng dụng đọc bản kê chung có chữ ký (`update/versions.rs`), lưu bản gần nhất, kiểm lại sau 30 phút ở nền/6 giờ
       (`update_gate.dart`); đang truyền tệp thì chờ xong mới khoá; máy chủ bị khoá thì không trang nào bật lại được. Bỏ `toiThieu` ở ứng dụng. Còn thử ở bản
       phát hành kế: Windows + Android thật, để app chạy qua lúc nâng bản kê.
