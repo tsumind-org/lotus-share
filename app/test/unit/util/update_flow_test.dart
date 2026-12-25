@@ -422,11 +422,12 @@ void main() {
       expect(find.text(t.lotus.updateRequired.export), findsOneWidget);
       expect(backend.installs, isEmpty);
       await tester.tap(find.text(s.newAppInstall));
-      await tester.pump();
+      // Huỷ lượt nghe tải và `installResult` trả future của zone gốc: `pump` không chạy được phần sau nó.
+      await tester.runAsync(() => _settle());
       await tester.pump(const Duration(milliseconds: 1));
       expect(find.text(s.installingNewApp), findsOneWidget);
       backend.installResult.complete(UpdateInstallOutcome.started);
-      await tester.pump();
+      await tester.runAsync(() => _settle());
       await tester.pump();
       expect(find.text(s.newAppInstalled), findsOneWidget);
       expect(find.text(s.newAppRemoveOld), findsOneWidget);
