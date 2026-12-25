@@ -112,8 +112,9 @@ Nghiệm thu: website build + a11y + theme 0 lỗi; `check-hosts.sh lotus` đạ
       ID Linux/macOS giữ); khoá ký/updater/keystore không đổi (`git diff` rỗng)
 - [x] Android A - bản cầu nối (26/12/2026, nhánh `feat/tm7b-android-cau-noi`, ADR-0004 mục 2.10): tên gói mới đọc từ APK đã ký, không thêm trường ở
       `phien-ban.json`; modal: Xuất dữ liệu → Cài bản mới → Mở bản mới → Gỡ bản cũ. Không có "Để sau" vì có bản mới là khoá (APP_INTEGRITY I2).
-      Còn thử trên máy ảo TRƯỚC khi phát hành bản có Android A (sai ở bản A thì bản B không sửa được): cài, huỷ, bỏ màn xác nhận 60 giây,
-      về nền lúc đang ghi phiên, mở bản mới, gỡ bản cũ. Thấp, để sau: hỏi lại khi bấm Gỡ bản cũ mà chưa xuất dữ liệu
+      Thử trên máy ảo Android 14 + 16 ĐẠT 26/12 (run 51838470475, 8/8): cài, huỷ, bỏ màn xác nhận 60 giây, về nền ngay sau khi bấm cài, mở bản mới, gỡ
+      bản cũ, gói giả trùng tên ký khoá lạ, chưa cho phép nguồn cài, cập nhật thường cùng tên gói. Sửa một lỗi: Thử lại đưa màn cài cũ của Android lên
+      (#253). Thấp, để sau: hỏi lại khi bấm Gỡ bản cũ mà chưa xuất dữ liệu
 - [ ] Android B - đổi `applicationId` `com.tsumind.lotusshare` (cùng keystore, `ANDROID_CERT_SHA256` không đổi) ở bản phát hành SAU bản có Android A;
       app mới thấy gói cũ ⇒ nhắc một lần nhập Sao lưu + gỡ bản cũ; ghi chú phát hành + trang Tải về dặn máy chưa qua bản cầu nối xuất dữ liệu trước
 - [ ] 👤 Cửa hàng: listing mới nếu đổi `applicationId` (không tự gỡ listing cũ)
