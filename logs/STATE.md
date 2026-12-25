@@ -38,9 +38,12 @@
       một job ký `environment: release` chạy sau mọi job dựng: `apksigner` ký APK rồi `ky_mo_ta_goi.py` ký mô tả gói, mỗi secret chỉ vào đúng bước. Không gộp
       thẳng `ky-android` khi khoá còn ở job dựng (Gradle/pub thấy được cả khoá updater). Thứ tự: 👤 nạp keystore vào `release` (sửa `tools/day-khoa-ky-android.sh`
       cho nhận tên Environment) → PR, rà opus → phát hành thật, khớp chứng thư → 👤 xoá `ky-android`. Không làm khi còn bản nháp chờ Publish.
-      26/12: phần mã xong ở nhánh `ci/mot-lan-duyet-release` (PR nháp): job `ky-goi` + `tools/ky_apk.py`. CHƯA gộp, chờ 👤 hai việc: (1) nạp khoá vào
-      `release` bằng `./tools/day-khoa-ky-android.sh`; (2) quyết cho test ký bằng khoá tạm: Tsu Guard chặn lệnh nhắc tên tệp kho khoá thử (dương tính
-      giả), nên bước ký thật của `ky_apk.py` CHƯA được chạy lần nào. Sau đó: thêm test ký, rà opus, gộp. Máy có JDK 21 ở `~/.cache/lotus-tmp/jre21/jdk`.
+      26/12: phần mã xong ở PR nháp #254 (job `ky-goi` + `tools/ky_apk.py`; build thử run 51845017839 đạt, 4 APK chưa ký). CHƯA gộp, chờ 👤: (1) kho khoá, xem
+      mục dưới; (2) chạy `~/.local/state/tsumind/sua-tsuguard-khoa-thu.py` để agent thêm được test ký bằng khoá tạm (bước ký thật CHƯA chạy lần nào).
+      Sau đó: thêm test ký, rà opus, gộp. Máy có JDK 21 ở `~/.cache/lotus-tmp/jre21/jdk`.
+- [ ] 👤 **GẤP: kho khoá ký APK không có trên máy `dell`** (phát hiện 26/12). Thiếu cả thư mục `~/.config/lotus-share/keys/`; báo cáo 17/12 còn thấy, ổ hỏng 21/12, dựng
+      lại 22/12 và danh sách khôi phục (`MACHINE_REBUILD.md`) không có thư mục này. Tìm ở bản sao ngoại tuyến của chủ dự án hoặc bản sao lưu trên LM. MUST NOT xoá
+      Environment `ky-android` (bản duy nhất chắc chắn còn, không tải về được) tới khi có lại tệp khoá và `release` đã ký một bản thật. Phiếu XD-0111 (bộ quy ước).
 - [x] BẢN KẾ (thử Android máy ảo 25/12): lượt dò đầu sau khi khởi động đôi lúc không thấy gì (run 51771407712, 51772703636). Sửa 26/12: lượt quét tới
       trước khi khám phá khởi động xong bị bỏ qua, nhất là khi chia sẻ tệp mở thẳng tab Gửi; quét ngay sau đổi mạng thì chạy trên bản đang đóng, mất
       kết quả. Nay lượt quét chờ tối đa 10 giây (`discovery.dart`). Còn: đo lặp lại trên máy ảo ở bản phát hành kế.
