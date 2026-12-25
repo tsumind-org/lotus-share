@@ -1709,6 +1709,20 @@ class _Translations$lotus$updateFlow$vi extends Translations$lotus$updateFlow$en
   String get transferUpdate => 'Vẫn cập nhật';
   @override
   String get previousIncomplete => 'Lần cập nhật trước chưa hoàn tất. Bạn vẫn đang dùng bản cũ; hãy thử lại hoặc tải thủ công.';
+  @override
+  String get installingNewApp => 'Hãy xác nhận cài đặt trên màn hình của Android.';
+  @override
+  String get newAppConfirm =>
+      'Từ phiên bản này, Lotus Share được cài thành một ứng dụng mới bên cạnh bản đang dùng. Thiết bị yêu thích và cài đặt không tự chuyển sang: hãy bấm Xuất dữ liệu trước để lưu ra tệp, rồi cài bản mới. Tên thiết bị, mã PIN, danh sách mạng và thư mục lưu không có trong tệp nên phải đặt lại ở bản mới; lịch sử nhận không chuyển được, và thiết bị khác đã lưu máy này sẽ cần thêm lại.';
+  @override
+  String get newAppInstall => 'Cài bản mới';
+  @override
+  String get newAppInstalled =>
+      'Bản mới đã có trên máy. Hãy mở bản mới, vào Cài đặt > Sao lưu ra tệp > Nhập từ tệp và chọn tệp đã xuất. Hãy đặt lại mã PIN và danh sách mạng nếu bạn đang dùng, rồi quay lại đây để gỡ bản cũ. Nếu chưa xuất dữ liệu, hãy xuất trước khi gỡ.';
+  @override
+  String get newAppOpen => 'Mở bản mới';
+  @override
+  String get newAppRemoveOld => 'Gỡ bản cũ';
 }
 
 // Path: lotus.unofficial

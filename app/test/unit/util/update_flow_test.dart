@@ -6,6 +6,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:localsend_app/gen/strings.g.dart';
+import 'package:localsend_app/util/native/android_installer.dart';
 import 'package:localsend_app/util/update_channel.dart';
 import 'package:localsend_app/util/update_flow.dart';
 import 'package:localsend_app/widget/dialogs/update_dialog.dart';
@@ -17,6 +18,9 @@ class _FakeBackend implements UpdateBackend {
   var cancelled = 0;
   var disposed = false;
   Completer<UpdateInstallOutcome> installResult = Completer();
+  FutureOr<AndroidUpdateKind?> Function() kind = () => AndroidUpdateKind.self;
+  var newAppInstalled = false;
+  var opened = 0;
 
   StreamController<RsUpdateEvent> get last => downloads.last;
 
@@ -37,6 +41,18 @@ class _FakeBackend implements UpdateBackend {
   }
 
   @override
+  Future<AndroidUpdateKind?> inspect(RsUpdateEvent_Ready ready) async => kind();
+
+  @override
+  Future<bool> isNewAppInstalled() async => newAppInstalled;
+
+  @override
+  Future<bool> openNewApp() async {
+    opened++;
+    return newAppInstalled;
+  }
+
+  @override
   void dispose() => disposed = true;
 }
 
@@ -51,13 +67,15 @@ void main() {
   late _FakeBackend backend;
   var allow = true;
   var asked = 0;
+  bool? askedNewApp;
 
   UpdateFlow flowFor(UpdateChannel channel) => UpdateFlow(
     backend: backend,
     channel: channel,
     retryInstallDelay: Duration.zero,
-    beforeInstall: () async {
+    beforeInstall: ({required newApp}) async {
       asked++;
+      askedNewApp = newApp;
       return allow;
     },
   );
@@ -169,7 +187,7 @@ void main() {
       final flow = UpdateFlow(
         backend: backend,
         channel: UpdateChannel.androidApk,
-        beforeInstall: () async => true,
+        beforeInstall: ({required newApp}) async => true,
         onInstallAborted: () async => aborted++,
       );
       await flow.start();
@@ -219,7 +237,7 @@ void main() {
     });
 
     test('Android còn đang chép gói ⇒ chưa cho Thử lại', () async {
-      final flow = UpdateFlow(backend: backend, channel: UpdateChannel.androidApk, beforeInstall: () async => true);
+      final flow = UpdateFlow(backend: backend, channel: UpdateChannel.androidApk, beforeInstall: ({required newApp}) async => true);
       await flow.start();
       backend.last.add(_ready);
       await _settle();
@@ -237,8 +255,137 @@ void main() {
     });
   });
 
+  // TM7b Android A (ADR-0004 mục 2.10): gói mang tên mới cài thành ứng dụng thứ hai.
+  group('chuyển sang ứng dụng mang tên mới', () {
+    Future<UpdateFlow> toConfirm() async {
+      backend.kind = () => AndroidUpdateKind.successor;
+      final flow = flowFor(UpdateChannel.androidApk);
+      await flow.start();
+      backend.last.add(_ready);
+      await _settle();
+      return flow;
+    }
+
+    test('gói cài đè chính app ⇒ cài ngay, không hỏi thêm', () async {
+      final flow = flowFor(UpdateChannel.androidApk);
+      await flow.start();
+      backend.last.add(_ready);
+      await _settle();
+      expect(backend.installs, [_ready]);
+      expect(askedNewApp, isFalse);
+      expect(flow.installsNewApp, isFalse);
+    });
+
+    test('gói tên mới ⇒ dừng chờ người dùng; bấm cài ⇒ cài đúng gói đó ⇒ báo đã có bản mới', () async {
+      final flow = await toConfirm();
+      expect(flow.phase, UpdatePhase.confirmNewApp);
+      expect(backend.installs, isEmpty);
+      await flow.start();
+      await _settle();
+      expect(askedNewApp, isTrue);
+      expect(backend.downloads.length, 1);
+      expect(backend.installs, [_ready]);
+      backend.installResult.complete(UpdateInstallOutcome.started);
+      await _settle();
+      expect(flow.phase, UpdatePhase.newAppInstalled);
+      await flow.start();
+      expect(backend.downloads.length, 1);
+      expect(backend.installs.length, 1);
+    });
+
+    test('huỷ màn xác nhận ⇒ lỗi + Thử lại; báo huỷ nhưng máy đã có bản mới ⇒ coi như xong', () async {
+      final flow = await toConfirm();
+      await flow.start();
+      await _settle();
+      backend.installResult.complete(UpdateInstallOutcome.cancelled);
+      await _settle();
+      expect(flow.failure, UpdateFailure.installCancelled);
+      backend
+        ..installResult = Completer()
+        ..newAppInstalled = true;
+      await flow.start();
+      await _settle();
+      backend.installResult.complete(UpdateInstallOutcome.cancelled);
+      await _settle();
+      expect(flow.phase, UpdatePhase.newAppInstalled);
+    });
+
+    test('chọn Đợi xong khi đang truyền tệp ⇒ về bước xác nhận, không cài', () async {
+      final flow = await toConfirm();
+      allow = false;
+      await flow.start();
+      await _settle();
+      expect(flow.phase, UpdatePhase.confirmNewApp);
+      expect(backend.installs, isEmpty);
+    });
+
+    test('gói không qua phép kiểm hoặc kênh lỗi ⇒ không cài, Thử lại tải lại từ đầu', () async {
+      for (final (kind, failure) in [
+        (() => null, UpdateFailure.integrity),
+        (() => throw StateError('kênh'), UpdateFailure.installFailed),
+      ]) {
+        backend = _FakeBackend()..kind = kind;
+        final flow = flowFor(UpdateChannel.androidApk);
+        await flow.start();
+        backend.last.add(_ready);
+        await _settle();
+        expect(flow.failure, failure);
+        expect(backend.installs, isEmpty);
+        await flow.start();
+        expect(backend.downloads.length, 2);
+      }
+    });
+
+    test('mở modal khi bản mới đã cài ⇒ không tải lại; bản mới đã bị gỡ ⇒ về trạng thái đầu', () async {
+      backend.newAppInstalled = true;
+      final flow = flowFor(UpdateChannel.androidApk);
+      await flow.detectNewApp();
+      expect(flow.phase, UpdatePhase.newAppInstalled);
+      await flow.openNewApp();
+      expect(backend.opened, 1);
+      expect(flow.phase, UpdatePhase.newAppInstalled);
+      backend.newAppInstalled = false;
+      await flow.openNewApp();
+      expect(flow.phase, UpdatePhase.idle);
+    });
+
+    test('Hủy lúc đang đọc gói rồi bấm lại ⇒ vẫn phải qua bước xác nhận', () async {
+      final slow = Completer<AndroidUpdateKind?>();
+      backend.kind = () => slow.future;
+      final flow = flowFor(UpdateChannel.androidApk);
+      await flow.start();
+      backend.last.add(_ready);
+      await _settle();
+      flow.cancel();
+      expect(flow.phase, UpdatePhase.idle);
+      slow.complete(AndroidUpdateKind.successor);
+      await _settle();
+      expect(flow.phase, UpdatePhase.idle);
+      await flow.start();
+      expect(backend.downloads.length, 2);
+      backend.last.add(_ready);
+      await _settle();
+      expect(flow.phase, UpdatePhase.confirmNewApp);
+      expect(backend.installs, isEmpty);
+    });
+
+    test('đang chờ xác nhận hoặc lỗi mà người dùng tự cài bản mới ⇒ nhận ra khi quay lại', () async {
+      final flow = await toConfirm();
+      backend.newAppInstalled = true;
+      await flow.detectNewApp();
+      expect(flow.phase, UpdatePhase.newAppInstalled);
+    });
+
+    test('Windows không hỏi về ứng dụng mang tên mới', () async {
+      backend.newAppInstalled = true;
+      final flow = flowFor(UpdateChannel.innoUser);
+      await flow.detectNewApp();
+      expect(flow.phase, UpdatePhase.idle);
+    });
+  });
+
   group('UpdateDialog', () {
-    Future<void> pump(WidgetTester tester, {UpdateFlow Function()? createFlow}) async {
+    Future<void> pump(WidgetTester tester, {UpdateFlow Function()? createFlow, UpdateChannel channel = UpdateChannel.innoUser}) async {
       await tester.runAsync(() => LocaleSettings.setLocale(AppLocale.vi));
       await tester.pumpWidget(
         TranslationProvider(
@@ -247,7 +394,7 @@ void main() {
               body: UpdateDialog(
                 current: '26.11.1901',
                 latest: '26.12.1501',
-                channel: createFlow == null ? UpdateChannel.manual : UpdateChannel.innoUser,
+                channel: createFlow == null ? UpdateChannel.manual : channel,
                 createFlow: createFlow,
               ),
             ),
@@ -287,6 +434,53 @@ void main() {
       expect(find.text(s.errorNetwork), findsOneWidget);
       expect(find.text(s.retry), findsOneWidget);
       expect(find.text(s.manual), findsOneWidget);
+    });
+
+    testWidgets('gói tên mới: nhắc xuất dữ liệu trước, cài xong ⇒ Mở bản mới + Gỡ bản cũ', (tester) async {
+      backend.kind = () => AndroidUpdateKind.successor;
+      await pump(tester, createFlow: () => flowFor(UpdateChannel.androidApk), channel: UpdateChannel.androidApk);
+      final s = t.lotus.updateFlow;
+      await tester.tap(find.text(s.updateNow));
+      await tester.pump();
+      backend.last.add(_ready);
+      await tester.pump();
+      await tester.pump();
+      expect(find.text(s.newAppConfirm), findsOneWidget);
+      expect(find.text(t.lotus.updateRequired.export), findsOneWidget);
+      expect(backend.installs, isEmpty);
+      await tester.tap(find.text(s.newAppInstall));
+      // Huỷ lượt nghe tải và `installResult` trả future của zone gốc: `pump` không chạy được phần sau nó.
+      await tester.runAsync(() => _settle());
+      await tester.pump(const Duration(milliseconds: 1));
+      expect(find.text(s.installingNewApp), findsOneWidget);
+      backend.installResult.complete(UpdateInstallOutcome.started);
+      await tester.runAsync(() => _settle());
+      await tester.pump();
+      expect(find.text(s.newAppInstalled), findsOneWidget);
+      expect(find.text(s.newAppRemoveOld), findsOneWidget);
+      expect(find.text(t.lotus.updateRequired.export), findsOneWidget);
+      await tester.tap(find.text(s.newAppOpen));
+      await tester.pump();
+      expect(backend.opened, 1);
+    });
+
+    testWidgets('màn thấp, chữ lớn ⇒ lời nhắc dữ liệu cuộn được, không tràn', (tester) async {
+      tester.view
+        ..physicalSize = const Size(640, 360)
+        ..devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      backend.kind = () => AndroidUpdateKind.successor;
+      late UpdateFlow flow;
+      await pump(tester, createFlow: () => flow = flowFor(UpdateChannel.androidApk), channel: UpdateChannel.androidApk);
+      unawaited(flow.start());
+      await tester.pump();
+      backend.last.add(_ready);
+      await tester.pump();
+      await tester.pump();
+      expect(find.text(t.lotus.updateFlow.newAppConfirm), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('kênh không tự cập nhật ⇒ chỉ Tải bản mới', (tester) async {

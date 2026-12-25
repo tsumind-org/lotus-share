@@ -194,6 +194,26 @@ class MainActivity : FlutterActivity() {
 
                 "getSelfSignature" -> result.success(UpdateInstaller.selfSignature(this))
 
+                "inspectUpdate" -> {
+                    val path = call.argument<String>("path")
+                    if (path == null) {
+                        result.error("INVALID_ARGUMENT", "Missing path", null)
+                    } else {
+                        UpdateInstaller.inspect(this, path) { kind -> result.success(kind) }
+                    }
+                }
+
+                "isSuccessorInstalled" -> result.success(UpdateInstaller.successorInstalled(this))
+
+                "openSuccessor" -> result.success(UpdateInstaller.openSuccessor(this))
+
+                // Trang thông tin ứng dụng của Android, có nút Gỡ cài đặt (không cần quyền REQUEST_DELETE_PACKAGES).
+                "openOwnAppDetails" -> result.success(
+                    runCatching {
+                        startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
+                    }.isSuccess,
+                )
+
                 "installUpdate" -> {
                     val path = call.argument<String>("path")
                     val sha256 = call.argument<String>("sha256")

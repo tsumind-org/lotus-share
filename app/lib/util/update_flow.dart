@@ -52,6 +52,13 @@ abstract class UpdateBackend {
   /// Giao gói đã kiểm ([ready] = `null` với Scoop) cho trình cài của nền tảng.
   Future<UpdateInstallOutcome> install(RsUpdateEvent_Ready? ready);
 
+  /// Android: gói cài đè chính app hay là Lotus Share mang tên gói mới; `null` ⇒ gói không qua phép kiểm.
+  Future<AndroidUpdateKind?> inspect(RsUpdateEvent_Ready ready);
+
+  /// Android: Lotus Share mang tên gói mới đã có trên máy.
+  Future<bool> isNewAppInstalled();
+  Future<bool> openNewApp();
+
   /// Rời modal: huỷ lượt tải còn chạy, thả gói đang giữ.
   void dispose();
 }
@@ -77,7 +84,18 @@ UpdateFailure? failureOfInstall(UpdateInstallOutcome o) => switch (o) {
   UpdateInstallOutcome.failed => UpdateFailure.installFailed,
 };
 
-enum UpdatePhase { idle, downloading, installing, failed }
+enum UpdatePhase {
+  idle,
+  downloading,
+
+  /// Gói đã kiểm là ứng dụng mang tên mới: nói rõ dữ liệu không tự sang, chờ người dùng xuất sao lưu rồi bấm cài.
+  confirmNewApp,
+  installing,
+
+  /// Ứng dụng mang tên mới đã có trên máy: mở nó, rồi gỡ bản này.
+  newAppInstalled,
+  failed,
+}
 
 /// Máy trạng thái của modal (ADR-0004 mục 2.7): Cập nhật ngay ⇒ tải (%, Huỷ) ⇒ cài; lỗi ⇒ một câu + Thử lại + Tải thủ công.
 ///
@@ -87,8 +105,8 @@ class UpdateFlow extends ChangeNotifier {
   final UpdateBackend backend;
   final UpdateChannel channel;
 
-  /// Gọi ngay trước bước cài: hỏi khi đang gửi/nhận tệp, lưu màn hình để mở lại. `false` ⇒ dừng, về trạng thái đầu.
-  final Future<bool> Function() beforeInstall;
+  /// Gọi ngay trước bước cài: hỏi khi đang gửi/nhận tệp, lưu màn hình để mở lại (trừ khi `newApp`). `false` ⇒ dừng, về trạng thái trước.
+  final Future<bool> Function({required bool newApp}) beforeInstall;
 
   /// Android: chờ chừng này mới hiện Thử lại khi đang cài - sớm hơn thì lớp cài còn chép APK và chỉ trả "bận".
   final Duration retryInstallDelay;
@@ -113,6 +131,7 @@ class UpdateFlow extends ChangeNotifier {
   RsUpdateEvent_Ready? _ready;
   Timer? _retryTimer;
   bool _retryInstallAllowed = false;
+  bool _newApp = false;
   bool _disposed = false;
 
   UpdatePhase get phase => _phase;
@@ -135,9 +154,73 @@ class UpdateFlow extends ChangeNotifier {
   /// Có nút Thử lại khi đang cài: Android chặn im lặng màn xác nhận khi app ở nền, lượt cài treo tới khi thử lại (rà #175).
   bool get canRetryInstall => _phase == UpdatePhase.installing && _retryInstallAllowed && _ready != null;
 
-  /// Cập nhật ngay / Thử lại.
+  /// Đang chuyển sang ứng dụng mang tên mới (đổi lời nhắc lúc cài).
+  bool get installsNewApp => _newApp;
+
+  /// Mở modal hoặc quay lại app: ứng dụng mang tên mới đã có trên máy (app này bị dừng giữa chừng, hoặc cài tay) ⇒ không tải lại.
+  Future<void> detectNewApp() async {
+    bool waiting() => _phase == UpdatePhase.idle || _phase == UpdatePhase.confirmNewApp || _phase == UpdatePhase.failed;
+    if (channel == UpdateChannel.androidApk && waiting() && await _isNewAppInstalled() && waiting()) {
+      _set(UpdatePhase.newAppInstalled);
+    }
+  }
+
+  Future<bool> _isNewAppInstalled() async {
+    try {
+      return await backend.isNewAppInstalled();
+    } catch (e) {
+      _logger.warning('Could not look for the renamed app', e);
+      return false;
+    }
+  }
+
+  /// Không mở được (đã bị gỡ) ⇒ về trạng thái đầu để cài lại.
+  Future<void> openNewApp() async {
+    bool opened;
+    try {
+      opened = await backend.openNewApp();
+    } catch (e) {
+      _logger.warning('Could not open the renamed app', e);
+      opened = false;
+    }
+    if (!opened && _phase == UpdatePhase.newAppInstalled) {
+      _set(UpdatePhase.idle);
+    }
+  }
+
+  Future<void> _inspect(int attempt, RsUpdateEvent_Ready ready) async {
+    if (channel != UpdateChannel.androidApk) {
+      _ready = ready;
+      await _install(attempt, ready);
+      return;
+    }
+    AndroidUpdateKind? kind;
+    var failure = UpdateFailure.integrity;
+    try {
+      kind = await backend.inspect(ready);
+    } catch (e) {
+      _logger.warning('Could not inspect the update package', e);
+      failure = UpdateFailure.installFailed;
+    }
+    if (attempt != _attempt) {
+      return;
+    }
+    // Chỉ giữ gói sau khi biết loại: Huỷ lúc đang đọc gói rồi bấm lại không được bỏ qua bước xác nhận.
+    _ready = kind == null ? null : ready;
+    switch (kind) {
+      case null:
+        _set(UpdatePhase.failed, failure: failure);
+      case AndroidUpdateKind.self:
+        await _install(attempt, ready);
+      case AndroidUpdateKind.successor:
+        _newApp = true;
+        _set(UpdatePhase.confirmNewApp);
+    }
+  }
+
+  /// Cập nhật ngay / Cài bản mới / Thử lại.
   Future<void> start() async {
-    if (_phase == UpdatePhase.downloading || _phase == UpdatePhase.installing && !canRetryInstall) {
+    if (_phase == UpdatePhase.newAppInstalled || _phase == UpdatePhase.downloading || _phase == UpdatePhase.installing && !canRetryInstall) {
       return;
     }
     final attempt = ++_attempt;
@@ -154,6 +237,7 @@ class UpdateFlow extends ChangeNotifier {
       return;
     }
     _ready = null;
+    _newApp = false;
     if (!channel.downloads) {
       unawaited(_install(attempt, null));
       return;
@@ -172,8 +256,7 @@ class UpdateFlow extends ChangeNotifier {
             _total = total.toInt();
             _set(UpdatePhase.downloading);
           case RsUpdateEvent_Ready():
-            _ready = event;
-            unawaited(_install(attempt, event));
+            unawaited(_inspect(attempt, event));
           case RsUpdateEvent_Failed(:final reason):
             if (reason == RsUpdateError.cancelled) {
               _set(UpdatePhase.idle);
@@ -195,12 +278,12 @@ class UpdateFlow extends ChangeNotifier {
     _retryTimer?.cancel();
     _retryInstallAllowed = false;
     _set(UpdatePhase.installing);
-    final go = await beforeInstall();
+    final go = await beforeInstall(newApp: _newApp);
     if (attempt != _attempt) {
       return;
     }
     if (!go) {
-      _set(UpdatePhase.idle);
+      _set(_newApp ? UpdatePhase.confirmNewApp : UpdatePhase.idle);
       return;
     }
     if (channel == UpdateChannel.androidApk) {
@@ -216,6 +299,17 @@ class UpdateFlow extends ChangeNotifier {
       return;
     }
     final failure = failureOfInstall(outcome);
+    // App này vẫn chạy sau khi cài ứng dụng mang tên mới. Hệ điều hành có thể báo huỷ dù đã cài xong ⇒ hỏi lại máy.
+    if (_newApp && (failure == null || await _isNewAppInstalled())) {
+      if (attempt == _attempt) {
+        _retryTimer?.cancel();
+        _set(UpdatePhase.newAppInstalled);
+      }
+      return;
+    }
+    if (attempt != _attempt) {
+      return;
+    }
     if (failure != null) {
       await onInstallAborted?.call();
       _set(UpdatePhase.failed, failure: failure);
@@ -312,6 +406,15 @@ class RustUpdateBackend implements UpdateBackend {
         return UpdateInstallOutcome.unsupported;
     }
   }
+
+  @override
+  Future<AndroidUpdateKind?> inspect(RsUpdateEvent_Ready ready) => inspectUpdateAndroid(ready.path);
+
+  @override
+  Future<bool> isNewAppInstalled() => isSuccessorInstalledAndroid();
+
+  @override
+  Future<bool> openNewApp() => openSuccessorAndroid();
 
   @override
   void dispose() {

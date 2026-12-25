@@ -99,7 +99,7 @@ lần nữa bằng `PackageManager.getPackageArchiveInfo(..., GET_SIGNING_CERTIF
 đang chạy, SHA-256 chứng thư ký trùng vân tay ghim (cùng giá trị `ANDROID_CERT_SHA256` của workflow - test chặn lệch); rồi mới ghi vào
 phiên `PackageInstaller` (luồng ghi, không cần FileProvider), tính lại SHA-256 trên chính luồng ghi vào phiên - lệch băm đã kiểm ⇒
 `abandon` (chống tráo tệp giữa lúc kiểm và lúc ghi) - rồi `commit`. Android bắt buộc một màn xác nhận của hệ điều hành (giới hạn
-được phép). Cầu nối đổi `applicationId` (TM7b Android A) mở rộng phép kiểm `packageName` sau. Bản Google Play (khi nộp, DP-0010) dùng In-App
+được phép). Cầu nối đổi `applicationId` nhận thêm một tên gói mới: mục 2.10. Bản Google Play (khi nộp, DP-0010) dùng In-App
 Updates `IMMEDIATE`, bản dựng Play bỏ quyền `REQUEST_INSTALL_PACKAGES` và mã tự cài (chính sách Play cấm tự cập nhật ngoài Play).
 
 Bổ sung (10-15/12/2026, rà #175): ~~kết quả phiên cài về qua receiver đòi quyền `protectionLevel="signature"` của chính app~~ - từ modal
@@ -141,6 +141,21 @@ Bản kê đã có mục `lotus-share` (kênh `github`, `scoop`), nên ứng d�
 - **Không lùi về tệp chưa ký** khi không đọc được bản kê: lùi là cho kẻ chặn `tsumind.com` chọn nguồn yếu hơn.
 - **CLI giữ `phien-ban-v2.json`**: CLI không có giao diện để khoá, chỉ nhắc khi có bản mới; `toiThieu` là mức chặn duy nhất của nó. Chuyển sau, cùng
   lúc quyết định CLI có khoá hay không. `update` của CLI vẫn chỉ cài gói có mô tả ký đúng.
+
+### 2.10. Android: chuyển sang tên gói `com.tsumind.lotusshare` (26/12/2026, Phase TM7b)
+
+Android coi tên gói khác là ứng dụng khác: không cài đè, không đọc được dữ liệu cũ. Làm hai bản phát hành.
+
+- **Bản A (cầu nối, vẫn tên gói cũ)**: `UpdateInstaller.kt` nhận thêm đúng một tên gói ghim trong mã (`SUCCESSOR_PACKAGE`), cùng chứng thư, cùng luật
+  `versionCode` và băm như gói thường. Tên gói đọc từ chính APK đã kiểm chữ ký, nên bỏ ý định thêm trường báo tên gói mới vào `phien-ban.json` (tệp chưa
+  ký, ứng dụng không còn đọc từ mục 2.9).
+- **Bản B (đổi `applicationId`)**: chỉ phát hành sau bản A. Bản không có mã cầu nối (26.12.2502 trở về trước) từ chối gói B ở phép kiểm lần hai và chỉ còn
+  Tải thủ công; ghi chú phát hành và trang Tải về phải dặn xuất dữ liệu trước.
+- **Trong modal**: tải xong mà gói mang tên mới thì dừng, nói rõ dữ liệu không tự sang, có nút Xuất dữ liệu; bấm Cài bản mới mới giao Android. Cài xong,
+  ứng dụng cũ vẫn chạy và vẫn khoá: Mở bản mới, rồi Gỡ bản cũ (mở trang thông tin ứng dụng của Android, không xin thêm quyền). Lần mở sau thấy bản mới
+  đã cài đúng chứng thư thì vào thẳng bước này.
+- **Không chuyển thẳng dữ liệu giữa hai ứng dụng** (ContentProvider giữ bằng quyền `signature`): tiện hơn, nhưng mở một đường đọc khoá TLS và PIN của
+  bản cũ chỉ để dùng một lần. Đổi lại, bản mới có danh tính mới, nên thiết bị khác đã lưu máy này phải thêm lại; modal nói rõ điều đó.
 
 ## 3. Hệ quả
 

@@ -110,14 +110,12 @@ Nghiệm thu: website build + a11y + theme 0 lỗi; `check-hosts.sh lotus` đạ
       dự án chọn 09/12, theo bảng B8 chuẩn)
 - [x] Test chặn hồi quy `app/test/unit/config/dinh_danh_cai_dat_test.dart` (CompanyName, cấm hàm thư mục phụ thuộc CompanyName,
       ID Linux/macOS giữ); khoá ký/updater/keystore không đổi (`git diff` rỗng)
-- [ ] Android A - bản cầu nối (ID cũ, phát hành TRƯỚC; cần CN2 mục Android xong): `phien-ban.json` thêm trường tuỳ chọn báo ID mới;
-      app ID cũ thấy trường ⇒ hộp thoại 4 bước (agent chọn theo ủy quyền 09/12): [Xuất sao lưu] -> [Cài bản mới] (tải + kiểm chứng thư
-      + `PackageInstaller`, một xác nhận hệ điều hành) -> nhập sao lưu ở bản mới -> [Mở cài đặt để gỡ bản này]; "Để sau" giữ dòng nhắc ở
-      Cài đặt; test widget + parse
-- [ ] Android B - đổi `applicationId` `com.tsumind.lotusshare` (cùng keystore, `ANDROID_CERT_SHA256` không đổi) ở bản phát hành
-      SAU bản cầu nối; app mới thấy gói cũ (`<queries>`) ⇒ nhắc một lần nhập Sao lưu + gỡ bản cũ; bật trường ở `phien-ban.json`
-- [x] B10: winget `tsumind.LotusShare` (winget-pkgs#507314 chờ duyệt, thay #478033), bucket Scoop `tsumind`, `pkg.tsumind.com` (15/12/2026,
-      HD-0217; gói chuyển tiếp `tsudev-lotus` giữ; không cần bản cầu nối winget - mã cũ chưa từng được duyệt)
+- [x] Android A - bản cầu nối (26/12/2026, nhánh `feat/tm7b-android-cau-noi`, ADR-0004 mục 2.10): tên gói mới đọc từ APK đã ký, không thêm trường ở
+      `phien-ban.json`; modal: Xuất dữ liệu → Cài bản mới → Mở bản mới → Gỡ bản cũ. Không có "Để sau" vì có bản mới là khoá (APP_INTEGRITY I2).
+      Còn thử trên máy ảo TRƯỚC khi phát hành bản có Android A (sai ở bản A thì bản B không sửa được): cài, huỷ, bỏ màn xác nhận 60 giây,
+      về nền lúc đang ghi phiên, mở bản mới, gỡ bản cũ. Thấp, để sau: hỏi lại khi bấm Gỡ bản cũ mà chưa xuất dữ liệu
+- [ ] Android B - đổi `applicationId` `com.tsumind.lotusshare` (cùng keystore, `ANDROID_CERT_SHA256` không đổi) ở bản phát hành SAU bản có Android A;
+      app mới thấy gói cũ ⇒ nhắc một lần nhập Sao lưu + gỡ bản cũ; ghi chú phát hành + trang Tải về dặn máy chưa qua bản cầu nối xuất dữ liệu trước
 - [ ] 👤 Cửa hàng: listing mới nếu đổi `applicationId` (không tự gỡ listing cũ)
 - [ ] (nhóm 5 đã gỡ khỏi `allowlist-legacy.txt` 15/12) nhóm 4 thu về đúng tệp Linux/macOS/iOS giữ vĩnh viễn sau Android B
 

@@ -25,6 +25,10 @@ import java.security.MessageDigest
 /// SHA-256 chứng thư ký APK phát hành - cùng giá trị `ANDROID_CERT_SHA256` của `release-lotus.yml` (test Dart chặn lệch).
 private const val PINNED_CERT_SHA256 = "ad1be603b39b0c211c3ac4c4f890e1c85509209807a029380738089399be1f45"
 
+/// Tên gói mới của Lotus Share (Phase TM7b, ADR-0004 mục 2.10). APK cập nhật mang tên này, cùng chứng thư ghim, được cài thành
+/// ứng dụng mới bên cạnh bản đang chạy; Android không cho cài đè khi tên gói khác nhau.
+private const val SUCCESSOR_PACKAGE = "com.tsumind.lotusshare"
+
 /// Mã lỗi trả về Dart (khớp `AndroidInstallResult`).
 private const val ERROR_BUSY = "UPDATE_BUSY"
 private const val ERROR_REJECTED = "UPDATE_REJECTED"
@@ -38,13 +42,16 @@ private const val STUCK_TIMEOUT_MS = 60_000L
 /// Mọi trạng thái chỉ đọc/ghi trên luồng chính; luồng nền chỉ kiểm và chép tệp rồi đăng kết quả về.
 /// Một đối tượng cho cả tiến trình: Activity tạo lại không được mở lượt cài song song.
 object UpdateInstaller {
+    /// Gói đã qua phép kiểm: của chính app, hoặc của [SUCCESSOR_PACKAGE].
+    private class Accepted(val packageName: String, val versionCode: Long)
+
     private class Attempt(val context: Context, val onDone: (String?) -> Unit) {
         /// Khác `null` sau khi phiên đã `commit`, đang chờ hệ điều hành/người dùng.
         var sessionId: Int? = null
 
         /// Đã ghi xong nhưng app đang ở nền: Android chặn im lặng màn xác nhận khi `commit` lúc này (KN-0063) ⇒ giữ phiên,
         /// `commit` khi [MainActivity] trở lại RESUMED.
-        var waiting: Pair<Int, Long>? = null
+        var waiting: Pair<Int, Accepted>? = null
     }
 
     private val main = Handler(Looper.getMainLooper())
@@ -120,8 +127,7 @@ object UpdateInstaller {
             try {
                 abandonLeftovers(attempt.context)
                 val apk = File(path).canonicalFile
-                val updateDir = File(attempt.context.cacheDir, "update").canonicalFile
-                val next = if (apk.parentFile == updateDir) acceptedVersionCode(attempt.context, apk) else null
+                val next = accepted(attempt.context, apk)
                 if (next == null) {
                     finish(attempt, ERROR_REJECTED)
                 } else {
@@ -133,6 +139,36 @@ object UpdateInstaller {
                 finish(attempt, ERROR_FAILED)
             }
         }.start()
+    }
+
+    /// Gói đã tải cập nhật chính app (`self`) hay là ứng dụng mang tên mới (`successor`)? `null` = không qua phép kiểm.
+    /// Chỉ để chọn lời hướng dẫn; [install] tự kiểm lại từ đầu. Gọi và trả kết quả trên luồng chính.
+    fun inspect(context: Context, path: String, onDone: (String?) -> Unit) {
+        val app = context.applicationContext
+        Thread {
+            val next = runCatching { accepted(app, File(path).canonicalFile) }.getOrNull()
+            val kind = when (next?.packageName) {
+                null -> null
+                app.packageName -> "self"
+                else -> "successor"
+            }
+            main.post { onDone(kind) }
+        }.start()
+    }
+
+    /// Ứng dụng mang tên mới đã cài và đúng chứng thư ghim (gói lạ trùng tên thì không tính).
+    fun successorInstalled(context: Context): Boolean {
+        if (context.packageName == SUCCESSOR_PACKAGE) return false
+        return runCatching {
+            signedByPinned(context.packageManager.getPackageInfo(SUCCESSOR_PACKAGE, signatureFlags())) == true
+        }.getOrDefault(false)
+    }
+
+    /// Mở ứng dụng mang tên mới; `false` = chưa cài hoặc không mở được.
+    fun openSuccessor(activity: Context): Boolean {
+        if (!successorInstalled(activity)) return false
+        val intent = activity.packageManager.getLaunchIntentForPackage(SUCCESSOR_PACKAGE) ?: return false
+        return runCatching { activity.startActivity(intent) }.isSuccess
     }
 
     /// Phiên bỏ dở (tiến trình bị dừng, màn xác nhận bị bỏ) còn giữ bản chép APK.
@@ -159,35 +195,30 @@ object UpdateInstaller {
         attempt.onDone(error)
     }
 
-    /// Đúng gói của chính app, `versionCode` lớn hơn bản đang chạy, người ký duy nhất là chứng thư đã ghim.
-    /// Trả `versionCode` của gói (để [Relaunch] nhận ra đúng lần cập nhật này), `null` = từ chối.
-    private fun acceptedVersionCode(context: Context, apk: File): Long? {
+    /// Nằm trong thư mục đệm cập nhật, mang tên của chính app hoặc [SUCCESSOR_PACKAGE], `versionCode` lớn hơn bản đang chạy,
+    /// người ký duy nhất là chứng thư đã ghim. `null` = từ chối.
+    private fun accepted(context: Context, apk: File): Accepted? {
+        if (apk.parentFile != File(context.cacheDir, "update").canonicalFile) return null
         val pm = context.packageManager
-        @Suppress("DEPRECATION")
-        val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            PackageManager.GET_SIGNING_CERTIFICATES or PackageManager.GET_SIGNATURES
-        } else {
-            PackageManager.GET_SIGNATURES
-        }
-        val next = pm.getPackageArchiveInfo(apk.path, flags) ?: return null
+        val next = pm.getPackageArchiveInfo(apk.path, signatureFlags()) ?: return null
         val current = pm.getPackageInfo(context.packageName, 0)
-        if (next.packageName != context.packageName || versionCode(next) <= versionCode(current)) {
-            return null
-        }
-        return if (signedByPinned(next) == true) versionCode(next) else null
+        if (next.packageName != context.packageName && next.packageName != SUCCESSOR_PACKAGE) return null
+        if (versionCode(next) <= versionCode(current)) return null
+        return if (signedByPinned(next) == true) Accepted(next.packageName, versionCode(next)) else null
+    }
+
+    @Suppress("DEPRECATION")
+    private fun signatureFlags(): Int = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        PackageManager.GET_SIGNING_CERTIFICATES or PackageManager.GET_SIGNATURES
+    } else {
+        PackageManager.GET_SIGNATURES
     }
 
     /// Bản đang chạy có đúng chứng thư phát hành không (APP_INTEGRITY 2.3, HD-0211): `official`, `unofficial`, hoặc
     /// `unknown` khi không đọc được chữ ký - Dart coi `unknown` như `unofficial` (đóng an toàn).
     fun selfSignature(context: Context): String {
         return try {
-            @Suppress("DEPRECATION")
-            val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                PackageManager.GET_SIGNING_CERTIFICATES or PackageManager.GET_SIGNATURES
-            } else {
-                PackageManager.GET_SIGNATURES
-            }
-            val info = context.packageManager.getPackageInfo(context.packageName, flags)
+            val info = context.packageManager.getPackageInfo(context.packageName, signatureFlags())
             when (signedByPinned(info)) {
                 true -> "official"
                 false -> "unofficial"
@@ -215,11 +246,11 @@ object UpdateInstaller {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) info.longVersionCode else info.versionCode.toLong()
     }
 
-    private fun writeSession(attempt: Attempt, apk: File, sha256: String, nextVersionCode: Long) {
+    private fun writeSession(attempt: Attempt, apk: File, sha256: String, next: Accepted) {
         val context = attempt.context
         val installer = context.packageManager.packageInstaller
         val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
-        params.setAppPackageName(context.packageName)
+        params.setAppPackageName(next.packageName)
         params.setSize(apk.length())
         val sessionId = installer.createSession(params)
         var written = false
@@ -246,21 +277,21 @@ object UpdateInstaller {
             }
         }
         if (written) {
-            main.post { commitWhenResumed(attempt, sessionId, nextVersionCode) }
+            main.post { commitWhenResumed(attempt, sessionId, next) }
         } else {
             finish(attempt, ERROR_REJECTED)
         }
     }
 
-    private fun commitWhenResumed(attempt: Attempt, sessionId: Int, nextVersionCode: Long) {
+    private fun commitWhenResumed(attempt: Attempt, sessionId: Int, next: Accepted) {
         if (current === attempt && !resumed) {
-            attempt.waiting = Pair(sessionId, nextVersionCode)
+            attempt.waiting = Pair(sessionId, next)
         } else {
-            commit(attempt, sessionId, nextVersionCode)
+            commit(attempt, sessionId, next)
         }
     }
 
-    private fun commit(attempt: Attempt, sessionId: Int, nextVersionCode: Long) {
+    private fun commit(attempt: Attempt, sessionId: Int, next: Accepted) {
         val context = attempt.context
         val installer = context.packageManager.packageInstaller
         if (current !== attempt) {
@@ -268,7 +299,8 @@ object UpdateInstaller {
             return
         }
         try {
-            Relaunch.expect(context, nextVersionCode)
+            // Ứng dụng mang tên mới không thay tiến trình này: không có gì để tự mở lại.
+            if (next.packageName == context.packageName) Relaunch.expect(context, next.versionCode) else Relaunch.clearExpected(context)
             // Kết quả về activity trung chuyển (không xuất ra ngoài): cài đè chính app thì receiver động chết theo tiến trình cũ.
             // Hệ điều hành điền thêm extra nên PendingIntent phải "mutable"; intent chỉ đích danh activity của chính gói này.
             val intent = Intent(context, UpdateStatusActivity::class.java)
