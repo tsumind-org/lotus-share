@@ -8,6 +8,7 @@ import 'package:localsend_app/gen/strings.g.dart';
 import 'package:localsend_app/pages/home_page.dart';
 import 'package:localsend_app/pages/home_page_controller.dart';
 import 'package:localsend_app/pages/settings_backup_page.dart';
+import 'package:localsend_app/provider/file_transfer_provider.dart';
 import 'package:localsend_app/provider/network/send_provider.dart';
 import 'package:localsend_app/provider/network/server/server_provider.dart';
 import 'package:localsend_app/provider/persistence_provider.dart';
@@ -19,11 +20,12 @@ import 'package:localsend_app/util/native/update_badge.dart';
 import 'package:localsend_app/util/update_channel.dart';
 import 'package:localsend_app/util/update_check.dart';
 import 'package:localsend_app/util/update_flow.dart';
+import 'package:localsend_app/util/update_gate.dart';
 import 'package:localsend_app/widget/dialogs/open_external_dialog.dart';
 import 'package:localsend_app/widget/dialogs/persistent_dialog.dart';
 import 'package:localsend_app/widget/dialogs/unofficial_dialog.dart';
 import 'package:localsend_isolates/model/session_status.dart';
-import 'package:localsend_isolates/rust/api/update.dart' show cleanUpdateCache;
+import 'package:localsend_isolates/rust/api/update.dart' show cleanUpdateCache, evaluateVersionManifest, refreshVersionManifest;
 import 'package:localsend_isolates/util/file_size_helper.dart';
 import 'package:logging/logging.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -31,20 +33,17 @@ import 'package:refena_flutter/refena_flutter.dart';
 
 final _logger = Logger('UpdateDialog');
 
-/// lotus-share: kiểm tra phiên bản khi mở ứng dụng + cập nhật một chạm (ADR-0004, APP_INTEGRITY.md 2.2/2.7/2.7.2).
+/// lotus-share: cổng phiên bản khi mở ứng dụng + cập nhật một chạm (ADR-0004, APP_INTEGRITY.md 2.2/2.7/2.7.2).
 ///
-/// 1. Lần mở đầu sau khi cập nhật: xoá gói còn sót, mở lại đúng tab đang dùng lúc bấm Cập nhật ngay (đúng một lần).
-/// 2. Bản đang dùng thấp hơn mức tối thiểu đã lưu từ lần trước: chặn ngay, kể cả khi không có Internet.
-/// 3. Tải `phien-ban-v2.json` ở nền: có bản mới hơn (kể cả khi chưa dưới mức tối thiểu) thì dừng máy chủ nhận tệp và hiện modal
-///    không bỏ qua được (APP_INTEGRITY I2, ADR-0004 mục 3).
-/// Không tải được tệp: ứng dụng chạy bình thường.
-/// Trước cả bốn bước: bản Android phát hành ký bằng chứng thư khác chứng thư ghim ⇒ modal "Phiên bản không chính thức" (HD-0211).
+/// 1. Bản Android phát hành ký bằng chứng thư khác chứng thư ghim ⇒ modal "Phiên bản không chính thức" (HD-0211).
+/// 2. Lần mở đầu sau khi cập nhật: xoá gói còn sót, mở lại đúng tab đang dùng lúc bấm Cập nhật ngay (đúng một lần).
+/// 3. [UpdateGate]: bản kê chung có chữ ký cho biết có bản mới ⇒ dừng máy chủ nhận tệp và hiện modal không bỏ qua được.
 Future<void> runUpdateCheck(Ref ref) async {
   // Bản debug/profile ký bằng khoá gỡ lỗi: không phải bản phát hành nên không kiểm.
   if (kReleaseMode && checkPlatform([TargetPlatform.android])) {
     final blocked = await blockIfUnofficial(
       read: readAppSignatureAndroid,
-      onUnofficial: () => _stopServer(ref),
+      onUnofficial: () => _lockServer(ref),
     );
     if (blocked) {
       return;
@@ -58,28 +57,34 @@ Future<void> runUpdateCheck(Ref ref) async {
     _logger.warning('Could not read app version', e);
     return;
   }
-  final currentBuild = releaseBuild(int.tryParse(version.buildNumber));
+  final incomplete = await _afterUpdate(ref, releaseBuild(int.tryParse(version.buildNumber)));
+  final env = await detectUpdateEnvironment();
 
-  final incomplete = await _afterUpdate(ref, currentBuild);
-
-  if (decideUpdate(currentBuild: currentBuild, minimumBuild: persistence.getUpdateMinimumBuild(), latestBuild: null) == UpdateDecision.required) {
-    // Ngoại tuyến nhưng mức tối thiểu đã lưu cho biết chắc có bản mới hơn; không biết chậm mấy bản ⇒ vàng.
-    await applyUpdateBadge(ref, UpdateBadgeLevel.warning);
-    await _block(ref, version.version, null, incomplete: incomplete);
-    return;
-  }
-
-  final manifest = await fetchUpdateManifest();
-  if (manifest == null) {
-    return;
-  }
-  await persistence.raiseUpdateMinimumBuild(manifest.minimumBuild);
-  // Huy hiệu dùng đúng lượt tải này (không thêm lượt mạng); k = 0 gỡ huy hiệu sau khi đã cập nhật.
-  await applyUpdateBadge(ref, updateBadgeLevel(currentBuild: currentBuild, manifest: manifest));
-
-  if (locksApp(decideUpdate(currentBuild: currentBuild, minimumBuild: manifest.minimumBuild, latestBuild: manifest.latestBuild))) {
-    await _block(ref, version.version, manifest, incomplete: incomplete);
-  }
+  await UpdateGate(
+    loadCached: persistence.getVersionManifest,
+    save: persistence.setVersionManifest,
+    evaluate: (manifest) => evaluateVersionManifest(
+      manifest: manifest,
+      channel: env.channel.manifestChannel,
+      platform: Platform.operatingSystem,
+      current: version.version,
+    ),
+    refresh: (cached) => refreshVersionManifest(cached: cached),
+    onBadge: (level) => applyUpdateBadge(ref, level),
+    transferProgress: () {
+      final receiving = ref.read(serverProvider)?.session;
+      return transferProgressOf([
+        if (receiving != null) (receiving.sessionId, receiving.status),
+        for (final s in ref.read(sendProvider).values) (s.sessionId, s.status),
+      ], ref.notifier(fileTransferProvider));
+    },
+    onPendingLock: () => ref.notifier(serverProvider).declineNewSessions(),
+    onLock: (latest) async {
+      _logger.warning('App version ${version.version} is outdated, blocking.');
+      await _lockServer(ref);
+      await _showUpdateDialog(ref, env: env, current: version.version, latest: latest, incomplete: incomplete);
+    },
+  ).start();
 }
 
 /// Trả `true` khi lần cập nhật trước chưa hoàn tất (vẫn là bản cũ).
@@ -105,48 +110,46 @@ Future<bool> _afterUpdate(Ref ref, int? currentBuild) async {
   return isUpdateIncomplete(resume, currentBuild: currentBuild);
 }
 
-Future<void> _block(Ref ref, String current, UpdateManifest? manifest, {required bool incomplete}) async {
-  _logger.warning('App version $current is outdated, blocking.');
-  // Bản cũ bị khoá: không nhận tệp nữa.
-  await _stopServer(ref);
-  await _showUpdateDialog(ref, current: current, manifest: manifest, incomplete: incomplete);
-}
-
 Future<void> _showUpdateDialog(
   Ref ref, {
+  required UpdateEnvironment env,
   required String current,
-  required UpdateManifest? manifest,
+  required ValueListenable<String> latest,
   required bool incomplete,
 }) async {
-  // Không biết bản mới nhất (chặn theo mức tối thiểu đã lưu, đang ngoại tuyến) thì không tự tải được.
-  final env = manifest == null ? UpdateEnvironment.manual : await detectUpdateEnvironment();
   await showPersistentDialog(
-    (modalContext) => UpdateDialog(
-      current: current,
-      latest: manifest?.latestVersion,
-      previousIncomplete: incomplete,
-      channel: env.channel,
-      createFlow: !env.channel.isAutomatic || manifest == null
-          ? null
-          : () => UpdateFlow(
-              channel: env.channel,
-              backend: RustUpdateBackend(
-                env: env,
-                latest: manifest.latestVersion,
-                current: current,
-                exitApp: () => _exitForUpdate(ref),
+    (_) => ValueListenableBuilder(
+      valueListenable: latest,
+      // Khoá theo phiên bản: bản kê chỉ tới bản khác thì dựng lại luồng tải cho đúng bản đó.
+      builder: (modalContext, latest, _) => UpdateDialog(
+        key: ValueKey(latest),
+        current: current,
+        latest: latest,
+        previousIncomplete: incomplete,
+        channel: env.channel,
+        createFlow: !env.channel.isAutomatic
+            ? null
+            : () => UpdateFlow(
+                channel: env.channel,
+                backend: RustUpdateBackend(
+                  env: env,
+                  latest: latest,
+                  current: current,
+                  exitApp: () => _exitForUpdate(ref),
+                ),
+                beforeInstall: () => _beforeInstall(modalContext, ref, buildOfVersion(latest)),
+                // App còn chạy mà cài không xong (huỷ, lỗi): bỏ dấu, lần mở sau không báo "chưa hoàn tất" sai.
+                onInstallAborted: () => ref.read(persistenceProvider).takeUpdateResume(),
               ),
-              beforeInstall: () => _beforeInstall(modalContext, ref, manifest.latestBuild),
-              // App còn chạy mà cài không xong (huỷ, lỗi): bỏ dấu, lần mở sau không báo "chưa hoàn tất" sai.
-              onInstallAborted: () => ref.read(persistenceProvider).takeUpdateResume(),
-            ),
+      ),
     ),
   );
 }
 
-Future<void> _stopServer(Ref ref) async {
+/// Bản bị khoá không nhận tệp nữa, kể cả khi trang đang mở muốn bật lại máy chủ.
+Future<void> _lockServer(Ref ref) async {
   try {
-    await ref.notifier(serverProvider).stopServer();
+    await ref.notifier(serverProvider).lock();
   } catch (e) {
     _logger.warning('Could not stop server', e);
   }
@@ -159,7 +162,7 @@ bool _transferActive(Ref ref) {
 }
 
 /// Trước khi cài (ADR-0004 mục 2.7): đang gửi/nhận tệp thì hỏi; lưu tab đang mở để bản mới mở lại đúng chỗ.
-Future<bool> _beforeInstall(BuildContext context, Ref ref, int targetBuild) async {
+Future<bool> _beforeInstall(BuildContext context, Ref ref, int? targetBuild) async {
   if (_transferActive(ref) && context.mounted) {
     final strings = t.lotus.updateFlow;
     final go = await showDialog<bool>(
@@ -186,8 +189,10 @@ Future<bool> _beforeInstall(BuildContext context, Ref ref, int targetBuild) asyn
     }
   }
   try {
-    final tab = ref.read(homePageControllerProvider).currentTab;
-    await ref.read(persistenceProvider).setUpdateResume(encodeUpdateResume(tabName: tab.name, targetBuild: targetBuild));
+    if (targetBuild != null) {
+      final tab = ref.read(homePageControllerProvider).currentTab;
+      await ref.read(persistenceProvider).setUpdateResume(encodeUpdateResume(tabName: tab.name, targetBuild: targetBuild));
+    }
   } catch (e) {
     _logger.warning('Could not save screen before update', e);
   }
@@ -211,7 +216,7 @@ Future<void> _exitForUpdate(Ref ref) async {
 /// ([createFlow] khác `null`): Cập nhật ngay ⇒ tải (%, Hủy) ⇒ cài ⇒ app tự mở lại; lỗi ⇒ một câu + Thử lại + Tải thủ công.
 class UpdateDialog extends StatefulWidget {
   final String current;
-  final String? latest;
+  final String latest;
   final UpdateChannel channel;
   final UpdateFlow Function()? createFlow;
 
@@ -278,10 +283,7 @@ class _UpdateDialogState extends State<UpdateDialog> {
     final flow = _flow;
     final phase = flow?.phase ?? UpdatePhase.idle;
     final strings = t.lotus.updateFlow;
-    final latest = widget.latest;
-    final body = latest == null
-        ? t.lotus.updateRequired.bodyLatest(current: widget.current)
-        : t.lotus.updateRequired.body(current: widget.current, latest: latest);
+    final body = t.lotus.updateRequired.body(current: widget.current, latest: widget.latest);
 
     final manualButton = TextButton(
       onPressed: () async => openExternal(context, updateDownloadUrl, destination: t.lotus.openExternal.download),

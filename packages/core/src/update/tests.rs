@@ -15,21 +15,21 @@ const NEW: &str = "26.12.1001";
 const T: Target = Target::WindowsX64;
 const KID: &str = "thu";
 
-fn sk(seed: u8) -> SigningKey {
+pub(super) fn sk(seed: u8) -> SigningKey {
     SigningKey::from_bytes(&[seed; 32])
 }
 
-fn pinned() -> Vec<PinnedKey> {
+pub(super) fn pinned() -> Vec<PinnedKey> {
     vec![(KID, sk(7).verifying_key().to_bytes())]
 }
 
-fn sign_with(body: &[u8], key: &SigningKey, header: &str) -> Vec<u8> {
+pub(super) fn sign_with(body: &[u8], key: &SigningKey, header: &str) -> Vec<u8> {
     let h = base64::encode(header);
     let s = key.sign(format!("{h}.{}", base64::encode(body)).as_bytes());
     format!("{h}..{}", base64::encode(s.to_bytes())).into_bytes()
 }
 
-fn sign(body: &[u8]) -> Vec<u8> {
+pub(super) fn sign(body: &[u8]) -> Vec<u8> {
     sign_with(body, &sk(7), &format!(r#"{{"alg":"EdDSA","kid":"{KID}"}}"#))
 }
 
@@ -74,14 +74,14 @@ fn files(dir: &Path) -> Vec<String> {
 }
 
 #[derive(Clone)]
-struct Route {
+pub(super) struct Route {
     body: Vec<u8>,
     /// Gửi ngần này byte rồi treo (thử Huỷ).
     stall_after: Option<usize>,
 }
 
 /// Máy chủ HTTP/1.1 tối giản: mỗi kết nối một yêu cầu, `Connection: close`. Đường không có ⇒ 404.
-async fn serve(routes: HashMap<String, Route>) -> String {
+pub(super) async fn serve(routes: HashMap<String, Route>) -> String {
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let addr = listener.local_addr().unwrap();
     let routes = Arc::new(routes);
@@ -132,7 +132,7 @@ async fn serve(routes: HashMap<String, Route>) -> String {
     format!("http://{addr}")
 }
 
-fn route(body: &[u8]) -> Route {
+pub(super) fn route(body: &[u8]) -> Route {
     Route {
         body: body.to_vec(),
         stall_after: None,

@@ -4,6 +4,7 @@
 use crate::api::cancel::RsCancellationToken;
 use crate::frb_generated::StreamSink;
 use flutter_rust_bridge::frb;
+use localsend::update::versions::{self, SignedManifest};
 use localsend::update::{Target, UpdateError, VerifiedPackage};
 use std::path::Path;
 use std::sync::Mutex;
@@ -191,6 +192,54 @@ pub fn clean_update_cache(dir: String) {
     if is_update_dir(Path::new(&dir)) {
         localsend::update::clean(Path::new(&dir));
     }
+}
+
+/// Bản kê phiên bản chung + chữ ký, đúng từng byte đã nhận. Dart chỉ lưu và đưa lại; phép kiểm luôn ở Rust.
+pub struct RsSignedManifest {
+    pub body: String,
+    pub sig: String,
+}
+
+impl From<RsSignedManifest> for SignedManifest {
+    fn from(m: RsSignedManifest) -> Self {
+        Self {
+            body: m.body,
+            sig: m.sig,
+        }
+    }
+}
+
+/// Kết luận cho bản đang chạy: phiên bản mới nhất của kênh + số bản đang chậm (`0` = mới nhất).
+pub struct RsVersionStatus {
+    pub latest: String,
+    pub behind: u32,
+}
+
+/// Kiểm lại bản kê đã lưu (chữ ký, hạn) rồi so với bản đang chạy; không mạng. `None` = không biết ⇒ không khoá.
+#[frb(sync)]
+pub fn evaluate_version_manifest(
+    manifest: RsSignedManifest,
+    channel: String,
+    platform: String,
+    current: String,
+) -> Option<RsVersionStatus> {
+    versions::evaluate(&manifest.into(), &channel, &platform, &current).map(|s| RsVersionStatus {
+        latest: s.latest,
+        behind: s.behind,
+    })
+}
+
+/// Tải bản kê mới từ địa chỉ ghim trong lõi; từ chối bản ký trước [cached]. `None` = giữ bản đã lưu.
+pub async fn refresh_version_manifest(
+    cached: Option<RsSignedManifest>,
+) -> Option<RsSignedManifest> {
+    let cached = cached.map(SignedManifest::from);
+    versions::refresh(cached.as_ref())
+        .await
+        .map(|m| RsSignedManifest {
+            body: m.body,
+            sig: m.sig,
+        })
 }
 
 /// Tham số cài ngầm (ADR-0004 mục 2.4): không giao diện, không hộp thoại, tự đóng app nếu còn chạy, mở lại sau khi cài.

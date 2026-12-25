@@ -12,7 +12,7 @@
  [Máy A: app Flutter + lõi Rust]  <-- UDP multicast 224.0.0.168 / ff12::1075:5ea0 :53420 (khám phá) -->  [Máy B]
               |                   <-- HTTPS mTLS :53420  /api/lotus/v2/*  (đăng ký, phiên, tải tệp)   -->
               |                                                                       ^ RB2: mạng LAN không tin cậy
-              | RB3: HTTPS tới lotus.tsumind.com/phien-ban-v2.json (E1 - kiểm phiên bản, chỉ đọc)
+              | RB3: HTTPS tới tsumind.com (E1 - bản kê phiên bản có chữ ký Ed25519, chỉ đọc)
               v
  [Cloudflare Worker lotus-share: website tĩnh]    RB4: chuỗi cung ứng (GitHub Actions, crates.io, pub.dev, npm)
  RB1: hệ điều hành + thư mục người dùng (tệp nhận được ghi vào đây)
@@ -22,7 +22,7 @@
 | --- | --- | --- |
 | RB1 | Tiến trình app, cài đặt (khóa TLS riêng), thư mục lưu đã chọn | Tên tệp/đường dẫn do máy gửi khai, nội dung tệp |
 | RB2 | Thiết bị yêu thích đã so vân tay | Mọi máy khác trong LAN/Wi-Fi (kể cả Wi-Fi công cộng) |
-| RB3 | Tệp `phien-ban-v2.json` qua HTTPS + chứng chỉ hệ thống | Mạng trung gian, DNS |
+| RB3 | Bản kê phiên bản đã kiểm chữ ký bằng khoá ghim (CLI: `phien-ban-v2.json` qua HTTPS) | Mạng trung gian, DNS, máy chủ tệp tĩnh |
 | RB4 | Commit trên `main` đã qua CI + ruleset | Gói phụ thuộc mới, action bên thứ ba, PR từ tài khoản ngoài |
 
 Kẻ tấn công giả định: máy trong cùng LAN (nghe lén, giả gói multicast, dò cổng, đoán PIN, gửi dữ liệu dị dạng); kẻ chặn đường
@@ -69,18 +69,18 @@ Ký hiệu: S giả mạo, T sửa đổi, R chối bỏ, I lộ thông tin, D t
 | T | Văn bản nhận chứa liên kết độc | Hiển thị dạng văn bản thuần; nút Mở chỉ cho `https` qua kiểm cú pháp (`link_policy.dart`) và luôn hỏi lại kèm địa chỉ đầy đủ (ADR-0006) | Người dùng có thể đồng ý mở liên kết lừa đảo `https` |
 | S/T | App bị lợi dụng mở URL ngoài danh sách trắng (scheme lạ, tên miền đồng hình, chuyển hướng) | Mọi lối ra của app qua `allowedAppLink`: chỉ `https` tới `tsumind.com`/`*.tsumind.com`, modal xác nhận, mở chuỗi tuần tự hoá lại (ADR-0006, PRODUCT_POLICY 3.9) | Chuyển hướng mở trên host `*.tsumind.com` (trách nhiệm repo website) |
 
-### 2.5. Bắt buộc cập nhật + cập nhật một chạm (`app/lib/util/update_check.dart`, `website/public/phien-ban-v2.json`, ADR-0004)
+### 2.5. Bắt buộc cập nhật + cập nhật một chạm (`packages/core/src/update/`, `app/lib/util/update_gate.dart`, ADR-0004)
 
 | | Mối đe dọa | Biện pháp | Còn lại |
 | --- | --- | --- | --- |
-| S/T | Giả `phien-ban-v2.json` để ép "cập nhật" sang trang độc | HTTPS + chứng chỉ hệ thống tới host cố định trong app; URL tải dựng từ hằng số, không lấy từ nội dung tệp | Tệp phiên bản chưa ký: chỉ quyết định "có bản mới" - chuyển sang bản kê toàn hệ có chữ ký (SEC3/INT1) |
+| S/T | Giả hoặc phát lại bản kê phiên bản để khoá app, giấu bản mới, dẫn sang trang độc | Chữ ký Ed25519 kiểm bằng khoá ghim TRƯỚC khi đọc JSON; hạn ≤ 7 ngày; từ chối bản ký trước bản đã lưu; không theo chuyển hướng; URL tải dựng từ hằng số | Chặn mạng thì giấu được bản mới (như mất mạng). Khoá bản kê lộ ⇒ khoá được app nhưng không cài được gói giả. CLI và app 26.12.2502 còn đọc tệp chưa ký |
 | S/T | Gói cập nhật giả (chiếm GitHub Release, website, DNS, mạng giữa) | Mô tả gói `_update-<nền tảng>-<kiến trúc>.json` ký Ed25519 bằng khoá updater riêng sản phẩm (Environment `release`: chỉ thẻ `v*` do quản trị tạo, người duyệt + `can_admins_bypass: false`), khoá công khai ghim trong lõi Rust; kiểm chữ ký TRƯỚC khi đọc JSON, rồi `product`/`platform`/`arch`, `asset` đúng khuôn, `size` + SHA-256 tệp tải; Android kiểm thêm chứng thư APK trùng vân tay ghim + `packageName`; khoá ghim rỗng ⇒ fail closed (chỉ Tải thủ công) | Lộ khoá updater ⇒ ký được gói giả. Người duyệt Environment là tài khoản trên máy agent (ADR-0022/0024) - rào chắn thật: ruleset thẻ, rà độc lập, job ký đối chiếu khoá ghim; xoay = phát hành bản ghim hai khoá trước |
 | T | Hạ cấp (phát lại mô tả gói cũ ký thật, hoặc mô tả cũ đặt dưới thẻ mới) | `version == latest` VÀ `version` > bản đang chạy; bộ cài Inno chạy im lặng thoát mã 1 khi `DisplayVersion` (HKCU) đã MỚI HƠN mình (so theo số, CI `inno` ca 7); Android `versionCode` > bản đang chạy | `latest` từ tệp chưa ký (chuyển tiếp) chỉ chọn được bản chính thức mới hơn, không hạ được |
 | S/E | App khác trên máy giả kết quả cài để Lotus Share mở intent tuỳ ý (trao quyền đọc dữ liệu app) hoặc tự bật app | Kết quả phiên cài về `UpdateStatusActivity` `exported="false"` qua PendingIntent đích danh do chính app tạo (app khác không mở được); chỉ xử lý đúng `sessionId` đang chờ; chỉ mở màn xác nhận của ứng dụng hệ thống, bỏ mọi cờ cấp quyền URI. Tự mở lại (`Relaunch.kt`) chỉ khi bên cài là chính app + `versionCode` trùng dấu ghi trước `commit` + vừa cập nhật ≤ 5 phút + chưa mở cho lần này | - |
 | T/E | Tráo tệp đã kiểm trước khi cài (TOCTOU), tệp tạm sót | Tệp tạm trong thư mục riêng của người dùng (`%LOCALAPPDATA%\TsuMIND\Lotus Share\Cache\update`, Android `cacheDir`), Windows giữ handle chỉ chia sẻ ĐỌC từ lúc băm tới khi lõi tự chạy bộ cài; Android băm lại trên luồng ghi vào phiên `PackageInstaller`, lệch ⇒ `abandon`; xoá khi lỗi/huỷ và dọn lúc khởi động. CLI `update`: thư mục tạm riêng (0700, tên ngẫu nhiên) cạnh tệp chạy; Linux đổi tên đè nguyên tử, Windows phải đóng handle để đổi tên nên băm lại sau khi đặt, lệch ⇒ trả bản cũ; tiến trình bị giết giữa lúc tải có thể để sót thư mục tạm (chấp nhận) | Tiến trình cùng người dùng đã chạy mã tuỳ ý thì sửa được chính app - ngoài phạm vi |
 | T/E | Chèn lệnh vào tiến trình cập nhật (Scoop, bộ cài) | Lõi Rust tự tạo tiến trình: đường dẫn bộ cài lấy từ gói đã kiểm, tham số cố định; lệnh PowerShell cho Scoop là hằng, PID qua biến môi trường - Dart không đưa chuỗi nào vào lệnh | - |
 | E | Cập nhật gây UAC/chạy với quyền cao | Cài theo người dùng (`PrivilegesRequired=lowest`), không UAC ở luồng chuẩn; gỡ bản theo máy cũ chỉ khi người dùng chạy bộ cài có giao diện | Quy tắc tường lửa do Windows hỏi lần đầu (không tạo được khi không có quyền quản trị) |
-| D | Nâng `toiThieu` giả để khoá app | Chỉ chặn khi đọc được tệp hợp lệ; lỗi mạng ⇒ không chặn (fail-open có chủ ý: app không phụ thuộc Internet); tải gói giới hạn cỡ (dừng khi vượt `size`, ≤ 512 MiB) | Kẻ chiếm website có thể khoá app ⇒ ký tệp phiên bản (mục 4) |
+| D | Khoá app khi không có bản để cập nhật, hoặc bản kê khổng lồ làm treo | Mọi lỗi đọc bản kê ⇒ không khoá; `latest` theo kênh + nền tảng chỉ nâng khi đã tải được; mỗi lượt ≤ 5 giây, ≤ 128 KB; tải gói dừng khi vượt `size`, ≤ 512 MiB | Khoá ký bản kê ở máy chủ tsumind.com (ngoài repo này) |
 | I | Lộ thông tin máy khi kiểm/tải | GET không kèm định danh, cookie, telemetry (ADR-0008, E1/E2); khai `network-egress.json` | - |
 
 ### 2.6. Website `lotus.tsumind.com` (Cloudflare Worker, `website/`)

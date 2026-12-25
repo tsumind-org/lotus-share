@@ -1,6 +1,6 @@
 //! Cập nhật một chạm - tải + kiểm gói (ADR-0004 mục 2.3; `APP_INTEGRITY.md` 2.7, 2.7.1).
 //!
-//! Nguồn `latest` (bản kê chung hoặc `phien-ban-v2.json` chuyển tiếp) chỉ nói **khi nào** có bản mới. Mô-đun này quyết **tệp
+//! Nguồn `latest` (ứng dụng: bản kê chung có chữ ký, [`versions`]; CLI: `phien-ban-v2.json`) chỉ nói **khi nào** có bản mới. Mô-đun này quyết **tệp
 //! nào** được giao cho trình cài, theo thứ tự - sai bước nào dừng ngay và xoá tệp tạm:
 //!
 //! 1. `latest` đúng cú pháp `YY.M.DDNN` và lớn hơn bản đang chạy; URL dựng từ hằng [`RELEASE_BASE`] + `latest` (không bao
@@ -15,6 +15,7 @@
 //! Mạng chỉ E2 (ADR-0008 bộ quy ước; ADR-0004 mục 2.8): GET, User-Agent chung, không cookie, không định danh.
 
 pub mod keys;
+pub mod versions;
 
 use crate::util::base64;
 use ed25519_dalek::{Signature, VerifyingKey};
@@ -512,7 +513,6 @@ fn redirect_allowed(url: &reqwest::Url) -> bool {
 }
 
 fn client(https_only: bool) -> Result<reqwest::Client, UpdateError> {
-    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
     let policy = reqwest::redirect::Policy::custom(move |a| {
         if a.previous().len() < 5 && (!https_only || redirect_allowed(a.url())) {
             a.follow()
@@ -520,6 +520,17 @@ fn client(https_only: bool) -> Result<reqwest::Client, UpdateError> {
             a.stop()
         }
     });
+    client_builder(https_only)
+        .redirect(policy)
+        .connect_timeout(CONNECT_TIMEOUT)
+        .read_timeout(READ_TIMEOUT)
+        .build()
+        .map_err(|_| UpdateError::Network)
+}
+
+/// Phần chung của client tải gói và client đọc bản kê.
+fn client_builder(https_only: bool) -> reqwest::ClientBuilder {
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
     let builder = reqwest::Client::builder();
     // Android: bộ kiểm chứng chỉ của hệ thống cần khởi tạo JNI ⇒ dùng gốc tin Mozilla đóng gói sẵn.
     #[cfg(target_os = "android")]
@@ -529,14 +540,9 @@ fn client(https_only: bool) -> Result<reqwest::Client, UpdateError> {
             .filter_map(|c| reqwest::Certificate::from_der(c.as_ref()).ok()),
     );
     builder
-        .redirect(policy)
         .https_only(https_only)
         .user_agent(concat!("lotus-share-updater/", env!("CARGO_PKG_VERSION")))
-        .connect_timeout(CONNECT_TIMEOUT)
-        .read_timeout(READ_TIMEOUT)
         .pool_max_idle_per_host(1)
-        .build()
-        .map_err(|_| UpdateError::Network)
 }
 
 async fn get_small(

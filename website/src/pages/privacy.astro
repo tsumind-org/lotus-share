@@ -2,18 +2,18 @@
 // Trang /privacy/: thông báo xử lý dữ liệu RIÊNG của Lotus Share (PRODUCT_POLICY 5.1 điểm 4, LEGAL_COMPLIANCE mục 6 bước 1,
 // Phase NN1c). Bổ sung cho Chính sách bảo vệ dữ liệu cá nhân chung của TsuMIND (bên kiểm soát, đầu mối, căn cứ pháp lý ở
 // đó) - KHÔNG chép thông tin chủ sở hữu sang đây. Chỉ ghi điều ứng dụng làm THẬT: đối chiếu mã khi sửa
-// (app/lib/util/update_check.dart, app/lib/config/fork_config.dart, giao thức docs/GIAO-THUC-LOTUS-V2.md) và
+// (packages/core/src/update/versions.rs, cli/src/update_check.rs, app/lib/config/fork_config.dart, giao thức docs/GIAO-THUC-LOTUS-V2.md) và
 // docs/THREAT_MODEL.md. Thêm kết nối mạng mới vào ứng dụng => sửa bảng dưới đây TRƯỚC khi phát hành.
 import Trang from '../layouts/Trang.astro';
 import { SITE, TRANG_HE_SINH_THAI } from '../lib/noi-dung';
 const ngoai = { target: '_blank', rel: 'noopener noreferrer' };
-const HIEU_LUC = '09/12/2026';
+const HIEU_LUC = '25/12/2026';
 const host = new URL(SITE).host;
 const ketNoi = [
   {
-    viec: 'Kiểm tra phiên bản (mỗi lần mở ứng dụng)',
-    toi: `${host}/phien-ban-v2.json (bản 26.11.1901 trở về trước: /phien-ban.json, có thể qua tên miền cũ của trang này)`,
-    gui: 'Một yêu cầu đọc tệp phiên bản vài trăm byte. Không gửi mã máy, tên thiết bị, tên tệp hay danh sách thiết bị. Không tải được thì ứng dụng vẫn chạy bình thường.',
+    viec: 'Kiểm tra phiên bản (khi mở ứng dụng; bản sau 26.12.2502 kiểm lại mỗi 6 giờ và khi quay lại sau 30 phút ở nền, tải hỏng thì thử lại sau 15 phút)',
+    toi: `tsumind.com (tệp phiên bản có chữ ký). Bản 26.12.2502 và công cụ dòng lệnh: ${host}/phien-ban-v2.json. Bản 26.11.1901 trở về trước: /phien-ban.json, có thể qua tên miền cũ của trang này`,
+    gui: 'Yêu cầu đọc tệp phiên bản vài KB. Không gửi mã máy, tên thiết bị, tên tệp hay danh sách thiết bị. Không tải được thì ứng dụng vẫn chạy bình thường.',
   },
   {
     viec: 'Tải bản cập nhật (chỉ khi bạn bấm Cập nhật, từ phiên bản có cập nhật trong ứng dụng)',

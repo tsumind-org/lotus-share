@@ -23,10 +23,10 @@ import 'package:localsend_app/util/shared_preferences/shared_preferences_file.da
 import 'package:localsend_app/util/shared_preferences/shared_preferences_portable.dart';
 import 'package:localsend_app/util/shared_preferences/windows_settings_path.dart';
 import 'package:localsend_app/util/ui/animations_status.dart';
-import 'package:localsend_app/util/update_check.dart';
 import 'package:localsend_isolates/constants.dart';
 import 'package:localsend_isolates/model/device.dart';
 import 'package:localsend_isolates/model/stored_security_context.dart';
+import 'package:localsend_isolates/rust/api/update.dart';
 import 'package:logging/logging.dart';
 import 'package:refena_flutter/refena_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -97,8 +97,8 @@ const _verifyChecksums = 'ls_verify_checksums';
 const _advancedSettingsKey = 'ls_advanced_settings';
 const _whatsNewKey = 'ls_whats_new';
 
-// lotus-share: bắt buộc cập nhật - số build tối thiểu lớn nhất từng biết (giữ khi mất Internet).
-const _updateMinBuildKey = 'ls_update_min_build';
+// lotus-share: bản kê phiên bản chung [nội dung, chữ ký] tải lần gần nhất (APP_INTEGRITY.md 2.2).
+const _versionManifestKey = 'ls_version_manifest';
 // lotus-share: màn hình đang mở lúc bấm Cập nhật ngay, dạng "<tab>|<build đích>" - lần mở đầu của bản mới mở lại đúng chỗ
 // (APP_INTEGRITY.md 2.7.2), rồi xoá.
 const _updateResumeKey = 'ls_update_resume';
@@ -293,14 +293,15 @@ class PersistenceService {
     return _prefs.getString(_aliasKey) ?? generateRandomAlias();
   }
 
-  /// Bản 26.11.1901 trở về trước lưu số đọc từ `/phien-ban.json` (nhân 10) - đưa về số build 8 chữ số.
-  int? getUpdateMinimumBuild() => releaseBuild(_prefs.getInt(_updateMinBuildKey));
+  /// Bản kê phiên bản đã lưu, CHƯA kiểm: lõi Rust kiểm lại chữ ký + hạn mỗi lần đọc.
+  RsSignedManifest? getVersionManifest() {
+    final value = _prefs.getStringList(_versionManifestKey);
+    return value == null || value.length != 2 ? null : RsSignedManifest(body: value[0], sig: value[1]);
+  }
 
-  /// Chỉ tăng, không giảm: tệp phiên bản cũ trong bộ nhớ đệm không mở khóa được bản đã bị chặn.
-  Future<void> raiseUpdateMinimumBuild(int build) async {
-    if (build > (getUpdateMinimumBuild() ?? 0)) {
-      await _prefs.setInt(_updateMinBuildKey, build);
-    }
+  /// Một khoá cho cả cặp: ghi dở không để lại bản kê và chữ ký lệch nhau.
+  Future<void> setVersionManifest(RsSignedManifest manifest) async {
+    await _prefs.setStringList(_versionManifestKey, [manifest.body, manifest.sig]);
   }
 
   Future<void> setUpdateResume(String value) async {

@@ -7,19 +7,21 @@ import 'package:localsend_app/config/theme.dart';
 import 'package:localsend_app/gen/strings.g.dart';
 import 'package:localsend_app/model/persistence/color_mode.dart';
 import 'package:localsend_app/provider/persistence_provider.dart';
+import 'package:localsend_isolates/rust/api/update.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('mức tối thiểu nhân 10 do bản 26.11.1901 lưu đọc ra số build 8 chữ số, vẫn chỉ tăng', () async {
-    SharedPreferences.setMockInitialValues({'ls_update_min_build': 261225010});
+  test('bản kê phiên bản lưu và đọc lại đúng từng ký tự; giá trị lạ ⇒ như chưa lưu', () async {
+    SharedPreferences.setMockInitialValues({
+      'ls_version_manifest': ['chỉ một mục'],
+    });
     final service = PersistenceService.forTest(await SharedPreferences.getInstance());
-    expect(service.getUpdateMinimumBuild(), 26122501);
-    await service.raiseUpdateMinimumBuild(26111901);
-    expect(service.getUpdateMinimumBuild(), 26122501);
-    await service.raiseUpdateMinimumBuild(27010101);
-    expect(service.getUpdateMinimumBuild(), 27010101);
+    expect(service.getVersionManifest(), isNull);
+    await service.setVersionManifest(const RsSignedManifest(body: '{"v":1}\n', sig: 'a..b\n'));
+    final read = service.getVersionManifest()!;
+    expect((read.body, read.sig), ('{"v":1}\n', 'a..b\n'));
   });
 
   group('người dùng mới', () {

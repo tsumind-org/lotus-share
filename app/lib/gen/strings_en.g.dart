@@ -1874,10 +1874,6 @@ class Translations$lotus$updateRequired$en {
   String body({required Object latest, required Object current}) =>
       'Version ${latest} is available. To keep you and the system safe, version ${current} can no longer be used. Please update to the latest version.';
 
-  /// en: 'A new version is available. To keep you and the system safe, version {current} can no longer be used. Please update to the latest version.'
-  String bodyLatest({required Object current}) =>
-      'A new version is available. To keep you and the system safe, version ${current} can no longer be used. Please update to the latest version.';
-
   /// en: 'Download'
   String get download => 'Download';
 

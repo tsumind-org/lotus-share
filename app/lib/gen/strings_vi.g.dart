@@ -1623,9 +1623,6 @@ class _Translations$lotus$updateRequired$vi extends Translations$lotus$updateReq
   String body({required Object latest, required Object current}) =>
       'Đã có phiên bản ${latest}. Để bảo vệ an toàn cho bạn và hệ thống, phiên bản ${current} không còn được sử dụng. Vui lòng cập nhật lên phiên bản mới nhất.';
   @override
-  String bodyLatest({required Object current}) =>
-      'Đã có phiên bản mới. Để bảo vệ an toàn cho bạn và hệ thống, phiên bản ${current} không còn được sử dụng. Vui lòng cập nhật lên phiên bản mới nhất.';
-  @override
   String get download => 'Tải bản mới';
   @override
   String get exit => 'Thoát';
