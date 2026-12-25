@@ -50,8 +50,8 @@
 - [x] BẢN KẾ (ADR-0004 mục 2.9, 25/12): ứng dụng đọc bản kê chung có chữ ký (`update/versions.rs`), lưu bản gần nhất, kiểm lại sau 30 phút ở nền/6 giờ
       (`update_gate.dart`); đang truyền tệp thì chờ xong mới khoá; máy chủ bị khoá thì không trang nào bật lại được. Bỏ `toiThieu` ở ứng dụng. Còn thử ở bản
       phát hành kế: Windows + Android thật, để app chạy qua lúc nâng bản kê.
-- [x] BẢN KẾ (TM7b Android A, 26/12): bản cầu nối Android nhận gói tên mới `com.tsumind.lotusshare` cùng chứng thư (ADR-0004 mục 2.10). Còn thử trên máy ảo
-      trước khi phát hành Android B; Android B chỉ làm sau khi bản kế đã phát hành.
+- [x] BẢN KẾ (TM7b Android A, 26/12): bản cầu nối Android nhận gói tên mới `com.tsumind.lotusshare` cùng chứng thư (ADR-0004 mục 2.10). **Phải thử trên máy ảo
+      TRƯỚC khi phát hành bản kế** (danh sách ca ở `docs/PLAN.md` TM7b); Android B chỉ làm sau khi bản kế đã phát hành.
 - [ ] Điểm thấp từ lượt rà bản kê có chữ ký (opus 26/12): khoá từ bản đệm lúc chưa có mạng thì không tải lại bản kê tới khi mở lại app; đặt lại chứng chỉ ở
       trang gỡ lỗi phải khởi động lại máy chủ + khám phá; test cho `declineNewSessions`, khoá lúc máy chủ đang khởi động, modal dựng lại theo phiên bản.
 - [ ] Bản phát hành kế, thử trên bản release thật: `OnChangedObserver` (đổi danh sách mạng, dừng máy chủ có hiệu lực ngay).

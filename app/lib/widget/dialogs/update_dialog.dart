@@ -234,18 +234,21 @@ class UpdateDialog extends StatefulWidget {
 
 class _UpdateDialogState extends State<UpdateDialog> {
   UpdateFlow? _flow;
+  AppLifecycleListener? _lifecycle;
 
   @override
   void initState() {
     super.initState();
     _flow = widget.createFlow?.call()?..addListener(_changed);
     unawaited(_flow?.detectNewApp());
+    _lifecycle = AppLifecycleListener(onResume: () => unawaited(_flow?.detectNewApp()));
   }
 
   void _changed() => setState(() {});
 
   @override
   void dispose() {
+    _lifecycle?.dispose();
     // Rời modal luôn huỷ lượt tải (FRB không tự huỷ future Rust) và thả gói đang giữ.
     _flow?.removeListener(_changed);
     _flow?.dispose();
@@ -314,6 +317,7 @@ class _UpdateDialogState extends State<UpdateDialog> {
       case UpdatePhase.newAppInstalled:
         actions = [
           exportButton,
+          manualButton,
           TextButton(onPressed: () async => openOwnAppDetailsAndroid(), child: Text(strings.newAppRemoveOld)),
           FilledButton(onPressed: flow!.openNewApp, child: Text(strings.newAppOpen)),
         ];
@@ -341,6 +345,7 @@ class _UpdateDialogState extends State<UpdateDialog> {
         }
       },
       child: AlertDialog(
+        scrollable: true,
         icon: const Icon(Icons.system_update),
         title: Text(t.lotus.updateRequired.title),
         content: ConstrainedBox(

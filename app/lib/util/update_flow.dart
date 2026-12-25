@@ -157,9 +157,10 @@ class UpdateFlow extends ChangeNotifier {
   /// Đang chuyển sang ứng dụng mang tên mới (đổi lời nhắc lúc cài).
   bool get installsNewApp => _newApp;
 
-  /// Mở modal: ứng dụng mang tên mới đã cài từ trước (app này bị dừng giữa chừng, hoặc cài tay) ⇒ không tải lại.
+  /// Mở modal hoặc quay lại app: ứng dụng mang tên mới đã có trên máy (app này bị dừng giữa chừng, hoặc cài tay) ⇒ không tải lại.
   Future<void> detectNewApp() async {
-    if (channel == UpdateChannel.androidApk && await _isNewAppInstalled() && _phase == UpdatePhase.idle) {
+    bool waiting() => _phase == UpdatePhase.idle || _phase == UpdatePhase.confirmNewApp || _phase == UpdatePhase.failed;
+    if (channel == UpdateChannel.androidApk && waiting() && await _isNewAppInstalled() && waiting()) {
       _set(UpdatePhase.newAppInstalled);
     }
   }
@@ -189,6 +190,7 @@ class UpdateFlow extends ChangeNotifier {
 
   Future<void> _inspect(int attempt, RsUpdateEvent_Ready ready) async {
     if (channel != UpdateChannel.androidApk) {
+      _ready = ready;
       await _install(attempt, ready);
       return;
     }
@@ -203,9 +205,10 @@ class UpdateFlow extends ChangeNotifier {
     if (attempt != _attempt) {
       return;
     }
+    // Chỉ giữ gói sau khi biết loại: Huỷ lúc đang đọc gói rồi bấm lại không được bỏ qua bước xác nhận.
+    _ready = kind == null ? null : ready;
     switch (kind) {
       case null:
-        _ready = null;
         _set(UpdatePhase.failed, failure: failure);
       case AndroidUpdateKind.self:
         await _install(attempt, ready);
@@ -253,7 +256,6 @@ class UpdateFlow extends ChangeNotifier {
             _total = total.toInt();
             _set(UpdatePhase.downloading);
           case RsUpdateEvent_Ready():
-            _ready = event;
             unawaited(_inspect(attempt, event));
           case RsUpdateEvent_Failed(:final reason):
             if (reason == RsUpdateError.cancelled) {

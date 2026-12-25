@@ -1995,16 +1995,16 @@ class Translations$lotus$updateFlow$en {
   /// en: 'Confirm the installation on the Android screen.'
   String get installingNewApp => 'Confirm the installation on the Android screen.';
 
-  /// en: 'From this version on, Lotus Share installs as a new app next to the one you are using. Favorite devices and settings do not move over by themselves: tap Export data first to save them to a file, then install the new app. Receive history cannot be moved, and devices that saved this one need to add it again.'
+  /// en: 'From this version on, Lotus Share installs as a new app next to the one you are using. Favorite devices and settings do not move over by themselves: tap Export data first to save them to a file, then install the new app. Device name, PIN, network list and save folder are not in the file and must be set again in the new app; receive history cannot be moved, and devices that saved this one need to add it again.'
   String get newAppConfirm =>
-      'From this version on, Lotus Share installs as a new app next to the one you are using. Favorite devices and settings do not move over by themselves: tap Export data first to save them to a file, then install the new app. Receive history cannot be moved, and devices that saved this one need to add it again.';
+      'From this version on, Lotus Share installs as a new app next to the one you are using. Favorite devices and settings do not move over by themselves: tap Export data first to save them to a file, then install the new app. Device name, PIN, network list and save folder are not in the file and must be set again in the new app; receive history cannot be moved, and devices that saved this one need to add it again.';
 
   /// en: 'Install new app'
   String get newAppInstall => 'Install new app';
 
-  /// en: 'The new app is on this device. Open it, go to Settings > Back up to a file > Import and choose the exported file. Once restored, come back here to remove the old app. If you have not exported your data yet, do so before removing it.'
+  /// en: 'The new app is on this device. Open it, go to Settings > Back up to a file > Import and choose the exported file. Set your PIN and network list again if you use them, then come back here to remove the old app. If you have not exported your data yet, do so before removing it.'
   String get newAppInstalled =>
-      'The new app is on this device. Open it, go to Settings > Back up to a file > Import and choose the exported file. Once restored, come back here to remove the old app. If you have not exported your data yet, do so before removing it.';
+      'The new app is on this device. Open it, go to Settings > Back up to a file > Import and choose the exported file. Set your PIN and network list again if you use them, then come back here to remove the old app. If you have not exported your data yet, do so before removing it.';
 
   /// en: 'Open new app'
   String get newAppOpen => 'Open new app';

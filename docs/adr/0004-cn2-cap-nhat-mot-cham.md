@@ -99,7 +99,7 @@ lần nữa bằng `PackageManager.getPackageArchiveInfo(..., GET_SIGNING_CERTIF
 đang chạy, SHA-256 chứng thư ký trùng vân tay ghim (cùng giá trị `ANDROID_CERT_SHA256` của workflow - test chặn lệch); rồi mới ghi vào
 phiên `PackageInstaller` (luồng ghi, không cần FileProvider), tính lại SHA-256 trên chính luồng ghi vào phiên - lệch băm đã kiểm ⇒
 `abandon` (chống tráo tệp giữa lúc kiểm và lúc ghi) - rồi `commit`. Android bắt buộc một màn xác nhận của hệ điều hành (giới hạn
-được phép). Cầu nối đổi `applicationId` (TM7b Android A) mở rộng phép kiểm `packageName` sau. Bản Google Play (khi nộp, DP-0010) dùng In-App
+được phép). Cầu nối đổi `applicationId` nhận thêm một tên gói mới: mục 2.10. Bản Google Play (khi nộp, DP-0010) dùng In-App
 Updates `IMMEDIATE`, bản dựng Play bỏ quyền `REQUEST_INSTALL_PACKAGES` và mã tự cài (chính sách Play cấm tự cập nhật ngoài Play).
 
 Bổ sung (10-15/12/2026, rà #175): ~~kết quả phiên cài về qua receiver đòi quyền `protectionLevel="signature"` của chính app~~ - từ modal

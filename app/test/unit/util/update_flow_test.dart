@@ -18,7 +18,7 @@ class _FakeBackend implements UpdateBackend {
   var cancelled = 0;
   var disposed = false;
   Completer<UpdateInstallOutcome> installResult = Completer();
-  AndroidUpdateKind? Function() kind = () => AndroidUpdateKind.self;
+  FutureOr<AndroidUpdateKind?> Function() kind = () => AndroidUpdateKind.self;
   var newAppInstalled = false;
   var opened = 0;
 
@@ -349,6 +349,33 @@ void main() {
       expect(flow.phase, UpdatePhase.idle);
     });
 
+    test('Hủy lúc đang đọc gói rồi bấm lại ⇒ vẫn phải qua bước xác nhận', () async {
+      final slow = Completer<AndroidUpdateKind?>();
+      backend.kind = () => slow.future;
+      final flow = flowFor(UpdateChannel.androidApk);
+      await flow.start();
+      backend.last.add(_ready);
+      await _settle();
+      flow.cancel();
+      expect(flow.phase, UpdatePhase.idle);
+      slow.complete(AndroidUpdateKind.successor);
+      await _settle();
+      expect(flow.phase, UpdatePhase.idle);
+      await flow.start();
+      expect(backend.downloads.length, 2);
+      backend.last.add(_ready);
+      await _settle();
+      expect(flow.phase, UpdatePhase.confirmNewApp);
+      expect(backend.installs, isEmpty);
+    });
+
+    test('đang chờ xác nhận hoặc lỗi mà người dùng tự cài bản mới ⇒ nhận ra khi quay lại', () async {
+      final flow = await toConfirm();
+      backend.newAppInstalled = true;
+      await flow.detectNewApp();
+      expect(flow.phase, UpdatePhase.newAppInstalled);
+    });
+
     test('Windows không hỏi về ứng dụng mang tên mới', () async {
       backend.newAppInstalled = true;
       final flow = flowFor(UpdateChannel.innoUser);
@@ -435,6 +462,25 @@ void main() {
       await tester.tap(find.text(s.newAppOpen));
       await tester.pump();
       expect(backend.opened, 1);
+    });
+
+    testWidgets('màn thấp, chữ lớn ⇒ lời nhắc dữ liệu cuộn được, không tràn', (tester) async {
+      tester.view
+        ..physicalSize = const Size(640, 360)
+        ..devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      backend.kind = () => AndroidUpdateKind.successor;
+      late UpdateFlow flow;
+      await pump(tester, createFlow: () => flow = flowFor(UpdateChannel.androidApk), channel: UpdateChannel.androidApk);
+      unawaited(flow.start());
+      await tester.pump();
+      backend.last.add(_ready);
+      await tester.pump();
+      await tester.pump();
+      expect(find.text(t.lotus.updateFlow.newAppConfirm), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('kênh không tự cập nhật ⇒ chỉ Tải bản mới', (tester) async {
