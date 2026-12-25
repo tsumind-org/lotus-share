@@ -1,6 +1,6 @@
 # Nhật ký thay đổi - Lotus Share
 
-## 26.12.2501 - 25/12/2026
+## 26.12.2502 - 25/12/2026
 
 - **Lần này cần tải và cài tay một lần**: bản 26.11.1901 chỉ báo có bản mới và mở trang tải, chưa tự cài được (cài qua Scoop,
   APT hay DNF thì nâng bằng chính công cụ đó). Từ bản này
@@ -13,6 +13,8 @@
 - **Windows**: bộ cài mới không cần quyền quản trị, cài vào thư mục `TsuMIND` của người dùng; cài đặt, thiết bị yêu thích và danh tính
   thiết bị được chép sang. Chỉ hỏi quyền quản trị một lần để mở tường lửa (bỏ chọn được) hoặc để gỡ bản cũ cài cho cả
   máy; cập nhật trong ứng dụng không hỏi.
+- Windows: mở lại ứng dụng khi đang thu ở khay thì hiện đúng cửa sổ đang chạy; trước đây có lúc mở thêm cửa sổ thứ hai không nhận được
+  tệp.
 - Android: báo khi ứng dụng đang chạy không phải bản chính thức.
 - Nút Dán, Xoá và đếm ký tự khi gửi văn bản; tự tìm lại thiết bị sau khi đổi mạng.
 - Sao lưu ra tệp: xuất và nhập thiết bị yêu thích cùng cài đặt không gắn với máy.

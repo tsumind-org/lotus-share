@@ -40,6 +40,28 @@ File _findDylib() {
   ].firstWhere((f) => f.existsSync(), orElse: () => File('$base/librust_lib_localsend_app.dylib'));
 }
 
+/// A throwaway identity, generated for this run only.
+Future<StoredSecurityContext> _opensslIdentity() async {
+  final dir = await Directory.systemTemp.createTemp('show_instance_test');
+  try {
+    final result = await Process.run('openssl', [
+      ...['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=test'],
+      ...['-keyout', '${dir.path}/k.pem', '-out', '${dir.path}/c.pem'],
+    ]);
+    if (result.exitCode != 0) {
+      fail('openssl: ${result.stderr}');
+    }
+    return StoredSecurityContext(
+      privateKey: await File('${dir.path}/k.pem').readAsString(),
+      publicKey: '',
+      certificate: await File('${dir.path}/c.pem').readAsString(),
+      certificateHash: '',
+    );
+  } finally {
+    await dir.delete(recursive: true);
+  }
+}
+
 /// What the stub server saw of a handover request.
 class _Received {
   String? path;
@@ -54,6 +76,8 @@ void main() {
   setUpAll(() async {
     final dylib = _findDylib();
     if (!dylib.existsSync()) {
+      // CI does not build the dylib for this job; any self-signed identity will do.
+      identity = await _opensslIdentity();
       return;
     }
     await RustLib.init(externalLibrary: ExternalLibrary.open(dylib.path));
@@ -107,10 +131,6 @@ void main() {
   }
 
   test('hands the arguments to the running instance over TLS', () async {
-    if (!_findDylib().existsSync()) {
-      markTestSkipped('Rust dylib not built (cargo build -p rust_lib_localsend_app)');
-      return;
-    }
     final (server, received) = await startStub();
     addTearDown(() => server.close(force: true));
 
@@ -141,11 +161,38 @@ void main() {
     );
   });
 
+  // Regression: the whole connect, TLS handshake included, had 100 ms. On Windows
+  // the first handshake of a new process is slower, so reopening the app while it
+  // sat in the tray started a second window that could not receive files.
+  test('waits for a slow TLS handshake with the default timeouts', () async {
+    final (server, _) = await startStub();
+    addTearDown(() => server.close(force: true));
+
+    // Accepts at once, but holds the handshake back.
+    final slow = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(slow.close);
+    slow.listen((client) async {
+      try {
+        await Future<void>.delayed(const Duration(milliseconds: 600));
+        final upstream = await Socket.connect(InternetAddress.loopbackIPv4, server.port);
+        await Future.wait([client.cast<List<int>>().pipe(upstream), upstream.cast<List<int>>().pipe(client)]);
+      } on SocketException {
+        // The probe connection is closed right away.
+      }
+    });
+
+    final handedOver = await notifyRunningInstance(
+      securityContext: identity,
+      port: slow.port,
+      https: true,
+      showToken: _token,
+      args: const [],
+    );
+
+    expect(handedOver, isTrue);
+  });
+
   test('does not exit when the running instance rejects the request', () async {
-    if (!_findDylib().existsSync()) {
-      markTestSkipped('Rust dylib not built (cargo build -p rust_lib_localsend_app)');
-      return;
-    }
     final (server, _) = await startStub();
     addTearDown(() => server.close(force: true));
 
@@ -163,10 +210,6 @@ void main() {
   });
 
   test('reports no running instance when nothing listens', () async {
-    if (!_findDylib().existsSync()) {
-      markTestSkipped('Rust dylib not built (cargo build -p rust_lib_localsend_app)');
-      return;
-    }
     // Bind and immediately release a port so that nothing answers on it.
     final probe = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
     final closedPort = probe.port;
