@@ -1,0 +1,53 @@
+# Sổ báo nhầm antivirus - Lotus Share
+
+Chuẩn: `.standards/docs/DISTRIBUTION_TRUST.md` mục 3 và 3.1 (nộp trong 48 giờ kể từ khi phát hiện; Release giữ ở nháp tới khi
+gỡ cờ hoặc chủ dự án chấp nhận). Lần trước: `logs/handover/20261118-02_bao-nham-virustotal-26111801.md`.
+
+## 1. Bản 26.12.2501 (quét 25/12/2026, đọc tên engine cùng ngày)
+
+| Tệp | SHA-256 | Engine (nhãn) |
+| --- | --- | --- |
+| `lotus-share-cli_26.12.2501_linux-arm64` | `4d3a62e9f61f9644433250e523fa6340e47e3395afbb9d18746528ee3a6fefb9` | Microsoft (`Trojan:Script/Wacatac.B!ml`) - 1/74 |
+| `lotus-share-26.12.2501-linux-arm-64.AppImage` | `8585db8d13dcfcc28bff744d0744819a305781c672b99014e70224c02d53f6c9` | Microsoft (`Trojan:Script/Wacatac.C!ml`) - 1/74 |
+| `lotus-share_26.12.2501_windows-x64-setup.exe` | `ada1fdbe6f46f5f4c2a689fbf79d9229dcd1a3f3117d57eba7396992bb7b1d0d` | APEX (`Malicious`), Cylance (`Unsafe`) - 2/74 |
+
+19 tệp còn lại trong bảng quét: 0 cờ. Kaspersky, ESET, BitDefender không gắn cờ tệp nào trong ba tệp trên; Microsoft không
+gắn cờ bộ cài Windows.
+
+Đánh giá: nhiều khả năng là báo nhầm. Đuôi `!ml` là nhãn học máy của Microsoft; APEX và Cylance cũng trả nhãn chung, không tên
+họ mã độc, và đã gắn cờ bộ cài x64 của 26.11.1901 theo cùng kiểu. Bản Linux x64 dựng từ cùng mã nguồn không bị gắn cờ. Điểm mới so với
+các lần trước là Microsoft gắn cờ tệp Linux ARM64, nên cần nộp cho Microsoft.
+
+### Theo dõi
+
+| Engine | Tệp | Ngày nộp | Mã hồ sơ | Ngày gỡ |
+| --- | --- | --- | --- | --- |
+| Microsoft | CLI + AppImage Linux ARM64 | | | |
+| SecureAge (APEX) | bộ cài Windows x64 | | | |
+| Arctic Wolf (Cylance) | bộ cài Windows x64 | | | |
+
+## 2. Nơi nộp (chủ dự án gửi, vì cần tài khoản hoặc email)
+
+- Microsoft: <https://www.microsoft.com/en-us/wdsi/filesubmission>, chọn **Software developer**, mỗi tệp một lượt, chọn báo nhầm
+  ("incorrectly detected").
+- SecureAge (APEX): biểu mẫu "Report False Positive" ở <https://www.secureage.com/contact-us>.
+- Arctic Wolf (Cylance): email `virustotal@arcticwolf.com`.
+
+Release còn ở nháp nên hãng không mở được link tải: đính kèm chính tệp đó.
+
+## 3. Nội dung nộp (tiếng Anh, thay phần trong ngoặc nhọn theo bảng mục 1)
+
+> Product: Lotus Share 26.12.2501 (open source, Apache-2.0), a local network file sharing app by TsuMIND.
+> File: {file name}. SHA-256: {hash}. Detection: {engine and label}.
+> Report: `https://www.virustotal.com/gui/file/{hash}`
+>
+> We believe this is a false positive from a machine learning model on a new binary without an Authenticode signature. The
+> file is built by GitHub Actions from tag v26.12.2501 (commit 1906f36a8a7f2dca587a872569ebe5430db5baca) of
+> <https://github.com/tsumind-org/lotus-share>. The release includes an SBOM, Sigstore-signed checksums and SLSA build provenance.
+>
+> Behaviour: transfers files that the user selects between devices on the local network over TLS (port 53420), with device
+> discovery by multicast on the same port. The only internet access is the product update check and signed update download
+> (lotus.tsumind.com, tsumind.com, GitHub Releases). No accounts, no telemetry. No packer or obfuscator is used.
+>
+> Privacy: <https://lotus.tsumind.com/privacy/>. Security contact:
+> <https://github.com/tsumind-org/lotus-share/blob/main/SECURITY.md>. Please review the file and remove the detection.

@@ -24,6 +24,11 @@
       dựng xong; VirusTotal có thể đỏ vì báo nhầm (26.11.1901 đã gặp) ⇒ nộp báo nhầm, chủ dự án quyết Publish; (3) 👤
       thử tệp trong Release NHÁP trên Windows + Android thật (cài đè, gửi/nhận, khay) rồi bấm Publish; (4) khi Scoop + pkg.tsumind.com đã có bản mới: sửa CẢ
       HAI tệp phiên bản, chụp lại `ban-quyen.json`, điền `relaunch.device_check` ở lần cập nhật N-1 đầu tiên (từ bản sau).
+      **25/12: #235 đã gộp, thẻ `v26.12.2501` đã đẩy, (1) và (2) XONG; run 51630265216 ký xong, Release NHÁP đủ tệp, 7 mô tả gói đúng chữ ký.** VirusTotal
+      đỏ: Microsoft gắn cờ CLI + AppImage Linux ARM64, APEX + Cylance gắn cờ bộ cài Windows x64. Còn: 👤 nộp báo nhầm theo
+      `docs/store/antivirus.md` (hạn 27/12), rồi (3) và (4); chủ dự án quyết Publish khi còn cờ hay chờ gỡ.
+- [ ] BẢN KẾ: rà app theo APP_INTEGRITY 2.2.1 (v13.153.0): bị khoá thì dừng cả chia sẻ từ app khác, kéo thả tệp, chạy nền Android, cổng mạng; mỗi loại
+      có ca test. Mới đo: Linux ngừng nhận tệp khi khoá.
 - [ ] BẢN KẾ (ưu tiên cao, ADR-0004 mục 3): đọc bản kê chung có chữ ký + kiểm lại khi ứng dụng đang chạy (30 phút ở nền/6 giờ).
 - [ ] AppImage và tar.gz Linux không kèm `libGLESv2.so.2` (bản 26.11.1901 cũng vậy): máy thiếu gói `libgles2` thì ứng dụng dừng ngay khi mở. Gói APT/RPM
       khai thêm từ 26.12.2501 (`packaging/package.json`). Còn: đưa vào AppImage, ghi ở trang Hướng dẫn cho tar.gz.
