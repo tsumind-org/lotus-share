@@ -50,8 +50,10 @@
 - [x] BẢN KẾ (ADR-0004 mục 2.9, 25/12): ứng dụng đọc bản kê chung có chữ ký (`update/versions.rs`), lưu bản gần nhất, kiểm lại sau 30 phút ở nền/6 giờ
       (`update_gate.dart`); đang truyền tệp thì chờ xong mới khoá; máy chủ bị khoá thì không trang nào bật lại được. Bỏ `toiThieu` ở ứng dụng. Còn thử ở bản
       phát hành kế: Windows + Android thật, để app chạy qua lúc nâng bản kê.
-- [x] BẢN KẾ (TM7b Android A, 26/12, #251 đã gộp): bản cầu nối Android nhận gói tên mới `com.tsumind.lotusshare` cùng chứng thư (ADR-0004 mục 2.10). **Phải thử trên máy ảo
-      TRƯỚC khi phát hành bản kế** (danh sách ca ở `docs/PLAN.md` TM7b); Android B chỉ làm sau khi bản kế đã phát hành.
+- [x] BẢN KẾ (TM7b Android A, 26/12, #251 đã gộp): bản cầu nối Android nhận gói tên mới `com.tsumind.lotusshare` cùng chứng thư (ADR-0004 mục 2.10). Thử máy ảo
+      Android 14 + 16 ĐẠT 26/12, kèm sửa #253 (`docs/PLAN.md` TM7b). Kịch bản thử dùng lại cho Android B: commit `9e4644c5` (nhánh tạm đã xoá, lấy bằng
+      `git fetch origin 9e4644c5ea5183b90d6a225f936cb19b6b67506c`; tệp `tam_android.py`, `tam_va.py`, `tam-android.yml`). Bản thử ký khoá tạm, tải gói từ
+      máy chủ thử; chưa thử trên điện thoại thật. Android B chỉ làm sau khi bản kế đã phát hành.
 - [ ] Điểm thấp từ lượt rà bản kê có chữ ký (opus 26/12): khoá từ bản đệm lúc chưa có mạng thì không tải lại bản kê tới khi mở lại app; đặt lại chứng chỉ ở
       trang gỡ lỗi phải khởi động lại máy chủ + khám phá; test cho `declineNewSessions`, khoá lúc máy chủ đang khởi động, modal dựng lại theo phiên bản.
 - [ ] Bản phát hành kế, thử trên bản release thật: `OnChangedObserver` (đổi danh sách mạng, dừng máy chủ có hiệu lực ngay).

@@ -361,7 +361,9 @@ object UpdateInstaller {
             return
         }
         confirmation.component = ComponentName(target.packageName, target.name)
-        confirmation.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+        // CLEAR_TASK: trình cài của lượt trước (bị bỏ bằng phím Home, hoặc còn trang "Cho phép từ nguồn này") vẫn giữ tác vụ của nó;
+        // chỉ NEW_TASK thì Android đưa màn cũ đó lên thay vì mở màn xác nhận của phiên này.
+        confirmation.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         try {
             activity.startActivity(confirmation)
         } catch (e: Exception) {
