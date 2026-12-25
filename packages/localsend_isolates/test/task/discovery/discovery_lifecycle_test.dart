@@ -1,4 +1,4 @@
-// lotus-share: ứng dụng bị khoá thì khám phá thiết bị dừng hẳn, không gì bật lại được (APP_INTEGRITY.md 2.2.1).
+// lotus-share: vòng đời khám phá thiết bị - lượt quét chờ khởi động xong; ứng dụng bị khoá thì khám phá thiết bị dừng hẳn, không gì bật lại được (APP_INTEGRITY.md 2.2.1).
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -7,6 +7,7 @@ import 'package:localsend_isolates/model/device_info_result.dart';
 import 'package:localsend_isolates/model/dto/multicast_dto.dart';
 import 'package:localsend_isolates/model/stored_security_context.dart';
 import 'package:localsend_isolates/rust/api/discovery.dart';
+import 'package:localsend_isolates/rust/api/model.dart' as rust_model;
 import 'package:localsend_isolates/rust/frb_generated.dart';
 import 'package:localsend_isolates/src/isolate/child/sync_provider.dart';
 import 'package:localsend_isolates/src/task/discovery/discovery.dart';
@@ -87,6 +88,47 @@ void main() {
     expect(_api.started, hasLength(2));
     await service.stopListener();
   });
+
+  Future<void> scan() => service.discoverStaged(favorites: [], networkInterfaces: ['192.168.1.5'], port: 53420, https: true, grace: Duration.zero);
+
+  test('quét khi khám phá chưa khởi động xong ⇒ chờ rồi quét, không bỏ qua', () async {
+    final gate = _api.startGate = Completer<void>();
+    final staged = scan();
+    final subnet = service.scanSubnet(networkInterface: '192.168.1.5', port: 53420, https: true);
+    unawaited(service.startListener().drain<void>());
+    await pumpEventQueue();
+    expect(_api.started, isEmpty);
+    gate.complete();
+    await Future.wait([staged, subnet]);
+    expect(_api.started.single.calls, containsAll(['staged', 'subnet']));
+    await service.stopListener();
+  });
+
+  test('quét ngay sau khi đổi mạng ⇒ chạy trên bản mới, không trên bản đang đóng', () async {
+    unawaited(service.startListener().drain<void>());
+    await pumpEventQueue();
+    service.restartListener();
+    await scan();
+    expect(_api.started.first.calls, isNot(contains('staged')));
+    expect(_api.started.last.calls, contains('staged'));
+    await service.stopListener();
+  });
+
+  test('khoá trong lúc lượt quét đang chờ ⇒ lượt quét kết thúc, không chạy', () async {
+    final staged = scan();
+    await service.stopListener();
+    await staged;
+    expect(_api.started, isEmpty);
+  });
+
+  test('khám phá không khởi động được ⇒ lượt quét bỏ cuộc sau hạn chờ', () async {
+    final container = RefenaContainer(
+      overrides: [syncProvider.overrideWithNotifier((ref) => SyncService(initial: _syncState()))],
+    );
+    service = DiscoveryService(container, readyTimeout: const Duration(milliseconds: 20));
+    await scan();
+    expect(_api.started, isEmpty);
+  });
 }
 
 SyncState _syncState() => SyncState(
@@ -140,6 +182,18 @@ class _Discovery implements RsDiscovery {
 
   @override
   Future<void> announce() async => calls.add('announce');
+
+  @override
+  Future<void> discoverStaged({
+    required List<RsDeviceChannel> channels,
+    required List<String> interfaceIps,
+    required int port,
+    required rust_model.ProtocolType protocol,
+    required BigInt graceMs,
+  }) async => calls.add('staged');
+
+  @override
+  Future<void> scanSubnet({required String interfaceIp, required int port, required rust_model.ProtocolType protocol}) async => calls.add('subnet');
 
   @override
   Stream<RsStoredDevice> listen() => _devices.stream;

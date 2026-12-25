@@ -20,10 +20,17 @@ final discoveryProvider = Provider((ref) {
 /// of confirmed devices all live on the Rust side. This service configures it
 /// from the [syncProvider] state and maps every confirmation to a [Device].
 class DiscoveryService {
-  DiscoveryService(this._ref);
+  DiscoveryService(this._ref, {this.readyTimeout = const Duration(seconds: 10)});
 
   final Ref _ref;
+
+  /// How long a scan waits for a discovery that is still (re)starting.
+  final Duration readyTimeout;
+
   RsDiscovery? _discovery;
+
+  /// Completed while [_discovery] is set, or for good once stopped.
+  Completer<void> _ready = Completer();
   Completer<void> _retryCompleter = Completer();
   bool _listening = false;
 
@@ -112,6 +119,7 @@ class DiscoveryService {
       }
 
       _discovery = discovery;
+      _ready.complete();
 
       // Tell everyone in the network that I am online.
       unawaited(discovery.announce());
@@ -122,7 +130,7 @@ class DiscoveryService {
         }
       }
 
-      _discovery = null;
+      _clearDiscovery();
 
       if (_stopped) {
         break;
@@ -152,7 +160,28 @@ class DiscoveryService {
     if (!_retryCompleter.isCompleted) {
       _retryCompleter.complete();
     }
+    if (!_ready.isCompleted) {
+      _ready.complete();
+    }
     await _discovery?.stop();
+  }
+
+  void _clearDiscovery() {
+    _discovery = null;
+    if (!_stopped && _ready.isCompleted) {
+      _ready = Completer();
+    }
+  }
+
+  /// lotus-share: the running discovery, waiting for one that is still
+  /// starting. The first scan is often requested before the start has finished
+  /// (e.g. files shared from another app open the send tab right away);
+  /// skipping it left the device list empty until the user refreshed by hand.
+  Future<RsDiscovery?> _whenRunning() async {
+    if (_discovery == null && !_stopped) {
+      await _ready.future.timeout(readyTimeout, onTimeout: () {});
+    }
+    return _discovery;
   }
 
   /// Restarts the discovery, e.g. after the port or the network settings changed.
@@ -165,6 +194,8 @@ class DiscoveryService {
     if (discovery != null) {
       // Ends the listen stream, which makes [startListener] rebind.
       _restartRequested = true;
+      // From here on scans wait for the next instance: nobody listens to the results of this one.
+      _clearDiscovery();
       unawaited(discovery.stop());
     } else if (!_retryCompleter.isCompleted) {
       // Starting failed previously; let [startListener] try again.
@@ -189,7 +220,7 @@ class DiscoveryService {
   /// Found devices arrive on the [startListener] stream; this method returns
   /// once the whole scan has finished.
   Future<void> scanSubnet({required String networkInterface, required int port, required bool https}) async {
-    final discovery = _discovery;
+    final discovery = await _whenRunning();
     if (discovery == null) {
       _logger.info('Discovery is not running, skipping subnet scan');
       return;
@@ -215,7 +246,7 @@ class DiscoveryService {
     required bool https,
     required Duration grace,
   }) async {
-    final discovery = _discovery;
+    final discovery = await _whenRunning();
     if (discovery == null) {
       _logger.info('Discovery is not running, skipping staged discovery');
       return;
