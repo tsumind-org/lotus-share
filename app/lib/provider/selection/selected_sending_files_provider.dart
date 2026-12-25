@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:localsend_app/model/cross_file.dart';
+import 'package:localsend_app/provider/app_lock_provider.dart';
 import 'package:localsend_app/util/native/cache_helper.dart';
 import 'package:localsend_app/util/native/channel/android_channel.dart' as android_channel;
 import 'package:localsend_app/util/native/cross_file_converters.dart';
@@ -23,10 +24,18 @@ const _uuid = Uuid();
 /// Manages files selected for sending.
 /// Will stay alive even after a session has been completed to send the same files to another device.
 final selectedSendingFilesProvider = ReduxProvider<SelectedSendingFilesNotifier, List<CrossFile>>((ref) {
-  return SelectedSendingFilesNotifier();
+  return SelectedSendingFilesNotifier(isLocked: () => ref.read(appLockProvider));
 });
 
 class SelectedSendingFilesNotifier extends ReduxNotifier<List<CrossFile>> {
+  /// lotus-share: ứng dụng bị khoá thì không nhận thêm tệp từ bất kỳ lối vào nào, kể cả lượt chọn hay đọc thư mục bắt đầu từ trước
+  /// lúc khoá (APP_INTEGRITY.md 2.2.1).
+  final bool Function() isLocked;
+
+  SelectedSendingFilesNotifier({this.isLocked = _neverLocked});
+
+  static bool _neverLocked() => false;
+
   @override
   List<CrossFile> init() => [];
 }
@@ -43,6 +52,9 @@ class AddMessageAction extends ReduxAction<SelectedSendingFilesNotifier, List<Cr
 
   @override
   List<CrossFile> reduce() {
+    if (notifier.isLocked()) {
+      return state;
+    }
     final List<int> bytes = utf8.encode(message);
     final file = CrossFile(
       name: '${_uuid.v4()}.txt',
@@ -76,6 +88,9 @@ class UpdateMessageAction extends ReduxAction<SelectedSendingFilesNotifier, List
 
   @override
   List<CrossFile> reduce() {
+    if (notifier.isLocked()) {
+      return state;
+    }
     dispatch(RemoveSelectedFileAction(index));
     dispatch(AddMessageAction(message: message, index: index));
     return state;
@@ -97,6 +112,9 @@ class AddBinaryAction extends ReduxAction<SelectedSendingFilesNotifier, List<Cro
 
   @override
   List<CrossFile> reduce() {
+    if (notifier.isLocked()) {
+      return state;
+    }
     final file = CrossFile(
       name: fileName,
       fileType: fileType,
@@ -130,6 +148,10 @@ class AddFilesAction<T> extends AsyncReduxAction<SelectedSendingFilesNotifier, L
   Future<List<CrossFile>> reduce() async {
     final newFiles = <CrossFile>[];
     for (final file in files) {
+      if (notifier.isLocked()) {
+        return state;
+      }
+
       // we do it sequential because there are bugs
       //  https://github.com/fluttercandies/flutter_photo_manager/issues/589
 
@@ -138,6 +160,9 @@ class AddFilesAction<T> extends AsyncReduxAction<SelectedSendingFilesNotifier, L
       if (!isAlreadySelect) {
         newFiles.add(crossFile);
       }
+    }
+    if (notifier.isLocked()) {
+      return state;
     }
     return List.unmodifiable([
       ...state,
@@ -159,6 +184,9 @@ class AddDirectoryAction extends AsyncReduxAction<SelectedSendingFilesNotifier, 
     final directoryName = p.basename(directoryPath);
     final sendIgnore = SendIgnore();
     await for (final entity in Directory(directoryPath).list(recursive: true)) {
+      if (notifier.isLocked()) {
+        return state;
+      }
       if (entity is File) {
         final innerRelative = p.relative(entity.path, from: directoryPath).replaceAll('\\', '/');
         final relative = '$directoryName/$innerRelative';
@@ -196,6 +224,9 @@ class AddDirectoryAction extends AsyncReduxAction<SelectedSendingFilesNotifier, 
       }
     }
 
+    if (notifier.isLocked()) {
+      return state;
+    }
     return List.unmodifiable([
       ...state,
       ...newFiles,
@@ -257,6 +288,9 @@ class AddAndroidDirectoryAction extends AsyncReduxAction<SelectedSendingFilesNot
       }
     }
 
+    if (notifier.isLocked()) {
+      return state;
+    }
     return List.unmodifiable([
       ...state,
       ...newFiles,
@@ -297,6 +331,9 @@ class LoadSelectionFromArgsAction extends AsyncReduxActionWithResult<SelectedSen
 
   @override
   Future<(List<CrossFile>, bool)> reduce() async {
+    if (notifier.isLocked()) {
+      return (state, false);
+    }
     bool filesAdded = false;
     bool nextShare = false;
     bool nextText = false;
@@ -355,7 +392,7 @@ class LoadSelectionFromArgsAction extends AsyncReduxActionWithResult<SelectedSen
       }
     }
 
-    return (state, filesAdded);
+    return (state, filesAdded && !notifier.isLocked());
   }
 }
 

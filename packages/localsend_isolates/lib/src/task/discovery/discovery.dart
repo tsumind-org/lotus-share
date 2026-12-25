@@ -31,10 +31,18 @@ class DiscoveryService {
   /// opposed to stopping itself because the multicast sockets failed.
   bool _restartRequested = false;
 
+  /// lotus-share: set by [stopListener]; the discovery never starts again.
+  bool _stopped = false;
+
   /// Starts the discovery and emits every device confirmation:
   /// answered announcements, scan results and devices fed in
   /// via [addDevice] all arrive on this one stream.
   Stream<Device> startListener() {
+    if (_stopped) {
+      _logger.info('Discovery is stopped for good');
+      return const Stream.empty();
+    }
+
     if (_listening) {
       _logger.info('Already listening to discovery');
       return const Stream.empty();
@@ -56,7 +64,7 @@ class DiscoveryService {
       }
     });
 
-    while (true) {
+    while (!_stopped) {
       final syncState = _ref.read(syncProvider);
 
       final RsDiscovery discovery;
@@ -79,6 +87,9 @@ class DiscoveryService {
         );
       } catch (e) {
         _logger.warning('Could not start discovery (group: ${syncState.multicastGroup}, port: ${syncState.port})', e);
+        if (_stopped) {
+          break;
+        }
         // Wait for the next restart request instead of hot-looping
         _retryCompleter = Completer();
         await _retryCompleter.future;
@@ -94,6 +105,12 @@ class DiscoveryService {
         await discovery.setAnswerAnnouncements(answer: false);
       }
 
+      if (_stopped) {
+        // Stopped while starting: nobody else knows about this instance yet.
+        await discovery.stop();
+        break;
+      }
+
       _discovery = discovery;
 
       // Tell everyone in the network that I am online.
@@ -107,6 +124,10 @@ class DiscoveryService {
 
       _discovery = null;
 
+      if (_stopped) {
+        break;
+      }
+
       if (_restartRequested) {
         // The stream ended because [restartListener] stopped the discovery.
         _restartRequested = false;
@@ -119,10 +140,27 @@ class DiscoveryService {
         await Future<void>.delayed(const Duration(seconds: 1));
       }
     }
+
+    await devices.close();
+  }
+
+  /// lotus-share: stops the discovery until the application is started again
+  /// (the application is locked, APP_INTEGRITY.md 2.2.1). Closes the sockets
+  /// and turns every later start, restart, scan and announcement into a no-op.
+  Future<void> stopListener() async {
+    _stopped = true;
+    if (!_retryCompleter.isCompleted) {
+      _retryCompleter.complete();
+    }
+    await _discovery?.stop();
   }
 
   /// Restarts the discovery, e.g. after the port or the network settings changed.
   void restartListener() {
+    if (_stopped) {
+      return;
+    }
+
     final discovery = _discovery;
     if (discovery != null) {
       // Ends the listen stream, which makes [startListener] rebind.

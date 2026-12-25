@@ -6,6 +6,7 @@ import 'package:file_selector/file_selector.dart' as file_selector;
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:localsend_app/gen/strings.g.dart';
+import 'package:localsend_app/provider/app_lock_provider.dart';
 import 'package:localsend_app/provider/favorites_provider.dart';
 import 'package:localsend_app/provider/settings_provider.dart';
 import 'package:localsend_app/util/native/directories.dart';
@@ -106,7 +107,7 @@ Future<void> exportSettingsBackup(BuildContext context) async {
 Future<void> _import(BuildContext context) async {
   final ref = context.ref;
   final file = await file_selector.openFile(acceptedTypeGroups: [_jsonType]);
-  if (file == null) return;
+  if (file == null || ref.read(appLockProvider)) return;
   final SettingsBackup backup;
   try {
     if (await file.length() > settingsBackupMaxBytes) throw const SettingsBackupException('too large');

@@ -9,6 +9,7 @@ import 'package:localsend_app/pages/home_page.dart';
 import 'package:localsend_app/pages/home_page_controller.dart';
 import 'package:localsend_app/pages/progress_page.dart';
 import 'package:localsend_app/pages/send_page.dart';
+import 'package:localsend_app/provider/app_lock_provider.dart';
 import 'package:localsend_app/provider/device_info_provider.dart';
 import 'package:localsend_app/provider/favorites_provider.dart';
 import 'package:localsend_app/provider/file_transfer_provider.dart';
@@ -93,6 +94,11 @@ class SendNotifier extends Notifier<Map<String, SendSessionState>> {
     required List<CrossFile> files,
     required bool background,
   }) async {
+    if (ref.read(appLockProvider)) {
+      _logger.info('App is locked, not sending.');
+      return;
+    }
+
     // A favorite is identified by its certificate: never send to it over plain
     // HTTP, which anyone on the network can claim (GHSA-hxmj-fjxh-v795).
     if (ref.read(settingsProvider).https &&
@@ -750,6 +756,15 @@ class SendNotifier extends Notifier<Map<String, SendSessionState>> {
 
     // finally, close session locally
     closeSession(sessionId);
+  }
+
+  /// lotus-share: ứng dụng bị khoá ⇒ huỷ phiên đang chờ máy kia chấp nhận và phiên bị kẹt, báo cho máy kia, gỡ thông báo chạy nền.
+  void cancelActiveSessions() {
+    for (final session in state.values.toList()) {
+      if (session.status == SessionStatus.waiting || session.status == SessionStatus.sending) {
+        cancelSession(session.sessionId);
+      }
+    }
   }
 
   void cancelSessionByReceiver(String sessionId) {

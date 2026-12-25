@@ -9,6 +9,7 @@ import 'package:localsend_app/config/theme.dart';
 import 'package:localsend_app/gen/strings.g.dart';
 import 'package:localsend_app/model/cross_file.dart';
 import 'package:localsend_app/pages/apk_picker_page.dart';
+import 'package:localsend_app/provider/app_lock_provider.dart';
 import 'package:localsend_app/provider/device_info_provider.dart';
 import 'package:localsend_app/provider/selection/selected_sending_files_provider.dart';
 import 'package:localsend_app/util/determine_image_type.dart';
@@ -110,6 +111,9 @@ class PickFileAction extends AsyncGlobalAction {
 
   @override
   Future<void> reduce() async {
+    if (ref.read(appLockProvider)) {
+      return;
+    }
     switch (option) {
       case FilePickerOption.file:
         await _pickFiles(context, ref);

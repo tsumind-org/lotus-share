@@ -12,6 +12,7 @@ import 'package:localsend_app/pages/home_page.dart';
 import 'package:localsend_app/pages/home_page_controller.dart';
 import 'package:localsend_app/provider/animation_provider.dart';
 import 'package:localsend_app/provider/app_arguments_provider.dart';
+import 'package:localsend_app/provider/app_lock_provider.dart';
 import 'package:localsend_app/provider/device_info_provider.dart';
 import 'package:localsend_app/provider/local_ip_provider.dart';
 import 'package:localsend_app/provider/network/nearby_devices_provider.dart';
@@ -239,6 +240,12 @@ Future<void> postInit(BuildContext context, Ref ref, bool appStart) async {
     }
   }
 
+  if (appStart && context.mounted) {
+    // lotus-share: bắt buộc cập nhật (chạy nền, không chặn khởi động khi không có Internet).
+    // Trước lúc mở cổng: bản kê đã lưu cho biết có bản mới thì khoá ngay (APP_INTEGRITY.md 2.2.1).
+    runUpdateCheck(ref); // ignore: unawaited_futures
+  }
+
   try {
     await ref.notifier(serverProvider).startServerFromSettings();
   } catch (e) {
@@ -276,6 +283,9 @@ Future<void> postInit(BuildContext context, Ref ref, bool appStart) async {
 
       // handle dropped strings
       pendingStringsStream.listen((pendingStrings) {
+        if (ref.read(appLockProvider)) {
+          return;
+        }
         for (final string in pendingStrings) {
           ref.redux(selectedSendingFilesProvider).dispatch(AddMessageAction(message: string));
         }
@@ -291,11 +301,6 @@ Future<void> postInit(BuildContext context, Ref ref, bool appStart) async {
         ),
       );
     }
-  }
-
-  if (appStart && context.mounted) {
-    // lotus-share: bắt buộc cập nhật (chạy nền, không chặn khởi động khi không có Internet).
-    runUpdateCheck(ref); // ignore: unawaited_futures
   }
 
   bool hasInitialShare = false;
@@ -356,6 +361,9 @@ class _HandleShareIntentAction extends AsyncGlobalAction {
 
   @override
   Future<void> reduce() async {
+    if (ref.read(appLockProvider)) {
+      return;
+    }
     final message = payload.content;
     if (message != null && message.trim().isNotEmpty) {
       ref.redux(selectedSendingFilesProvider).dispatch(AddMessageAction(message: message));
