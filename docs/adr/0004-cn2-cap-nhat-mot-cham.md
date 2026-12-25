@@ -144,6 +144,7 @@ GET không kèm định danh/cookie, tôn trọng proxy hệ thống, thời h�
   để ứng dụng chạy lâu không mở lại thì không thấy bản mới. Cập nhật một chạm lần đầu tới người dùng mà chưa thử nâng N-1 trên máy thật (chưa có
   bản N-1 nào mang mã này): nếu lỗi, bản kế vẫn khoá và người dùng phải bấm Tải thủ công. Thử N-1 trên Windows + Android thật TRƯỚC khi nâng
   `moiNhat` cho bản kế.
+  (25/12/2026: 26.12.2501 không Publish vì lỗi mở lại từ khay trên Windows; quyết định này áp cho 26.12.2502 thay thế.)
 
 - Người dùng bản theo máy (≤ 26.11.1901) phải cài tay bản đầu tiên có CN2 một lần (bản cũ không có mã tự cài - `APP_INTEGRITY.md` 2.4);
   website + ghi chú phát hành nói rõ. Từ đó về sau một chạm.

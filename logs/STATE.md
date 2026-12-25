@@ -24,14 +24,16 @@
       dựng xong; VirusTotal có thể đỏ vì báo nhầm (26.11.1901 đã gặp) ⇒ nộp báo nhầm, chủ dự án quyết Publish; (3) 👤
       thử tệp trong Release NHÁP trên Windows + Android thật (cài đè, gửi/nhận, khay) rồi bấm Publish; (4) khi Scoop + pkg.tsumind.com đã có bản mới: sửa CẢ
       HAI tệp phiên bản, chụp lại `ban-quyen.json`, điền `relaunch.device_check` ở lần cập nhật N-1 đầu tiên (từ bản sau).
-      **25/12: #235 đã gộp, thẻ `v26.12.2501` đã đẩy, (1) và (2) XONG; run 51630265216 ký xong, Release NHÁP đủ tệp, 7 mô tả gói đúng chữ ký.** VirusTotal
-      đỏ: Microsoft gắn cờ CLI + AppImage Linux ARM64, APEX + Cylance gắn cờ bộ cài Windows x64. Còn: 👤 nộp báo nhầm theo
-      `docs/store/antivirus.md` (hạn 27/12), rồi (3) và (4); chủ dự án quyết Publish khi còn cờ hay chờ gỡ.
+      **25/12: `v26.12.2501` ký xong nhưng KHÔNG Publish, thay bằng 26.12.2502.** Thử Windows thật bằng tệp trong nháp thấy lỗi: thu về khay rồi mở lại
+      thì ra cửa sổ thứ hai không nhận được tệp (`notifyRunningInstance` hạn 100 ms, ngắn hơn lần bắt tay TLS đầu trên Windows). Phần còn
+      lại đạt: Windows giữ danh tính, gửi/nhận hai chiều với 26.11.1901, khoá cập nhật, thu về khay; Android 14 máy ảo cài đè 26.11.1901, giữ danh
+      tính, nhận tệp. Nháp 26.12.2501 giữ nguyên để đối chiếu, KHÔNG Publish. Còn: thẻ `v26.12.2502` → ký → quét VirusTotal → thử lại →
+      Publish → (4).
 - [ ] BẢN KẾ: rà app theo APP_INTEGRITY 2.2.1 (v13.153.0): bị khoá thì dừng cả chia sẻ từ app khác, kéo thả tệp, chạy nền Android, cổng mạng; mỗi loại
       có ca test. Mới đo: Linux ngừng nhận tệp khi khoá.
 - [ ] BẢN KẾ (ưu tiên cao, ADR-0004 mục 3): đọc bản kê chung có chữ ký + kiểm lại khi ứng dụng đang chạy (30 phút ở nền/6 giờ).
 - [ ] AppImage và tar.gz Linux không kèm `libGLESv2.so.2` (bản 26.11.1901 cũng vậy): máy thiếu gói `libgles2` thì ứng dụng dừng ngay khi mở. Gói APT/RPM
-      khai thêm từ 26.12.2501 (`packaging/package.json`). Còn: đưa vào AppImage, ghi ở trang Hướng dẫn cho tar.gz.
+      khai thêm từ 26.12.2502 (`packaging/package.json`). Còn: đưa vào AppImage, ghi ở trang Hướng dẫn cho tar.gz.
 - [ ] Điểm thấp từ lượt rà #232 (làm cùng kiểm định kỳ SEC3/INT1): giữ `UpdateFlow` ngoài widget để modal dựng lại không mất lượt tải; cờ khoá trong
       `startServer` (trang Chia sẻ qua liên kết có thể bật lại máy chủ sau 500 ms); chờ truyền xong rồi mới khoá; test nối `runUpdateCheck` → modal;
       đo lại host cũ rồi sửa câu miễn trừ 301 của `/tai-ve/`, `/tai/*` ở `CAP-NHAT-BAT-BUOC.md` mục 1.

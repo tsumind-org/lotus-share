@@ -12,7 +12,7 @@ AppDir:
     id: com.tsudev.lotusshare
     name: Lotus Share
     icon: lotus-share
-    version: 26.12.2501
+    version: 26.12.2502
     exec: lotus_share
     exec_args: $@
   apt:

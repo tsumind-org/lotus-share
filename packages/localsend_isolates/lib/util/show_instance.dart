@@ -17,15 +17,31 @@ final _logger = Logger('ShowInstance');
 /// served, so this client must present the device's own certificate. Without
 /// it, the TLS handshake is rejected before the request is ever sent and the
 /// running instance is never reached.
+///
+/// [probeTimeout] only covers a bare TCP connect: on Windows a closed loopback
+/// port takes about 2 s to be refused, and every regular app start goes through
+/// here. Once something listens, the first TLS handshake of a freshly started
+/// process takes well over 100 ms there, so it gets the longer
+/// [connectionTimeout].
 Future<bool> notifyRunningInstance({
   required StoredSecurityContext securityContext,
   required int port,
   required bool https,
   required String showToken,
   required List<String> args,
-  Duration connectionTimeout = const Duration(milliseconds: 100),
-  Duration responseTimeout = const Duration(milliseconds: 500),
+  Duration probeTimeout = const Duration(milliseconds: 250),
+  Duration connectionTimeout = const Duration(seconds: 3),
+  Duration responseTimeout = const Duration(seconds: 2),
 }) async {
+  try {
+    final probe = await Socket.connect(InternetAddress.loopbackIPv4, port, timeout: probeTimeout);
+    probe.destroy();
+  } catch (e) {
+    // Nothing is listening - the normal case on a regular app start.
+    _logger.fine('No running instance is listening: $e');
+    return false;
+  }
+
   final client = HttpClient(context: https ? _clientContext(securityContext) : null);
   client.connectionTimeout = connectionTimeout;
 
@@ -74,8 +90,9 @@ Future<bool> notifyRunningInstance({
     _logger.warning('TLS handshake with the running instance failed: $e');
     return false;
   } catch (e) {
-    // Nothing is listening - the normal case on a regular app start.
-    _logger.fine('No running instance took over the arguments: $e');
+    // Something listens but did not answer in time or hung up. The app now
+    // starts a second instance that cannot bind the port, so leave a trace.
+    _logger.warning('The running instance did not take over the arguments: $e');
     return false;
   } finally {
     client.close(force: true);

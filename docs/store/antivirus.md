@@ -3,7 +3,10 @@
 Chuẩn: `.standards/docs/DISTRIBUTION_TRUST.md` mục 3 và 3.1 (nộp trong 48 giờ kể từ khi phát hiện; Release giữ ở nháp tới khi
 gỡ cờ hoặc chủ dự án chấp nhận). Lần trước: `logs/handover/20261118-02_bao-nham-virustotal-26111801.md`.
 
-## 1. Bản 26.12.2501 (quét 25/12/2026, đọc tên engine cùng ngày)
+> **25/12/2026**: 26.12.2501 không phát hành (lỗi mở lại từ khay trên Windows), thay bằng 26.12.2502. Tệp mới có SHA-256 khác nên
+> KHÔNG nộp hồ sơ cho 26.12.2501; chờ kết quả quét 26.12.2502.
+
+## 1. Bản 26.12.2501 (quét 25/12/2026, đọc tên engine cùng ngày; đã thay)
 
 | Tệp | SHA-256 | Engine (nhãn) |
 | --- | --- | --- |
