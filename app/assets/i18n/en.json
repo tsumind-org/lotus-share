@@ -586,7 +586,6 @@
     "updateRequired": {
       "title": "Lotus Share needs an update",
       "body": "Version {latest} is available. To keep you and the system safe, version {current} can no longer be used. Please update to the latest version.",
-      "bodyLatest": "A new version is available. To keep you and the system safe, version {current} can no longer be used. Please update to the latest version.",
       "download": "Download",
       "exit": "Quit",
       "export": "Export data"

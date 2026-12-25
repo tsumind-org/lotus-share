@@ -593,7 +593,6 @@
     "updateRequired": {
       "title": "Cần cập nhật Lotus Share",
       "body": "Đã có phiên bản {latest}. Để bảo vệ an toàn cho bạn và hệ thống, phiên bản {current} không còn được sử dụng. Vui lòng cập nhật lên phiên bản mới nhất.",
-      "bodyLatest": "Đã có phiên bản mới. Để bảo vệ an toàn cho bạn và hệ thống, phiên bản {current} không còn được sử dụng. Vui lòng cập nhật lên phiên bản mới nhất.",
       "download": "Tải bản mới",
       "exit": "Thoát",
       "export": "Xuất dữ liệu"

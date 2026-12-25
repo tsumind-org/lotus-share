@@ -167,7 +167,7 @@ Future<RefenaContainer> preInit(List<String> args) async {
   setDefaultRouteTransition();
 
   final container = RefenaContainer(
-    observers: kDebugMode ? [CustomRefenaObserver()] : [],
+    observers: [if (kDebugMode) CustomRefenaObserver() else OnChangedObserver()],
     overrides: [
       persistenceProvider.overrideWithValue(persistenceService),
       deviceRawInfoProvider.overrideWithValue(await getDeviceInfo()),

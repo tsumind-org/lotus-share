@@ -21,6 +21,19 @@ pub const UPDATER: &[PinnedKey] = &[(
     ],
 )];
 
+/// Khoá công khai của bản kê phiên bản chung (`APP_INTEGRITY.md` 2.1; dùng ở [`super::versions`]): `x` trong
+/// `https://tsumind.com/.well-known/tsudev/versions-jwks.json`, đọc 25/12/2026, trùng khoá các sản phẩm khác đã ghim. TMNC-EXCEPTION: XD-0062
+/// `data/versions/jwks.json` là bản chép tệp đó - test đỏ khi hai nơi lệch nhau. Không ghim `tsu-versions-2026` (đã thu hồi).
+/// Tách hẳn khỏi [`UPDATER`]: khoá này chỉ nói "có bản mới", không bao giờ cho phép cài gói.
+pub const VERSIONS: &[PinnedKey] = &[(
+    "tsu-versions-2026b",
+    [
+        0xe9, 0x62, 0xfe, 0xc2, 0x87, 0x26, 0x84, 0x92, 0xbf, 0x50, 0xb2, 0x30, 0xcb, 0xd5, 0x14,
+        0x71, 0xe7, 0x40, 0x29, 0x3e, 0x63, 0x25, 0x9d, 0xed, 0x10, 0x89, 0x62, 0xca, 0xd5, 0x64,
+        0xe2, 0xad,
+    ],
+)];
+
 /// Khoá của `kid`, nếu đã ghim.
 #[must_use]
 pub fn find<'a>(keys: &'a [PinnedKey], kid: &str) -> Option<&'a [u8; 32]> {
@@ -31,16 +44,14 @@ pub fn find<'a>(keys: &'a [PinnedKey], kid: &str) -> Option<&'a [u8; 32]> {
 mod tests {
     use super::*;
 
-    #[test]
-    fn khoa_ghim_khop_jwks() {
-        let jwks: serde_json::Value =
-            serde_json::from_str(include_str!("../../../../data/updater/jwks.json")).unwrap();
+    fn kiem_khop(jwks: &str, pinned: &[PinnedKey], name: &str) {
+        let jwks: serde_json::Value = serde_json::from_str(jwks).unwrap();
         let keys = jwks["keys"].as_array().unwrap();
-        assert!(!keys.is_empty(), "data/updater/jwks.json rỗng");
+        assert!(!keys.is_empty(), "{name} rỗng");
         assert_eq!(
             keys.len(),
-            UPDATER.len(),
-            "khoá updater công bố và khoá ghim lệch nhau"
+            pinned.len(),
+            "khoá công bố ({name}) và khoá ghim lệch nhau"
         );
         for jwk in keys {
             assert_eq!(jwk["kty"], "OKP");
@@ -49,11 +60,34 @@ mod tests {
             let kid = jwk["kid"].as_str().unwrap();
             let x = crate::util::base64::decode(jwk["x"].as_str().unwrap()).unwrap();
             assert_eq!(
-                find(UPDATER, kid).map(<[u8; 32]>::as_slice),
+                find(pinned, kid).map(<[u8; 32]>::as_slice),
                 Some(x.as_slice()),
-                "khoá ghim cho `{kid}` lệch data/updater/jwks.json"
+                "khoá ghim cho `{kid}` lệch {name}"
             );
         }
+    }
+
+    #[test]
+    fn khoa_ghim_khop_jwks() {
+        kiem_khop(
+            include_str!("../../../../data/updater/jwks.json"),
+            UPDATER,
+            "data/updater/jwks.json",
+        );
+        kiem_khop(
+            include_str!("../../../../data/versions/jwks.json"),
+            VERSIONS,
+            "data/versions/jwks.json",
+        );
+    }
+
+    #[test]
+    fn hai_loai_khoa_khong_dung_chung() {
+        for (kid, key) in VERSIONS {
+            assert!(find(UPDATER, kid).is_none());
+            assert!(UPDATER.iter().all(|(_, k)| k != key));
+        }
+        assert!(find(VERSIONS, "tsu-versions-2026").is_none(), "đã thu hồi");
     }
 
     #[test]

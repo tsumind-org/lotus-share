@@ -24,6 +24,9 @@ enum UpdateChannel {
   /// Bản theo máy, bản di động, bản tự dựng, nền tảng chưa hỗ trợ: chỉ Tải thủ công.
   manual;
 
+  /// Kênh trong bản kê phiên bản (APP_INTEGRITY.md 2.1). Scoop có mục riêng vì ra bản sau Release; mọi cách cài khác tải từ Release.
+  String get manifestChannel => this == scoop ? 'scoop' : 'github';
+
   /// Có nút Cập nhật ngay.
   bool get isAutomatic => this != manual;
 

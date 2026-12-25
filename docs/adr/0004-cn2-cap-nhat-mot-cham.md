@@ -130,6 +130,18 @@ chữ số** (`YYMMDDNN`), đổi khuôn này phải sửa `releaseBuild` cùng 
 Chỉ thêm `github.com` (đường `releases/download`) và chuyển hướng `release-assets.githubusercontent.com` (E2) vào `network-egress.json`;
 GET không kèm định danh/cookie, tôn trọng proxy hệ thống, thời hạn kết nối 10 giây.
 
+### 2.9. Bản kê chung có chữ ký (25/12/2026, thay nguồn chuyển tiếp ở 2.2 cho ứng dụng)
+
+Bản kê đã có mục `lotus-share` (kênh `github`, `scoop`), nên ứng dụng bỏ hẳn `phien-ban-v2.json`. Cơ chế: `docs/vi/CAP-NHAT-BAT-BUOC.md` mục 1. Các lựa chọn:
+
+- **Kiểm ở lõi Rust** (`update/versions.rs`), dùng lại phép kiểm JWS của mô tả gói; hai bảng khoá tách nhau (`VERSIONS`, `UPDATER`). Dart chỉ giữ hộ
+  cặp nội dung + chữ ký trong cài đặt, không có đường nào tự kết luận "có bản mới".
+- **Bỏ mức tối thiểu đã lưu** (`toiThieu`): mọi bản mới đều khoá nên mức này chỉ còn nghĩa khi ngoại tuyến, và nó chưa ký. Đổi lại, máy ngoại tuyến quá
+  7 ngày thì mở khoá, đúng APP_INTEGRITY 2.2 ("không biết có bản mới thì không khoá").
+- **Không lùi về tệp chưa ký** khi không đọc được bản kê: lùi là cho kẻ chặn `tsumind.com` chọn nguồn yếu hơn.
+- **CLI giữ `phien-ban-v2.json`**: CLI không có giao diện để khoá, chỉ nhắc khi có bản mới; `toiThieu` là mức chặn duy nhất của nó. Chuyển sau, cùng
+  lúc quyết định CLI có khoá hay không. `update` của CLI vẫn chỉ cài gói có mô tả ký đúng.
+
 ## 3. Hệ quả
 
 - **Cổng phát hành (`APP_INTEGRITY.md` 2.5 + 8.1)**: bản có CN2 KHÔNG được phát hành trước khi có cổng phiên bản mục 2 (đọc bản kê chung +
@@ -144,6 +156,7 @@ GET không kèm định danh/cookie, tôn trọng proxy hệ thống, thời h�
   để ứng dụng chạy lâu không mở lại thì không thấy bản mới. Cập nhật một chạm lần đầu tới người dùng mà chưa thử nâng N-1 trên máy thật (chưa có
   bản N-1 nào mang mã này): nếu lỗi, bản kế vẫn khoá và người dùng phải bấm Tải thủ công. Thử N-1 trên Windows + Android thật TRƯỚC khi nâng
   `moiNhat` cho bản kế.
+  (25/12/2026: đọc bản kê có chữ ký + kiểm lại định kỳ đã làm, mục 2.9, ra ở bản kế.)
   (25/12/2026: 26.12.2501 không Publish vì lỗi mở lại từ khay trên Windows; quyết định này áp cho 26.12.2502 thay thế.)
 
 - Người dùng bản theo máy (≤ 26.11.1901) phải cài tay bản đầu tiên có CN2 một lần (bản cũ không có mã tự cài - `APP_INTEGRITY.md` 2.4);

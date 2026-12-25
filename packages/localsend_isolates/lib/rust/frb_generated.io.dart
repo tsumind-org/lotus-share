@@ -291,7 +291,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   RsHttpClientError dco_decode_box_autoadd_rs_http_client_error(dynamic raw);
 
   @protected
+  RsSignedManifest dco_decode_box_autoadd_rs_signed_manifest(dynamic raw);
+
+  @protected
   RsUpdateError dco_decode_box_autoadd_rs_update_error(dynamic raw);
+
+  @protected
+  RsVersionStatus dco_decode_box_autoadd_rs_version_status(dynamic raw);
 
   @protected
   RTCSendFileResponse dco_decode_box_autoadd_rtc_send_file_response(dynamic raw);
@@ -397,7 +403,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PrepareUploadResponseDto? dco_decode_opt_box_autoadd_prepare_upload_response_dto(dynamic raw);
 
   @protected
+  RsSignedManifest? dco_decode_opt_box_autoadd_rs_signed_manifest(dynamic raw);
+
+  @protected
   RsUpdateError? dco_decode_opt_box_autoadd_rs_update_error(dynamic raw);
+
+  @protected
+  RsVersionStatus? dco_decode_opt_box_autoadd_rs_version_status(dynamic raw);
 
   @protected
   TlsConfig? dco_decode_opt_box_autoadd_tls_config(dynamic raw);
@@ -472,6 +484,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   RsServerEvent dco_decode_rs_server_event(dynamic raw);
 
   @protected
+  RsSignedManifest dco_decode_rs_signed_manifest(dynamic raw);
+
+  @protected
   RsStoredDevice dco_decode_rs_stored_device(dynamic raw);
 
   @protected
@@ -482,6 +497,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   RsUploadEvent dco_decode_rs_upload_event(dynamic raw);
+
+  @protected
+  RsVersionStatus dco_decode_rs_version_status(dynamic raw);
 
   @protected
   RTCFileError dco_decode_rtc_file_error(dynamic raw);
@@ -779,7 +797,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   RsHttpClientError sse_decode_box_autoadd_rs_http_client_error(SseDeserializer deserializer);
 
   @protected
+  RsSignedManifest sse_decode_box_autoadd_rs_signed_manifest(SseDeserializer deserializer);
+
+  @protected
   RsUpdateError sse_decode_box_autoadd_rs_update_error(SseDeserializer deserializer);
+
+  @protected
+  RsVersionStatus sse_decode_box_autoadd_rs_version_status(SseDeserializer deserializer);
 
   @protected
   RTCSendFileResponse sse_decode_box_autoadd_rtc_send_file_response(SseDeserializer deserializer);
@@ -887,7 +911,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PrepareUploadResponseDto? sse_decode_opt_box_autoadd_prepare_upload_response_dto(SseDeserializer deserializer);
 
   @protected
+  RsSignedManifest? sse_decode_opt_box_autoadd_rs_signed_manifest(SseDeserializer deserializer);
+
+  @protected
   RsUpdateError? sse_decode_opt_box_autoadd_rs_update_error(SseDeserializer deserializer);
+
+  @protected
+  RsVersionStatus? sse_decode_opt_box_autoadd_rs_version_status(SseDeserializer deserializer);
 
   @protected
   TlsConfig? sse_decode_opt_box_autoadd_tls_config(SseDeserializer deserializer);
@@ -962,6 +992,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   RsServerEvent sse_decode_rs_server_event(SseDeserializer deserializer);
 
   @protected
+  RsSignedManifest sse_decode_rs_signed_manifest(SseDeserializer deserializer);
+
+  @protected
   RsStoredDevice sse_decode_rs_stored_device(SseDeserializer deserializer);
 
   @protected
@@ -972,6 +1005,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   RsUploadEvent sse_decode_rs_upload_event(SseDeserializer deserializer);
+
+  @protected
+  RsVersionStatus sse_decode_rs_version_status(SseDeserializer deserializer);
 
   @protected
   RTCFileError sse_decode_rtc_file_error(SseDeserializer deserializer);
@@ -1314,7 +1350,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_box_autoadd_rs_http_client_error(RsHttpClientError self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_rs_signed_manifest(RsSignedManifest self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_rs_update_error(RsUpdateError self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_rs_version_status(RsVersionStatus self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_rtc_send_file_response(RTCSendFileResponse self, SseSerializer serializer);
@@ -1422,7 +1464,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_opt_box_autoadd_prepare_upload_response_dto(PrepareUploadResponseDto? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_opt_box_autoadd_rs_signed_manifest(RsSignedManifest? self, SseSerializer serializer);
+
+  @protected
   void sse_encode_opt_box_autoadd_rs_update_error(RsUpdateError? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_rs_version_status(RsVersionStatus? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_tls_config(TlsConfig? self, SseSerializer serializer);
@@ -1498,6 +1546,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_rs_server_event(RsServerEvent self, SseSerializer serializer);
 
   @protected
+  void sse_encode_rs_signed_manifest(RsSignedManifest self, SseSerializer serializer);
+
+  @protected
   void sse_encode_rs_stored_device(RsStoredDevice self, SseSerializer serializer);
 
   @protected
@@ -1508,6 +1559,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_rs_upload_event(RsUploadEvent self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_rs_version_status(RsVersionStatus self, SseSerializer serializer);
 
   @protected
   void sse_encode_rtc_file_error(RTCFileError self, SseSerializer serializer);

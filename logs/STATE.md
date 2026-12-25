@@ -45,11 +45,18 @@
       cửa sổ lên trước mặt khi người dùng tự bấm biểu tượng (mở bằng script thì Windows không cho giành tiêu điểm).
 - [ ] BẢN KẾ: rà app theo APP_INTEGRITY 2.2.1 (v13.153.0): bị khoá thì dừng cả chia sẻ từ app khác, kéo thả tệp, chạy nền Android, cổng mạng; mỗi loại
       có ca test. Mới đo: Linux ngừng nhận tệp khi khoá.
-- [ ] BẢN KẾ (ưu tiên cao, ADR-0004 mục 3): đọc bản kê chung có chữ ký + kiểm lại khi ứng dụng đang chạy (30 phút ở nền/6 giờ).
+- [x] BẢN KẾ (ADR-0004 mục 2.9, 25/12): ứng dụng đọc bản kê chung có chữ ký (`update/versions.rs`), lưu bản gần nhất, kiểm lại sau 30 phút ở nền/6 giờ
+      (`update_gate.dart`); đang truyền tệp thì chờ xong mới khoá; máy chủ bị khoá thì không trang nào bật lại được. Bỏ `toiThieu` ở ứng dụng. Còn thử ở bản
+      phát hành kế: Windows + Android thật, để app chạy qua lúc nâng bản kê.
+- [ ] Điểm thấp từ lượt rà bản kê có chữ ký (opus 26/12): khoá từ bản đệm lúc chưa có mạng thì không tải lại bản kê tới khi mở lại app; đặt lại chứng chỉ ở
+      trang gỡ lỗi phải khởi động lại máy chủ + khám phá; test cho `declineNewSessions`, khoá lúc máy chủ đang khởi động, modal dựng lại theo phiên bản.
+- [ ] Bản phát hành kế, thử trên bản release thật: `OnChangedObserver` (đổi danh sách mạng, dừng máy chủ có hiệu lực ngay).
+- [ ] Khoá định kỳ cắt ngang lượt tải qua liên kết web (rà opus 25/12): thêm sự kiện kết thúc lượt tải web từ lõi Rust rồi tính vào `transferProgress`.
+- [ ] CLI còn đọc `phien-ban-v2.json` chưa ký: chuyển sang bản kê chung cùng lúc quyết định CLI có khoá khi có bản mới không (ADR-0004 mục 2.9).
 - [ ] AppImage và tar.gz Linux không kèm `libGLESv2.so.2` (bản 26.11.1901 cũng vậy): máy thiếu gói `libgles2` thì ứng dụng dừng ngay khi mở. Gói APT/RPM
       khai thêm từ 26.12.2502 (`packaging/package.json`). Còn: đưa vào AppImage, ghi ở trang Hướng dẫn cho tar.gz.
-- [ ] Điểm thấp từ lượt rà #232 (làm cùng kiểm định kỳ SEC3/INT1): giữ `UpdateFlow` ngoài widget để modal dựng lại không mất lượt tải; cờ khoá trong
-      `startServer` (trang Chia sẻ qua liên kết có thể bật lại máy chủ sau 500 ms); chờ truyền xong rồi mới khoá; test nối `runUpdateCheck` → modal;
+- [ ] Điểm thấp từ lượt rà #232 (làm cùng kiểm định kỳ SEC3/INT1): giữ `UpdateFlow` ngoài widget để modal dựng lại không mất lượt tải; (cờ khoá
+      `startServer`, chờ truyền xong, test cổng → modal: xong 25/12);
       đo lại host cũ rồi sửa câu miễn trừ 301 của `/tai-ve/`, `/tai/*` ở `CAP-NHAT-BAT-BUOC.md` mục 1.
 - [ ] Phiếu HD-0261 (gửi phiên điều phối 24/12): rà quy ước bắt buộc cập nhật + chặn khi bị can thiệp/công cụ thứ ba/chế độ nhà phát triển. Chờ ADR; tới lúc
       đó KHÔNG tự thêm mã chặn.

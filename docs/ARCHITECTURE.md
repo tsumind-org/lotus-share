@@ -55,7 +55,7 @@ Dữ liệu người dùng chỉ đi trong mạng nội bộ (E4: khám phá mul
 
 | Đường | Máy chủ | Dùng cho |
 | --- | --- | --- |
-| E1 bản kê phiên bản | `lotus.tsumind.com` (`/phien-ban-v2.json`) | Bắt buộc cập nhật, CLI kiểm bản mới |
+| E1 bản kê phiên bản | `tsumind.com` (bản kê chung có chữ ký, ứng dụng); `lotus.tsumind.com` (`/phien-ban-v2.json`, CLI) | Bắt buộc cập nhật, CLI kiểm bản mới |
 | E2 tải gói đã ký | `github.com` (`releases/download`), chuyển hướng `release-assets.githubusercontent.com` | Cập nhật một chạm (ADR-0004 mục 2.8, `ALLOWED_HOSTS` lõi Rust) |
 | Mở trình duyệt | `lotus.tsumind.com`, `tsumind.com` (quyền riêng tư), `www.apple.com` (điều khoản, chỉ macOS/iOS) | Người dùng bấm liên kết |
 
@@ -110,7 +110,7 @@ Ba loại thư mục thật theo mã hiện tại (chương trình thay được
 | Bảo mật và quyền riêng tư | Đạt (khối trang chủ + `/bao-mat/`) |
 | Câu hỏi thường gặp | Đạt (trang chủ, 7 câu) |
 | Nhật ký phiên bản | Đạt (`/nhat-ky/`) |
-| `/privacy`, `/terms` | Đạt - phần riêng của Lotus Share, dẫn về chính sách chung `tsumind.com`; bảng kết nối mạng đối chiếu `app/lib/util/update_check.dart` |
+| `/privacy`, `/terms` | Đạt - phần riêng của Lotus Share, dẫn về chính sách chung `tsumind.com`; bảng kết nối mạng đối chiếu `packages/core/src/update/versions.rs` |
 | Khối hệ sinh thái | Đạt (chân trang) |
 | CSP không `unsafe-inline` script, HSTS, `nosniff`, `frame-ancestors 'none'`, `Permissions-Policy` | Đạt (`public/_headers`) |
 | `canonical`, Open Graph, `sitemap.xml` | Đạt |

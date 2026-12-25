@@ -75,6 +75,14 @@ class ServerService extends Notifier<ServerState?> {
 
   StreamSubscription<HttpServerEvent>? _subscription;
 
+  /// lotus-share: ứng dụng bị khoá (cần cập nhật, bản không chính thức) ⇒ không mở lại cổng (APP_INTEGRITY.md 2.2.1).
+  bool _locked = false;
+
+  /// lotus-share: sắp khoá, đang chờ phiên hiện tại truyền xong ⇒ từ chối phiên mới.
+  bool _declineNewSessions = false;
+
+  void declineNewSessions() => _declineNewSessions = true;
+
   ServerService();
 
   @override
@@ -118,6 +126,10 @@ class ServerService extends Notifier<ServerState?> {
     required bool https,
     WebShareState? web,
   }) async {
+    if (_locked) {
+      _logger.info('App is locked, server stays off.');
+      return null;
+    }
     if (state != null) {
       _logger.info('Server already running.');
       return null;
@@ -212,6 +224,13 @@ class ServerService extends Notifier<ServerState?> {
     }
 
     _subscription = subscription;
+    if (_locked) {
+      // Khoá trong lúc máy chủ đang khởi động.
+      await stopServer();
+      // `state` chưa từng được gán nên onChanged không chạy: tự báo cho phần khám phá thiết bị.
+      _syncServerState(alias: alias, port: port, https: https, serverRunning: false, download: false);
+      return null;
+    }
 
     final newServerState = ServerState(
       alias: alias,
@@ -224,6 +243,12 @@ class ServerService extends Notifier<ServerState?> {
     state = newServerState;
     _logger.info('Server started. (Port: $port, ${https ? 'HTTPS' : 'HTTP'} only)');
     return newServerState;
+  }
+
+  /// Dừng và không cho bật lại tới khi mở lại ứng dụng.
+  Future<void> lock() async {
+    _locked = true;
+    await stopServer();
   }
 
   Future<void> stopServer() async {
@@ -342,6 +367,8 @@ class ServerService extends Notifier<ServerState?> {
       case HttpServerRegisterEvent():
         // ignore: discarded_futures
         _receiveController.onRegister(event);
+      case HttpServerPrepareUploadEvent() when _declineNewSessions:
+        ref.redux(parentIsolateProvider).dispatch(IsolateHttpServerPrepareUploadDecisionAction(config: null));
       case HttpServerPrepareUploadEvent():
         // ignore: discarded_futures
         _receiveController.onPrepareUpload(event);

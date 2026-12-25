@@ -32,3 +32,10 @@ bool _exclude(RefenaEvent event) {
     _ => false,
   };
 }
+
+/// Bản phát hành: refena 3.7 chỉ gọi `onChanged` của provider khi container có observer. Không có thì đổi trạng thái máy chủ, danh sách
+/// mạng, chứng chỉ hay thông tin thiết bị không tới được các isolate - bản debug vẫn chạy đúng nên thử tay không thấy.
+class OnChangedObserver extends RefenaObserver {
+  @override
+  void handleEvent(RefenaEvent event) {}
+}

@@ -12,12 +12,24 @@ part 'update.freezed.dart';
 
 // These functions are ignored because they are not marked as `pub`: `inno_log_arg`, `is_update_dir`, `spawn_inno`, `spawn_scoop`
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `BusyGuard`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `drop`, `from`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `drop`, `from`, `from`
 
 RsUpdater createUpdater() => RustLib.instance.api.crateApiUpdateCreateUpdater();
 
 /// Xoá gói cập nhật còn sót trong [dir] (lần mở đầu tiên sau khi cập nhật).
 Future<void> cleanUpdateCache({required String dir}) => RustLib.instance.api.crateApiUpdateCleanUpdateCache(dir: dir);
+
+/// Kiểm lại bản kê đã lưu (chữ ký, hạn) rồi so với bản đang chạy; không mạng. `None` = không biết ⇒ không khoá.
+RsVersionStatus? evaluateVersionManifest({
+  required RsSignedManifest manifest,
+  required String channel,
+  required String platform,
+  required String current,
+}) => RustLib.instance.api.crateApiUpdateEvaluateVersionManifest(manifest: manifest, channel: channel, platform: platform, current: current);
+
+/// Tải bản kê mới từ địa chỉ ghim trong lõi; từ chối bản ký trước [cached]. `None` = giữ bản đã lưu.
+Future<RsSignedManifest?> refreshVersionManifest({RsSignedManifest? cached}) =>
+    RustLib.instance.api.crateApiUpdateRefreshVersionManifest(cached: cached);
 
 /// Windows - bản cài qua Scoop: chạy ngầm trình quản lý gói (không tự ghi đè tệp do Scoop quản lý) rồi để Dart thoát app.
 /// Trả `None` khi đã giao việc cho tiến trình nền.
@@ -44,6 +56,24 @@ abstract class RsUpdater implements RustOpaqueInterface {
 
   /// Thả gói đang giữ (đóng handle); không xoá tệp - dùng [clean_update_cache].
   void release();
+}
+
+/// Bản kê phiên bản chung + chữ ký, đúng từng byte đã nhận. Dart chỉ lưu và đưa lại; phép kiểm luôn ở Rust.
+class RsSignedManifest {
+  final String body;
+  final String sig;
+
+  const RsSignedManifest({
+    required this.body,
+    required this.sig,
+  });
+
+  @override
+  int get hashCode => body.hashCode ^ sig.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) || other is RsSignedManifest && runtimeType == other.runtimeType && body == other.body && sig == other.sig;
 }
 
 /// Lý do dừng; mọi lý do đều giữ nguyên bản đang chạy.
@@ -86,4 +116,22 @@ sealed class RsUpdateEvent with _$RsUpdateEvent {
   const factory RsUpdateEvent.failed({
     required RsUpdateError reason,
   }) = RsUpdateEvent_Failed;
+}
+
+/// Kết luận cho bản đang chạy: phiên bản mới nhất của kênh + số bản đang chậm (`0` = mới nhất).
+class RsVersionStatus {
+  final String latest;
+  final int behind;
+
+  const RsVersionStatus({
+    required this.latest,
+    required this.behind,
+  });
+
+  @override
+  int get hashCode => latest.hashCode ^ behind.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) || other is RsVersionStatus && runtimeType == other.runtimeType && latest == other.latest && behind == other.behind;
 }

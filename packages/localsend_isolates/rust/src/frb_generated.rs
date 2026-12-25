@@ -45,7 +45,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.12.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1481972406;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 1729339299;
 
 // Section: executor
 
@@ -3217,6 +3217,46 @@ fn wire__crate__api__logging__enable_debug_logging_impl(
         },
     )
 }
+fn wire__crate__api__update__evaluate_version_manifest_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "evaluate_version_manifest",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_manifest =
+                <crate::api::update::RsSignedManifest>::sse_decode(&mut deserializer);
+            let api_channel = <String>::sse_decode(&mut deserializer);
+            let api_platform = <String>::sse_decode(&mut deserializer);
+            let api_current = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::update::evaluate_version_manifest(
+                        api_manifest,
+                        api_channel,
+                        api_platform,
+                        api_current,
+                    ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__crypto__generate_key_pair_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -3418,6 +3458,45 @@ fn wire__crate__api__metadata__read_file_metadata_impl(
                     (move || async move {
                         let output_ok = Result::<_, ()>::Ok(
                             crate::api::metadata::read_file_metadata(api_path).await,
+                        )?;
+                        Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__api__update__refresh_version_manifest_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "refresh_version_manifest",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_cached =
+                <Option<crate::api::update::RsSignedManifest>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, ()>(
+                    (move || async move {
+                        let output_ok = Result::<_, ()>::Ok(
+                            crate::api::update::refresh_version_manifest(api_cached).await,
                         )?;
                         Ok(output_ok)
                     })()
@@ -4661,11 +4740,37 @@ impl SseDecode for Option<crate::api::model::PrepareUploadResponseDto> {
     }
 }
 
+impl SseDecode for Option<crate::api::update::RsSignedManifest> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::update::RsSignedManifest>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
 impl SseDecode for Option<crate::api::update::RsUpdateError> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
             return Some(<crate::api::update::RsUpdateError>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::update::RsVersionStatus> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::update::RsVersionStatus>::sse_decode(
                 deserializer,
             ));
         } else {
@@ -5115,6 +5220,18 @@ impl SseDecode for crate::api::server::RsServerEvent {
     }
 }
 
+impl SseDecode for crate::api::update::RsSignedManifest {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_body = <String>::sse_decode(deserializer);
+        let mut var_sig = <String>::sse_decode(deserializer);
+        return crate::api::update::RsSignedManifest {
+            body: var_body,
+            sig: var_sig,
+        };
+    }
+}
+
 impl SseDecode for crate::api::discovery::RsStoredDevice {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -5211,6 +5328,18 @@ impl SseDecode for crate::api::http::RsUploadEvent {
                 unimplemented!("");
             }
         }
+    }
+}
+
+impl SseDecode for crate::api::update::RsVersionStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_latest = <String>::sse_decode(deserializer);
+        let mut var_behind = <u32>::sse_decode(deserializer);
+        return crate::api::update::RsVersionStatus {
+            latest: var_latest,
+            behind: var_behind,
+        };
     }
 }
 
@@ -5736,20 +5865,26 @@ fn pde_ffi_dispatcher_primary_impl(
         54 => {
             wire__crate__api__logging__enable_debug_logging_impl(port, ptr, rust_vec_len, data_len)
         }
-        55 => wire__crate__api__crypto__generate_key_pair_impl(port, ptr, rust_vec_len, data_len),
-        56 => wire__crate__api__crypto__generate_security_context_impl(
+        56 => wire__crate__api__crypto__generate_key_pair_impl(port, ptr, rust_vec_len, data_len),
+        57 => wire__crate__api__crypto__generate_security_context_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        57 => wire__crate__api__crypto__hash_file_impl(port, ptr, rust_vec_len, data_len),
-        59 => {
+        58 => wire__crate__api__crypto__hash_file_impl(port, ptr, rust_vec_len, data_len),
+        60 => {
             wire__crate__api__metadata__read_file_metadata_impl(port, ptr, rust_vec_len, data_len)
         }
-        62 => wire__crate__api__discovery__start_discovery_impl(port, ptr, rust_vec_len, data_len),
-        63 => wire__crate__api__server__start_server_impl(port, ptr, rust_vec_len, data_len),
-        64 => wire__crate__api__crypto__verify_cert_impl(port, ptr, rust_vec_len, data_len),
+        61 => wire__crate__api__update__refresh_version_manifest_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        64 => wire__crate__api__discovery__start_discovery_impl(port, ptr, rust_vec_len, data_len),
+        65 => wire__crate__api__server__start_server_impl(port, ptr, rust_vec_len, data_len),
+        66 => wire__crate__api__crypto__verify_cert_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -5769,9 +5904,10 @@ fn pde_ffi_dispatcher_sync_impl(
         50 => wire__crate__api__cancel__create_cancellation_token_impl(ptr, rust_vec_len, data_len),
         51 => wire__crate__api__http__create_client_impl(ptr, rust_vec_len, data_len),
         53 => wire__crate__api__update__create_updater_impl(ptr, rust_vec_len, data_len),
-        58 => wire__crate__api__filename__is_valid_file_name_impl(ptr, rust_vec_len, data_len),
-        60 => wire__crate__api__update__run_scoop_update_impl(ptr, rust_vec_len, data_len),
-        61 => wire__crate__api__filename__sanitize_file_name_impl(ptr, rust_vec_len, data_len),
+        55 => wire__crate__api__update__evaluate_version_manifest_impl(ptr, rust_vec_len, data_len),
+        59 => wire__crate__api__filename__is_valid_file_name_impl(ptr, rust_vec_len, data_len),
+        62 => wire__crate__api__update__run_scoop_update_impl(ptr, rust_vec_len, data_len),
+        63 => wire__crate__api__filename__sanitize_file_name_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -6642,6 +6778,27 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::server::RsServerEvent>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::update::RsSignedManifest {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.body.into_into_dart().into_dart(),
+            self.sig.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::update::RsSignedManifest
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::update::RsSignedManifest>
+    for crate::api::update::RsSignedManifest
+{
+    fn into_into_dart(self) -> crate::api::update::RsSignedManifest {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::discovery::RsStoredDevice {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -6761,6 +6918,27 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::http::RsUploadEvent>
     for crate::api::http::RsUploadEvent
 {
     fn into_into_dart(self) -> crate::api::http::RsUploadEvent {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::update::RsVersionStatus {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.latest.into_into_dart().into_dart(),
+            self.behind.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::update::RsVersionStatus
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::update::RsVersionStatus>
+    for crate::api::update::RsVersionStatus
+{
+    fn into_into_dart(self) -> crate::api::update::RsVersionStatus {
         self
     }
 }
@@ -7759,12 +7937,32 @@ impl SseEncode for Option<crate::api::model::PrepareUploadResponseDto> {
     }
 }
 
+impl SseEncode for Option<crate::api::update::RsSignedManifest> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::update::RsSignedManifest>::sse_encode(value, serializer);
+        }
+    }
+}
+
 impl SseEncode for Option<crate::api::update::RsUpdateError> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <bool>::sse_encode(self.is_some(), serializer);
         if let Some(value) = self {
             <crate::api::update::RsUpdateError>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::update::RsVersionStatus> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::update::RsVersionStatus>::sse_encode(value, serializer);
         }
     }
 }
@@ -8113,6 +8311,14 @@ impl SseEncode for crate::api::server::RsServerEvent {
     }
 }
 
+impl SseEncode for crate::api::update::RsSignedManifest {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.body, serializer);
+        <String>::sse_encode(self.sig, serializer);
+    }
+}
+
 impl SseEncode for crate::api::discovery::RsStoredDevice {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -8196,6 +8402,14 @@ impl SseEncode for crate::api::http::RsUploadEvent {
                 unimplemented!("");
             }
         }
+    }
+}
+
+impl SseEncode for crate::api::update::RsVersionStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.latest, serializer);
+        <u32>::sse_encode(self.behind, serializer);
     }
 }
 
