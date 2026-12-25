@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0222
 - **Từ**: tsumind-org/tsumind-standards (phiếu cha KN-0064 của tsufiles) - **Đến**: tsumind-org/lotus-share
 - **Thời điểm**: 16/12/2026
-- **Trạng thái**: MỞ (workflow xong 24/12/2026, chờ bản phát hành)
+- **Trạng thái**: HOÀN THÀNH
 - **Ưu tiên / hạn**: CAO - LocalSend đã công bố 10 advisory, 6 trong số đó ngày 11-14/12/2026
 
 ## 1. Bối cảnh
@@ -64,7 +64,7 @@ Không áp dụng.
 | --- | --- |
 | GHSA-424h-5f6m-x63f | Đã có bản sửa kế thừa (gốc 1.18.0: TLS ghim chứng thư) |
 | GHSA-f7jp-p6j4-3522 | Không ảnh hưởng: `sanitizeRelativeName` (app), `unique_path` (CLI) chặn thoát thư mục |
-| GHSA-hxmj-fjxh-v795 | CÓ ẢNH HƯỞNG (cao) - đã vá, chờ phát hành |
+| GHSA-hxmj-fjxh-v795 | CÓ ẢNH HƯỞNG (cao) - đã vá, phát hành ở 26.12.2502 |
 | GHSA-g8j5-p8c8-3chp | Không ảnh hưởng: `dbus-send` nhận danh sách đối số, `OpenFile.open` Linux dùng `Process.run` (không qua shell) |
 | GHSA-34v6-52hh-x4r4 | Không ảnh hưởng: `download.html` dùng `escapeHtml` |
 | GHSA-7f73-vp29-vq5m | Không ảnh hưởng: gốc sửa từ 1.16.0, mã kế thừa mới hơn |
@@ -85,7 +85,7 @@ Không áp dụng.
 | #3801 CLI để lại tệp dở khi tải lên đứt | Có, không phải lỗ hổng - chưa làm |
 | #3726 thời hạn nối 5 giây cho client đã ghim | Có, không phải lỗ hổng - chưa làm |
 
-- **Còn**: phát hành bản vá (HD-0222 chỉ đóng khi bản có #201 đã ra).
+- **25/12/2026**: bản vá đã phát hành ở `v26.12.2502` (gồm #201, #217); đóng phiếu.
 - **Lỗi nhỏ có sẵn, chưa làm** (rà độc lập): thêm Yêu thích bằng IP nhập tay là tin lần đầu; chế độ HTTP máy khai `protocol: https`
   giả làm thiết bị thật không dùng được tới khi khởi động lại; so vân tay chưa chuẩn hoá hoa/thường.
 - **Ngày**: 16/12/2026
