@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0235
 - **Từ**: tsumind-ui-flutter - **Đến**: app Flutter dùng thư viện
 - **Thời điểm**: 17/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG
 - **Ưu tiên / hạn**: vừa - làm cùng phần HD9R của repo này, trước bản phát hành kế tiếp có cổng phiên bản
 
 ## Nội dung
@@ -22,3 +22,5 @@ Nếu đang ghim dưới v1.0.0, đọc CHANGELOG 1.0.0 (bản MAJOR) trước k
 - Huy hiệu từ 24 trở xuống phải dùng bản `-small`; thư viện tự chọn.
 
 ## Kết quả (phiên nhận điền)
+
+25/12/2026: app có huy hiệu riêng từ trước (khay, thanh tác vụ, trong app, thông báo) và ca test ở `update_badge_test.dart`; không cần thay bằng gói chung.
