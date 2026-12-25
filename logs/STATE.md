@@ -29,6 +29,11 @@
       lại đạt: Windows giữ danh tính, gửi/nhận hai chiều với 26.11.1901, khoá cập nhật, thu về khay; Android 14 máy ảo cài đè 26.11.1901, giữ danh
       tính, nhận tệp. Nháp 26.12.2501 giữ nguyên để đối chiếu, KHÔNG Publish. Còn: thẻ `v26.12.2502` → ký → quét VirusTotal → thử lại →
       Publish → (4).
+- [ ] BẢN KẾ (chủ dự án giao 25/12, phiếu HD-0278 gửi phiên điều phối): mỗi bản chỉ duyệt MỘT lần ở `release`. Job Android dựng APK chưa ký, không khai Environment;
+      một job ký `environment: release` chạy sau mọi job dựng: `apksigner` ký APK rồi `ky_mo_ta_goi.py` ký mô tả gói, mỗi secret chỉ vào đúng bước. Không gộp
+      thẳng `ky-android` khi khoá còn ở job dựng (Gradle/pub thấy được cả khoá updater). Thứ tự: 👤 nạp keystore vào `release` (sửa `tools/day-khoa-ky-android.sh`
+      cho nhận tên Environment) → PR, rà opus → phát hành thật, khớp chứng thư → 👤 xoá `ky-android`. Không làm khi còn bản nháp chờ Publish.
+- [ ] BẢN KẾ (thử Android máy ảo 25/12): lượt dò thiết bị đầu sau khi khởi động lại đôi lúc không thấy gì tới khi bấm tìm lại; 26.11.1901 cũng bị (1/16), 26.12.2502 0/16.
 - [ ] BẢN KẾ (rà opus #241): Windows nhận ra bản đang chạy chỉ qua cổng máy chủ, nên khi máy chủ đã dừng (bị khoá chờ cập nhật, hoặc người dùng tự dừng)
       mở lại từ khay vẫn ra cửa sổ thứ hai. Dùng mutex có tên; thử cả lúc cập nhật một chạm (tiến trình thứ hai giữ `lotus_share.exe`).
 - [ ] BẢN KẾ: rà app theo APP_INTEGRITY 2.2.1 (v13.153.0): bị khoá thì dừng cả chia sẻ từ app khác, kéo thả tệp, chạy nền Android, cổng mạng; mỗi loại
