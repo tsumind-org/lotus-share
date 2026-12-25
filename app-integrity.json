@@ -27,6 +27,10 @@
     "badge": {
       "icons": "app/assets/badge",
       "test": "app/test/unit/util/update_badge_test.dart"
+    },
+    "no_skip_test": {
+      "test": "app/test/unit/util/update_check_test.dart",
+      "case": "có bản mới là khoá, kể cả khi chưa dưới mức tối thiểu (APP_INTEGRITY I2)"
     }
   },
   "legacy_mechanism": "https://lotus.tsumind.com/phien-ban-v2.json (docs/vi/CAP-NHAT-BAT-BUOC.md; giữ tới khi có bản kê chung - SEC3/INT1)",
