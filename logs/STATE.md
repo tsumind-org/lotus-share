@@ -37,8 +37,9 @@
       cho nhận tên Environment) → PR, rà opus → phát hành thật, khớp chứng thư → 👤 xoá `ky-android`. Không làm khi còn bản nháp chờ Publish.
 - [ ] BẢN KẾ (thử Android máy ảo 25/12): lượt dò thiết bị đầu sau khi khởi động lại đôi lúc không thấy gì tới khi bấm tìm lại. Đo lặp 16 lần mỗi bản:
       26.11.1901 bị 1, 26.12.2502 bị 0; nhưng 26.12.2502 đã gặp ở lượt thử gửi tệp (run 51771407712, 51772703636). Không phải lỗi mới, chưa rõ nguyên nhân.
-- [ ] BẢN KẾ (rà opus #241): Windows nhận ra bản đang chạy chỉ qua cổng máy chủ, nên khi máy chủ đã dừng (bị khoá chờ cập nhật, hoặc người dùng tự dừng)
-      mở lại từ khay vẫn ra cửa sổ thứ hai. Dùng mutex có tên; thử cả lúc cập nhật một chạm (tiến trình thứ hai giữ `lotus_share.exe`).
+- [x] BẢN KẾ (rà opus #241): Windows nhận ra bản đang chạy cả khi máy chủ đã dừng, và khi mở hai lần gần như cùng lúc (`windows_single_instance.dart`: tên
+      `Local\` theo vân tay chứng chỉ + đánh dấu cửa sổ). Thử Windows thật 25/12: 5/5 ca đạt, 26.12.2502 trượt 2 ca. Còn thử ở bản phát hành kế: cập nhật một chạm,
+      cửa sổ lên trước mặt khi người dùng tự bấm biểu tượng (mở bằng script thì Windows không cho giành tiêu điểm).
 - [ ] BẢN KẾ: rà app theo APP_INTEGRITY 2.2.1 (v13.153.0): bị khoá thì dừng cả chia sẻ từ app khác, kéo thả tệp, chạy nền Android, cổng mạng; mỗi loại
       có ca test. Mới đo: Linux ngừng nhận tệp khi khoá.
 - [ ] BẢN KẾ (ưu tiên cao, ADR-0004 mục 3): đọc bản kê chung có chữ ký + kiểm lại khi ứng dụng đang chạy (30 phút ở nền/6 giờ).
