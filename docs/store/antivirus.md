@@ -3,6 +3,15 @@
 Chuẩn: `.standards/docs/DISTRIBUTION_TRUST.md` mục 3 và 3.1 (nộp trong 48 giờ kể từ khi phát hiện; Release giữ ở nháp tới khi
 gỡ cờ hoặc chủ dự án chấp nhận). Lần trước: `logs/handover/20261118-02_bao-nham-virustotal-26111801.md`.
 
+## 0. Bản 26.12.2701 (quét 27/12/2026, còn ở nháp)
+
+| Tệp | SHA-256 | Engine (nhãn) |
+| --- | --- | --- |
+| `lotus-share_26.12.2701_windows-x64-setup.exe` | `273f4c20729bc6f99d611213f5599e547af5d6abf32dec43bb54396c743411ed` | APEX (`Malicious`) - 1/74 |
+
+Các tệp khác: 0 cờ. DeepInstinct và Cylance, từng gắn cờ bộ cài 26.12.2502, không gắn cờ bản này. Nhãn của APEX là nhãn chung, không tên họ mã độc: nhiều khả
+năng là báo nhầm. **Chưa nộp** cho SecureAge (chờ chủ dự án đồng ý gửi; kênh ở mục 2).
+
 ## 1. Bản 26.12.2502 (quét và đọc tên engine 25/12/2026)
 
 | Tệp | SHA-256 | Engine (nhãn) |
