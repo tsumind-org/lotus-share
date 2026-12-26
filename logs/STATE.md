@@ -34,6 +34,8 @@
       bản mới, mã băm khớp. `pkg.tsumind.com` có bản mới (run 51784583906, cài thử 8/8 hệ). #245 nâng hai bản kê, đã kiểm trên
       `lotus.tsumind.com` và `lotus.tsudev.com`; bản kê chung đã nâng github + scoop. Phiếu WEB-0053 gửi website chính.
 - [ ] Báo nhầm antivirus 26.12.2502: ĐÃ NỘP cả ba hãng 25/12 (`docs/store/antivirus.md`). Còn: quét lại VirusTotal từ 28/12, ghi ngày gỡ; hãng nào chưa gỡ thì nộp lại.
+- [ ] **Khoá ký Android mới (ADR-0008, chủ dự án duyệt 26/12)**. Thứ tự: 👤 chạy `scripts/tao-khoa-ky-android.sh` → ghim vân tay mới cho tên gói mới, phát hành bản cầu
+      nối (ký khoá cũ qua `ky-android`) → sửa rồi gộp #254 → Android B ký khoá mới → 👤 xoá `ky-android`. MUST NOT gộp #254 hay xoá `ky-android` trước bản cầu nối.
 - [ ] BẢN KẾ (chủ dự án giao 25/12, phiếu HD-0278 gửi phiên điều phối): mỗi bản chỉ duyệt MỘT lần ở `release`. Job Android dựng APK chưa ký, không khai Environment;
       một job ký `environment: release` chạy sau mọi job dựng: `apksigner` ký APK rồi `ky_mo_ta_goi.py` ký mô tả gói, mỗi secret chỉ vào đúng bước. Không gộp
       thẳng `ky-android` khi khoá còn ở job dựng (Gradle/pub thấy được cả khoá updater). Thứ tự: 👤 nạp keystore vào `release` (sửa `tools/day-khoa-ky-android.sh`

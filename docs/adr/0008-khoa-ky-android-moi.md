@@ -1,0 +1,34 @@
+# ADR-0008: Khoá ký Android mới cho tên gói `com.tsumind.lotusshare`
+
+- **Trạng thái**: Chấp nhận (chủ dự án duyệt 26/12/2026)
+- **Thay**: phần "cùng keystore, `ANDROID_CERT_SHA256` không đổi" của mục Android B, Phase TM7b (`docs/PLAN.md`)
+
+## 1. Bối cảnh
+
+Tệp khoá ký APK không còn trên máy `dell` sau lần dựng lại 22/12/2026 (phiếu XD-0111) và chủ dự án không nhớ bản sao ngoại tuyến ở đâu.
+Bản duy nhất chắc chắn còn là secret của Environment `ky-android`: workflow ký được, nhưng không tải về hay chuyển sang `release` được.
+
+Android chỉ cập nhật đè khi cùng tên gói và cùng khoá. Kế hoạch đã định đổi tên gói sang `com.tsumind.lotusshare`; tên gói mới là ứng
+dụng mới nên dùng được khoá riêng ngay từ bản đầu.
+
+## 2. Quyết định
+
+1. Chủ dự án chạy `scripts/tao-khoa-ky-android.sh` tạo khoá mới. Khoá chỉ vào Environment `release` sau khi có hai bản sao mã hoá ở
+   hai nơi, đã đọc lại và khớp mã băm. Nơi cất (không phải mật khẩu) ghi vào `logs/STATE.md` để không thất lạc lần nữa.
+2. **Bản cầu nối** `com.tsudev.lotusshare`: bản cuối ký bằng khoá cũ qua Environment `ky-android`, dựng từ `main` TRƯỚC khi gộp PR #254. App ghim
+   chứng thư theo tên gói: tên cũ chỉ nhận khoá cũ, tên mới chỉ nhận khoá mới.
+3. Gộp PR #254 với chứng thư và alias mới, rồi phát hành `com.tsumind.lotusshare` ký bằng khoá mới. Mỗi bản duyệt một lần.
+4. Chủ dự án xoá Environment `ky-android` khi ứng dụng mới chạy ổn. Trước đó MUST NOT xoá.
+
+Windows, Linux, CLI, website và khoá updater không đổi. Không xoá bản phát hành cũ.
+
+## 3. Hệ quả
+
+- Máy chưa qua bản cầu nối không cập nhật được trong app sang tên gói mới: phải tải tay, xuất dữ liệu trước.
+- Sau khi xoá `ky-android` không vá được `com.tsudev.lotusshare` nữa.
+- Vân tay chứng thư công bố (trang Tải về, `docs/vi/PHAT-HANH.md`) đổi ở bản tên gói mới; ghi rõ cả hai vân tay và lý do.
+
+## 4. Phương án đã loại
+
+- Bỏ bản cầu nối: người dùng Android hiện tại không có đường cập nhật trong app.
+- Làm lại toàn bộ sản phẩm: các nền tảng khác không dùng khoá này.

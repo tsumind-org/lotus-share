@@ -115,7 +115,7 @@ Nghiệm thu: website build + a11y + theme 0 lỗi; `check-hosts.sh lotus` đạ
       Thử trên máy ảo Android 14 + 16 ĐẠT 26/12 (run 51838470475, 8/8): cài, huỷ, bỏ màn xác nhận 60 giây, về nền ngay sau khi bấm cài, mở bản mới, gỡ
       bản cũ, gói giả trùng tên ký khoá lạ, chưa cho phép nguồn cài, cập nhật thường cùng tên gói. Sửa một lỗi: Thử lại đưa màn cài cũ của Android lên
       (#253). Thấp, để sau: hỏi lại khi bấm Gỡ bản cũ mà chưa xuất dữ liệu
-- [ ] Android B - đổi `applicationId` `com.tsumind.lotusshare` (cùng keystore, `ANDROID_CERT_SHA256` không đổi) ở bản phát hành SAU bản có Android A;
+- [ ] Android B - đổi `applicationId` `com.tsumind.lotusshare` (khoá ký MỚI, ADR-0008) ở bản phát hành SAU bản có Android A;
       app mới thấy gói cũ ⇒ nhắc một lần nhập Sao lưu + gỡ bản cũ; ghi chú phát hành + trang Tải về dặn máy chưa qua bản cầu nối xuất dữ liệu trước
 - [ ] 👤 Cửa hàng: listing mới nếu đổi `applicationId` (không tự gỡ listing cũ)
 - [ ] (nhóm 5 đã gỡ khỏi `allowlist-legacy.txt` 15/12) nhóm 4 thu về đúng tệp Linux/macOS/iOS giữ vĩnh viễn sau Android B
