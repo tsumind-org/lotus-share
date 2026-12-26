@@ -65,8 +65,13 @@ class _OpenFileDialogState extends State<OpenFileDialog> {
         });
       } else {
         timer.cancel();
-        if (context.mounted) {
-          context.pop(); // Automatically close the dialog
+        if (!mounted) {
+          return;
+        }
+        // Không dùng context.pop(): nó đóng màn trên cùng, có khi là màn người dùng vừa mở (từng huỷ lượt gửi đang chờ).
+        final route = ModalRoute.of(context);
+        if (route != null && route.isActive) {
+          Navigator.of(context).removeRoute(route);
         }
       }
     });
