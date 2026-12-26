@@ -258,6 +258,6 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 - [x] Hàm nhận diện dùng chung cho trang chủ và `/tai-ve/` (`website/public/theme.js`), chạy trong trình duyệt, không gửi dữ liệu; xử lý iPad, Windows ARM, trình duyệt trong Zalo/Facebook
 - [x] Màn đầu một nút chính kèm các bước cài; lệnh cài, danh sách gói, mã băm và kiểm chứng vào mục đóng sẵn; các liên kết neo cũ vẫn mở đúng chỗ
 - [x] Không chắc thì cho chọn; luôn có lối đổi thiết bị; mã QR khi mở trên máy tính; tắt JavaScript vẫn đủ thẻ hệ điều hành
-- [x] Kiểm tự động bằng 15 loại máy mẫu, mỗi ca đúng một nút chính (`check:thiet-bi`, chạy trong job Website); đạt CSP, WCAG, kiểm dist
+- [x] Kiểm tự động bằng 16 loại máy mẫu: máy có bản thì đúng một nút chính, máy chưa có bản hoặc không chắc thì chỉ có thẻ chọn (`check:thiet-bi`, chạy trong job Website); đạt CSP, WCAG, kiểm dist
 
 Nghiệm thu: người dùng Windows, Android, Linux, iPhone mở trang đều thấy đúng một nút chính (iPhone: lời nhắn chưa có bản cho tới khi IOS2 xong).

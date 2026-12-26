@@ -18,13 +18,13 @@ const host = new URL(SITE).host;
 const theoMa = new Map(nhanh.map((n) => [n.ma, n.goi]));
 const BUOC_WINDOWS = [
   'Bấm nút tải, rồi mở tệp vừa tải (thường nằm trong thư mục Tải xuống).',
-  'Windows hiện bảng "Windows đã bảo vệ máy tính của bạn"? Bấm <strong>Thông tin thêm</strong>, rồi <strong>Vẫn chạy</strong>. Bảng này hiện vì bộ cài chưa có chứng thư ký mã.',
+  'Windows hiện bảng "Windows đã bảo vệ máy tính của bạn"? Bấm <strong>Thông tin thêm</strong>, rồi <strong>Vẫn chạy</strong>. Bảng này hiện vì bộ cài chưa có chứng thư ký mã. Muốn chắc chắn, <a href="#kiem-tra">kiểm tra tệp</a> trước khi chạy.',
   'Bấm Tiếp tục tới khi xong. Giữ dấu chọn cho phép qua Tường lửa để các máy tìm thấy nhau.',
 ];
 const BUOC_LINUX = [
   'Bấm nút tải.',
   'Nhấp phải vào tệp, mở Thuộc tính, bật quyền cho phép chạy tệp như một chương trình.',
-  'Nhấp đúp để mở, không cần cài. Muốn tự cập nhật thì <a href="#cai-bang-lenh">cài bằng lệnh</a>.',
+  'Nhấp đúp để mở, không cần cài. Không mở được (hay gặp trên Ubuntu) hoặc muốn tự cập nhật thì <a href="#cai-bang-lenh">cài bằng lệnh</a>.',
 ];
 // Mỗi loại máy một khối, một nút tải. `chon`: có thẻ chọn riêng; khối ARM chỉ hiện khi nhận ra chip ARM.
 const KHOI: { may: string; ma: string; ten: string; chon: boolean; hop: string; buoc: string[] }[] = [
@@ -80,7 +80,7 @@ const qrVe = qr.data.flatMap((hang, y) => hang.map((den, x) => (den ? `M${x} ${y
             {CHUA_CO.map((c) => (
               <section class={`may may--${c.may}`} id={`tai-${c.may}`} data-may={c.may} aria-labelledby={`ten-${c.may}`}>
                 <h2 id={`ten-${c.may}`}>Chưa có bản cho {c.ten}</h2>
-                <p>Lotus Share hiện chạy trên Windows, Android và Linux. Hãy mở <strong>{host}/tai-ve</strong> trên một trong các máy đó để tải.</p>
+                <p>Lotus Share hiện chạy trên Windows 10 và 11, Android 7.0 trở lên và Linux. Hãy mở <strong>{host}/tai-ve</strong> trên một trong các máy đó để tải.</p>
               </section>
             ))}
           </div>
@@ -219,6 +219,7 @@ const qrVe = qr.data.flatMap((hang, y) => hang.map((den, x) => (den ? `M${x} ${y
       </details>
       <details class="mo-them">
         <summary><h3 id="kiem-tra">Kiểm tra tệp và chữ ký</h3></summary>
+        <p>Mọi gói được GitHub Actions build từ mã nguồn công khai. Nút tải chuyển thẳng tới tệp của bản phát hành, trang này không lưu bản sao.</p>
         <p>So mã SHA-256 của tệp bạn tải với mã ghi ở trên (hoặc trong tệp <code>SHA256SUMS.txt</code> của bản phát hành). Tệp <code>SHA256SUMS.txt</code> được ký bằng Sigstore và mọi gói có chứng thực nguồn gốc bản build (SLSA), nên bạn kiểm được gói đến từ đúng quy trình phát hành: xem <a href="#kiem-chung">lệnh kiểm chứng</a> bên dưới.</p>
         <p>Cách bản phát hành được build và ký: <a href="/chinh-sach-ky-ma/">Chính sách ký mã (Code signing policy)</a>.</p>
         <p>Windows (PowerShell):</p>

@@ -19,7 +19,7 @@ const WIN = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) ${CR} Safari/537.36`;
 /**
  * `tai`: khuôn tên tệp của nút chính (không có = chưa có bản/không chắc); `may`: data-thiet-bi mong đợi; `chip`: giá trị trả lời của
  * userAgentData (không có = trình duyệt không hỗ trợ, như Safari và Firefox).
- * @typedef {{ ten: string; ua: string; may: string; nut: string; tai?: RegExp; cham?: number; tay?: boolean; chip?: string; trongApp?: boolean }} Ca
+ * @typedef {{ ten: string; ua: string; may: string; nut: string; tai?: RegExp; cham?: number; tay?: boolean; chip?: string; bit?: string; trongApp?: boolean }} Ca
  */
 /** @type {Ca[]} */
 const CA = [
@@ -33,6 +33,7 @@ const CA = [
   { ten: 'Android chế độ máy tính', ua: LINUX, may: 'khong-ro', nut: 'Tải Lotus Share', cham: 5, tay: true },
   { ten: 'Linux', ua: LINUX, may: 'linux', nut: 'Tải cho Linux', tai: /linux-x86-64\.AppImage$/, chip: 'x86' },
   { ten: 'Linux ARM', ua: LINUX, may: 'linux-arm', nut: 'Tải cho Linux', tai: /linux-arm-64\.AppImage$/, chip: 'arm' },
+  { ten: 'Linux ARM 32-bit', ua: LINUX, may: 'khong-ro', nut: 'Tải Lotus Share', chip: 'arm', bit: '32' },
   { ten: 'iPhone', ua: `Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) ${IOS} Version/16.6 Mobile/15E148 Safari/604.1`, may: 'iphone', nut: 'Tải Lotus Share', cham: 5, tay: true },
   { ten: 'iPad báo là Mac', ua: `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) ${IOS} Version/26.0 Safari/605.1.15`, may: 'iphone', nut: 'Tải Lotus Share', cham: 5, tay: true },
   { ten: 'Mac', ua: `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) ${IOS} Version/26.0 Safari/605.1.15`, may: 'mac', nut: 'Tải Lotus Share' },
@@ -52,10 +53,10 @@ async function moTrang(ctx, ten) {
 /** @param {Ca} c */
 async function kiemCa(c) {
   const ctx = await browser.newContext({ userAgent: c.ua, hasTouch: !!c.tay, isMobile: !!c.tay, viewport: c.tay ? { width: 390, height: 844 } : { width: 1280, height: 900 } });
-  await ctx.addInitScript(({ cham, chip }) => {
+  await ctx.addInitScript(({ cham, chip, bit }) => {
     Object.defineProperty(navigator, 'maxTouchPoints', { get: () => cham });
-    Object.defineProperty(navigator, 'userAgentData', { get: () => (chip === null ? undefined : { getHighEntropyValues: () => Promise.resolve({ architecture: chip }) }) });
-  }, { cham: c.cham ?? 0, chip: c.chip ?? null });
+    Object.defineProperty(navigator, 'userAgentData', { get: () => (chip === null ? undefined : { getHighEntropyValues: () => Promise.resolve({ architecture: chip, bitness: bit }) }) });
+  }, { cham: c.cham ?? 0, chip: c.chip ?? null, bit: c.bit ?? '64' });
   const page = await moTrang(ctx, c.ten);
   await page.goto(`${base}/tai-ve/`, { waitUntil: 'load' });
   const may = await page.locator('html').getAttribute('data-thiet-bi') ?? '';
@@ -83,6 +84,9 @@ async function kiemNeo() {
   await page.locator('.chon-may a', { hasText: 'Android' }).click();
   await page.waitForFunction(() => document.documentElement.dataset.thietBi === 'android');
   ky(await page.locator(NUT_CHINH).count() === 1 && /\.apk$/.test(await page.locator(NUT_CHINH).getAttribute('href') ?? ''), 'đổi sang Android: sai nút chính');
+  ky(await page.locator('.qua-dien-thoai').isVisible(), 'máy Windows chọn Android: mã QR phải còn hiện');
+  await page.goBack();
+  await page.waitForFunction(() => document.documentElement.dataset.thietBi === 'windows', undefined, { timeout: 5000 }).catch(() => loi.push('bấm Back: không trở lại khối Windows'));
   for (const neo of ['cai-bang-lenh', 'chon-goi', 'kiem-tra', 'kiem-chung', 'windows', 'linux', 'android', 'khong-thay-nhau', 'chuyen-doi', 'tai-nhanh', 'goi-windows-x64']) {
     await page.goto('about:blank');
     await page.goto(`${base}/tai-ve/#${neo}`, { waitUntil: 'load' });
@@ -94,6 +98,26 @@ async function kiemNeo() {
     ky(kq.mo && kq.trongMan, `neo #${neo}: ${JSON.stringify(kq)}`);
   }
   await ctx.close();
+}
+
+/** userAgentData ném lỗi, hoặc trả lời sau khi người dùng đã chọn thẻ: không hỏng trang, không đè lựa chọn. */
+async function kiemUaData() {
+  const hong = await browser.newContext({ userAgent: WIN });
+  await hong.addInitScript(() => Object.defineProperty(navigator, 'userAgentData', { get: () => ({ getHighEntropyValues() { throw new Error('bị chặn'); } }) }));
+  const p1 = await moTrang(hong, 'userAgentData ném lỗi');
+  await p1.goto(`${base}/tai-ve/#kiem-tra`, { waitUntil: 'load' });
+  ky(await p1.locator('details[open] #kiem-tra').count() === 1 && await p1.locator(NUT_CHINH).count() === 1, 'userAgentData ném lỗi: trang hỏng');
+  await hong.close();
+  const muon = await browser.newContext({ userAgent: LINUX });
+  await muon.addInitScript(() => Object.defineProperty(navigator, 'userAgentData', { get: () => ({ getHighEntropyValues: () => new Promise((r) => { Object.assign(window, { traLoi: () => r({ architecture: 'arm', bitness: '64' }) }); }) }) }));
+  const p2 = await moTrang(muon, 'userAgentData trả lời muộn');
+  await p2.goto(`${base}/tai-ve/`, { waitUntil: 'load' });
+  await p2.locator('.chon-may a', { hasText: 'Android' }).click();
+  await p2.waitForFunction(() => document.documentElement.dataset.thietBi === 'android');
+  await p2.evaluate(async () => { /** @type {any} */ (window).traLoi(); await new Promise((r) => setTimeout(r, 50)); });
+  ky(await p2.locator('html').getAttribute('data-thiet-bi') === 'android', 'userAgentData trả lời muộn đè lựa chọn của người dùng');
+  ky(await p2.locator('html').getAttribute('data-may-that') === 'linux-arm', 'userAgentData trả lời muộn: không ghi nhận máy ARM');
+  await muon.close();
 }
 
 /** Tắt JavaScript: đủ thẻ chọn, bấm thẻ thì hiện đúng một nút chính. */
@@ -110,7 +134,7 @@ async function kiemKhongJs() {
   await ctx.close();
 }
 
-await Promise.all([...CA.map(kiemCa), kiemNeo(), kiemKhongJs()]);
+await Promise.all([...CA.map(kiemCa), kiemNeo(), kiemUaData(), kiemKhongJs()]);
 await browser.close();
 dong();
 for (const l of loi) console.error('[thiet-bi] LỖI', l);

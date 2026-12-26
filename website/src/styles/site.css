@@ -325,8 +325,8 @@ html[data-thiet-bi^="linux"] .khi-may--da-ro { display: revert; }
 html[data-thiet-bi^="windows"] .tru-may,
 html[data-thiet-bi="android"] .tru-may,
 html[data-thiet-bi^="linux"] .tru-may { display: none; }
-html[data-trong-app][data-thiet-bi="android"] .khi-trong-app { display: block; }
-html[data-thiet-bi="android"] .qua-dien-thoai, html[data-thiet-bi="iphone"] .qua-dien-thoai { display: none; }
+html[data-trong-app][data-may-that="android"] .khi-trong-app { display: block; }
+html[data-may-that="android"] .qua-dien-thoai, html[data-may-that="iphone"] .qua-dien-thoai { display: none; }
 .may { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.6rem 1.75rem; scroll-margin-top: 5.5rem; }
 .van-ban .may h2, .van-ban .qua-dien-thoai h2 { margin-top: 0; }
 .nut--to { min-height: 3.25rem; padding: 0.8rem 1.9rem; font-size: 1.15rem; }

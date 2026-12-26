@@ -11,7 +11,7 @@ Tệp khai báo kiến trúc theo bộ quy ước (`LANGUAGE_SELECTION.md` 5.2-5
 | Lõi (giao thức, HTTPS, mã hoá, khám phá thiết bị) | Rust (`packages/core`) | Dùng lại cho mọi nền tảng + CLI |
 | Giao diện | Flutter / Dart (`app/`) | Kotlin/Swift/C++ chỉ ở lớp nền tảng sinh sẵn |
 | Công cụ dòng lệnh | Rust (`cli/`, `lotus-share-cli`) | |
-| Website sản phẩm | Astro tĩnh (`website/`) trên Cloudflare Workers | Không JavaScript phía trình duyệt |
+| Website sản phẩm | Astro tĩnh (`website/`) trên Cloudflare Workers | JavaScript phía trình duyệt chỉ có `theme.js` |
 
 Stack khớp bảng mục 5.2 ("Sản phẩm đa nền tảng": lõi Rust + Flutter). Khoảng trống so với 6 quy tắc 5.2 xử lý ở
 `docs/PLAN.md` Phase **NN1b** (không viết lại stack - mục 8 điểm 5).

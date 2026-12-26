@@ -122,22 +122,37 @@
     else if (thieu && may === 'linux-arm') may = 'khac';
     goc.setAttribute('data-thiet-bi', may);
   }
-  datThietBi(nhanDien());
+  // Máy đang mở trang (data-may-that) khác khối đang xem (data-thiet-bi, đổi khi bấm thẻ chọn).
+  var mayThat = nhanDien();
+  /** @param {string} may */
+  function datMayThat(may) {
+    mayThat = may;
+    goc.setAttribute('data-may-that', may);
+    if (!daTuChon) datThietBi(may);
+  }
+  datMayThat(mayThat);
   if (/Zalo|FBAN|FBAV|FB_IAB|Instagram|Messenger|TikTok|musical_ly|Bytedance/i.test(navigator.userAgent)) goc.setAttribute('data-trong-app', '');
   // Trình duyệt nhân Chromium giấu chip ARM trong userAgent; hỏi thêm rồi mới đổi khối.
   (function () {
-    var may = goc.getAttribute('data-thiet-bi');
+    var may = mayThat;
     var uaData = /** @type {any} */ (navigator).userAgentData;
     if ((may !== 'windows' && may !== 'linux') || !uaData || !uaData.getHighEntropyValues) return;
-    uaData.getHighEntropyValues(['architecture']).then(function (/** @type {{architecture?: string}} */ v) {
-      if (v.architecture === 'arm' && !daTuChon) datThietBi(may + '-arm');
-    }, function () {});
+    try {
+      uaData.getHighEntropyValues(['architecture', 'bitness']).then(function (/** @type {{architecture?: string, bitness?: string}} */ v) {
+        if (v.architecture !== 'arm') return;
+        datMayThat(may === 'linux' && v.bitness !== '64' ? 'khong-ro' : may + '-arm');   // không có gói Linux ARM 32-bit
+      }, function () {});
+    } catch (e) { /* tiện ích chống theo dõi thay hàm này: giữ kết quả từ userAgent */ }
   })();
 
   // Trang Tải về: thẻ chọn máy (#tai-<máy>) đổi khối; liên kết neo tới nội dung trong mục đóng thì mở mục đó.
   function theoNeo() {
     var neo = '';
     try { neo = decodeURIComponent(window.location.hash.slice(1)); } catch (e) { return; }
+    if (!neo && daTuChon) {   // bấm Back về trang chưa chọn thẻ
+      daTuChon = false;
+      datThietBi(mayThat);
+    }
     var dich = neo ? document.getElementById(neo) : null;
     if (!dich) return;
     if (dich.hasAttribute('data-may')) {
