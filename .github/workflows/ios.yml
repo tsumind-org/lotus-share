@@ -118,7 +118,8 @@ jobs:
 
   gia-lap:
     name: Chạy thử iPhone 8 (iOS 16) và iPhone mới nhất
-    runs-on: macos-15
+    # macos-15 hay hết máy: 27/12 ba lần liền job bị huỷ vì không được cấp máy.
+    runs-on: macos-26
     timeout-minutes: 75
     env:
       IOS_CU: '16.4'
