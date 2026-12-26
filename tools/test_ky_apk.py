@@ -9,7 +9,6 @@ from __future__ import annotations
 import base64
 import hashlib
 import os
-import re
 import secrets
 import shutil
 import subprocess
@@ -121,14 +120,33 @@ class KyApk(unittest.TestCase):
         got = self.sign(self.cert, self.keystore_b64, self.password)
         self.assertEqual({p.name for p in got}, {k.signed_name(V, s) for s in k.ABI})
         self.assertEqual({p.name for p in (self.tmp / "ra").iterdir()}, {p.name for p in got})
-        # Chỉ lược đồ v2, như mọi bản đã phát hành.
-        _, out = k.signer_state(self.tools, got[0])
-        on = re.findall(r"^Verified using (v[0-9.]+) scheme .*: true$", out, re.MULTILINE)
-        self.assertEqual(on, ["v2"])
         # Gói đã ký không được đi vào bước ký lần nữa.
         shutil.copy(got[0], self.src / k.unsigned_name(V, "universal"))
         with self.assertRaisesRegex(k.Loi, "đã có chữ ký"):
             self.check()
+
+    def test_kiem_bo_goi_da_ky(self) -> None:
+        out = self.tmp / "ra"
+        self.sign(self.cert, self.keystore_b64, self.password)
+        (out / "goi-khac.zip").write_bytes(b"x")
+
+        def check() -> None:
+            k.check_signed_set(self.tools, out, V, BUILD, self.cert)
+
+        check()
+        arm64, x64 = (out / k.signed_name(V, s) for s in ("arm64", "x64"))
+        good = arm64.read_bytes()
+        # Artifact khác đè lên: gói chưa ký, rồi gói ký đúng nhưng của kiến trúc khác, rồi một gói thừa.
+        shutil.copy(self.src / k.unsigned_name(V, "arm64"), arm64)
+        with self.assertRaisesRegex(k.Loi, "chữ ký không hợp lệ"):
+            check()
+        shutil.copy(x64, arm64)
+        with self.assertRaisesRegex(k.Loi, "versionCode"):
+            check()
+        arm64.write_bytes(good)
+        (out / "la.APK").write_bytes(b"x")
+        with self.assertRaisesRegex(k.Loi, "la.APK"):
+            check()
 
     def test_sai_chung_thu_thi_xoa_dau_ra(self) -> None:
         with self.assertRaisesRegex(k.Loi, "ký bằng chứng thư"):

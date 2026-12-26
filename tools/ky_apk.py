@@ -8,6 +8,8 @@ Job `android` của `.github/workflows/release-lotus.yml` dựng APK CHƯA ký, 
   16 KiB. Không cần khoá.
 - `ky --vao <thư mục> --ra <thư mục>`: kiểm như trên, ký bằng `apksigner`, rồi kiểm lại từng APK đã ký: lược đồ v2, đúng
   MỘT chứng thư và trùng vân tay ghim `--chung-thu`. Sai bất kỳ điều gì thì xoá tệp đã ký và dừng.
+- `kiem-ky --vao <thư mục>`: APK trong thư mục (được có tệp khác) là đúng bốn gói đã ký ở trên. Không cần khoá. Chạy sau mỗi
+  lần gộp artifact của job khác vào cùng thư mục, trước khi ký mô tả gói hay phát hành.
 
 Khoá đọc từ biến môi trường: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`. Kho khoá chỉ nằm trong thư mục tạm quyền
 0700 lúc ký; mật khẩu tới `apksigner` qua biến môi trường, không qua argv, không in. Chỉ lệnh ký thấy mật khẩu.
@@ -41,7 +43,7 @@ VERSION_LINE_RE = re.compile(r"^version: ([0-9]+\.[0-9]+\.[0-9]+)\+([0-9]+)\s*$"
 PACKAGE_RE = re.compile(r"^package: name='([^']*)' versionCode='([0-9]*)' versionName='([^']*)'", re.MULTILINE)
 # apksigner in nhiều dạng: "Signer #1 certificate ...", "V2 Signer: certificate ...", "Signer (minSdkVersion=..) certificate ...".
 DIGEST_RE = re.compile(r"^.*Signer.*certificate SHA-256 digest: ([0-9a-f]{64})\s*$", re.MULTILINE)
-V2_LINE = "Verified using v2 scheme (APK Signature Scheme v2): true"
+SCHEME_RE = re.compile(r"^Verified using (v[0-9.]+) scheme .*: true\s*$", re.MULTILINE)
 
 
 class Loi(Exception):
@@ -130,12 +132,23 @@ def check_input(tools: Path, src: Path, version: str, build: int) -> None:
 
 def check_signed(tools: Path, apk: Path, want_cert: str) -> None:
     ok, out = signer_state(tools, apk)
-    if not ok or V2_LINE not in out:
-        raise Loi(f"{apk.name}: chữ ký không hợp lệ hoặc thiếu lược đồ v2")
+    if not ok or SCHEME_RE.findall(out) != ["v2"]:
+        raise Loi(f"{apk.name}: chữ ký không hợp lệ hoặc không phải chỉ lược đồ v2")
     digests = set(DIGEST_RE.findall(out))
     if digests != {want_cert}:
         raise Loi(f"{apk.name}: ký bằng chứng thư {sorted(digests)}, không phải {want_cert}")
     check_aligned(tools, apk)
+
+
+def check_signed_set(tools: Path, src: Path, version: str, build: int, want_cert: str) -> None:
+    want = {signed_name(version, s) for s in ABI}
+    got = {p.name for p in src.iterdir() if p.name.lower().endswith(".apk")}
+    if got != want:
+        raise Loi(f"{src}: thiếu {sorted(want - got)}, thừa {sorted(got - want)}")
+    for suffix in ABI:
+        apk = src / signed_name(version, suffix)
+        check_badging(tools, apk, version, build, suffix)
+        check_signed(tools, apk, want_cert)
 
 
 def sign_one(tools: Path, keystore: Path, password: str, src: Path, dst: Path) -> None:
@@ -180,7 +193,7 @@ def sign_all(tools: Path, src: Path, out: Path, version: str, want_cert: str, ke
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("viec", choices=("kiem", "ky"))
+    p.add_argument("viec", choices=("kiem", "ky", "kiem-ky"))
     p.add_argument("--vao", type=Path, required=True)
     p.add_argument("--ra", type=Path)
     p.add_argument("--pubspec", type=Path, default=Path("app/pubspec.yaml"))
@@ -193,10 +206,14 @@ def main() -> int:
             check_input(tools, a.vao, version, build)
             print(f"Đủ {len(ABI)} APK chưa ký, đúng tên gói, versionCode và căn lề")
             return 0
-        if a.ra is None:
-            raise Loi("thiếu --ra")
         if not re.fullmatch(r"[0-9a-f]{64}", a.chung_thu):
             raise Loi("thiếu vân tay chứng thư ghim (--chung-thu hoặc ANDROID_CERT_SHA256)")
+        if a.viec == "kiem-ky":
+            check_signed_set(tools, a.vao, version, build, a.chung_thu)
+            print(f"Đủ {len(ABI)} APK đã ký đúng chứng thư ghim")
+            return 0
+        if a.ra is None:
+            raise Loi("thiếu --ra")
         keystore_b64, password = (os.environ.get(k, "") for k in SECRET_ENV)
         if not keystore_b64 or not password:
             raise Loi("thiếu secret ANDROID_KEYSTORE_BASE64/ANDROID_KEYSTORE_PASSWORD ở Environment release"

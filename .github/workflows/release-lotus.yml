@@ -1,6 +1,6 @@
 # lotus-share: quy trình phát hành và ký mã.
 #
-# Kích hoạt: đẩy nhãn `v<phiên bản pubspec>` theo VERSIONING (`vYY.M.DDNN`, vd v26.11.1801; nhãn cũ `v*-lotus.*` giữ nguyên), hoặc chạy tay (build thử, không phát hành).
+# Kích hoạt: đẩy nhãn `v<phiên bản pubspec>` theo VERSIONING (`vYY.M.DDNN`, vd v26.11.1801; nhãn cũ `v*-lotus.*` giữ nguyên), hoặc chạy tay từ nhánh (build thử, không phát hành).
 # Sản phẩm: Windows x64 (bộ cài + ZIP; ARM64 chỉ khi chạy tay), Linux (x64 + ARM64: AppImage + tar.gz), Android (APK ký bằng khóa TsuMIND),
 # CLI (Linux, Windows; x64 + ARM64). Chuỗi tin cậy:
 #   1. SHA256SUMS.txt cho mọi tệp, ký không khóa (keyless) bằng Sigstore cosign - danh tính = workflow này ở repo này.
@@ -434,6 +434,7 @@ jobs:
           ANDROID_KEYSTORE_BASE64="$(base64 -w0 "$RUNNER_TEMP/khoa-thu-apk.p12")"
           export ANDROID_KEYSTORE_BASE64
           python3 -I tools/ky_apk.py ky --vao dist --ra "$RUNNER_TEMP/ky-thu" --chung-thu "$chung_thu"
+          python3 -I tools/ky_apk.py kiem-ky --vao "$RUNNER_TEMP/ky-thu" --chung-thu "$chung_thu"
           rm -r "$RUNNER_TEMP/ky-thu" "$RUNNER_TEMP/khoa-thu-apk.p12"
 
   cli:
@@ -518,10 +519,9 @@ jobs:
           path: dist/*
           if-no-files-found: error
 
-  # Mô tả gói cập nhật một chạm (ADR-0004 mục 2.3, APP_INTEGRITY 2.7.1): chỉ job này giữ khoá updater (Environment `release`:
-  # chỉ thẻ `v*`, người duyệt bắt buộc). Không chạy ở bản build thử. Đầu ra đi qua `publish` nên cũng nằm trong SHA256SUMS + SLSA.
-  # Nơi DUY NHẤT thấy khoá ký, mỗi bản duyệt một lần, sau khi mọi gói đã dựng xong. Không cài phụ thuộc của dự án;
-  # mỗi secret chỉ vào đúng bước cần nó (HD-0278 mục 2.2).
+  # Nơi DUY NHẤT thấy khoá ký APK và khoá updater (Environment `release`: chỉ thẻ `v*`, người duyệt bắt buộc). Mỗi bản duyệt một
+  # lần, sau khi mọi gói đã dựng xong; không chạy ở bản build thử. Không cài phụ thuộc của dự án; mỗi secret chỉ vào đúng bước cần
+  # nó (HD-0278 mục 2.2). Mô tả gói: ADR-0004 mục 2.3, APP_INTEGRITY 2.7.1. Đầu ra qua `publish` nên cũng nằm trong SHA256SUMS + SLSA.
   ky-goi:
     name: Ký APK và mô tả gói cập nhật
     needs: [prepare, windows, windows-arm64, linux, linux-arm64, android, cli, cli-windows-arm64]
@@ -570,6 +570,9 @@ jobs:
           path: dist
           pattern: cli-*
           merge-multiple: true
+      - name: Kiểm lại APK sau khi gộp gói của job khác (không gói nào được đè APK đã ký)
+        if: ${{ needs.prepare.outputs.tag == format('v{0}', needs.prepare.outputs.version) }}
+        run: python3 -I tools/ky_apk.py kiem-ky --vao dist
       - name: Ký mô tả gói (khoá công khai suy ra phải trùng data/updater/jwks.json; kiểm lại từng chữ ký)
         if: ${{ needs.prepare.outputs.tag == format('v{0}', needs.prepare.outputs.version) }}
         env:
@@ -612,14 +615,16 @@ jobs:
           path: dist
           merge-multiple: true
       # APK chưa ký không bao giờ được băm, chứng thực hay phát hành. Bản build thử (không có thẻ) vì thế không có APK.
-      - name: Bỏ APK chưa ký, đủ 4 APK đã ký khi có thẻ
+      # Có thẻ: kiểm chữ ký từng APK, vì artifact của mọi job gộp chung một thư mục và có thể đè lên nhau.
+      - name: Bỏ APK chưa ký; có thẻ thì đủ 4 APK ký đúng chứng thư ghim
         run: |
           set -euo pipefail
           rm -f dist/*_chua-ky.apk
-          shopt -s nullglob
-          apks=(dist/*.apk); want=0
-          [[ -z "$TAG" ]] || want=4
-          (( ${#apks[@]} == want )) || { echo "::error::Có ${#apks[@]} APK, cần $want"; exit 1; }
+          if [[ -n "$TAG" ]]; then
+            python3 -I tools/ky_apk.py kiem-ky --vao dist
+          elif [[ -n "$(find dist -iname '*.apk')" ]]; then
+            echo "::error::Bản build thử không được có APK"; exit 1
+          fi
       - name: SBOM (SPDX) của mã nguồn
         uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:

@@ -53,13 +53,14 @@ Từ 2.0 Lotus Share có định danh, thư mục cấu hình (Windows `%APPDATA
    tạo **bản nháp** phát hành. Chủ dự án kiểm (mục 4) rồi bấm Publish. Sau đó chạy lại `npm run deploy` ở `website/`
    để trang Tải về cập nhật phiên bản và SHA-256.
 
-Chạy tay (Actions > Phát hành > Run workflow) = build thử: ký Sigstore và chứng thực, không tạo bản phát hành, không cần duyệt. APK của build thử
+Chạy tay từ nhánh (Actions > Phát hành > Run workflow) = build thử: ký Sigstore và chứng thực, không tạo bản phát hành, không cần duyệt. APK của build thử
 CHƯA ký (artifact `android-chua-ky`).
 
 Bản thẻ duyệt MỘT lần: job **Ký APK và mô tả gói cập nhật** (`ky-goi`, Environment `release`) chờ người duyệt bấm Approve trên trang run, sau khi mọi
 gói đã dựng xong. Job dựng không thấy khoá nào; job ký không cài phụ thuộc của dự án (phiếu HD-0278).
 
 - `tools/ky_apk.py` kiểm bốn APK chưa ký (tên gói, `versionCode`, căn lề), ký, rồi kiểm lược đồ v2 và chứng thư trùng `ANDROID_CERT_SHA256`.
+  `publish` kiểm lại chữ ký cả bốn APK trước khi băm và phát hành.
   `apksigner` ghim phiên bản + SHA-256; ảnh máy chạy bỏ bản đó thì nâng cả hai hằng số trong tệp.
 - `tools/ky_mo_ta_goi.py` ghi `lotus-share_<ver>_update-<nền tảng>-<kiến trúc>.json` + `.sig` cho mọi gói ở `data/updater/dich.json`
   (thiếu gói bắt buộc ⇒ dừng; khoá công khai suy ra từ secret phải trùng `data/updater/jwks.json`). App/CLI chỉ cài qua cập nhật một chạm
