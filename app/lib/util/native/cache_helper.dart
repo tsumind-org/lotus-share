@@ -55,10 +55,7 @@ Future<void> _clear(RootIsolateToken token) async {
                 }
 
                 // Phần mở rộng Chia sẻ chép mỗi lần vào `chia-se/<UUID>` (ShareViewController.swift).
-                final shared = Directory('$directoryPath/chia-se');
-                if (await shared.exists()) {
-                  await shared.delete(recursive: true);
-                }
+                await clearSharedFolders(Directory('$directoryPath/chia-se'));
               })
         : Future.value(),
   ).wait;
@@ -67,6 +64,19 @@ Future<void> _clear(RootIsolateToken token) async {
     await futures;
   } catch (e) {
     _logger.warning('Failed to clear cache: $e');
+  }
+}
+
+/// Chỉ xoá lượt chia sẻ cũ: lượt mới có thể đang được chép hoặc vừa tới, app chưa kịp đọc.
+Future<void> clearSharedFolders(Directory shared, {Duration minAge = const Duration(minutes: 10)}) async {
+  if (!await shared.exists()) {
+    return;
+  }
+  final before = DateTime.now().subtract(minAge);
+  await for (final entry in shared.list(followLinks: false)) {
+    if ((await entry.stat()).modified.isBefore(before)) {
+      await entry.delete(recursive: true);
+    }
   }
 }
 

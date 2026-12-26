@@ -96,7 +96,8 @@ class ShareViewController: UIViewController {
       attachments: tep, conversationIdentifier: nil, content: chu.joined(separator: "\n"), speakableGroupName: nil,
       serviceName: nil, senderIdentifier: nil, imageFilePath: nil)
     kho.set(goi.toJson(), forKey: khoa)
-    if !(await moApp()) {
+    // Không trả lời kịp thì app có thể đang mở và đã đọc tệp: giữ nguyên, app tự dọn sau.
+    if await moApp() == .tuChoi {
       kho.removeObject(forKey: khoa)
       thuMuc.xoa()
       await baoLoi("Không mở được Lotus Share. Hãy mở ứng dụng rồi chọn tệp trong đó.")
@@ -148,25 +149,25 @@ class ShareViewController: UIViewController {
   // MARK: - Mở app, báo lỗi
 
   /// Phần mở rộng không được gọi `UIApplication.shared`, nên tìm đối tượng đó qua chuỗi responder.
-  @MainActor private func moApp() async -> Bool {
-    guard let url = URL(string: "ShareMedia-\(maApp)://\(maApp)?key=\(khoa)") else { return false }
+  @MainActor private func moApp() async -> KetQuaMo {
+    guard let url = URL(string: "ShareMedia-\(maApp)://\(maApp)?key=\(khoa)") else { return .tuChoi }
     var r: UIResponder? = self
     while let hienTai = r, !(hienTai is UIApplication) { r = hienTai.next }
     let lenh = NSSelectorFromString("openURL:options:completionHandler:")
-    guard let app = r, app.responds(to: lenh), let ham = app.method(for: lenh) else { return false }
+    guard let app = r, app.responds(to: lenh), let ham = app.method(for: lenh) else { return .tuChoi }
     typealias Mo = @convention(c) (NSObject, Selector, NSURL, NSDictionary, @escaping @convention(block) (Bool) -> Void) -> Void
     return await withCheckedContinuation { tiep in
-      // iOS không trả lời trong 5 giây thì coi như hỏng, để phần mở rộng không treo.
+      // Hạn 5 giây để phần mở rộng không treo khi iOS không trả lời.
       var daXong = false
-      let xong: (Bool) -> Void = { duoc in
+      let xong: (KetQuaMo) -> Void = { ketQua in
         DispatchQueue.main.async {
           guard !daXong else { return }
           daXong = true
-          tiep.resume(returning: duoc)
+          tiep.resume(returning: ketQua)
         }
       }
-      unsafeBitCast(ham, to: Mo.self)(app, lenh, url as NSURL, NSDictionary()) { xong($0) }
-      DispatchQueue.main.asyncAfter(deadline: .now() + 5) { xong(false) }
+      unsafeBitCast(ham, to: Mo.self)(app, lenh, url as NSURL, NSDictionary()) { xong($0 ? .duoc : .tuChoi) }
+      DispatchQueue.main.asyncAfter(deadline: .now() + 5) { xong(.khongTraLoi) }
     }
   }
 
@@ -185,10 +186,12 @@ class ShareViewController: UIViewController {
   }
 }
 
+private enum KetQuaMo { case duoc, tuChoi, khongTraLoi }
+
 private enum LoiChiaSe: Error { case khongCoDuLieu, khongPhaiTep }
 
 /// `chia-se/<UUID>` trong thư mục nhóm. Mỗi lần chia sẻ một thư mục nên trùng tên không đè tệp đang chờ gửi, và tên tệp không đụng
-/// thư mục hệ thống như `Library`. App xoá cả `chia-se` khi dọn bộ nhớ đệm (`cache_helper.dart`).
+/// thư mục hệ thống như `Library`. App xoá các thư mục cũ khi dọn bộ nhớ đệm (`cache_helper.dart`).
 ///
 /// `@unchecked Sendable`: các mục được chép lần lượt, không bao giờ hai mục cùng lúc.
 private final class ThuMucChiaSe: @unchecked Sendable {

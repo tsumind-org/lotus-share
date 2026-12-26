@@ -8,8 +8,8 @@
 
 | Nền tảng | Hôm nay | Khi có Mac + Apple Developer Program (dự kiến đầu 2027) |
 | --- | --- | --- |
-| iOS | CI dựng `.ipa` KHÔNG ký + chạy thử trên Simulator mỗi PR (`.github/workflows/ios.yml`); chủ dự án tự ký lại bằng Apple ID cá nhân để thử trên iPhone của mình (mục 2) | TestFlight -> App Store (job `ios` trong `release-lotus.yml`, đã viết sẵn, tự bật khi có `vars.APPLE_TEAM_ID`) |
-| macOS | Đang dừng (ADR-0003), không có CI | Ký Developer ID + Hardened Runtime + công chứng + staple (bước đã viết sẵn trong job `macos`) |
+| iOS | CI dựng `.ipa` KHÔNG ký + chạy thử trên Simulator mỗi PR (`.github/workflows/ios.yml`); chủ dự án tự ký lại bằng Apple ID cá nhân để thử trên iPhone của mình (mục 2) | TestFlight rồi App Store; job ký khôi phục từ commit `2d0b1012` (PLAN Phase IOS2) |
+| macOS | Đang dừng (ADR-0003), không có CI | Chưa có lịch; job ký cũ còn ở commit `2d0b1012` |
 
 Tại sao chưa có iOS cho người dùng: (1) ký và phân phối iOS bắt buộc Apple Developer Program (99 USD/năm), (2) tìm
 thiết bị bằng multicast trên iOS 14+ cần quyền `com.apple.developer.networking.multicast` mà Apple chỉ cấp cho tài khoản

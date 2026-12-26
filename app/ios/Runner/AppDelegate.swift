@@ -41,7 +41,13 @@ import Flutter
         case "setTransferring":
           let dang = call.arguments as? Bool ?? false
           self?.dangTruyen = dang
-          if !dang { self?.thoiChayNen() }
+          // Chờ 2 giây để phản hồi cuối kịp tới máy kia rồi mới cho iOS treo ứng dụng.
+          if !dang {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+              guard let self = self, !self.dangTruyen else { return }
+              self.thoiChayNen()
+            }
+          }
           result(nil)
         default:
           result(FlutterMethodNotImplemented)
