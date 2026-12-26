@@ -27,11 +27,14 @@ Loại sản phẩm: **đa nền tảng (máy tính + điện thoại)** - bản
 | --- | --- | --- |
 | **GĐ1 (hiện tại)** | Windows + Android | Đã phát hành (bộ cài + zip Windows x64/ARM64, APK Android); winget đang chờ duyệt, Google Play chưa nộp |
 | GĐ2 | Linux | **Đã phát hành trước** (AppImage, `.deb`/`.rpm` qua APT/RPM, tar.gz) - giữ nguyên, không gỡ (quy tắc 4) |
-| GĐ3 | macOS + iOS | macOS `.dmg` (chưa ký) đã phát hành - giữ nguyên; iOS: chỉ `.ipa` không ký để thử (`apple.yml`), chưa phát hành |
+| GĐ3 | macOS | `.dmg` đã phát hành - giữ nguyên, đang dừng (ADR-0003) |
+| Song song | iOS | Đang làm từ 27/12/2026, tệp `.ipa` người dùng tự ký, chưa phát hành (`docs/adr/0009-ios-song-song-tep-ipa.md`) |
+
+Lịch nền tảng (ADR-0009): iOS từ 27/12/2026 (chủ dự án ấn định, phiếu `HD-0289`)
 
 - **Đang ở GĐ1.** Việc mới ưu tiên Windows + Android. Linux và macOS là bản đã có từ trước v11.0.0 (sản phẩm gốc đa
   nền tảng) - tiếp tục dựng/phát hành trong `release-lotus.yml` để người dùng hiện có không mất cập nhật; không thêm
-  job CI mới cho macOS/iOS (quy tắc 3). Job `apple.yml` đã có giữ nguyên (NN1 mục 2.1).
+  job CI mới cho macOS (quy tắc 3). iOS có `ios.yml`.
 - Không đảo thứ tự giai đoạn: Linux/macOS phát hành sớm là di sản, không phải quyết định ưu tiên mới (không cần AKB
   `decision`).
 - Khả năng chuyển nền tảng: lõi Rust không gọi API riêng hệ điều hành ngoài mô-đun có `cfg(target_os)` (Android SAF);

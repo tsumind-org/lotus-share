@@ -252,3 +252,25 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 ## Phase SEC3 - Rà soát bảo mật + làm sạch mã (phiếu `20261126-SEC3`, `20261201-MH1`, `20261125-INT1`)
 
 - [ ] Theo phiếu; MH1 cần 👤 cài `age`/`minisign` trước (không bao giờ xoay khoá ký)
+
+## Phase IOS1 - App iPhone song song, tệp .ipa (ADR-0009, phiếu `HD-0289`)
+
+- [ ] CI `ios.yml`: dựng `.ipa` không ký; chạy thử trên iPhone 8 + iOS 16 và iPhone mới nhất; mọi tệp chạy trong gói nhận iOS 16
+- [ ] Chạy đúng khi không có quyền multicast: khởi động, nhận tệp, quét HTTP tìm máy khác, bỏ thông báo lỗi thừa; test
+- [ ] Gửi/nhận hai chiều giữa app trên máy giả lập và `lotus-share-cli`, kiểm SHA-256; tự động trong CI
+- [ ] Rà các phần chỉ iOS mới có: phần mở rộng Chia sẻ khi tự ký (nhóm ứng dụng), lưu vào Ảnh và Tệp, chạy nền và khoá màn hình, đổi Wi-Fi, xin quyền mạng nội bộ bị từ chối
+- [ ] Giao diện trên màn 4,7 inch của iPhone 8: không tràn, không che nút, cỡ chữ lớn, sáng và tối
+- [ ] Cách báo bản mới trên iOS theo ADR-0009 mục 2 điểm 6, sau khi `HD-0289` được trả lời; bản kê thêm nền tảng `ios`
+- [ ] 👤 Thử trên iPhone thật, gồm một máy iPhone 8 hoặc máy chạy iOS 16: cài, gửi/nhận với Windows và Android, sau 7 ngày cài lại còn dữ liệu; ghi `logs/thu-thiet-bi/`
+- [ ] Đưa `.ipa` vào `release-lotus.yml`, `SHA256SUMS` và chứng thực; trang Tải về có mục iPhone kèm giới hạn và hướng dẫn. Chỉ làm khi `HD-0289` đã vào bộ quy ước
+
+Nghiệm thu: CI xanh trên iPhone 8 giả lập, thử máy thật đạt, `.ipa` tải được từ website và cài được theo đúng hướng dẫn đã viết.
+
+## Phase WEB1 - Trang Tải về hiện trước bản đúng thiết bị (phiếu `HD-0290`)
+
+- [ ] Hàm nhận diện dùng chung cho trang chủ và `/tai-ve/`, chạy trong trình duyệt, không gửi dữ liệu; xử lý iPad, Windows ARM, trình duyệt trong Zalo/Facebook
+- [ ] Màn đầu một nút chính kèm các bước cài; lệnh cài, danh sách gói, mã băm và kiểm chứng vào mục đóng sẵn; các liên kết neo cũ vẫn mở đúng chỗ
+- [ ] Không chắc thì cho chọn; luôn có lối đổi thiết bị; mã QR khi mở trên máy tính; tắt JavaScript vẫn đủ thẻ hệ điều hành
+- [ ] Kiểm tự động bằng các `userAgent` mẫu, mỗi ca đúng một nút chính; đạt CSP, WCAG, kiểm dist
+
+Nghiệm thu: người dùng Windows, Android, Linux, iPhone mở trang đều thấy đúng một nút chính (iPhone: lời nhắn chưa có bản cho tới khi IOS1 xong).
