@@ -1,0 +1,185 @@
+# Dựng app iPhone không ký và chạy thử trên máy giả lập (docs/adr/0009-ios-song-song-tep-ipa.md).
+# Repo công khai nên phút macOS miễn phí. Không dùng secret nào ở đây.
+name: iOS
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'packages/**'
+      - 'Cargo.lock'
+      - 'rust-toolchain.toml'
+      - 'pubspec.lock'
+      - '.github/workflows/ios.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: '3.50.3'
+  FLUTTER_COMMIT: '493b58a7f990b9f69491a0116208c713946ece77'
+  BUNDLE_ID: 'com.tsudev.lotusshare'
+
+jobs:
+  ipa:
+    name: Tệp .ipa (không ký)
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - &flutter
+        name: Cài Flutter (ghim tag + commit)
+        run: |
+          set -euo pipefail
+          git clone --depth 1 -b "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$FLUTTER_COMMIT"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      # connectivity_plus dùng API của SDK 26.
+      - &xcode
+        name: Chọn Xcode 26
+        run: |
+          set -euo pipefail
+          xc="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1 || true)"
+          [[ -n "$xc" ]] || { echo "::error::Máy chạy không có Xcode 26"; ls -d /Applications/Xcode*.app; exit 1; }
+          sudo xcode-select -s "$xc/Contents/Developer"
+          xcodebuild -version
+      - name: Kiểm khai báo iOS
+        run: |
+          set -euo pipefail
+          plutil -lint app/ios/Runner/Runner.entitlements app/ios/Runner/Info.plist app/ios/Runner/PrivacyInfo.xcprivacy
+          pb() { /usr/libexec/PlistBuddy -c "Print :$1" "$2" 2>/dev/null; }
+          if pb aps-environment app/ios/Runner/Runner.entitlements >/dev/null; then
+            echo "::error::Còn aps-environment: ứng dụng không dùng thông báo đẩy"; exit 1
+          fi
+          for k in NSLocalNetworkUsageDescription NSPhotoLibraryUsageDescription NSPhotoLibraryAddUsageDescription; do
+            [[ -n "$(pb "$k" app/ios/Runner/Info.plist)" ]] || { echo "::error::Info.plist: $k rỗng"; exit 1; }
+          done
+          grep -q "PRODUCT_BUNDLE_IDENTIFIER = $BUNDLE_ID;" app/ios/Runner.xcodeproj/project.pbxproj
+      - name: Dựng bản release không ký
+        working-directory: app
+        run: |
+          set -euo pipefail
+          flutter config --no-analytics
+          flutter pub get
+          flutter build ios --release --no-codesign
+      - name: Kiểm gói và đóng .ipa
+        run: |
+          set -euo pipefail
+          app=app/build/ios/iphoneos/Runner.app
+          doc() { plutil -extract "$1" raw "$app/Info.plist"; }
+          [[ "$(doc CFBundleIdentifier)" == "$BUNDLE_ID" ]]
+          test -f "$app/PrivacyInfo.xcprivacy"
+          [[ "$(plutil -extract NSLocalNetworkUsageDescription raw "$app/vi.lproj/InfoPlist.strings")" == *"mạng nội bộ"* ]]
+          # iPhone 8 dừng ở iOS 16: mọi tệp chạy trong gói phải là arm64 và nhận iOS 16.0 trở xuống.
+          python3 -I - "$app" <<'PY'
+          import pathlib, re, subprocess, sys
+          hong = []
+          dem = 0
+          for p in sorted(pathlib.Path(sys.argv[1]).rglob("*")):
+              if p.is_symlink() or not p.is_file() or p.read_bytes()[:4] not in (b"\xcf\xfa\xed\xfe", b"\xca\xfe\xba\xbe"):
+                  continue
+              dem += 1
+              arch = subprocess.run(["lipo", "-archs", str(p)], capture_output=True, text=True, check=True).stdout.split()
+              tai = subprocess.run(["otool", "-arch", "arm64", "-l", str(p)], capture_output=True, text=True).stdout
+              m = re.search(r"minos (\d+)\.(\d+)", tai) or re.search(r"LC_VERSION_MIN_IPHONEOS\n.*\n\s+version (\d+)\.(\d+)", tai)
+              muc = (int(m[1]), int(m[2])) if m else None
+              print(p.name, arch, muc)
+              if "arm64" not in arch or muc is None or muc > (16, 0):
+                  hong.append(p.name)
+          if hong or not dem:
+              sys.exit(f"::error::Không chạy được trên iPhone 8: {hong or 'không thấy tệp chạy nào'}")
+          PY
+          ver="$(doc CFBundleShortVersionString)"
+          mkdir -p dist/Payload && cp -R "$app" dist/Payload/
+          cd dist
+          zip -qry "lotus-share_${ver}_ios-arm64-chua-ky.ipa" Payload && rm -rf Payload
+          shasum -a 256 ./*.ipa | tee SHA256SUMS.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ios-ipa-chua-ky
+          path: dist/*
+          retention-days: 14
+          if-no-files-found: error
+
+  gia-lap:
+    name: Chạy thử (${{ matrix.ten }})
+    runs-on: macos-15
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - ten: iPhone 8, iOS 16
+            may: com.apple.CoreSimulator.SimDeviceType.iPhone-8
+            ios: '16.4'
+          - ten: iPhone mới nhất
+            may: ''
+            ios: ''
+    env:
+      MAY: ${{ matrix.may }}
+      IOS: ${{ matrix.ios }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - *flutter
+      - *xcode
+      # Tải iOS 16 trong lúc dựng app để hai việc chạy song song.
+      - name: Dựng bản giả lập
+        run: |
+          set -euo pipefail
+          if [[ -n "$IOS" ]]; then
+            (xcodebuild -downloadPlatform iOS -buildVersion "$IOS" > "$RUNNER_TEMP/tai-ios.log" 2>&1) & tai=$!
+          fi
+          (cd app && flutter config --no-analytics && flutter pub get && flutter build ios --simulator --debug)
+          if [[ -n "$IOS" ]]; then
+            wait "$tai" || { tail -20 "$RUNNER_TEMP/tai-ios.log"; echo "::error::Không tải được iOS $IOS"; exit 1; }
+          fi
+      - name: Mở app và kiểm
+        run: |
+          set -euo pipefail
+          if [[ -n "$MAY" ]]; then
+            udid="$(xcrun simctl create thu "$MAY" "com.apple.CoreSimulator.SimRuntime.iOS-${IOS//./-}")"
+          else
+            udid="$(xcrun simctl list devices available -j | python3 -I -c '
+          import json, sys
+          d = json.load(sys.stdin)["devices"]
+          ios = sorted((k for k in d if "iOS-" in k), key=lambda k: [int(x) for x in k.rsplit("iOS-", 1)[1].split("-")])
+          print(next(m["udid"] for k in reversed(ios) for m in d[k] if m["name"].startswith("iPhone")))')"
+          fi
+          xcrun simctl list devices | grep -F "$udid"
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+          xcrun simctl spawn "$udid" defaults write -g AppleLanguages -array vi
+          xcrun simctl spawn "$udid" defaults write -g AppleLocale vi_VN
+          xcrun simctl install "$udid" app/build/ios/iphonesimulator/Runner.app
+          mkdir -p shots
+          xcrun simctl launch --stdout="$PWD/shots/app.log" --stderr="$PWD/shots/app.log" "$udid" "$BUNDLE_ID"
+          # Còn tiến trình chưa đủ: màn hình lỗi khởi động cũng giữ tiến trình (sự cố 26.11.1801).
+          sleep 45
+          xcrun simctl io "$udid" screenshot shots/man-hinh.png
+          xcrun simctl spawn "$udid" log show --last 5m --style compact --predicate 'process == "Runner"' > shots/he-thong.log || true
+          xcrun simctl spawn "$udid" launchctl list | grep -q "UIKitApplication:$BUNDLE_ID" \
+            || { echo "::error::Ứng dụng thoát trong 45 giây đầu"; tail -80 shots/he-thong.log; exit 1; }
+          if grep -hF "LOTUS_SHARE_INIT_ERROR: " shots/app.log shots/he-thong.log; then
+            echo "::error::Ứng dụng hiện màn hình lỗi khởi động"; exit 1
+          fi
+          # Cổng nhận tệp: máy giả lập dùng chung mạng với máy chạy.
+          ma="$(curl -sk -o /dev/null -w '%{http_code}' --max-time 10 https://127.0.0.1:53420/ || true)"
+          echo "Cổng 53420 trả: $ma"
+          [[ "$ma" != 000 ]] || { echo "::error::Ứng dụng không mở cổng nhận tệp 53420"; exit 1; }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ios-gia-lap-${{ matrix.ios || 'moi-nhat' }}
+          path: shots/*
+          retention-days: 14
+          if-no-files-found: ignore
