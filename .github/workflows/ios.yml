@@ -8,6 +8,8 @@ on:
     paths:
       - 'app/**'
       - 'packages/**'
+      - 'cli/**'
+      - 'tools/thu_ios_gia_lap.py'
       - 'Cargo.lock'
       - 'rust-toolchain.toml'
       - 'pubspec.lock'
@@ -77,6 +79,11 @@ jobs:
           doc() { plutil -extract "$1" raw "$app/Info.plist"; }
           [[ "$(doc CFBundleIdentifier)" == "$BUNDLE_ID" ]]
           test -f "$app/PrivacyInfo.xcprivacy"
+          # App Store đòi phần mở rộng cùng phiên bản với app.
+          for k in CFBundleShortVersionString CFBundleVersion CFBundleDisplayName; do
+            chia="$(plutil -extract "$k" raw "$app/PlugIns/ShareExtension.appex/Info.plist")"
+            [[ "$chia" == "$(doc "$k")" ]] || { echo "::error::Phần mở rộng Chia sẻ lệch $k: $chia"; exit 1; }
+          done
           [[ "$(plutil -extract NSLocalNetworkUsageDescription raw "$app/vi.lproj/InfoPlist.strings")" == *"mạng nội bộ"* ]]
           # iPhone 8 dừng ở iOS 16: mọi tệp chạy trong gói phải là arm64 và nhận iOS 16.0 trở xuống.
           python3 -I - "$app" <<'PY'
@@ -122,7 +129,7 @@ jobs:
       - *flutter
       - *xcode
       # Tải iOS 16 trong lúc dựng app để hai việc chạy song song.
-      - name: Dựng bản giả lập, tải iOS 16
+      - name: Dựng bản giả lập và CLI, tải iOS 16
         run: |
           set -euo pipefail
           # Dịch vụ giả lập phải chạy trước, không thì xcodebuild báo "Unable to connect to simulator".
@@ -132,7 +139,8 @@ jobs:
              xcodebuild -downloadPlatform iOS -buildVersion "$IOS_CU" && exit 0
              sleep 20; xcrun simctl list runtimes
            done; exit 1) > "$RUNNER_TEMP/tai-ios.log" 2>&1 & tai=$!
-          (cd app && flutter config --no-analytics && flutter pub get && flutter build ios --simulator --debug)
+          (cd app && flutter config --no-analytics && flutter pub get && flutter build ios --simulator --debug -t thu/gui_nhan.dart)
+          cargo build --package localsend-cli
           # Tải hỏng thì vẫn thử iPhone mới nhất; bước iPhone 8 sẽ báo đỏ.
           wait "$tai" || { tr '\r' '\n' < "$RUNNER_TEMP/tai-ios.log" | tail -30; echo "::warning::Không tải được iOS $IOS_CU"; }
       - name: Tạo máy giả lập
@@ -147,37 +155,13 @@ jobs:
           cu="$(xcrun simctl create thu-iphone-8 com.apple.CoreSimulator.SimDeviceType.iPhone-8 "com.apple.CoreSimulator.SimRuntime.iOS-${IOS_CU//./-}")" || cu=""
           echo "CU=$cu" >> "$GITHUB_ENV"
           xcrun simctl list devices | grep -F -e "thu-iphone-8" -e "$moi"
-          cat > "$RUNNER_TEMP/thu.sh" <<'SH'
-          set -euo pipefail
-          udid="$1"; ra="shots/$2"; mkdir -p "$ra"
-          # Nhường cổng 53420 cho lượt sau, kể cả khi lượt này hỏng.
-          trap 'xcrun simctl shutdown "$udid"' EXIT
-          xcrun simctl boot "$udid"
-          xcrun simctl bootstatus "$udid" -b > "$ra/khoi-dong.log"
-          xcrun simctl spawn "$udid" defaults write -g AppleLanguages -array vi
-          xcrun simctl spawn "$udid" defaults write -g AppleLocale vi_VN
-          xcrun simctl install "$udid" app/build/ios/iphonesimulator/Runner.app
-          xcrun simctl launch --stdout="$PWD/$ra/app.log" --stderr="$PWD/$ra/app.log" "$udid" "$BUNDLE_ID"
-          # Còn tiến trình chưa đủ: màn hình lỗi khởi động cũng giữ tiến trình (sự cố 26.11.1801).
-          sleep 45
-          xcrun simctl io "$udid" screenshot "$ra/man-hinh.png"
-          xcrun simctl spawn "$udid" log show --last 5m --style compact --predicate 'process == "Runner"' > "$ra/he-thong.log" || true
-          xcrun simctl spawn "$udid" launchctl list | grep -q "UIKitApplication:$BUNDLE_ID" \
-            || { echo "::error::Ứng dụng thoát trong 45 giây đầu"; tail -80 "$ra/he-thong.log"; exit 1; }
-          if grep -hF "LOTUS_SHARE_INIT_ERROR: " "$ra/app.log" "$ra/he-thong.log"; then
-            echo "::error::Ứng dụng hiện màn hình lỗi khởi động"; exit 1
-          fi
-          # Máy giả lập dùng chung mạng với máy chạy. Máy chủ đòi chứng thư phía gọi nên chỉ kiểm cổng, không gọi API.
-          grep -q "Started server on 0.0.0.0:53420" "$ra/app.log" && nc -z -w 5 127.0.0.1 53420 \
-            || { echo "::error::Ứng dụng không mở cổng nhận tệp 53420"; exit 1; }
-          SH
       - name: iPhone 8, iOS 16
         run: |
           [[ -n "$CU" ]] || { echo "::error::Không tạo được iPhone 8 giả lập với iOS $IOS_CU"; exit 1; }
-          bash "$RUNNER_TEMP/thu.sh" "$CU" iphone-8-ios-16
+          python3 -I tools/thu_ios_gia_lap.py "$CU" app/build/ios/iphonesimulator/Runner.app target/debug/lotus-share-cli shots/iphone-8-ios-16
       - name: iPhone mới nhất
         if: ${{ !cancelled() && env.MOI != '' }}
-        run: bash "$RUNNER_TEMP/thu.sh" "$MOI" iphone-moi-nhat
+        run: python3 -I tools/thu_ios_gia_lap.py "$MOI" app/build/ios/iphonesimulator/Runner.app target/debug/lotus-share-cli shots/iphone-moi-nhat
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
