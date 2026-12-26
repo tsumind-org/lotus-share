@@ -83,4 +83,15 @@ void main() {
     expect(pinned, isNotNull);
     expect(pinned, released);
   });
+
+  test('tên gói mới ghim khoá riêng, trùng vân tay của script nạp khoá (ADR-0008)', () {
+    final kotlin = File(_kotlin).readAsStringSync();
+    final successor = RegExp(r'SUCCESSOR_CERT_SHA256 = "([0-9a-f]{64})"').firstMatch(kotlin)?.group(1);
+    final uploaded = RegExp(r'WANT="([0-9a-f]{64})"').firstMatch(File('../tools/day-khoa-ky-android.sh').readAsStringSync())?.group(1);
+
+    expect(successor, isNotNull);
+    expect(successor, uploaded);
+    expect(kotlin, isNot(contains('PINNED_CERT_SHA256 = "$successor"')));
+    expect(kotlin, contains('if (info.packageName == SUCCESSOR_PACKAGE) SUCCESSOR_CERT_SHA256 else PINNED_CERT_SHA256'));
+  });
 }

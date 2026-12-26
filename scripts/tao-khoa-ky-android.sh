@@ -6,8 +6,7 @@
 #
 # 1. Tạo khoá ký APK mới cho tên gói com.tsumind.lotusshare. Khoá cũ (Environment `ky-android`) không bị đụng tới.
 # 2. Đóng khoá + mật khẩu vào MỘT tệp mã hoá bằng `age -p`, rồi mở thử lại để chắc mật khẩu sao lưu đúng.
-# 3. Chờ chủ dự án chép tệp đó tới HAI nơi, đọc lại từng bản sao và đối chiếu mã băm.
-# 4. Chỉ khi đủ hai bản sao mới nạp khoá vào Environment `release`.
+# Nạp khoá vào Environment `release`: `tools/day-khoa-ky-android.sh`, sau khi đã chép tệp sao lưu ra ngoài máy.
 #
 # Dừng giữa chừng thì chạy lại: script làm tiếp với khoá đã tạo, không tạo khoá thứ hai. Không in khoá hay mật khẩu.
 set -euo pipefail
@@ -21,8 +20,6 @@ TAI_KHOAN="${TAI_KHOAN:-tsumind-tsudev}"
 KHO="$HOME/.config/lotus-share/keys/android-release-2026.p12"
 MAT_KHAU="$HOME/.config/tsumind/lotus-share-android-2026.env"
 GOI="$HOME/.config/lotus-share/sao-luu/lotus-share-khoa-android-2026.age"
-# Chỉ siêu dữ liệu (vân tay công khai, nơi cất, ngày): agent đọc tệp này để ghim vân tay vào app.
-KET_QUA="$HOME/.local/state/tsumind/lotus-share-khoa-android-2026.txt"
 
 dung() { echo "DỪNG: $*" >&2; exit 1; }
 buoc() { printf '\n== %s\n' "$*"; }
@@ -30,7 +27,7 @@ buoc() { printf '\n== %s\n' "$*"; }
 [[ $# -eq 0 ]] || dung "script không nhận tham số"
 [[ -t 0 && -t 1 ]] || dung "mở cửa sổ terminal riêng rồi chạy (không chạy bằng dấu ! trong Claude, không qua ống)"
 
-for c in gh age openssl python3 base64 sha256sum; do command -v "$c" >/dev/null || dung "thiếu lệnh $c"; done
+for c in gh age openssl sha256sum; do command -v "$c" >/dev/null || dung "thiếu lệnh $c"; done
 KEYTOOL="$(command -v keytool || true)"
 [[ -n "$KEYTOOL" ]] || KEYTOOL="$HOME/.cache/lotus-tmp/jre21/jdk/bin/keytool"
 [[ -x "$KEYTOOL" ]] || dung "không thấy keytool (JDK)"
@@ -49,7 +46,7 @@ trap 'exit 130' INT TERM
 
 van_tay() { "$KEYTOOL" -exportcert -keystore "$1" -storetype PKCS12 -storepass:env ANDROID_KEYSTORE_PASSWORD -alias "$ALIAS" 2>/dev/null | sha256sum | cut -d' ' -f1; }
 
-buoc "1/4 Khoá ký"
+buoc "1/2 Khoá ký"
 if [[ -f "$KHO" && -f "$MAT_KHAU" ]]; then
   echo "Đã có khoá tạo ở lần chạy trước, làm tiếp với khoá đó."
 elif [[ -e "$KHO" || -e "$MAT_KHAU" ]]; then
@@ -78,7 +75,7 @@ set +a
 VAN_TAY="$(van_tay "$KHO")"
 [[ "$VAN_TAY" =~ ^[0-9a-f]{64}$ ]] || dung "không đọc được vân tay chứng thư"
 
-buoc "2/4 Tệp sao lưu mã hoá"
+buoc "2/2 Tệp sao lưu mã hoá"
 if [[ ! -f "$GOI" ]]; then
   install -d -m 700 "$(dirname "$GOI")"
   cat <<'EOF'
@@ -114,75 +111,10 @@ fi
 hien="$DUA_RA"
 [[ "$DUA_RA" == /mnt/* ]] && hien="$(wslpath -w "$DUA_RA")"
 
-buoc "3/4 Hai bản sao ở hai nơi khác nhau"
-cat <<EOF
-Tệp cần chép: $hien
-
-Chép tệp này tới HAI nơi ngoài ổ C của máy này, ví dụ:
-  - Google Drive: tải tệp lên, rồi TẢI VỀ LẠI (trình duyệt lưu thành tên khác, ví dụ có "(1)").
-  - USB hoặc ổ rời: chép vào, giữ USB cắm trong máy.
-Với mỗi nơi, nhập tên nơi cất và đường dẫn tới bản đọc lại. Trong Windows: giữ Shift, bấm chuột phải vào tệp, chọn
-"Copy as path", rồi dán vào đây. Dừng bằng Ctrl+C được, chạy lại script sẽ làm tiếp từ bước này.
-EOF
-
-bam_tep() {
-  if [[ "$1" == /* ]]; then
-    sha256sum -- "$1" 2>/dev/null | cut -d' ' -f1
-  else
-    # Đường dẫn Windows (USB, ổ rời) không gắn vào WSL: nhờ PowerShell đọc; đường dẫn đi qua stdin, không ghép vào lệnh.
-    # shellcheck disable=SC2016
-    printf '%s' "$1" | powershell.exe -NoProfile -NonInteractive -Command \
-      '[Console]::InputEncoding=[Text.Encoding]::UTF8; $p=[Console]::In.ReadToEnd().Trim(); (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash' \
-      2>/dev/null | tr -d '\r\n' | tr 'A-F' 'a-f'
-  fi
-}
-# Một dạng duy nhất để so hai đường dẫn: đường dẫn /mnt/c và C:\ của cùng một tệp phải bằng nhau.
-chuan() {
-  local p="$1"
-  if [[ "$p" == /* ]]; then p="$(readlink -f -- "$p" || printf '%s' "$p")"; fi
-  if [[ "$p" == /mnt/?/* ]]; then p="${p:5:1}:${p:6}"; fi
-  printf '%s' "$p" | tr '\\' '/' | tr '[:upper:]' '[:lower:]'
-}
-
-noi=(); duong=("$(chuan "$GOI")" "$(chuan "$DUA_RA")")
-for i in 1 2; do
-  while :; do
-    echo
-    read -r -p "Gõ TÊN nơi cất thứ $i rồi Enter (ví dụ: OneDrive): " ten
-    [[ -n "${ten// }" ]] || { echo "Chưa có tên. Gõ tên nơi đã chép tệp tới, ví dụ OneDrive, rồi Enter."; continue; }
-    if [[ $i == 2 && "${ten,,}" == "${noi[0],,}" ]]; then echo "Phải khác nơi thứ nhất."; continue; fi
-    read -r -p "Dán đường dẫn bản TẢI VỀ LẠI (hoặc bản trên USB) rồi Enter: " p
-    p="${p%$'\r'}"; p="${p#[\"\']}"; p="${p%[\"\']}"
-    [[ -n "$p" ]] || { echo "Cần đường dẫn."; continue; }
-    q="$(chuan "$p")"; trung=0
-    for d in "${duong[@]}"; do [[ "$q" != "$d" ]] || trung=1; done
-    if [[ $trung == 1 ]]; then echo "Đó là chính tệp gốc hoặc bản đã nhập. Hãy đưa bản đọc lại từ \"$ten\"."; continue; fi
-    b="$(bam_tep "$p" || true)"
-    if [[ "$b" != "$BAM" ]]; then echo "Không đọc được tệp, hoặc nội dung khác bản gốc. Chép lại rồi thử lại."; continue; fi
-    echo "Đạt: bản ở \"$ten\" giống hệt bản gốc."
-    noi+=("$ten"); duong+=("$q")
-    break
-  done
-done
-
-buoc "4/4 Nạp khoá vào Environment $MOI_TRUONG"
-base64 -w0 "$KHO" | gh secret set ANDROID_KEYSTORE_BASE64 -R "$REPO" --env "$MOI_TRUONG" >/dev/null 2>&1 || dung "không nạp được khoá - chạy lại script"
-printf '%s' "$ANDROID_KEYSTORE_PASSWORD" | gh secret set ANDROID_KEYSTORE_PASSWORD -R "$REPO" --env "$MOI_TRUONG" >/dev/null 2>&1 \
-  || dung "không nạp được mật khẩu khoá - chạy lại script"
-install -d -m 700 "$(dirname "$KET_QUA")"
-{
-  echo "ngay=$(date +%F)"
-  echo "chung_thu_sha256=$VAN_TAY"
-  echo "alias=$ALIAS"
-  echo "goi_sao_luu_sha256=$BAM"
-  echo "noi_cat_1=${noi[0]}"
-  echo "noi_cat_2=${noi[1]}"
-} > "$KET_QUA"
-
 cat <<EOF
 
-XONG. Khoá mới đã ở Environment $MOI_TRUONG; hai bản sao: ${noi[0]}, ${noi[1]}.
-Vân tay chứng thư (công khai): $VAN_TAY
-Xoá được bản trong Downloads. KHÔNG xoá Environment ky-android.
-Báo agent: "đã tạo khoá Android".
+XONG phần tạo khoá. Vân tay chứng thư (công khai): $VAN_TAY
+Tệp sao lưu đã mã hoá: $hien
+Chép tệp này ra ngoài máy (kho trực tuyến, USB), rồi tải về lại và so SHA-256 với: $BAM
+Ghim vân tay ở UpdateInstaller.kt và tools/day-khoa-ky-android.sh, rồi chạy tools/day-khoa-ky-android.sh để nạp khoá.
 EOF

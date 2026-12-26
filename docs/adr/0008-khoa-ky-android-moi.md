@@ -13,8 +13,11 @@ dụng mới nên dùng được khoá riêng ngay từ bản đầu.
 
 ## 2. Quyết định
 
-1. Chủ dự án chạy `scripts/tao-khoa-ky-android.sh` tạo khoá mới. Khoá chỉ vào Environment `release` sau khi có hai bản sao mã hoá ở
-   hai nơi, đã đọc lại và khớp mã băm. Nơi cất (không phải mật khẩu) ghi vào `logs/STATE.md` để không thất lạc lần nữa.
+1. Chủ dự án chạy `scripts/tao-khoa-ky-android.sh` tạo khoá mới. Bản sao mã hoá
+   (`age`, mật khẩu do chủ dự án giữ) cất ở OneDrive của chủ dự án, thư mục `Lotus Share`; bản tải về lại khớp mã băm 26/12.
+   Chủ dự án chọn làm tiếp với MỘT bản sao ngoài máy; nên thêm bản thứ hai (OneDrive đang báo đầy). Nạp khoá vào Environment
+   `release` bằng `tools/day-khoa-ky-android.sh`, chỉ cần trước bước 3. Vân tay chứng thư:
+   `cbc4239d29c0f27b31576e58ea978b60ae63784cd18fb89123542af7b4c0f01c`.
 2. **Bản cầu nối** `com.tsudev.lotusshare`: bản cuối ký bằng khoá cũ qua Environment `ky-android`, dựng từ `main` TRƯỚC khi gộp PR #254. App ghim
    chứng thư theo tên gói: tên cũ chỉ nhận khoá cũ, tên mới chỉ nhận khoá mới.
 3. Gộp PR #254 với chứng thư và alias mới, rồi phát hành `com.tsumind.lotusshare` ký bằng khoá mới. Mỗi bản duyệt một lần.
