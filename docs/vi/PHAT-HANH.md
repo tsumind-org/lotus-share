@@ -50,8 +50,8 @@ Từ 2.0 Lotus Share có định danh, thư mục cấu hình (Windows `%APPDATA
    ```
 
 4. Workflow build Windows x64, Linux (x64 + ARM64), Android, CLI (Windows x64, Linux x64 + ARM64); sinh SBOM, `SHA256SUMS.txt`, ký Sigstore, chứng thực SLSA, rồi
-   tạo **bản nháp** phát hành. Chủ dự án kiểm (mục 4) rồi bấm Publish. Sau đó chạy lại `npm run deploy` ở `website/`
-   để trang Tải về cập nhật phiên bản và SHA-256.
+   tạo **bản nháp** phát hành. Chủ dự án kiểm (mục 4) rồi bấm Publish. Ngay sau đó chạy tay workflow Website deploy
+   để trang Tải về cập nhật phiên bản và SHA-256 (`docs/vi/CAP-NHAT-BAT-BUOC.md` mục 3 bước 2).
 
 Chạy tay từ `main` (Actions > Phát hành > Run workflow) = build thử, có ký và chứng thực nhưng không tạo bản phát hành.
 

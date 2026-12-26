@@ -119,6 +119,8 @@ Nghiệm thu: website build + a11y + theme 0 lỗi; `check-hosts.sh lotus` đạ
       `PACKAGE` + `KEY_ALIAS` ở `tools/ky_apk.py` và alias bước ký thử (`lotus-share`); giữ `tools/day-khoa-ky-android.sh` của #255; `dinh_danh_cai_dat_test.dart`;
       chú thích ở `UpdateInstaller.kt`, `app-integrity.json`; `/tai-ve/` (hai vân tay, tên gói, dặn xuất dữ liệu); `PHAT-HANH.md`, `ARCHITECTURE.md`, ADR-0004 mục 2.6;
       app mới thấy gói cũ ⇒ nhắc một lần nhập Sao lưu + gỡ bản cũ; ghi chú phát hành + trang Tải về dặn máy chưa qua bản cầu nối xuất dữ liệu trước
+      Lúc phát hành Android B: giữ `phien-ban-v2.json` ở bản cầu nối 26.12.2701 cho tới khi 26.12.2502 gần như không còn, vì 2502 đọc tệp này và không cài được
+      gói tên mới (đánh đổi: Windows 2502 cập nhật hai lần, CLI chậm được nhắc)
 - [ ] 👤 Cửa hàng: listing mới nếu đổi `applicationId` (không tự gỡ listing cũ)
 - [ ] (nhóm 5 đã gỡ khỏi `allowlist-legacy.txt` 15/12) nhóm 4 thu về đúng tệp Linux/macOS/iOS giữ vĩnh viễn sau Android B
 

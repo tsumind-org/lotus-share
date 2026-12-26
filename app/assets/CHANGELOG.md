@@ -2,10 +2,11 @@
 
 ## 26.12.2701 - 27/12/2026
 
-- **Android**: chuẩn bị chuyển sang ứng dụng mới. Bản Android kế tiếp cài thành một ứng dụng riêng, nằm cạnh ứng dụng này; Android không tự
+- **Android**: chuẩn bị chuyển sang ứng dụng mới. Một bản Android sắp tới sẽ cài thành ứng dụng riêng, nằm cạnh ứng dụng này; Android không tự
   chuyển dữ liệu sang. Khi tới lúc, ứng dụng này sẽ hướng dẫn từng bước: xuất dữ liệu, cài bản mới, mở bản mới rồi gỡ bản cũ. Hãy cài
   bản này trước để được hướng dẫn.
-- Kiểm tra bản mới bằng danh sách phiên bản có chữ ký; ứng dụng đang mở lâu cũng được kiểm lại, và chờ gửi/nhận tệp xong mới dừng.
+- Kiểm tra bản mới bằng danh sách phiên bản có chữ ký; ứng dụng đang mở lâu cũng được kiểm lại, và chờ gửi/nhận tệp giữa hai ứng dụng xong mới dừng (không chờ
+  lượt tải qua liên kết web).
 - Khi cần cập nhật, ứng dụng dừng hẳn việc gửi, nhận và tìm thiết bị cho tới khi cập nhật xong.
 - Tìm thiết bị ngay khi vừa mở ứng dụng hoặc vừa đổi mạng không còn bị bỏ qua.
 - Windows: nhận ra ứng dụng đang chạy cả khi đã tắt nhận tệp, và khi mở hai lần gần như cùng lúc.
