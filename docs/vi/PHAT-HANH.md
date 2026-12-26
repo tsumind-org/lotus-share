@@ -53,12 +53,18 @@ Từ 2.0 Lotus Share có định danh, thư mục cấu hình (Windows `%APPDATA
    tạo **bản nháp** phát hành. Chủ dự án kiểm (mục 4) rồi bấm Publish. Sau đó chạy lại `npm run deploy` ở `website/`
    để trang Tải về cập nhật phiên bản và SHA-256.
 
-Chạy tay từ `main` (Actions > Phát hành > Run workflow) = build thử, có ký và chứng thực nhưng không tạo bản phát hành.
+Chạy tay từ nhánh (Actions > Phát hành > Run workflow) = build thử: ký Sigstore và chứng thực, không tạo bản phát hành, không cần duyệt. APK của build thử
+CHƯA ký (artifact `android-chua-ky`).
 
-Bản thẻ có thêm job **Ký mô tả gói cập nhật** (`ky-mo-ta-goi`, Environment `release` - chờ người duyệt bấm Approve trên trang run):
-`tools/ky_mo_ta_goi.py` ghi `lotus-share_<ver>_update-<nền tảng>-<kiến trúc>.json` + `.sig` cho mọi gói ở `data/updater/dich.json`
-(thiếu gói bắt buộc ⇒ dừng; khoá công khai suy ra từ secret phải trùng `data/updater/jwks.json`). App/CLI chỉ cài qua cập nhật một chạm
-khi mô tả gói kiểm được bằng khoá ghim (ADR-0004). Build thử không ký mô tả gói.
+Bản thẻ duyệt MỘT lần: job **Ký APK và mô tả gói cập nhật** (`ky-goi`, Environment `release`) chờ người duyệt bấm Approve trên trang run, sau khi mọi
+gói đã dựng xong. Job dựng không thấy khoá nào; job ký không cài phụ thuộc của dự án (phiếu HD-0278).
+
+- `tools/ky_apk.py` kiểm bốn APK chưa ký (tên gói, `versionCode`, căn lề), ký, rồi kiểm lược đồ v2 và chứng thư trùng `ANDROID_CERT_SHA256`.
+  `publish` kiểm lại chữ ký cả bốn APK trước khi băm và phát hành.
+  `apksigner` ghim phiên bản + SHA-256; ảnh máy chạy bỏ bản đó thì nâng cả hai hằng số trong tệp.
+- `tools/ky_mo_ta_goi.py` ghi `lotus-share_<ver>_update-<nền tảng>-<kiến trúc>.json` + `.sig` cho mọi gói ở `data/updater/dich.json`
+  (thiếu gói bắt buộc ⇒ dừng; khoá công khai suy ra từ secret phải trùng `data/updater/jwks.json`). App/CLI chỉ cài qua cập nhật một chạm
+  khi mô tả gói kiểm được bằng khoá ghim (ADR-0004). Thẻ beta/rc có APK ký nhưng không có mô tả gói.
 
 Từ 08/12/2026 (ADR-0003 của repo, ADR-0009 bộ quy ước): không còn job macOS/iOS; Windows ARM64 (`windows-arm64`,
 `cli-windows-arm64`) chỉ chạy khi chạy tay với ô `arm64` (`gh workflow run release-lotus.yml -f arm64=true` - build thử, không tạo Release),
@@ -73,7 +79,7 @@ amd64), phụ thuộc Python ghim hash ở `support/build/appimage/requirements-
 | Thứ | Ở đâu | Ai giữ |
 | --- | --- | --- |
 | Khóa ký APK (RSA 4096, PKCS12, hạn 30 năm) | `~/.config/lotus-share/keys/android-release.jks` (0600, thư mục 0700, NGOÀI repo); mật khẩu ở NƠI KHÁC: `~/.config/tsumind/lotus-share-android.env` (`ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEYSTORE`; 0600) - MH1. Sao lưu: keystore và mật khẩu ở HAI nơi (mật khẩu vào trình quản lý mật khẩu) | Chủ dự án - **sao lưu ngoại tuyến**: mất khóa = người dùng phải gỡ ứng dụng để cài bản sau |
-| Bản sao cho CI | Secret `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` của Environment `ky-android` (chỉ `main` + thẻ `v*`) | Đẩy bằng `tools/day-khoa-ky-android.sh` (kiểm vân tay chứng thư khớp bản công bố trước khi đẩy; mật khẩu qua stdin, không qua argv) |
+| Bản sao cho CI | Secret `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` của Environment `release` (chỉ thẻ `v*`, người duyệt bắt buộc) | Đẩy bằng `tools/day-khoa-ky-android.sh` (kiểm vân tay chứng thư khớp bản công bố trước khi đẩy; mật khẩu qua stdin, không qua argv) |
 | Dấu vân tay chứng thư APK | Ghim trong workflow (`ANDROID_CERT_SHA256`) | Secret bị tráo thì phát hành dừng |
 | Ký `SHA256SUMS.txt` | Sigstore keyless (OIDC của GitHub Actions) | Không có khóa nào để lộ |
 | Khoá updater Ed25519 `lotus-share-updater-2026` (ký mô tả gói) | Secret `LOTUS_UPDATER_KEY` của Environment `release` (chỉ thẻ `v*`, người duyệt bắt buộc); khoá công khai `data/updater/jwks.json`, ghim `packages/core/src/update/keys.rs` | Chủ dự án; không sao lưu - mất ⇒ xoay bằng bản ghim hai khoá (ADR-0004 mục 6) |

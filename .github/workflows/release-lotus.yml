@@ -1,12 +1,12 @@
 # lotus-share: quy trình phát hành và ký mã.
 #
-# Kích hoạt: đẩy nhãn `v<phiên bản pubspec>` theo VERSIONING (`vYY.M.DDNN`, vd v26.11.1801; nhãn cũ `v*-lotus.*` giữ nguyên), hoặc chạy tay (build thử, không phát hành).
+# Kích hoạt: đẩy nhãn `v<phiên bản pubspec>` theo VERSIONING (`vYY.M.DDNN`, vd v26.11.1801; nhãn cũ `v*-lotus.*` giữ nguyên), hoặc chạy tay từ nhánh (build thử, không phát hành).
 # Sản phẩm: Windows x64 (bộ cài + ZIP; ARM64 chỉ khi chạy tay), Linux (x64 + ARM64: AppImage + tar.gz), Android (APK ký bằng khóa TsuMIND),
 # CLI (Linux, Windows; x64 + ARM64). Chuỗi tin cậy:
 #   1. SHA256SUMS.txt cho mọi tệp, ký không khóa (keyless) bằng Sigstore cosign - danh tính = workflow này ở repo này.
 #   2. Chứng thực nguồn gốc bản build (SLSA build provenance) cho từng tệp: `gh attestation verify`.
 #   3. SBOM (SPDX) của mã nguồn.
-#   4. APK ký bằng khóa TsuMIND; dấu vân tay chứng thư được GHIM bên dưới - secret bị tráo thì phát hành dừng.
+#   4. APK ký bằng khóa TsuMIND ở job `ky-goi` (Environment `release`, tách khỏi job dựng); dấu vân tay chứng thư được GHIM bên dưới - secret bị tráo thì phát hành dừng.
 #   5. Mô tả gói cập nhật một chạm `*_update-<nền tảng>-<kiến trúc>.json` + `.sig` (Ed25519, khoá ghim trong app; ADR-0004).
 # Kiểm chứng phía người dùng: docs/vi/PHAT-HANH.md.
 name: Phát hành
@@ -360,12 +360,11 @@ jobs:
           if-no-files-found: error
 
   android:
-    name: Android (APK ký số)
+    name: Android (APK chưa ký)
     needs: prepare
     runs-on: ubuntu-24.04
     timeout-minutes: 60
-    # Khoá ký APK chỉ ở Environment này (main + thẻ v*), tách khỏi `release` giữ khoá updater (LO-0051).
-    environment: ky-android
+    # KHÔNG khai Environment: Gradle, pub và build hook chạy ở đây, không được thấy khoá nào (HD-0278). Ký ở job `ky-goi`.
     env:
       V: ${{ needs.prepare.outputs.version }}
     steps:
@@ -379,7 +378,6 @@ jobs:
           git clone --depth 1 -b "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$FLUTTER_COMMIT"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-      # Chạy TRƯỚC bước ghi khoá ký ra đĩa (phòng thủ nhiều lớp: apt, pub get, build hook không thấy khoá).
       # APP_INTEGRITY.md 8.1: test update_gate.* (kể cả huy hiệu bản cũ, mục 2.6) chạy TRƯỚC khi dựng/tạo Release.
       # tray_manager dựng lõi C++ qua build hook cả khi `flutter test` ⇒ cần thư viện hệ thống như ci.yml.
       - name: Test cổng phiên bản (update_gate trong app-integrity.json)
@@ -398,19 +396,6 @@ jobs:
           ')
           (( ${#tests[@]} == 5 )) || { echo "::error::Không đọc đủ 5 test update_gate từ app-integrity.json"; exit 1; }
           flutter test "${tests[@]}"
-      - name: Khóa ký (từ secret của Environment ky-android, chỉ tồn tại trong máy chạy)
-        env:
-          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          KS_PW: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-        run: |
-          set -euo pipefail
-          if [[ -z "$KS_B64" || -z "$KS_PW" ]]; then
-            echo "::error::Thiếu secret ANDROID_KEYSTORE_BASE64/ANDROID_KEYSTORE_PASSWORD - chạy tools/day-khoa-ky-android.sh"; exit 1
-          fi
-          umask 077
-          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
-          # Alias "tsudev-lotus" nằm TRONG keystore thật (tạo 10/11/2026) - giữ nguyên, đổi là hỏng ký APK.
-          printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=tsudev-lotus\nstoreFile=%s\n' "$KS_PW" "$KS_PW" "$RUNNER_TEMP/release.jks" > app/android/key.properties
       - name: Build APK
         working-directory: app
         run: |
@@ -420,48 +405,37 @@ jobs:
           flutter pub get
           flutter build apk --release --split-per-abi
           flutter build apk --release
-      - name: Kiểm chữ ký APK khớp chứng thư đã ghim
+      - name: Đặt tên + kiểm gói chưa ký (tên gói, versionCode, căn lề)
         run: |
           set -euo pipefail
-          apksigner="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
-          want="$(printf '%s' "$ANDROID_CERT_SHA256" | tr -d ' :' | tr 'A-F' 'a-f')"
           mkdir -p dist
           apkdir=app/build/app/outputs/flutter-apk
           for pair in "app-release:universal" "app-arm64-v8a-release:arm64" "app-armeabi-v7a-release:armv7" "app-x86_64-release:x64"; do
-            src="$apkdir/${pair%%:*}.apk"; dst="dist/lotus-share_${V}_android-${pair##*:}.apk"
-            out="$("$apksigner" verify --verbose --print-certs "$src")"
-            grep -q 'Verified using v2 scheme (APK Signature Scheme v2): true' <<< "$out" \
-              || { echo "$out"; echo "::error::$src chưa ký lược đồ v2"; exit 1; }
-            # Mọi người ký phải là chứng thư đã ghim. apksigner in nhiều dạng: "Signer #1 certificate ...",
-            # "V2 Signer: certificate ..." (khi --verbose), "Signer (minSdkVersion=..) certificate ..." (v3.1).
-            digests="$(sed -n -E 's/^.*Signer.*certificate SHA-256 digest: ([0-9a-f]{64})[[:space:]]*$/\1/p' <<< "$out" | sort -u)"
-            if [[ -z "$digests" || "$digests" != "$want" ]]; then
-              echo "$out"; echo "::error::$src ký bằng chứng thư [$digests], không phải $want"; exit 1
-            fi
-            cp "$src" "$dst"
+            cp "$apkdir/${pair%%:*}.apk" "dist/lotus-share_${V}_android-${pair##*:}_chua-ky.apk"
           done
-      # App đọc số build từ versionCode (`releaseBuild`, update_check.dart): sai số này là bỏ sót cập nhật, kể cả bắt buộc.
-      - name: Kiểm versionCode từng APK = số build * 10 + mã ABI
-        run: |
-          set -euo pipefail
-          aapt2="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/aapt2"
-          build="$(sed -n 's/^version: [0-9.]*+\([0-9][0-9]*\)[[:space:]]*$/\1/p' app/pubspec.yaml)"
-          test -n "$build"
-          for pair in universal:0 x64:1 armv7:2 arm64:3; do
-            apk="dist/lotus-share_${V}_android-${pair%%:*}.apk"; want=$(( build * 10 + ${pair##*:} ))
-            info="$("$aapt2" dump badging "$apk")"
-            got="$(sed -n "s/^package: .* versionCode='\([0-9]*\)'.*/\1/p" <<< "$info")"
-            [[ "$got" == "$want" ]] || { echo "::error::$apk có versionCode '$got', cần $want"; exit 1; }
-            echo "$apk: versionCode $got"
-          done
-      - name: Xóa khóa khỏi máy chạy
-        if: always()
-        run: rm -f "$RUNNER_TEMP/release.jks" app/android/key.properties
+          python3 -I tools/ky_apk.py kiem --vao dist
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: android
+          name: android-chua-ky
           path: dist/*
           if-no-files-found: error
+      # Chạy đúng công cụ ký trên APK thật bằng khoá thử tạo tại chỗ, để lỗi ký lộ ra trước khi xin duyệt `release`.
+      # Đặt SAU bước tải lên: gói ký thử nằm trong thư mục tạm, không vào artifact nào.
+      - name: Ký thử bằng khoá tạm (không phải khoá phát hành)
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          ANDROID_KEYSTORE_PASSWORD="$(openssl rand -hex 16)"
+          export ANDROID_KEYSTORE_PASSWORD
+          kho=(-keystore "$RUNNER_TEMP/khoa-thu-apk.p12" -storetype PKCS12 -storepass:env ANDROID_KEYSTORE_PASSWORD -alias tsudev-lotus)
+          "$JAVA_HOME/bin/keytool" -genkeypair -keyalg RSA -keysize 2048 -validity 2 -dname CN=khoa-thu "${kho[@]}"
+          "$JAVA_HOME/bin/keytool" -exportcert "${kho[@]}" -file "$RUNNER_TEMP/khoa-thu.cer"
+          chung_thu="$(sha256sum "$RUNNER_TEMP/khoa-thu.cer" | cut -d' ' -f1)"
+          ANDROID_KEYSTORE_BASE64="$(base64 -w0 "$RUNNER_TEMP/khoa-thu-apk.p12")"
+          export ANDROID_KEYSTORE_BASE64
+          python3 -I tools/ky_apk.py ky --vao dist --ra "$RUNNER_TEMP/ky-thu" --chung-thu "$chung_thu"
+          python3 -I tools/ky_apk.py kiem-ky --vao "$RUNNER_TEMP/ky-thu" --chung-thu "$chung_thu"
+          rm -r "$RUNNER_TEMP/ky-thu" "$RUNNER_TEMP/khoa-thu-apk.p12"
 
   cli:
     name: CLI (${{ matrix.os }})
@@ -545,15 +519,15 @@ jobs:
           path: dist/*
           if-no-files-found: error
 
-  # Mô tả gói cập nhật một chạm (ADR-0004 mục 2.3, APP_INTEGRITY 2.7.1): chỉ job này giữ khoá updater (Environment `release`:
-  # chỉ thẻ `v*`, người duyệt bắt buộc). Không chạy ở bản build thử. Đầu ra đi qua `publish` nên cũng nằm trong SHA256SUMS + SLSA.
-  ky-mo-ta-goi:
-    name: Ký mô tả gói cập nhật
-    needs: [prepare, windows, windows-arm64, android, cli, cli-windows-arm64]
-    # Chỉ thẻ chính thức `v<ver>`: thẻ beta/rc không ký (mô tả gói cùng `version` mà khác SHA với bản chính thức).
-    if: ${{ always() && needs.prepare.outputs.tag == format('v{0}', needs.prepare.outputs.version) && needs.windows.result == 'success' && needs.android.result == 'success' && needs.cli.result == 'success' }}
+  # Nơi DUY NHẤT thấy khoá ký APK và khoá updater (Environment `release`: chỉ thẻ `v*`, người duyệt bắt buộc). Mỗi bản duyệt một
+  # lần, sau khi mọi gói đã dựng xong; không chạy ở bản build thử. Không cài phụ thuộc của dự án; mỗi secret chỉ vào đúng bước cần
+  # nó (HD-0278 mục 2.2). Mô tả gói: ADR-0004 mục 2.3, APP_INTEGRITY 2.7.1. Đầu ra qua `publish` nên cũng nằm trong SHA256SUMS + SLSA.
+  ky-goi:
+    name: Ký APK và mô tả gói cập nhật
+    needs: [prepare, windows, windows-arm64, linux, linux-arm64, android, cli, cli-windows-arm64]
+    if: ${{ always() && needs.prepare.outputs.tag != '' && needs.windows.result == 'success' && needs.linux.result == 'success' && needs.android.result == 'success' && needs.cli.result == 'success' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     environment: release
     permissions:
       contents: read
@@ -564,35 +538,55 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
+            tools/ky_apk.py
             tools/ky_mo_ta_goi.py
             data/updater
+            app/pubspec.yaml
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: android-chua-ky
+          path: apk-chua-ky
+      - name: Ký APK (kiểm gói vào; chứng thư phải trùng ANDROID_CERT_SHA256)
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: python3 -I tools/ky_apk.py ky --vao apk-chua-ky --ra dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android
+          path: dist/*
+          if-no-files-found: error
+      # Từ đây chỉ thẻ chính thức `v<ver>`: thẻ beta/rc không ký mô tả gói (cùng `version` mà khác SHA với bản chính thức).
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: ${{ needs.prepare.outputs.tag == format('v{0}', needs.prepare.outputs.version) }}
         with:
           path: dist
           pattern: windows*
           merge-multiple: true
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          path: dist
-          pattern: android
-          merge-multiple: true
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: ${{ needs.prepare.outputs.tag == format('v{0}', needs.prepare.outputs.version) }}
         with:
           path: dist
           pattern: cli-*
           merge-multiple: true
-      - name: Ký (khoá công khai suy ra phải trùng data/updater/jwks.json; kiểm lại từng chữ ký)
+      - name: Kiểm lại APK sau khi gộp gói của job khác (không gói nào được đè APK đã ký)
+        if: ${{ needs.prepare.outputs.tag == format('v{0}', needs.prepare.outputs.version) }}
+        run: python3 -I tools/ky_apk.py kiem-ky --vao dist
+      - name: Ký mô tả gói (khoá công khai suy ra phải trùng data/updater/jwks.json; kiểm lại từng chữ ký)
+        if: ${{ needs.prepare.outputs.tag == format('v{0}', needs.prepare.outputs.version) }}
         env:
           LOTUS_UPDATER_KEY: ${{ secrets.LOTUS_UPDATER_KEY }}
         run: python3 -I tools/ky_mo_ta_goi.py --dist dist --version "$V"
       - name: Gom mô tả gói
+        if: ${{ needs.prepare.outputs.tag == format('v{0}', needs.prepare.outputs.version) }}
         run: |
           set -euo pipefail
           mkdir mo-ta
           mv dist/lotus-share_"$V"_update-*.json dist/lotus-share_"$V"_update-*.json.sig mo-ta/
           ls -la mo-ta
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ needs.prepare.outputs.tag == format('v{0}', needs.prepare.outputs.version) }}
         with:
           name: mo-ta-goi
           path: mo-ta/*
@@ -601,8 +595,8 @@ jobs:
 
   publish:
     name: Ký, chứng thực, phát hành
-    needs: [prepare, windows, windows-arm64, linux, linux-arm64, android, cli, cli-windows-arm64, ky-mo-ta-goi]
-    if: ${{ always() && needs.windows.result == 'success' && needs.linux.result == 'success' && needs.android.result == 'success' && needs.cli.result == 'success' && (needs.prepare.outputs.tag != format('v{0}', needs.prepare.outputs.version) || needs.ky-mo-ta-goi.result == 'success') }}
+    needs: [prepare, windows, windows-arm64, linux, linux-arm64, android, cli, cli-windows-arm64, ky-goi]
+    if: ${{ always() && needs.windows.result == 'success' && needs.linux.result == 'success' && needs.android.result == 'success' && needs.cli.result == 'success' && (needs.prepare.outputs.tag == '' || needs.ky-goi.result == 'success') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
@@ -620,6 +614,17 @@ jobs:
         with:
           path: dist
           merge-multiple: true
+      # APK chưa ký không bao giờ được băm, chứng thực hay phát hành. Bản build thử (không có thẻ) vì thế không có APK.
+      # Có thẻ: kiểm chữ ký từng APK, vì artifact của mọi job gộp chung một thư mục và có thể đè lên nhau.
+      - name: Bỏ APK chưa ký; có thẻ thì đủ 4 APK ký đúng chứng thư ghim
+        run: |
+          set -euo pipefail
+          rm -f dist/*_chua-ky.apk
+          if [[ -n "$TAG" ]]; then
+            python3 -I tools/ky_apk.py kiem-ky --vao dist
+          elif [[ -n "$(find dist -iname '*.apk')" ]]; then
+            echo "::error::Bản build thử không được có APK"; exit 1
+          fi
       - name: SBOM (SPDX) của mã nguồn
         uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:

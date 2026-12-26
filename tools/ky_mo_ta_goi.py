@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ký mô tả gói cập nhật một chạm (ADR-0004 mục 2.3; APP_INTEGRITY.md 2.7.1).
 
-Chạy trong job `ky-mo-ta-goi` của `.github/workflows/release-lotus.yml` (Environment `release`). Với mỗi đích ở
+Chạy trong job `ky-goi` của `.github/workflows/release-lotus.yml` (Environment `release`). Với mỗi đích ở
 `data/updater/dich.json` có tệp gói trong thư mục `--dist`, ghi cạnh đó:
 
 - `lotus-share_<V>_update-<platform>-<arch>.json` = `{"v":1,"product","platform","arch","version","asset","size","sha256"}`

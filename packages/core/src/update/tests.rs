@@ -678,14 +678,18 @@ fn ten_tep_khop_workflow_phat_hanh() {
             .replace("${{ needs.prepare.outputs.version }}", NEW);
         assert_eq!(t.asset_name(NEW), shown);
     }
-    // APK: `dist/lotus-share_${V}_android-${pair##*:}.apk` với các cặp arm64/armv7/x64.
-    assert!(wf.contains(r#"dst="dist/lotus-share_${V}_android-${pair##*:}.apk""#));
+    // APK: tên gói đã ký do `tools/ky_apk.py` đặt; workflow giao cho nó các hậu tố arm64/armv7/x64.
+    let ky_apk = include_str!("../../../../tools/ky_apk.py");
+    assert!(wf.contains("tools/ky_apk.py ky --vao apk-chua-ky --ra dist"));
+    assert!(ky_apk.contains("PRODUCT = \"lotus-share\""));
+    assert!(ky_apk.contains("return f\"{PRODUCT}_{version}_android-{suffix}.apk\""));
     for (t, abi) in [
         (Target::AndroidArm64, "arm64"),
         (Target::AndroidArmv7, "armv7"),
         (Target::AndroidX64, "x64"),
     ] {
         assert!(wf.contains(&format!("-release:{abi}\"")), "{abi}");
+        assert!(ky_apk.contains(&format!("\"{abi}\": ")), "{abi}");
         assert_eq!(
             t.asset_name(NEW),
             format!("lotus-share_{NEW}_android-{abi}.apk")

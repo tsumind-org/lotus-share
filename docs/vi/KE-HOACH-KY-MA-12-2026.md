@@ -93,7 +93,7 @@
    7. Làm cho CẢ job `windows-arm64` và CLI ARM64 (thêm từ 12/11/2026): tệp `*-windows-arm-64.*`.
 4. Mỗi yêu cầu ký cần **người phê duyệt bấm duyệt** trên SignPath (theo chính sách) - workflow sẽ chờ. Ghi vào
    `docs/vi/PHAT-HANH.md` mục 2: sau khi đẩy nhãn, mở SignPath để duyệt.
-5. Thử trước bằng `gh workflow run release-lotus.yml --ref main` (build thử, KHÔNG gắn nhãn; Environment `ky-android` từ chối nhánh khác) - SignPath có chính
+5. Thử trước bằng `gh workflow run release-lotus.yml --ref main` (build thử, KHÔNG gắn nhãn) - SignPath có chính
    sách thử (test-signing) nếu được cấp; nếu không, chỉ thử đến bước gửi yêu cầu.
 
 ### 1.6. Hoàn tất
