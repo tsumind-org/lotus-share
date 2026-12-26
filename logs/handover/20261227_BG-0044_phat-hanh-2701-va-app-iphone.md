@@ -51,7 +51,8 @@ Phiếu đã gửi bộ quy ước, chờ trả lời: HD-0289 (lịch iOS, các
 
 ## 5. Kết quả hai cổng cuối
 
-- iOS (run 51992155227, commit `600cba8f`): đang chạy lúc viết phiếu.
+- iOS (run 51992155227, commit `600cba8f`): `.ipa` dựng ĐẠT. Lượt thử iPhone 8 bị huỷ trước khi bắt đầu vì GitHub thiếu máy macOS, nên bản sửa bước tải iOS 16
+  CHƯA được kiểm. Đã bấm chạy lại lúc bàn giao: đọc kết quả ở cùng mã run, artifact `ios-gia-lap`. Bị huỷ nữa thì cân nhắc đổi job này sang máy `macos-26`.
 - VirusTotal (run 51979284519): job đỏ vì đúng một tệp, bộ cài Windows x64, bị 1 engine gắn cờ (26.12.2502 là 3/74). Các tệp khác không bị báo lỗi. Bản vẫn
   ở dạng nháp. Báo cáo: https://www.virustotal.com/gui/file/273f4c20729bc6f99d611213f5599e547af5d6abf32dec43bb54396c743411ed
   Việc còn: đọc tên engine, ghi `docs/store/antivirus.md`, nộp báo nhầm cho hãng đó; 👤 chủ dự án quyết Publish.
