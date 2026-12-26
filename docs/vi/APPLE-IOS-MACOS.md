@@ -40,12 +40,13 @@ Chỉ để 👤 thử trên máy của chính mình. Mật khẩu Apple ID ch�
    hiện sau khi đã cài thử một ứng dụng ký bằng tài khoản phát triển lần đầu - nếu chưa thấy, làm bước 3 trước rồi bật.
 2. Windows: cài iTunes + iCloud bản tải từ apple.com (không dùng bản Microsoft Store - công cụ ký cần thư viện của bản
    apple.com), rồi cài **Sideloadly** (sideloadly.io). Kiểm lại công cụ còn hỗ trợ phiên bản iOS của máy trước khi dùng.
-3. Cắm cáp, bấm "Tin cậy" trên iPhone. Sideloadly: kéo `Lotus-Share-<ver>-unsigned.ipa` vào, nhập Apple ID, Start.
+3. Cắm cáp, bấm "Tin cậy" trên iPhone. Sideloadly: kéo `lotus-share_<ver>_ios-arm64-chua-ky.ipa` (artifact `ios-ipa-chua-ky` của
+   workflow iOS) vào, nhập Apple ID, Start.
 4. iPhone: Cài đặt > Cài đặt chung > Quản lý VPN & Thiết bị > tin cậy Apple ID của mình.
-5. Giới hạn của bản ký Apple ID miễn phí: hết hạn sau **7 ngày** (cài lại), tối đa 3 ứng dụng; KHÔNG có quyền multicast
-   => **iPhone không tự thấy thiết bị khác**. Cách thử gửi/nhận: trên iPhone bấm nút thêm thiết bị bằng tay (Nhập địa
-   chỉ -> Địa chỉ IP của máy tính, xem ở thẻ Nhận của máy tính); chiều ngược lại máy tính nhập IP của iPhone. Máy tính và
-   iPhone cùng Wi-Fi; máy tính đã mở cổng 53420 (bộ cài Windows tự mở).
+5. Giới hạn của bản ký Apple ID miễn phí: hết hạn sau **7 ngày** (cài lại), tối đa 3 ứng dụng; KHÔNG có quyền multicast. Ứng dụng
+   vẫn quét từng địa chỉ trong mạng nên các máy phải thấy nhau sau vài giây; không thấy thì nhập địa chỉ IP bằng tay và ghi lại, vì
+   phần này chưa thử trên máy thật. Máy tính và iPhone cùng Wi-Fi; máy tính đã mở cổng 53420 (bộ cài Windows tự mở).
+   Nút Chia sẻ của iPhone có thể không dùng được ở bản tự ký vì công cụ ký đổi nhóm ứng dụng; khi đó phải hiện lời nhắn, không được sập.
 6. Ghi kết quả vào `logs/thu-thiet-bi/YYYYMMDD-iphone.md`: đời máy, phiên bản iOS, bản Lotus Share, lần đầu mở có đúng
    ngôn ngữ + giao diện của máy không, gửi/nhận tệp (cả hai chiều) với Windows/Android, lỗi gặp (kèm ảnh).
 7. (Không bắt buộc) đọc log thiết bị từ WSL: `usbipd-win` chuyển USB vào WSL, rồi `idevicesyslog` (libimobiledevice).

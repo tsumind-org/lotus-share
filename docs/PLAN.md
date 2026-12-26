@@ -256,13 +256,16 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 ## Phase IOS1 - Hoàn thiện app iPhone bằng .ipa tự ký (ADR-0009, phiếu `HD-0289`)
 
 - [x] CI `ios.yml` (xanh ở run 51992155227): dựng `.ipa` không ký; chạy thử trên iPhone 8 + iOS 16 và iPhone mới nhất; mọi tệp chạy trong gói nhận iOS 16
-- [ ] Chạy đúng khi không có quyền multicast: khởi động, nhận tệp, quét HTTP tìm máy khác, bỏ thông báo lỗi thừa; test
+- [x] Chạy đúng khi không có quyền multicast: lỗi gửi chỉ ghi nhật ký, vẫn quét HTTP (`test_discovery_works_without_multicast`); máy thật thử ở mục 👤 dưới
 - [ ] Gửi/nhận hai chiều giữa app trên máy giả lập và `lotus-share-cli`, kiểm SHA-256; tự động trong CI
-- [ ] Rà các phần chỉ iOS mới có: phần mở rộng Chia sẻ khi tự ký (nhóm ứng dụng), lưu vào Ảnh và Tệp, chạy nền và khoá màn hình, đổi Wi-Fi, xin quyền mạng nội bộ bị từ chối
+- [x] Phần mở rộng Chia sẻ viết lại (`ShareViewController.swift`): chép xong mới đóng, giữ tên tiếng Việt, thiếu nhóm ứng dụng thì báo lời nhắn, cùng phiên bản với app
+- [x] Đang truyền mà chuyển ứng dụng hoặc khoá màn hình thì xin thêm khoảng 30 giây chạy nền; thư viện Ảnh từ chối thì lưu vào Tệp
+- [ ] Rà tiếp phần chỉ iOS có: đổi Wi-Fi, quyền mạng nội bộ bị từ chối (iOS 14+ không báo cho app, cần lời hướng dẫn)
 - [ ] Giao diện trên màn 4,7 inch của iPhone 8: không tràn, không che nút, cỡ chữ lớn, sáng và tối
 - [ ] Cách báo bản mới trên iOS theo ADR-0009 mục 2 điểm 6, sau khi `HD-0289` được trả lời; bản kê thêm nền tảng `ios`
 - [ ] 👤 Thử trên iPhone thật, gồm một máy iPhone 8 hoặc máy chạy iOS 16: cài, gửi/nhận với Windows và Android, sau 7 ngày cài lại còn dữ liệu; ghi `logs/thu-thiet-bi/`
-- [ ] Rút gọn Info.plist: chỉ khai tiếng Việt; rà `docs/store/app-store.md`, ảnh chụp, khai báo quyền riêng tư cho lần nộp đầu
+- [x] Info.plist chỉ khai tiếng Việt
+- [ ] Rà `docs/store/app-store.md`, ảnh chụp, khai báo quyền riêng tư cho lần nộp đầu
 
 Nghiệm thu: CI xanh trên iPhone 8 giả lập và thử máy thật đạt. Không đăng `.ipa` lên website hay GitHub Release.
 
