@@ -38,8 +38,8 @@
       một job ký `environment: release` chạy sau mọi job dựng: `apksigner` ký APK rồi `ky_mo_ta_goi.py` ký mô tả gói, mỗi secret chỉ vào đúng bước. Không gộp
       thẳng `ky-android` khi khoá còn ở job dựng (Gradle/pub thấy được cả khoá updater). Thứ tự: 👤 nạp keystore vào `release` (sửa `tools/day-khoa-ky-android.sh`
       cho nhận tên Environment) → PR, rà opus → phát hành thật, khớp chứng thư → 👤 xoá `ky-android`. Không làm khi còn bản nháp chờ Publish.
-      26/12: phần mã xong ở PR nháp #254 (job `ky-goi` + `tools/ky_apk.py`; build thử run 51845017839 đạt, 4 APK chưa ký). CHƯA gộp, chờ 👤: (1) kho khoá, xem
-      mục dưới; (2) chạy `~/.local/state/tsumind/sua-tsuguard-khoa-thu.py` để agent thêm được test ký bằng khoá tạm (bước ký thật CHƯA chạy lần nào).
+      26/12: phần mã xong ở PR nháp #254 (job `ky-goi` + `tools/ky_apk.py`; build thử run 51845017839 đạt, 4 APK chưa ký). Có test ký bằng khoá tạm (`tools/test_ky_apk.py`)
+      và bước ký thử trên APK thật trong job `android`; Tsu Guard đã nới đúng mẫu `khoa-thu-*.p12`. CHƯA gộp, chờ 👤 kho khoá ở mục dưới.
       Sau đó: thêm test ký, rà opus, gộp. Máy có JDK 21 ở `~/.cache/lotus-tmp/jre21/jdk`.
 - [ ] 👤 **GẤP: kho khoá ký APK không có trên máy `dell`** (phát hiện 26/12). Thiếu cả thư mục `~/.config/lotus-share/keys/`; báo cáo 17/12 còn thấy, ổ hỏng 21/12, dựng
       lại 22/12 và danh sách khôi phục (`MACHINE_REBUILD.md`) không có thư mục này. Tìm ở bản sao ngoại tuyến của chủ dự án hoặc bản sao lưu trên LM. MUST NOT xoá

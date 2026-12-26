@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Test phần kiểm gói vào của `tools/ky_apk.py` bằng bốn APK rỗng tự sinh. Không tạo và không dùng khoá nào.
+"""Test `tools/ky_apk.py` bằng bốn APK rỗng tự sinh và một khoá thử tạo tại chỗ, xoá ngay khi xong. Không dùng khoá thật.
 
 Chạy: `ANDROID_HOME=<sdk> JAVA_HOME=<jdk> python3 -I tools/test_ky_apk.py` (cần build-tools ghim trong ky_apk.py, một platform).
 """
 
 from __future__ import annotations
 
+import base64
+import hashlib
 import os
+import re
+import secrets
 import shutil
 import subprocess
 import sys
@@ -32,6 +36,9 @@ def call(args: list[str]) -> None:
 class KyApk(unittest.TestCase):
     base: Path
     tools: Path
+    password: str
+    keystore_b64: str
+    cert: str
 
     @classmethod
     def setUpClass(cls) -> None:
@@ -40,10 +47,24 @@ class KyApk(unittest.TestCase):
         (cls.base / "goc").mkdir()
         for suffix, abi in k.ABI.items():
             cls.make_apk(cls.base / "goc" / k.unsigned_name(V, suffix), k.PACKAGE, BUILD * 10 + abi)
+        cls.password = secrets.token_hex(16)
+        cls.keystore_b64, cls.cert = cls.make_key(k.KEY_ALIAS)
 
     @classmethod
     def tearDownClass(cls) -> None:
         shutil.rmtree(cls.base)
+
+    @classmethod
+    def make_key(cls, alias: str) -> tuple[str, str]:
+        """Khoá thử tự ký: (kho khoá dạng base64, SHA-256 chứng thư)."""
+        store = cls.base / f"khoa-thu-{alias}.p12"
+        keytool = str(Path(k.java()).with_name("keytool"))
+        common = ["-keystore", str(store), "-storetype", "PKCS12", "-storepass:env", "MAT_KHAU_THU", "-alias", alias]
+        env = {**os.environ, "MAT_KHAU_THU": cls.password}
+        subprocess.run([keytool, "-genkeypair", "-keyalg", "RSA", "-keysize", "2048", "-validity", "2",
+                        "-dname", "CN=khoa-thu", *common], capture_output=True, check=True, env=env)
+        cert = subprocess.run([keytool, "-exportcert", *common], capture_output=True, check=True, env=env).stdout
+        return base64.b64encode(store.read_bytes()).decode(), hashlib.sha256(cert).hexdigest()
 
     @classmethod
     def make_apk(cls, dst: Path, pkg: str, code: int) -> None:
@@ -89,6 +110,47 @@ class KyApk(unittest.TestCase):
     def test_khoa_khong_phai_base64(self) -> None:
         with self.assertRaisesRegex(k.Loi, "base64"):
             k.sign_all(self.tools, self.src, self.tmp / "ra", V, "0" * 64, "???", "")
+
+    def sign(self, cert: str, keystore_b64: str, password: str) -> list[Path]:
+        return k.sign_all(self.tools, self.src, self.tmp / "ra", V, cert, keystore_b64, password)
+
+    def assert_no_output(self) -> None:
+        self.assertEqual(list((self.tmp / "ra").iterdir()), [])
+
+    def test_ky_dung_khoa(self) -> None:
+        got = self.sign(self.cert, self.keystore_b64, self.password)
+        self.assertEqual({p.name for p in got}, {k.signed_name(V, s) for s in k.ABI})
+        self.assertEqual({p.name for p in (self.tmp / "ra").iterdir()}, {p.name for p in got})
+        # Chỉ lược đồ v2, như mọi bản đã phát hành.
+        _, out = k.signer_state(self.tools, got[0])
+        on = re.findall(r"^Verified using (v[0-9.]+) scheme .*: true$", out, re.MULTILINE)
+        self.assertEqual(on, ["v2"])
+        # Gói đã ký không được đi vào bước ký lần nữa.
+        shutil.copy(got[0], self.src / k.unsigned_name(V, "universal"))
+        with self.assertRaisesRegex(k.Loi, "đã có chữ ký"):
+            self.check()
+
+    def test_sai_chung_thu_thi_xoa_dau_ra(self) -> None:
+        with self.assertRaisesRegex(k.Loi, "ký bằng chứng thư"):
+            self.sign("0" * 64, self.keystore_b64, self.password)
+        self.assert_no_output()
+
+    def test_sai_mat_khau_hoac_alias_thi_khong_ra_goi(self) -> None:
+        other, cert = self.make_key("khac")
+        wrong = "sai-" + self.password
+        for want, store, password in ((self.cert, self.keystore_b64, wrong), (cert, other, self.password)):
+            with self.assertRaisesRegex(k.Loi, "ký thất bại") as c:
+                self.sign(want, store, password)
+            self.assertNotIn(password, str(c.exception))
+            self.assert_no_output()
+
+    def test_goi_bi_sua_sau_khi_ky(self) -> None:
+        apk = self.sign(self.cert, self.keystore_b64, self.password)[0]
+        data = bytearray(apk.read_bytes())
+        data[40] ^= 1
+        apk.write_bytes(data)
+        with self.assertRaisesRegex(k.Loi, "chữ ký không hợp lệ"):
+            k.check_signed(self.tools, apk, self.cert)
 
     def test_apksigner_la_thi_dung(self) -> None:
         with mock.patch.object(k, "APKSIGNER_JAR_SHA256", "0" * 64), self.assertRaisesRegex(k.Loi, "mã băm"):

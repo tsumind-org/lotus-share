@@ -419,6 +419,22 @@ jobs:
           name: android-chua-ky
           path: dist/*
           if-no-files-found: error
+      # Chạy đúng công cụ ký trên APK thật bằng khoá thử tạo tại chỗ, để lỗi ký lộ ra trước khi xin duyệt `release`.
+      # Đặt SAU bước tải lên: gói ký thử nằm trong thư mục tạm, không vào artifact nào.
+      - name: Ký thử bằng khoá tạm (không phải khoá phát hành)
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          ANDROID_KEYSTORE_PASSWORD="$(openssl rand -hex 16)"
+          export ANDROID_KEYSTORE_PASSWORD
+          kho=(-keystore "$RUNNER_TEMP/khoa-thu-apk.p12" -storetype PKCS12 -storepass:env ANDROID_KEYSTORE_PASSWORD -alias tsudev-lotus)
+          "$JAVA_HOME/bin/keytool" -genkeypair -keyalg RSA -keysize 2048 -validity 2 -dname CN=khoa-thu "${kho[@]}"
+          "$JAVA_HOME/bin/keytool" -exportcert "${kho[@]}" -file "$RUNNER_TEMP/khoa-thu.cer"
+          chung_thu="$(sha256sum "$RUNNER_TEMP/khoa-thu.cer" | cut -d' ' -f1)"
+          ANDROID_KEYSTORE_BASE64="$(base64 -w0 "$RUNNER_TEMP/khoa-thu-apk.p12")"
+          export ANDROID_KEYSTORE_BASE64
+          python3 -I tools/ky_apk.py ky --vao dist --ra "$RUNNER_TEMP/ky-thu" --chung-thu "$chung_thu"
+          rm -r "$RUNNER_TEMP/ky-thu" "$RUNNER_TEMP/khoa-thu-apk.p12"
 
   cli:
     name: CLI (${{ matrix.os }})
