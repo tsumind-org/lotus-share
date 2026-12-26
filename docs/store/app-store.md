@@ -94,7 +94,7 @@ app encryption documentation"):
 - Chưa kiểm được: câu hỏi chi tiết trong hộp thoại App Store Connect và yêu cầu riêng của Pháp (trang Apple không nêu).
 
 **Khuyến nghị (👤 quyết trước lần nộp đầu, không ảnh hưởng gì trước đó):** bỏ khóa `ITSAppUsesNonExemptEncryption`
-khỏi `Info.plist` (iOS + macOS) và sửa kiểm ở `ios.yml`, để App Store Connect hỏi ở bản dựng đầu; trả lời đúng thực tế
+khỏi `Info.plist` (iOS + macOS), để App Store Connect hỏi ở bản dựng đầu; trả lời đúng thực tế
 ("dùng thuật toán mã hóa chuẩn thay cho/bổ sung mã hóa của hệ điều hành"), làm theo hộp thoại (tải tài liệu nếu được yêu
 cầu), rồi đặt khóa + `ITSEncryptionExportComplianceCode` theo kết quả. Nếu phải nộp báo cáo cho cơ quan Mỹ: 👤 quyết.
 
