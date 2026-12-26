@@ -148,10 +148,10 @@ noi=(); duong=("$(chuan "$GOI")" "$(chuan "$DUA_RA")")
 for i in 1 2; do
   while :; do
     echo
-    read -r -p "Nơi cất thứ $i (ví dụ: Google Drive, USB đen): " ten
-    [[ -n "${ten// }" ]] || { echo "Cần tên nơi cất."; continue; }
+    read -r -p "Gõ TÊN nơi cất thứ $i rồi Enter (ví dụ: OneDrive): " ten
+    [[ -n "${ten// }" ]] || { echo "Chưa có tên. Gõ tên nơi đã chép tệp tới, ví dụ OneDrive, rồi Enter."; continue; }
     if [[ $i == 2 && "${ten,,}" == "${noi[0],,}" ]]; then echo "Phải khác nơi thứ nhất."; continue; fi
-    read -r -p "Đường dẫn bản đọc lại từ nơi đó: " p
+    read -r -p "Dán đường dẫn bản TẢI VỀ LẠI (hoặc bản trên USB) rồi Enter: " p
     p="${p%$'\r'}"; p="${p#[\"\']}"; p="${p%[\"\']}"
     [[ -n "$p" ]] || { echo "Cần đường dẫn."; continue; }
     q="$(chuan "$p")"; trung=0
