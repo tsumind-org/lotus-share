@@ -90,12 +90,13 @@ Ba loại thư mục thật theo mã hiện tại (chương trình thay được
   chuyển hướng theo `TSUMIND_MIGRATION.md`.
 - **Kiểu hero**: *ảnh chụp app lớn tràn phải* - bố cục chữ ký `trinh-dien` (`DESIGN_SYSTEM.md` 1.2.2): chữ + 2 nút bên
   trái, ảnh chụp thật màn hình Nhận (một ảnh cho Sáng, một cho Tối) tràn mép phải, hoạ tiết **cánh sen** tĩnh (SVG
-  `CanhSen.astro`) phía sau. Không chuyển động, không JavaScript.
+  `CanhSen.astro`) phía sau. Không chuyển động; JavaScript chỉ đổi nhãn nút tải theo thiết bị.
 - **Thứ tự khối trang chủ**: hero → "Ba bước là xong" (dải 3 bước đánh số ngang) → Tính năng (lưới bento) → Nền tảng (dải
   trạng thái 5 cột ngăn hairline + lệnh Scoop có nút Chép) → Riêng tư và an toàn → Câu hỏi thường gặp (`<details>` gốc, không
   JS) → Mã nguồn mở → chân trang (khối "Thuộc hệ sinh thái TsuMIND", pháp lý).
 - **Điểm nhấn riêng**: dải "Ba bước" (sản phẩm dùng ngay, không tài khoản); tên thiết bị tiếng Việt ("Sen Hồng Nhanh
-  Nhẹn") trong ảnh chụp; trang `/tai-ve/` có bảng SHA-256 và lệnh cài từng hệ điều hành; tiêu đề Quicksand + bo góc tròn
+  Nhẹn") trong ảnh chụp; trang `/tai-ve/` hiện một nút tải đúng thiết bị
+  đang mở (nhận diện ở `website/public/theme.js`, chỉ trong trình duyệt; kiểm bằng `npm run check:thiet-bi`), bảng SHA-256 và lệnh cài nằm trong mục đóng sẵn; tiêu đề Quicksand + bo góc tròn
   (`tokens/products/lotus`).
 - **Trang khác**: `/tai-ve/`, `/huong-dan/`, `/nhat-ky/` (nhật ký phiên bản), `/bao-mat/` + `/bao-mat/kien-truc/`,
   `/chinh-sach-ky-ma/`, `/ban-quyen/`, `/privacy/`, `/terms/`, `/phien-ban-v2.json` (bắt buộc cập nhật), `/phien-ban.json` (cho bản cũ), `/tai/*` (chuyển hướng tải).

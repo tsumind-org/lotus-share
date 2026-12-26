@@ -252,3 +252,12 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 ## Phase SEC3 - Rà soát bảo mật + làm sạch mã (phiếu `20261126-SEC3`, `20261201-MH1`, `20261125-INT1`)
 
 - [ ] Theo phiếu; MH1 cần 👤 cài `age`/`minisign` trước (không bao giờ xoay khoá ký)
+
+## Phase WEB1 - Trang Tải về hiện trước bản đúng thiết bị (phiếu `HD-0290`)
+
+- [x] Hàm nhận diện dùng chung cho trang chủ và `/tai-ve/` (`website/public/theme.js`), chạy trong trình duyệt, không gửi dữ liệu; xử lý iPad, Windows ARM, trình duyệt trong Zalo/Facebook
+- [x] Màn đầu một nút chính kèm các bước cài; lệnh cài, danh sách gói, mã băm và kiểm chứng vào mục đóng sẵn; các liên kết neo cũ vẫn mở đúng chỗ
+- [x] Không chắc thì cho chọn; luôn có lối đổi thiết bị; mã QR khi mở trên máy tính; tắt JavaScript vẫn đủ thẻ hệ điều hành
+- [x] Kiểm tự động bằng 15 loại máy mẫu, mỗi ca đúng một nút chính (`check:thiet-bi`, chạy trong job Website); đạt CSP, WCAG, kiểm dist
+
+Nghiệm thu: người dùng Windows, Android, Linux, iPhone mở trang đều thấy đúng một nút chính (iPhone: lời nhắn chưa có bản cho tới khi IOS2 xong).

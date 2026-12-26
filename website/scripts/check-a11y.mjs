@@ -25,21 +25,36 @@ async function kiem(page, nhan) {
   }
 }
 
-for (const cheDo of CHE_DO) {
+// Hai chế độ màu chạy song song, mỗi chế độ quét SONG_SONG trang cùng lúc.
+const SONG_SONG = 3;
+await Promise.all(CHE_DO.map(async (cheDo) => {
   const context = await browser.newContext();
   await context.addInitScript((c) => { try { localStorage.setItem('tsudev-theme', c); } catch { /* trang lỗi */ } }, cheDo);
-  for (const path of list) {
-    const page = await context.newPage();
-    page.on('console', (m) => { if (m.type() === 'error' && !/404 \(Not Found\)/.test(m.text())) { total++; console.error(`[a11y] LỖI console ${cheDo} ${path}: ${m.text()}`); } });
-    page.on('pageerror', (e) => { total++; console.error(`[a11y] LỖI script ${cheDo} ${path}: ${e.message}`); });
-    await page.goto(base + path, { waitUntil: 'load' });
-    const thucTe = await page.evaluate(() => document.documentElement.dataset.theme);
-    if (thucTe !== cheDo) { total++; console.error(`[a11y] LỖI ${cheDo} ${path}: data-theme = ${thucTe}`); }
-    await kiem(page, `${cheDo} ${path}`);
-    await page.close();
-  }
+  const cho = list.slice();
+  const quet = async () => {
+    for (let path = cho.shift(); path !== undefined; path = cho.shift()) {
+      const page = await context.newPage();
+      page.on('console', (m) => { if (m.type() === 'error' && !/404 \(Not Found\)/.test(m.text())) { total++; console.error(`[a11y] LỖI console ${cheDo} ${path}: ${m.text()}`); } });
+      page.on('pageerror', (e) => { total++; console.error(`[a11y] LỖI script ${cheDo} ${path}: ${e.message}`); });
+      await page.goto(base + path, { waitUntil: 'load' });
+      const thucTe = await page.evaluate(() => document.documentElement.dataset.theme);
+      if (thucTe !== cheDo) { total++; console.error(`[a11y] LỖI ${cheDo} ${path}: data-theme = ${thucTe}`); }
+      // axe bỏ qua nội dung ẩn: mở mọi mục đóng sẵn trước khi quét.
+      await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+      await kiem(page, `${cheDo} ${path}`);
+      // Trang Tải về: quét thêm khối của từng loại máy (public/theme.js chỉ hiện một khối).
+      if (path === '/tai-ve/') {
+        for (const may of ['windows', 'android', 'iphone', 'khong-ro']) {
+          await page.evaluate((m) => { document.documentElement.dataset.thietBi = m; document.documentElement.dataset.trongApp = ''; }, may);
+          await kiem(page, `${cheDo} ${path} (${may})`);
+        }
+      }
+      await page.close();
+    }
+  };
+  await Promise.all(Array.from({ length: SONG_SONG }, quet));
   await context.close();
-}
+}));
 await browser.close();
 dong();
 console.log(`[a11y] ${list.length} trang x ${CHE_DO.length} chế độ màu, ${total} lỗi`);

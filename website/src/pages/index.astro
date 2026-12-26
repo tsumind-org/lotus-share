@@ -1,6 +1,7 @@
 ---
 import Trang from '../layouts/Trang.astro';
 import CanhSen from '../components/CanhSen.astro';
+import NutTai from '../components/NutTai.astro';
 import { banMoiNhat, SITE } from '../lib/noi-dung';
 // Sinh lúc build bởi scripts/cai-bang-lenh.mjs từ catalog chính thức của các kho gói.
 import caiBangLenh from '../data/cai-bang-lenh.json';
@@ -76,10 +77,12 @@ const jsonLd = {
         <h1>Gửi tệp giữa các thiết bị, <span class="chu-tim">không cần Internet</span></h1>
         <p class="mo-dau__phu">Lotus Share chuyển ảnh, video, tài liệu và tin nhắn giữa điện thoại, máy tính bảng và máy tính trong cùng mạng Wi-Fi. Mã hóa, không tài khoản, không qua đám mây, giao diện tiếng Việt.</p>
         <div class="mo-dau__nut">
-          <a class="nut nut--chinh" href="/tai-ve/">Tải Lotus Share</a>
+          <NutTai />
           <a class="nut nut--phu" href="/huong-dan/">Xem hướng dẫn</a>
         </div>
         <p class="mo-dau__ghi-chu">Windows · Android · Linux · miễn phí · giấy phép Apache 2.0</p>
+        <p class="mo-dau__ghi-chu khi-may khi-may--iphone">Chưa có bản cho iPhone, iPad.</p>
+        <p class="mo-dau__ghi-chu khi-may khi-may--mac">Chưa có bản cho máy Mac.</p>
       </div>
       <figure class="anh-app">
         <!-- Ảnh chụp thật màn hình Nhận (bản Linux), một ảnh cho mỗi chế độ (~30 KB mỗi ảnh). Không lazy cho ảnh Sáng: lazy làm
@@ -139,7 +142,7 @@ const jsonLd = {
         </div>
       ))}
       <div class="mo-dau__nut">
-        <a class="nut nut--chinh" href="/tai-ve/">Tải Lotus Share</a>
+        <NutTai />
         <a class="nut nut--phu" href="/tai-ve/#cai-bang-lenh">Mọi cách cài bằng lệnh</a>
       </div>
     </div>
