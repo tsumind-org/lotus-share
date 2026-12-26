@@ -28,7 +28,7 @@ Loại sản phẩm: **đa nền tảng (máy tính + điện thoại)** - bản
 | **GĐ1 (hiện tại)** | Windows + Android | Đã phát hành (bộ cài + zip Windows x64/ARM64, APK Android); winget đang chờ duyệt, Google Play chưa nộp |
 | GĐ2 | Linux | **Đã phát hành trước** (AppImage, `.deb`/`.rpm` qua APT/RPM, tar.gz) - giữ nguyên, không gỡ (quy tắc 4) |
 | GĐ3 | macOS | `.dmg` đã phát hành - giữ nguyên, đang dừng (ADR-0003) |
-| Song song | iOS | Đang làm từ 27/12/2026, tệp `.ipa` người dùng tự ký, chưa phát hành (`docs/adr/0009-ios-song-song-tep-ipa.md`) |
+| Song song | iOS | Đang làm từ 27/12/2026, thử bằng `.ipa` tự ký, phát hành sau qua Apple Developer (`docs/adr/0009-ios-song-song-tep-ipa.md`) |
 
 Lịch nền tảng (ADR-0009): iOS từ 27/12/2026 (chủ dự án ấn định, phiếu `HD-0289`)
 

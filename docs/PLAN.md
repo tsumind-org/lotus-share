@@ -253,7 +253,7 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 
 - [ ] Theo phiếu; MH1 cần 👤 cài `age`/`minisign` trước (không bao giờ xoay khoá ký)
 
-## Phase IOS1 - App iPhone song song, tệp .ipa (ADR-0009, phiếu `HD-0289`)
+## Phase IOS1 - Hoàn thiện app iPhone bằng .ipa tự ký (ADR-0009, phiếu `HD-0289`)
 
 - [ ] CI `ios.yml`: dựng `.ipa` không ký; chạy thử trên iPhone 8 + iOS 16 và iPhone mới nhất; mọi tệp chạy trong gói nhận iOS 16
 - [ ] Chạy đúng khi không có quyền multicast: khởi động, nhận tệp, quét HTTP tìm máy khác, bỏ thông báo lỗi thừa; test
@@ -262,9 +262,16 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 - [ ] Giao diện trên màn 4,7 inch của iPhone 8: không tràn, không che nút, cỡ chữ lớn, sáng và tối
 - [ ] Cách báo bản mới trên iOS theo ADR-0009 mục 2 điểm 6, sau khi `HD-0289` được trả lời; bản kê thêm nền tảng `ios`
 - [ ] 👤 Thử trên iPhone thật, gồm một máy iPhone 8 hoặc máy chạy iOS 16: cài, gửi/nhận với Windows và Android, sau 7 ngày cài lại còn dữ liệu; ghi `logs/thu-thiet-bi/`
-- [ ] Đưa `.ipa` vào `release-lotus.yml`, `SHA256SUMS` và chứng thực; trang Tải về có mục iPhone kèm giới hạn và hướng dẫn. Chỉ làm khi `HD-0289` đã vào bộ quy ước
+- [ ] Rút gọn Info.plist: chỉ khai tiếng Việt; rà `docs/store/app-store.md`, ảnh chụp, khai báo quyền riêng tư cho lần nộp đầu
 
-Nghiệm thu: CI xanh trên iPhone 8 giả lập, thử máy thật đạt, `.ipa` tải được từ website và cài được theo đúng hướng dẫn đã viết.
+Nghiệm thu: CI xanh trên iPhone 8 giả lập và thử máy thật đạt. Không đăng `.ipa` lên website hay GitHub Release.
+
+## Phase IOS2 - Apple Developer, TestFlight, App Store (sau IOS1)
+
+- [ ] 👤 Đăng ký Apple Developer (99 USD/năm), xin quyền multicast ngay sau đó; theo `docs/vi/APPLE-IOS-MACOS.md` mục 4 (kiểm lại vì viết từ 11/2026)
+- [ ] Chốt bundle id trước lần nộp đầu (đổi được từ `com.tsudev.lotusshare` lúc này, sau đó thì không); 👤 chủ dự án xác nhận
+- [ ] Khôi phục job ký + tải lên TestFlight trong `release-lotus.yml` từ commit `2d0b1012`, chỉ phần iOS; chạy thật các script `scripts/apple/`
+- [ ] Thử TestFlight trên iPhone 8 và máy đời mới, có quyền multicast; nộp App Store; website hiện iPhone với nút App Store
 
 ## Phase WEB1 - Trang Tải về hiện trước bản đúng thiết bị (phiếu `HD-0290`)
 
@@ -273,4 +280,4 @@ Nghiệm thu: CI xanh trên iPhone 8 giả lập, thử máy thật đạt, `.ip
 - [ ] Không chắc thì cho chọn; luôn có lối đổi thiết bị; mã QR khi mở trên máy tính; tắt JavaScript vẫn đủ thẻ hệ điều hành
 - [ ] Kiểm tự động bằng các `userAgent` mẫu, mỗi ca đúng một nút chính; đạt CSP, WCAG, kiểm dist
 
-Nghiệm thu: người dùng Windows, Android, Linux, iPhone mở trang đều thấy đúng một nút chính (iPhone: lời nhắn chưa có bản cho tới khi IOS1 xong).
+Nghiệm thu: người dùng Windows, Android, Linux, iPhone mở trang đều thấy đúng một nút chính (iPhone: lời nhắn chưa có bản cho tới khi IOS2 xong).
