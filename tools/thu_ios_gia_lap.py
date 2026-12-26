@@ -190,17 +190,23 @@ def thu(may: MayIos | MayLinux, cli: str, ra: pathlib.Path) -> None:
     # CLI -> app
     vao = ra / TEN_NHAN
     vao.write_bytes(os.urandom(KICH_THUOC))
-    gui = subprocess.run(
-        [cli, "--alias", "May gui CI", "--port", str(CONG_APP + 2), "--khong-kiem-cap-nhat", "send", "--to", "127.0.0.1", str(vao)],
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        stdin=subprocess.DEVNULL,
-        timeout=120,
-        check=False,
-    )
-    (ra / "cli-gui.log").write_bytes(gui.stdout)
+    # Máy giả lập vừa khởi động có khi trả lời chậm hơn hạn 1 giây của lượt dò, nên thử lại khi CLI chưa tìm thấy máy.
+    for lan in range(5):
+        gui = subprocess.run(
+            [cli, "--alias", "May gui CI", "--port", str(CONG_APP + 2), "--khong-kiem-cap-nhat", "send", "--to", "127.0.0.1", str(vao)],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            stdin=subprocess.DEVNULL,
+            timeout=120,
+            check=False,
+        )
+        ket_qua = gui.stdout.decode("utf-8", "replace")
+        (ra / f"cli-gui-{lan + 1}.log").write_bytes(gui.stdout)
+        if gui.returncode == 0 or "Không tìm thấy thiết bị nhận" not in ket_qua:
+            break
+        time.sleep(5)
     if gui.returncode != 0:
-        raise Hong(f"CLI gửi không được (mã {gui.returncode}): {gui.stdout.decode('utf-8', 'replace')[-500:]}")
+        raise Hong(f"CLI gửi không được (mã {gui.returncode}): {ket_qua[-500:]}")
     cho_tep(may.nhan / TEN_NHAN, bam(vao), "app lưu tệp đúng SHA-256")
     print(f"ĐẠT: CLI -> app, {KICH_THUOC} byte, đúng SHA-256")
     may.chup("2-nhan-xong")

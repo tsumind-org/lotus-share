@@ -29,6 +29,14 @@ class CustomDropdownButton<T> extends StatelessWidget {
         underline: Container(),
         borderRadius: Theme.of(context).inputDecorationTheme.borderRadius,
         items: items,
+        // Cỡ chữ lớn: thu nhỏ cho vừa ô thay vì xuống dòng rồi bị cắt.
+        selectedItemBuilder: (_) => [
+          for (final item in items)
+            Align(
+              alignment: item.alignment,
+              child: FittedBox(fit: BoxFit.scaleDown, child: item.child),
+            ),
+        ],
         onChanged: onChanged == null
             ? null
             : (value) {
