@@ -52,4 +52,6 @@ Phiếu đã gửi bộ quy ước, chờ trả lời: HD-0289 (lịch iOS, các
 ## 5. Kết quả hai cổng cuối
 
 - iOS (run 51992155227, commit `600cba8f`): đang chạy lúc viết phiếu.
-- VirusTotal (run 51979284519): đang chạy lúc viết phiếu.
+- VirusTotal (run 51979284519): job đỏ vì đúng một tệp, bộ cài Windows x64, bị 1 engine gắn cờ (26.12.2502 là 3/74). Các tệp khác không bị báo lỗi. Bản vẫn
+  ở dạng nháp. Báo cáo: https://www.virustotal.com/gui/file/273f4c20729bc6f99d611213f5599e547af5d6abf32dec43bb54396c743411ed
+  Việc còn: đọc tên engine, ghi `docs/store/antivirus.md`, nộp báo nhầm cho hãng đó; 👤 chủ dự án quyết Publish.

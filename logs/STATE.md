@@ -39,7 +39,8 @@
 - [ ] **ĐANG PHÁT HÀNH 26.12.2701 (bản cầu nối Android)**. #255, #256 đã gộp, `main` = `6fcb5824`. Làm lần lượt:
       1. XONG 27/12: thẻ `v26.12.2701` tại `6fcb5824`, run 51979284519.
       2. XONG 27/12: đã duyệt `ky-android` và `release`, có bản nháp 32 tệp.
-      3. XONG 27/12 trừ VirusTotal: 30/30 mã băm + SLSA, 7/7 mô tả gói, 4 APK khoá CŨ `ad1be603…`, `versionCode` 261227010-013. VirusTotal: xem phiếu bàn giao.
+      3. XONG 27/12: 30/30 mã băm + SLSA, 7/7 mô tả gói, 4 APK khoá CŨ `ad1be603…`, `versionCode` 261227010-013. VirusTotal: 1 engine gắn cờ
+         bộ cài Windows x64; còn đọc tên engine, ghi `docs/store/antivirus.md` và nộp báo nhầm.
       4. 👤 thử nháp trên Windows + Android thật: cập nhật một chạm từ 26.12.2502 (điền `relaunch.device_check` ở `app-integrity.json`), đổi danh sách mạng/cổng/tên,
          tắt bật máy chủ, đổi Wi-Fi, gửi nhận hai chiều, mở lại từ khay. Đạt mới 👤 Publish.
       5. Ngay sau Publish: `gh workflow run website-deploy.yml --ref main`. Khi Scoop + `pkg.tsumind.com` có 2701 mới gộp PR nâng `phien-ban-v2.json` và
