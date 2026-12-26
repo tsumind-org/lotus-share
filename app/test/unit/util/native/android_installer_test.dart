@@ -75,8 +75,14 @@ void main() {
     }
   });
 
-  test('vân tay chứng thư ghim trong Kotlin trùng release-lotus.yml', () {
-    final pinned = RegExp(r'PINNED_CERT_SHA256 = "([0-9a-f]{64})"').firstMatch(File(_kotlin).readAsStringSync())?.group(1);
+  test('vân tay ghim cho applicationId đang dựng trùng release-lotus.yml', () {
+    final gradle = File('android/app/build.gradle').readAsStringSync();
+    final constant = switch (RegExp(r'applicationId "([^"]+)"').firstMatch(gradle)?.group(1)) {
+      'com.tsudev.lotusshare' => 'PINNED_CERT_SHA256',
+      'com.tsumind.lotusshare' => 'SUCCESSOR_CERT_SHA256',
+      final other => fail('applicationId lạ: $other'),
+    };
+    final pinned = RegExp('$constant = "([0-9a-f]{64})"').firstMatch(File(_kotlin).readAsStringSync())?.group(1);
     final workflow = File('../.github/workflows/release-lotus.yml').readAsStringSync();
     final released = RegExp(r"ANDROID_CERT_SHA256: '([0-9a-f]{64})'").firstMatch(workflow)?.group(1);
 

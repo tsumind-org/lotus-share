@@ -24,7 +24,7 @@ case "$(readlink -f "$ANDROID_KEYSTORE")" in /mnt/*) echo "DỪNG: keystore nằ
 [ "$(dirname "$(readlink -f "$ENV_FILE")")" != "$(dirname "$(readlink -f "$ANDROID_KEYSTORE")")" ] \
   || { echo "DỪNG: mật khẩu và keystore cùng thư mục" >&2; exit 1; }
 
-# Ghim: chứng thư phải khớp vân tay đã công bố (docs/vi/PHAT-HANH.md mục 3) trước khi đẩy.
+# Ghim: chứng thư phải khớp vân tay ở docs/vi/PHAT-HANH.md mục 3 trước khi đẩy.
 WANT="cbc4239d29c0f27b31576e58ea978b60ae63784cd18fb89123542af7b4c0f01c"
 GOT=$(keytool -list -v -keystore "$ANDROID_KEYSTORE" -storepass:env ANDROID_KEYSTORE_PASSWORD -alias "$ANDROID_KEY_ALIAS" \
   | grep -m1 'SHA256:' | sed 's/.*SHA256: *//; s/://g' | tr 'A-F' 'a-f')
