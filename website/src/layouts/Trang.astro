@@ -77,7 +77,7 @@ const dangO = (href: string) => duongDan.startsWith(href);
           </ul>
         </nav>
         <div class="dau-trang__nut">
-          <a class="nut nut--chinh nut--nho" href="/tai-ve/" aria-current={dangO('/tai-ve/') ? 'page' : undefined}>Tải về</a>
+          <a class={`nut ${dangO('/tai-ve/') ? 'nut--phu' : 'nut--chinh'} nut--nho`} href="/tai-ve/" aria-current={dangO('/tai-ve/') ? 'page' : undefined}>Tải về</a>
         </div>
       </div>
     </header>

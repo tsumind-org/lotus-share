@@ -133,3 +133,5 @@ jobs:
         run: npm run check:a11y
       - name: Kiểm tra bộ chọn giao diện (3 lựa chọn, mặc định Tối, không nháy màu, bàn phím, CSP production)
         run: npm run check:theme
+      - name: Kiểm tra nút tải theo thiết bị (userAgent mẫu, mỗi máy đúng một nút chính, tắt JavaScript)
+        run: npm run check:thiet-bi

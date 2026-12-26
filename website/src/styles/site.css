@@ -299,3 +299,54 @@ kbd { border: 1px solid var(--border-strong); border-bottom-width: 2px; border-r
 .bang tr:last-child td { border-bottom: 0; }
 .bang th[scope="row"] { background: none; }
 @media (max-width: 30rem) { .bang th[scope="row"] { white-space: normal; } .ban-quyen__nhan { display: table; margin: 0.25rem 0 0; } }
+
+/* Trang Tải về theo thiết bị (HD-0290): public/theme.js đặt data-thiet-bi trên <html>, ở đây chỉ chọn khối. Tắt JavaScript: thẻ chọn máy
+   mở khối bằng :target. */
+.tai-ve { padding-block: 2.5rem 4rem; }
+.tai-ve .van-ban { margin-inline: auto; }
+.may, .khi-may, .khi-trong-app { display: none; }
+html:not([data-thiet-bi]) .may:target,
+html[data-thiet-bi="windows"] .may--windows,
+html[data-thiet-bi="windows-arm"] .may--windows-arm,
+html[data-thiet-bi="android"] .may--android,
+html[data-thiet-bi="linux"] .may--linux,
+html[data-thiet-bi="linux-arm"] .may--linux-arm,
+html[data-thiet-bi="iphone"] .may--iphone,
+html[data-thiet-bi="mac"] .may--mac,
+html[data-thiet-bi="khac"] .may--khac { display: block; }
+html[data-thiet-bi^="windows"] .khi-may--windows,
+html[data-thiet-bi="android"] .khi-may--android,
+html[data-thiet-bi^="linux"] .khi-may--linux,
+html[data-thiet-bi="iphone"] .khi-may--iphone,
+html[data-thiet-bi="mac"] .khi-may--mac,
+html[data-thiet-bi^="windows"] .khi-may--da-ro,
+html[data-thiet-bi="android"] .khi-may--da-ro,
+html[data-thiet-bi^="linux"] .khi-may--da-ro { display: revert; }
+html[data-thiet-bi^="windows"] .tru-may,
+html[data-thiet-bi="android"] .tru-may,
+html[data-thiet-bi^="linux"] .tru-may { display: none; }
+html[data-trong-app][data-may-that="android"] .khi-trong-app { display: block; }
+html[data-may-that="android"] .qua-dien-thoai, html[data-may-that="iphone"] .qua-dien-thoai { display: none; }
+.may { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.6rem 1.75rem; scroll-margin-top: 5.5rem; }
+.van-ban .may h2, .van-ban .qua-dien-thoai h2 { margin-top: 0; }
+.nut--to { min-height: 3.25rem; padding: 0.8rem 1.9rem; font-size: 1.15rem; }
+.may__so { color: var(--text-muted); font-size: 0.92rem; }
+.may__buoc { margin: 1.25rem 0 0; }
+.may__buoc li + li { margin-top: 0.5rem; }
+.van-ban .chon-may h2 { font-size: 1.1rem; margin: 1.75rem 0 0.75rem; }
+.chon-may ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+.van-ban .chon-may li + li { margin-top: 0; }
+.chon-may a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; min-height: 5.25rem; padding: 0.9rem 0.5rem; background: var(--bg-surface); border: 1px solid var(--border-control); border-radius: var(--radius-lg); color: var(--text-primary); font-weight: 600; text-decoration: none; }
+.chon-may a:hover { background: var(--bg-hover); }
+.qua-dien-thoai { display: flex; align-items: center; gap: 1.5rem; margin: 2rem 0; }
+.qua-dien-thoai svg { flex: none; border-radius: var(--radius-md); }
+.qua-dien-thoai p { margin: 0.4rem 0 0; }
+.van-ban .qua-dien-thoai h2 { font-size: 1.1rem; margin-bottom: 0; }
+.tai-ve__ghi-chu { margin-top: 1.75rem; }
+.mo-them { border-top: 1px solid var(--border); }
+.mo-them:last-of-type { border-bottom: 1px solid var(--border); }
+.mo-them > summary { cursor: pointer; padding: 0.9rem 0; }
+.mo-them > summary h3 { display: inline; font-size: 1.02rem; margin: 0; scroll-margin-top: 5.5rem; }
+.mo-them h4 { scroll-margin-top: 5.5rem; }
+.mo-them[open] { padding-bottom: 1.25rem; }
+@media (max-width: 560px) { .qua-dien-thoai { flex-direction: column; align-items: flex-start; } .may { padding: 1.25rem; } .nut--to { width: 100%; justify-content: center; } }

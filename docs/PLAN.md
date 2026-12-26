@@ -255,7 +255,7 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 
 ## Phase IOS1 - Hoàn thiện app iPhone bằng .ipa tự ký (ADR-0009, phiếu `HD-0289`)
 
-- [ ] CI `ios.yml`: dựng `.ipa` không ký; chạy thử trên iPhone 8 + iOS 16 và iPhone mới nhất; mọi tệp chạy trong gói nhận iOS 16
+- [x] CI `ios.yml` (xanh ở run 51992155227): dựng `.ipa` không ký; chạy thử trên iPhone 8 + iOS 16 và iPhone mới nhất; mọi tệp chạy trong gói nhận iOS 16
 - [ ] Chạy đúng khi không có quyền multicast: khởi động, nhận tệp, quét HTTP tìm máy khác, bỏ thông báo lỗi thừa; test
 - [ ] Gửi/nhận hai chiều giữa app trên máy giả lập và `lotus-share-cli`, kiểm SHA-256; tự động trong CI
 - [ ] Rà các phần chỉ iOS mới có: phần mở rộng Chia sẻ khi tự ký (nhóm ứng dụng), lưu vào Ảnh và Tệp, chạy nền và khoá màn hình, đổi Wi-Fi, xin quyền mạng nội bộ bị từ chối
@@ -275,9 +275,9 @@ Nghiệm thu: CI xanh trên iPhone 8 giả lập và thử máy thật đạt. K
 
 ## Phase WEB1 - Trang Tải về hiện trước bản đúng thiết bị (phiếu `HD-0290`)
 
-- [ ] Hàm nhận diện dùng chung cho trang chủ và `/tai-ve/`, chạy trong trình duyệt, không gửi dữ liệu; xử lý iPad, Windows ARM, trình duyệt trong Zalo/Facebook
-- [ ] Màn đầu một nút chính kèm các bước cài; lệnh cài, danh sách gói, mã băm và kiểm chứng vào mục đóng sẵn; các liên kết neo cũ vẫn mở đúng chỗ
-- [ ] Không chắc thì cho chọn; luôn có lối đổi thiết bị; mã QR khi mở trên máy tính; tắt JavaScript vẫn đủ thẻ hệ điều hành
-- [ ] Kiểm tự động bằng các `userAgent` mẫu, mỗi ca đúng một nút chính; đạt CSP, WCAG, kiểm dist
+- [x] Hàm nhận diện dùng chung cho trang chủ và `/tai-ve/` (`website/public/theme.js`), chạy trong trình duyệt, không gửi dữ liệu; xử lý iPad, Windows ARM, trình duyệt trong Zalo/Facebook
+- [x] Màn đầu một nút chính kèm các bước cài; lệnh cài, danh sách gói, mã băm và kiểm chứng vào mục đóng sẵn; các liên kết neo cũ vẫn mở đúng chỗ
+- [x] Không chắc thì cho chọn; luôn có lối đổi thiết bị; mã QR khi mở trên máy tính; tắt JavaScript vẫn đủ thẻ hệ điều hành
+- [x] Kiểm tự động bằng 16 loại máy mẫu: máy có bản thì đúng một nút chính, máy chưa có bản hoặc không chắc thì chỉ có thẻ chọn (`check:thiet-bi`, chạy trong job Website); đạt CSP, WCAG, kiểm dist
 
 Nghiệm thu: người dùng Windows, Android, Linux, iPhone mở trang đều thấy đúng một nút chính (iPhone: lời nhắn chưa có bản cho tới khi IOS2 xong).

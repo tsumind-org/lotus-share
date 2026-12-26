@@ -13,6 +13,9 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] **Phiên kế tiếp đọc `logs/handover/20261227_BG-0044_phat-hanh-2701-va-app-iphone.md` trước**: 26.12.2701 chờ 👤 thử nháp; app iPhone ở PR #258 (Phase IOS1,
+      IOS2 nằm trong PR đó); thứ tự việc ở mục 4 của phiếu. 27/12: cổng iOS xanh ở `600cba8f` (run 51992155227), app chạy được trên iPhone 8 giả lập iOS 16.
+- [x] **Phase WEB1 (27/12)**: trang Tải về hiện một nút đúng thiết bị, xem `docs/PLAN.md`. Bản phát hành không có gói Windows ARM nên máy đó nhận bộ cài x64.
 - [x] **ƯU TIÊN 1 - PHÁT HÀNH 26.12.2502 XONG 25/12/2026** (rà sâu 24/12: bản vá bảo mật chờ quá trần 24 giờ; gồm GHSA-hxmj mức cao ở #201). Đã gộp 24/12: #216
       Flutter 3.50.3 (Windows x64/ARM64, Linux x64/ARM64, CLI dựng được ở run 51564575498; job Android đỏ vì `ky-android` không nhận nhánh), #217.
       #225 sửa `versionCode` APK tách ABI sai do Flutter 3.50 + cổng `aapt2`. #232 (rà opus 2 lượt, lượt 2 ĐẠT): có bản mới là KHOÁ
@@ -34,6 +37,17 @@
       bản mới, mã băm khớp. `pkg.tsumind.com` có bản mới (run 51784583906, cài thử 8/8 hệ). #245 nâng hai bản kê, đã kiểm trên
       `lotus.tsumind.com` và `lotus.tsudev.com`; bản kê chung đã nâng github + scoop. Phiếu WEB-0053 gửi website chính.
 - [ ] Báo nhầm antivirus 26.12.2502: ĐÃ NỘP cả ba hãng 25/12 (`docs/store/antivirus.md`). Còn: quét lại VirusTotal từ 28/12, ghi ngày gỡ; hãng nào chưa gỡ thì nộp lại.
+- [ ] **ĐANG PHÁT HÀNH 26.12.2701 (bản cầu nối Android)**. #255, #256 đã gộp, `main` = `6fcb5824`. Làm lần lượt:
+      1. XONG 27/12: thẻ `v26.12.2701` tại `6fcb5824`, run 51979284519.
+      2. XONG 27/12: đã duyệt `ky-android` và `release`, có bản nháp 32 tệp.
+      3. XONG 27/12: 30/30 mã băm + SLSA, 7/7 mô tả gói, 4 APK khoá CŨ `ad1be603…`, `versionCode` 261227010-013. VirusTotal: chỉ APEX gắn cờ
+         bộ cài Windows x64 (`docs/store/antivirus.md` mục 0); còn nộp báo nhầm cho SecureAge khi chủ dự án đồng ý.
+      4. 👤 thử nháp trên Windows + Android thật: cập nhật một chạm từ 26.12.2502 (điền `relaunch.device_check` ở `app-integrity.json`), đổi danh sách mạng/cổng/tên,
+         tắt bật máy chủ, đổi Wi-Fi, gửi nhận hai chiều, mở lại từ khay. Đạt mới 👤 Publish.
+      5. Ngay sau Publish: `gh workflow run website-deploy.yml --ref main`. Khi Scoop + `pkg.tsumind.com` có 2701 mới gộp PR nâng `phien-ban-v2.json` và
+         `phien-ban.json`, chụp lại `ban-quyen.json`, gửi phiếu WEB cho website chính.
+      6. Sau đó: 👤 chạy `./tools/day-khoa-ky-android.sh` (khoá mới CHƯA nạp vào `release`), rồi #254 kèm Android B (PLAN TM7b).
+      Lưu ý: token `gh` được làm mới giữa chừng nên lệnh `--watch` dài có thể dừng với kết quả trống; đọc lại, đừng coi là đạt.
 - [ ] **Khoá ký Android mới (ADR-0008, chủ dự án duyệt 26/12)**. Đã tạo khoá 26/12; #255 đã gộp (app ghim khoá theo tên gói); bản cầu nối là 26.12.2701.
       Thử máy ảo Android 14 + 16 với hai khoá: các ca của ứng dụng đạt (run 51964802617, 51968797102; kịch bản ở commit `d27e2731`; hộp thoại xin quyền
       có thể mất hơn 40 giây trên máy ảo, kịch bản chờ 60 giây). Bản sao mã hoá
