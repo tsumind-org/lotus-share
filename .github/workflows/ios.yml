@@ -125,9 +125,16 @@ jobs:
       - name: Dựng bản giả lập, tải iOS 16
         run: |
           set -euo pipefail
-          (xcodebuild -downloadPlatform iOS -buildVersion "$IOS_CU" > "$RUNNER_TEMP/tai-ios.log" 2>&1) & tai=$!
+          # Dịch vụ giả lập phải chạy trước, không thì xcodebuild báo "Unable to connect to simulator".
+          sudo xcodebuild -runFirstLaunch
+          xcrun simctl list runtimes
+          (for lan in 1 2 3; do
+             xcodebuild -downloadPlatform iOS -buildVersion "$IOS_CU" && exit 0
+             sleep 20; xcrun simctl list runtimes
+           done; exit 1) > "$RUNNER_TEMP/tai-ios.log" 2>&1 & tai=$!
           (cd app && flutter config --no-analytics && flutter pub get && flutter build ios --simulator --debug)
-          wait "$tai" || { tail -20 "$RUNNER_TEMP/tai-ios.log"; echo "::error::Không tải được iOS $IOS_CU"; exit 1; }
+          # Tải hỏng thì vẫn thử iPhone mới nhất; bước iPhone 8 sẽ báo đỏ.
+          wait "$tai" || { tr '\r' '\n' < "$RUNNER_TEMP/tai-ios.log" | tail -30; echo "::warning::Không tải được iOS $IOS_CU"; }
       - name: Tạo máy giả lập
         run: |
           set -euo pipefail
@@ -137,9 +144,9 @@ jobs:
           ios = sorted((k for k in d if "iOS-" in k), key=lambda k: [int(x) for x in k.rsplit("iOS-", 1)[1].split("-")])
           print(next(m["udid"] for k in reversed(ios) for m in d[k] if m["name"].startswith("iPhone")))')"
           echo "MOI=$moi" >> "$GITHUB_ENV"
-          cu="$(xcrun simctl create thu-iphone-8 com.apple.CoreSimulator.SimDeviceType.iPhone-8 "com.apple.CoreSimulator.SimRuntime.iOS-${IOS_CU//./-}")"
+          cu="$(xcrun simctl create thu-iphone-8 com.apple.CoreSimulator.SimDeviceType.iPhone-8 "com.apple.CoreSimulator.SimRuntime.iOS-${IOS_CU//./-}")" || cu=""
           echo "CU=$cu" >> "$GITHUB_ENV"
-          xcrun simctl list devices | grep -F -e "$cu" -e "$moi"
+          xcrun simctl list devices | grep -F -e "thu-iphone-8" -e "$moi"
           cat > "$RUNNER_TEMP/thu.sh" <<'SH'
           set -euo pipefail
           udid="$1"; ra="shots/$2"; mkdir -p "$ra"
@@ -165,7 +172,9 @@ jobs:
             || { echo "::error::Ứng dụng không mở cổng nhận tệp 53420"; exit 1; }
           SH
       - name: iPhone 8, iOS 16
-        run: bash "$RUNNER_TEMP/thu.sh" "$CU" iphone-8-ios-16
+        run: |
+          [[ -n "$CU" ]] || { echo "::error::Không tạo được iPhone 8 giả lập với iOS $IOS_CU"; exit 1; }
+          bash "$RUNNER_TEMP/thu.sh" "$CU" iphone-8-ios-16
       - name: iPhone mới nhất
         if: ${{ !cancelled() && env.MOI != '' }}
         run: bash "$RUNNER_TEMP/thu.sh" "$MOI" iphone-moi-nhat
