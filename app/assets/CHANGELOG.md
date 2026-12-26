@@ -1,5 +1,16 @@
 # Nhật ký thay đổi - Lotus Share
 
+## 26.12.2701 - 27/12/2026
+
+- **Android**: chuẩn bị chuyển sang ứng dụng mới. Bản Android kế tiếp cài thành một ứng dụng riêng, nằm cạnh ứng dụng này; Android không tự
+  chuyển dữ liệu sang. Khi tới lúc, ứng dụng này sẽ hướng dẫn từng bước: xuất dữ liệu, cài bản mới, mở bản mới rồi gỡ bản cũ. Hãy cài
+  bản này trước để được hướng dẫn.
+- Kiểm tra bản mới bằng danh sách phiên bản có chữ ký; ứng dụng đang mở lâu cũng được kiểm lại, và chờ gửi/nhận tệp xong mới dừng.
+- Khi cần cập nhật, ứng dụng dừng hẳn việc gửi, nhận và tìm thiết bị cho tới khi cập nhật xong.
+- Tìm thiết bị ngay khi vừa mở ứng dụng hoặc vừa đổi mạng không còn bị bỏ qua.
+- Windows: nhận ra ứng dụng đang chạy cả khi đã tắt nhận tệp, và khi mở hai lần gần như cùng lúc.
+- Android: bấm Thử lại khi cập nhật thì hiện màn hình cài mới, không quay về màn hình cũ.
+
 ## 26.12.2502 - 25/12/2026
 
 - **Lần này cần tải và cài tay một lần**: bản 26.11.1901 chỉ báo có bản mới và mở trang tải, chưa tự cài được (cài qua Scoop,
