@@ -146,7 +146,7 @@ Bản kê đã có mục `lotus-share` (kênh `github`, `scoop`), nên ứng d�
 
 Android coi tên gói khác là ứng dụng khác: không cài đè, không đọc được dữ liệu cũ. Làm hai bản phát hành.
 
-- **Bản A (cầu nối, vẫn tên gói cũ)**: `UpdateInstaller.kt` nhận thêm đúng một tên gói ghim trong mã (`SUCCESSOR_PACKAGE`), cùng chứng thư, cùng luật
+- **Bản A (cầu nối, vẫn tên gói cũ)**: `UpdateInstaller.kt` nhận thêm đúng một tên gói ghim trong mã (`SUCCESSOR_PACKAGE`), ký bằng khoá riêng ghim kèm (ADR-0008), cùng luật
   `versionCode` và băm như gói thường. Tên gói đọc từ chính APK đã kiểm chữ ký, nên bỏ ý định thêm trường báo tên gói mới vào `phien-ban.json` (tệp chưa
   ký, ứng dụng không còn đọc từ mục 2.9).
 - **Bản B (đổi `applicationId`)**: chỉ phát hành sau bản A. Bản không có mã cầu nối (26.12.2502 trở về trước) từ chối gói B ở phép kiểm lần hai và chỉ còn

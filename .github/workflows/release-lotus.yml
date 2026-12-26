@@ -405,7 +405,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ -z "$KS_B64" || -z "$KS_PW" ]]; then
-            echo "::error::Thiếu secret ANDROID_KEYSTORE_BASE64/ANDROID_KEYSTORE_PASSWORD - chạy tools/day-khoa-ky-android.sh"; exit 1
+            echo "::error::Thiếu secret khoá ký cũ ở Environment ky-android - xem docs/adr/0008-khoa-ky-android-moi.md"; exit 1
           fi
           umask 077
           printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"

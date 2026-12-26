@@ -72,14 +72,18 @@ amd64), phụ thuộc Python ghim hash ở `support/build/appimage/requirements-
 
 | Thứ | Ở đâu | Ai giữ |
 | --- | --- | --- |
-| Khóa ký APK (RSA 4096, PKCS12, hạn 30 năm) | `~/.config/lotus-share/keys/android-release.jks` (0600, thư mục 0700, NGOÀI repo); mật khẩu ở NƠI KHÁC: `~/.config/tsumind/lotus-share-android.env` (`ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEYSTORE`; 0600) - MH1. Sao lưu: keystore và mật khẩu ở HAI nơi (mật khẩu vào trình quản lý mật khẩu) | Chủ dự án - **sao lưu ngoại tuyến**: mất khóa = người dùng phải gỡ ứng dụng để cài bản sau |
-| Bản sao cho CI | Secret `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` của Environment `ky-android` (chỉ `main` + thẻ `v*`) | Đẩy bằng `tools/day-khoa-ky-android.sh` (kiểm vân tay chứng thư khớp bản công bố trước khi đẩy; mật khẩu qua stdin, không qua argv) |
+| Khóa ký APK cũ, `com.tsudev.lotusshare` | CHỈ còn ở secret của Environment `ky-android` (chỉ `main` + thẻ `v*`): ký được, không tải về hay nạp lại được. Tệp gốc đã mất (ADR-0008) | MUST NOT xoá Environment này trước khi ứng dụng tên mới chạy ổn |
+| Khóa ký APK mới, `com.tsumind.lotusshare` (RSA 4096, PKCS12, hạn 30 năm) | `~/.config/lotus-share/keys/android-release-2026.p12`; mật khẩu ở NƠI KHÁC: `~/.config/tsumind/lotus-share-android-2026.env` (đều 0600, NGOÀI repo). Sao lưu mã hoá: OneDrive của chủ dự án, khôi phục theo ADR-0008 mục 3 | Chủ dự án: mất khóa = người dùng phải gỡ ứng dụng để cài bản sau |
+| Bản khóa mới cho CI | Secret `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` của Environment `release` | Nạp bằng `tools/day-khoa-ky-android.sh` trước khi gộp #254 (kiểm vân tay chứng thư trước khi nạp; mật khẩu qua stdin, không qua argv) |
 | Dấu vân tay chứng thư APK | Ghim trong workflow (`ANDROID_CERT_SHA256`) | Secret bị tráo thì phát hành dừng |
 | Ký `SHA256SUMS.txt` | Sigstore keyless (OIDC của GitHub Actions) | Không có khóa nào để lộ |
 | Khoá updater Ed25519 `lotus-share-updater-2026` (ký mô tả gói) | Secret `LOTUS_UPDATER_KEY` của Environment `release` (chỉ thẻ `v*`, người duyệt bắt buộc); khoá công khai `data/updater/jwks.json`, ghim `packages/core/src/update/keys.rs` | Chủ dự án; không sao lưu - mất ⇒ xoay bằng bản ghim hai khoá (ADR-0004 mục 6) |
 | Authenticode (Windows), Developer ID (macOS) | Chưa có | Việc mở trong `logs/STATE.md` |
 
-SHA-256 chứng thư APK:
+SHA-256 chứng thư APK `com.tsumind.lotusshare` (chưa phát hành):
+`cbc4239d29c0f27b31576e58ea978b60ae63784cd18fb89123542af7b4c0f01c`
+
+SHA-256 chứng thư APK `com.tsudev.lotusshare`:
 `ad1be603b39b0c211c3ac4c4f890e1c85509209807a029380738089399be1f45`
 
 ## 4. Người dùng kiểm chứng tệp tải về

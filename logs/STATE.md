@@ -34,10 +34,12 @@
       bản mới, mã băm khớp. `pkg.tsumind.com` có bản mới (run 51784583906, cài thử 8/8 hệ). #245 nâng hai bản kê, đã kiểm trên
       `lotus.tsumind.com` và `lotus.tsudev.com`; bản kê chung đã nâng github + scoop. Phiếu WEB-0053 gửi website chính.
 - [ ] Báo nhầm antivirus 26.12.2502: ĐÃ NỘP cả ba hãng 25/12 (`docs/store/antivirus.md`). Còn: quét lại VirusTotal từ 28/12, ghi ngày gỡ; hãng nào chưa gỡ thì nộp lại.
+- [ ] **Khoá ký Android mới (ADR-0008, chủ dự án duyệt 26/12)**. Đã tạo khoá 26/12; bản sao mã hoá
+      `lotus-share-khoa-android-2026.age` ở OneDrive chủ dự án, thư mục `Lotus Share` (đang đầy, nên thêm bản thứ hai). Thứ tự: phát hành bản cầu nối (ký khoá cũ qua `ky-android`) → 👤 `tools/day-khoa-ky-android.sh` → gộp #254 kèm Android B (việc cần đổi: PLAN TM7b) và phát hành → 👤 xoá `ky-android`. MUST NOT gộp #254 hay xoá `ky-android` trước bản cầu nối.
 - [ ] BẢN KẾ (chủ dự án giao 25/12, phiếu HD-0278 gửi phiên điều phối): mỗi bản chỉ duyệt MỘT lần ở `release`. Job Android dựng APK chưa ký, không khai Environment;
       một job ký `environment: release` chạy sau mọi job dựng: `apksigner` ký APK rồi `ky_mo_ta_goi.py` ký mô tả gói, mỗi secret chỉ vào đúng bước. Không gộp
-      thẳng `ky-android` khi khoá còn ở job dựng (Gradle/pub thấy được cả khoá updater). Thứ tự: 👤 nạp keystore vào `release` (sửa `tools/day-khoa-ky-android.sh`
-      cho nhận tên Environment) → PR, rà opus → phát hành thật, khớp chứng thư → 👤 xoá `ky-android`. Không làm khi còn bản nháp chờ Publish.
+      thẳng `ky-android` khi khoá còn ở job dựng (Gradle/pub thấy được cả khoá updater). Mã xong ở PR nháp #254; thứ tự theo mục Khoá ký
+      Android mới ở trên. Không làm khi còn bản nháp chờ Publish.
 - [x] BẢN KẾ (thử Android máy ảo 25/12): lượt dò đầu sau khi khởi động đôi lúc không thấy gì (run 51771407712, 51772703636). Sửa 26/12: lượt quét tới
       trước khi khám phá khởi động xong bị bỏ qua, nhất là khi chia sẻ tệp mở thẳng tab Gửi; quét ngay sau đổi mạng thì chạy trên bản đang đóng, mất
       kết quả. Nay lượt quét chờ tối đa 10 giây (`discovery.dart`). Còn: đo lặp lại trên máy ảo ở bản phát hành kế.
@@ -50,7 +52,7 @@
 - [x] BẢN KẾ (ADR-0004 mục 2.9, 25/12): ứng dụng đọc bản kê chung có chữ ký (`update/versions.rs`), lưu bản gần nhất, kiểm lại sau 30 phút ở nền/6 giờ
       (`update_gate.dart`); đang truyền tệp thì chờ xong mới khoá; máy chủ bị khoá thì không trang nào bật lại được. Bỏ `toiThieu` ở ứng dụng. Còn thử ở bản
       phát hành kế: Windows + Android thật, để app chạy qua lúc nâng bản kê.
-- [x] BẢN KẾ (TM7b Android A, 26/12, #251 đã gộp): bản cầu nối Android nhận gói tên mới `com.tsumind.lotusshare` cùng chứng thư (ADR-0004 mục 2.10). Thử máy ảo
+- [x] BẢN KẾ (TM7b Android A, 26/12, #251 đã gộp): bản cầu nối Android nhận gói tên mới `com.tsumind.lotusshare` (ADR-0004 mục 2.10; khoá riêng từ #255). Thử máy ảo
       Android 14 + 16 ĐẠT 26/12, kèm sửa #253 (`docs/PLAN.md` TM7b). Kịch bản thử dùng lại cho Android B: commit `9e4644c5` (nhánh tạm đã xoá, lấy bằng
       `git fetch origin 9e4644c5ea5183b90d6a225f936cb19b6b67506c`; tệp `tam_android.py`, `tam_va.py`, `tam-android.yml`). Bản thử ký khoá tạm, tải gói từ
       máy chủ thử; chưa thử trên điện thoại thật. Android B chỉ làm sau khi bản kế đã phát hành.
