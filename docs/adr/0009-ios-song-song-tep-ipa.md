@@ -28,4 +28,4 @@ Giới hạn do Apple đặt ra, không sửa được bằng mã:
 ## 3. Hệ quả
 
 - Người không rành công nghệ vẫn khó cài trên iPhone. Muốn "bấm là cài" thì cần Apple Developer (TestFlight hoặc App Store); mã và quy trình làm bây giờ dùng lại được.
-- Mỗi PR đụng `app/` hoặc `packages/` có thêm ba job macOS.
+- Mỗi PR đụng `app/` hoặc `packages/` có thêm hai job macOS.

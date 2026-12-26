@@ -110,22 +110,11 @@ jobs:
           if-no-files-found: error
 
   gia-lap:
-    name: Chạy thử (${{ matrix.ten }})
+    name: Chạy thử iPhone 8 (iOS 16) và iPhone mới nhất
     runs-on: macos-15
     timeout-minutes: 75
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - ten: iPhone 8, iOS 16
-            may: com.apple.CoreSimulator.SimDeviceType.iPhone-8
-            ios: '16.4'
-          - ten: iPhone mới nhất
-            may: ''
-            ios: ''
     env:
-      MAY: ${{ matrix.may }}
-      IOS: ${{ matrix.ios }}
+      IOS_CU: '16.4'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -133,53 +122,57 @@ jobs:
       - *flutter
       - *xcode
       # Tải iOS 16 trong lúc dựng app để hai việc chạy song song.
-      - name: Dựng bản giả lập
+      - name: Dựng bản giả lập, tải iOS 16
         run: |
           set -euo pipefail
-          if [[ -n "$IOS" ]]; then
-            (xcodebuild -downloadPlatform iOS -buildVersion "$IOS" > "$RUNNER_TEMP/tai-ios.log" 2>&1) & tai=$!
-          fi
+          (xcodebuild -downloadPlatform iOS -buildVersion "$IOS_CU" > "$RUNNER_TEMP/tai-ios.log" 2>&1) & tai=$!
           (cd app && flutter config --no-analytics && flutter pub get && flutter build ios --simulator --debug)
-          if [[ -n "$IOS" ]]; then
-            wait "$tai" || { tail -20 "$RUNNER_TEMP/tai-ios.log"; echo "::error::Không tải được iOS $IOS"; exit 1; }
-          fi
-      - name: Mở app và kiểm
+          wait "$tai" || { tail -20 "$RUNNER_TEMP/tai-ios.log"; echo "::error::Không tải được iOS $IOS_CU"; exit 1; }
+      - name: Tạo máy giả lập
         run: |
           set -euo pipefail
-          if [[ -n "$MAY" ]]; then
-            udid="$(xcrun simctl create thu "$MAY" "com.apple.CoreSimulator.SimRuntime.iOS-${IOS//./-}")"
-          else
-            udid="$(xcrun simctl list devices available -j | python3 -I -c '
+          moi="$(xcrun simctl list devices available -j | python3 -I -c '
           import json, sys
           d = json.load(sys.stdin)["devices"]
           ios = sorted((k for k in d if "iOS-" in k), key=lambda k: [int(x) for x in k.rsplit("iOS-", 1)[1].split("-")])
           print(next(m["udid"] for k in reversed(ios) for m in d[k] if m["name"].startswith("iPhone")))')"
-          fi
-          xcrun simctl list devices | grep -F "$udid"
+          echo "MOI=$moi" >> "$GITHUB_ENV"
+          cu="$(xcrun simctl create thu-iphone-8 com.apple.CoreSimulator.SimDeviceType.iPhone-8 "com.apple.CoreSimulator.SimRuntime.iOS-${IOS_CU//./-}")"
+          echo "CU=$cu" >> "$GITHUB_ENV"
+          xcrun simctl list devices | grep -F -e "$cu" -e "$moi"
+          cat > "$RUNNER_TEMP/thu.sh" <<'SH'
+          set -euo pipefail
+          udid="$1"; ra="shots/$2"; mkdir -p "$ra"
+          # Nhường cổng 53420 cho lượt sau, kể cả khi lượt này hỏng.
+          trap 'xcrun simctl shutdown "$udid"' EXIT
           xcrun simctl boot "$udid"
-          xcrun simctl bootstatus "$udid" -b
+          xcrun simctl bootstatus "$udid" -b > "$ra/khoi-dong.log"
           xcrun simctl spawn "$udid" defaults write -g AppleLanguages -array vi
           xcrun simctl spawn "$udid" defaults write -g AppleLocale vi_VN
           xcrun simctl install "$udid" app/build/ios/iphonesimulator/Runner.app
-          mkdir -p shots
-          xcrun simctl launch --stdout="$PWD/shots/app.log" --stderr="$PWD/shots/app.log" "$udid" "$BUNDLE_ID"
+          xcrun simctl launch --stdout="$PWD/$ra/app.log" --stderr="$PWD/$ra/app.log" "$udid" "$BUNDLE_ID"
           # Còn tiến trình chưa đủ: màn hình lỗi khởi động cũng giữ tiến trình (sự cố 26.11.1801).
           sleep 45
-          xcrun simctl io "$udid" screenshot shots/man-hinh.png
-          xcrun simctl spawn "$udid" log show --last 5m --style compact --predicate 'process == "Runner"' > shots/he-thong.log || true
+          xcrun simctl io "$udid" screenshot "$ra/man-hinh.png"
+          xcrun simctl spawn "$udid" log show --last 5m --style compact --predicate 'process == "Runner"' > "$ra/he-thong.log" || true
           xcrun simctl spawn "$udid" launchctl list | grep -q "UIKitApplication:$BUNDLE_ID" \
-            || { echo "::error::Ứng dụng thoát trong 45 giây đầu"; tail -80 shots/he-thong.log; exit 1; }
-          if grep -hF "LOTUS_SHARE_INIT_ERROR: " shots/app.log shots/he-thong.log; then
+            || { echo "::error::Ứng dụng thoát trong 45 giây đầu"; tail -80 "$ra/he-thong.log"; exit 1; }
+          if grep -hF "LOTUS_SHARE_INIT_ERROR: " "$ra/app.log" "$ra/he-thong.log"; then
             echo "::error::Ứng dụng hiện màn hình lỗi khởi động"; exit 1
           fi
-          # Cổng nhận tệp: máy giả lập dùng chung mạng với máy chạy.
-          ma="$(curl -sk -o /dev/null -w '%{http_code}' --max-time 10 https://127.0.0.1:53420/ || true)"
-          echo "Cổng 53420 trả: $ma"
-          [[ "$ma" != 000 ]] || { echo "::error::Ứng dụng không mở cổng nhận tệp 53420"; exit 1; }
+          # Máy giả lập dùng chung mạng với máy chạy. Máy chủ đòi chứng thư phía gọi nên chỉ kiểm cổng, không gọi API.
+          grep -q "Started server on 0.0.0.0:53420" "$ra/app.log" && nc -z -w 5 127.0.0.1 53420 \
+            || { echo "::error::Ứng dụng không mở cổng nhận tệp 53420"; exit 1; }
+          SH
+      - name: iPhone 8, iOS 16
+        run: bash "$RUNNER_TEMP/thu.sh" "$CU" iphone-8-ios-16
+      - name: iPhone mới nhất
+        if: ${{ !cancelled() && env.MOI != '' }}
+        run: bash "$RUNNER_TEMP/thu.sh" "$MOI" iphone-moi-nhat
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: ios-gia-lap-${{ matrix.ios || 'moi-nhat' }}
-          path: shots/*
+          name: ios-gia-lap
+          path: shots/
           retention-days: 14
           if-no-files-found: ignore
