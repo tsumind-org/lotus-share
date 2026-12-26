@@ -8,7 +8,7 @@ import share_handler_ios_models
 /// (tên có dấu cách hay tiếng Việt thì app không mở được) và sập khi thiếu nhóm ứng dụng. Dữ liệu ghi ra giữ nguyên khuôn thư viện đọc.
 class ShareViewController: UIViewController {
   private let khoa = "ShareKey"
-  private var tenDaDung = Set<String>()
+  private var daChay = false
 
   /// `com.x.ShareExtension` => `com.x`
   private lazy var maApp: String = ((Bundle.main.bundleIdentifier ?? "") as NSString).deletingPathExtension
@@ -16,6 +16,13 @@ class ShareViewController: UIViewController {
   override func viewDidLoad() {
     super.viewDidLoad()
     dungGiaoDien()
+  }
+
+  /// Chỉ làm việc khi đã hiện trên màn hình: sớm hơn thì hộp báo lỗi không hiện được và chuỗi responder chưa nối tới ứng dụng.
+  override func viewDidAppear(_ animated: Bool) {
+    super.viewDidAppear(animated)
+    guard !daChay else { return }
+    daChay = true
     Task { await xuLy() }
   }
 
@@ -46,8 +53,9 @@ class ShareViewController: UIViewController {
   private func xuLy() async {
     // Bản tự ký có thể bị công cụ ký đổi hoặc bỏ nhóm ứng dụng.
     let nhom = "group.\(maApp)"
-    guard let thuMuc = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: nhom),
-      let kho = UserDefaults(suiteName: nhom)
+    guard let goc = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: nhom),
+      let kho = UserDefaults(suiteName: nhom),
+      let thuMuc = try? ThuMucChiaSe(trong: goc)
     else {
       await baoLoi("Bản cài này không dùng được nút Chia sẻ. Hãy mở Lotus Share rồi chọn tệp trong ứng dụng.")
       return ketThuc()
@@ -80,6 +88,7 @@ class ShareViewController: UIViewController {
       await baoLoi(hong == muc.count ? "Không đọc được nội dung được chia sẻ." : "Không đọc được \(hong) trong \(muc.count) mục.")
     }
     if tep.isEmpty && chu.isEmpty {
+      thuMuc.xoa()
       return ketThuc()
     }
 
@@ -88,6 +97,8 @@ class ShareViewController: UIViewController {
       serviceName: nil, senderIdentifier: nil, imageFilePath: nil)
     kho.set(goi.toJson(), forKey: khoa)
     if !(await moApp()) {
+      kho.removeObject(forKey: khoa)
+      thuMuc.xoa()
       await baoLoi("Không mở được Lotus Share. Hãy mở ứng dụng rồi chọn tệp trong đó.")
     }
     ketThuc()
@@ -95,35 +106,34 @@ class ShareViewController: UIViewController {
 
   // MARK: - Đọc từng mục
 
-  private enum Loi: Error { case khongCoDuLieu }
-
-  private func chepTuTep(_ m: NSItemProvider, vao thuMuc: URL) async throws -> SharedAttachment {
+  private func chepTuTep(_ m: NSItemProvider, vao thuMuc: ThuMucChiaSe) async throws -> SharedAttachment {
     let du = try await m.loadItem(forTypeIdentifier: UTType.fileURL.identifier)
     guard let nguon = (du as? URL) ?? (du as? Data).flatMap({ URL(dataRepresentation: $0, relativeTo: nil) }) else {
-      throw Loi.khongCoDuLieu
+      throw LoiChiaSe.khongCoDuLieu
     }
-    let mo = nguon.startAccessingSecurityScopedResource()
-    defer { if mo { nguon.stopAccessingSecurityScopedResource() } }
-    return try chep(nguon, vao: thuMuc, loai: .file)
+    // Chép ở luồng nền để tệp lớn không làm đứng giao diện.
+    return try await Task.detached {
+      let mo = nguon.startAccessingSecurityScopedResource()
+      defer { if mo { nguon.stopAccessingSecurityScopedResource() } }
+      return try thuMuc.chep(nguon, loai: .file)
+    }.value
   }
 
-  private func chepNoiDung(_ m: NSItemProvider, loai: UTType, vao thuMuc: URL) async throws -> SharedAttachment {
+  private func chepNoiDung(_ m: NSItemProvider, loai: UTType, vao thuMuc: ThuMucChiaSe) async throws -> SharedAttachment {
     let kieu: SharedAttachmentType = loai == .image ? .image : loai == .movie ? .video : loai == .audio ? .audio : .file
     do {
       return try await withCheckedThrowingContinuation { tiep in
         // Tệp tạm bị xoá ngay khi khối này kết thúc nên phải chép ở đây.
         _ = m.loadFileRepresentation(forTypeIdentifier: loai.identifier) { url, loi in
-          guard let url = url else { return tiep.resume(throwing: loi ?? Loi.khongCoDuLieu) }
-          tiep.resume(with: Result { try self.chep(url, vao: thuMuc, loai: kieu) })
+          guard let url = url else { return tiep.resume(throwing: loi ?? LoiChiaSe.khongCoDuLieu) }
+          tiep.resume(with: Result { try thuMuc.chep(url, loai: kieu) })
         }
       }
     } catch where loai == .image {
       // Ảnh chụp màn hình vừa chụp có khi chỉ nằm trong bộ nhớ.
       let du = try await m.loadItem(forTypeIdentifier: loai.identifier)
-      guard let anh = (du as? UIImage)?.pngData() ?? (du as? Data) else { throw Loi.khongCoDuLieu }
-      let dich = thuMuc.appendingPathComponent(tenKhongTrung("Anh-\(Int(Date().timeIntervalSince1970)).png"))
-      try anh.write(to: dich, options: .atomic)
-      return SharedAttachment(path: "file://" + dich.path, type: .image)
+      guard let anh = (du as? UIImage)?.pngData() ?? (du as? Data) else { throw LoiChiaSe.khongCoDuLieu }
+      return try thuMuc.ghi(anh, ten: "Anh-\(Int(Date().timeIntervalSince1970)).png", loai: .image)
     }
   }
 
@@ -132,27 +142,7 @@ class ShareViewController: UIViewController {
     if let s = du as? String { return s }
     if let u = du as? URL { return u.isFileURL ? try String(contentsOf: u, encoding: .utf8) : u.absoluteString }
     if let d = du as? Data, let s = String(data: d, encoding: .utf8) { return s }
-    throw Loi.khongCoDuLieu
-  }
-
-  private func chep(_ nguon: URL, vao thuMuc: URL, loai: SharedAttachmentType) throws -> SharedAttachment {
-    let dich = thuMuc.appendingPathComponent(tenKhongTrung(nguon.lastPathComponent))
-    try? FileManager.default.removeItem(at: dich)
-    try FileManager.default.copyItem(at: nguon, to: dich)
-    // Phía app chỉ bỏ "file://", không giải mã phần trăm.
-    return SharedAttachment(path: "file://" + dich.path, type: loai)
-  }
-
-  private func tenKhongTrung(_ ten: String) -> String {
-    let goc = (ten as NSString).deletingPathExtension
-    let duoi = (ten as NSString).pathExtension
-    var ra = ten
-    var so = 2
-    while !tenDaDung.insert(ra.lowercased()).inserted {
-      ra = duoi.isEmpty ? "\(goc)_\(so)" : "\(goc)_\(so).\(duoi)"
-      so += 1
-    }
-    return ra
+    throw LoiChiaSe.khongCoDuLieu
   }
 
   // MARK: - Mở app, báo lỗi
@@ -166,11 +156,23 @@ class ShareViewController: UIViewController {
     guard let app = r, app.responds(to: lenh), let ham = app.method(for: lenh) else { return false }
     typealias Mo = @convention(c) (NSObject, Selector, NSURL, NSDictionary, @escaping @convention(block) (Bool) -> Void) -> Void
     return await withCheckedContinuation { tiep in
-      unsafeBitCast(ham, to: Mo.self)(app, lenh, url as NSURL, NSDictionary()) { tiep.resume(returning: $0) }
+      // iOS không trả lời trong 5 giây thì coi như hỏng, để phần mở rộng không treo.
+      var daXong = false
+      let xong: (Bool) -> Void = { duoc in
+        DispatchQueue.main.async {
+          guard !daXong else { return }
+          daXong = true
+          tiep.resume(returning: duoc)
+        }
+      }
+      unsafeBitCast(ham, to: Mo.self)(app, lenh, url as NSURL, NSDictionary()) { xong($0) }
+      DispatchQueue.main.asyncAfter(deadline: .now() + 5) { xong(false) }
     }
   }
 
   @MainActor private func baoLoi(_ loi: String) async {
+    // UIKit lặng lẽ bỏ qua hộp thoại khi màn không còn hiện; chờ nó thì treo mãi.
+    guard view.window != nil, presentedViewController == nil else { return }
     await withCheckedContinuation { (tiep: CheckedContinuation<Void, Never>) in
       let hop = UIAlertController(title: "Lotus Share", message: loi, preferredStyle: .alert)
       hop.addAction(UIAlertAction(title: "Đóng", style: .default) { _ in tiep.resume() })
@@ -180,5 +182,60 @@ class ShareViewController: UIViewController {
 
   @MainActor private func ketThuc() {
     extensionContext?.completeRequest(returningItems: [], completionHandler: nil)
+  }
+}
+
+private enum LoiChiaSe: Error { case khongCoDuLieu, khongPhaiTep }
+
+/// `chia-se/<UUID>` trong thư mục nhóm. Mỗi lần chia sẻ một thư mục nên trùng tên không đè tệp đang chờ gửi, và tên tệp không đụng
+/// thư mục hệ thống như `Library`. App xoá cả `chia-se` khi dọn bộ nhớ đệm (`cache_helper.dart`).
+///
+/// `@unchecked Sendable`: các mục được chép lần lượt, không bao giờ hai mục cùng lúc.
+private final class ThuMucChiaSe: @unchecked Sendable {
+  private let url: URL
+  private var tenDaDung = Set<String>()
+
+  init(trong goc: URL) throws {
+    url = goc.appendingPathComponent("chia-se").appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+  }
+
+  func chep(_ nguon: URL, loai: SharedAttachmentType) throws -> SharedAttachment {
+    // App chỉ gửi được tệp thường; thư mục và gói kiểu .pages tính là mục hỏng.
+    var laThuMuc: ObjCBool = false
+    guard FileManager.default.fileExists(atPath: nguon.path, isDirectory: &laThuMuc), !laThuMuc.boolValue else {
+      throw LoiChiaSe.khongPhaiTep
+    }
+    let dich = try dichCho(nguon.lastPathComponent)
+    try FileManager.default.copyItem(at: nguon, to: dich)
+    return ketQua(dich, loai)
+  }
+
+  func ghi(_ du: Data, ten: String, loai: SharedAttachmentType) throws -> SharedAttachment {
+    let dich = try dichCho(ten)
+    try du.write(to: dich, options: .atomic)
+    return ketQua(dich, loai)
+  }
+
+  func xoa() {
+    try? FileManager.default.removeItem(at: url)
+  }
+
+  /// Phía app chỉ bỏ "file://", không giải mã phần trăm.
+  private func ketQua(_ dich: URL, _ loai: SharedAttachmentType) -> SharedAttachment {
+    SharedAttachment(path: "file://" + dich.path, type: loai)
+  }
+
+  private func dichCho(_ ten: String) throws -> URL {
+    guard !ten.isEmpty, ten != ".", ten != "..", !ten.contains("/") else { throw LoiChiaSe.khongPhaiTep }
+    let goc = (ten as NSString).deletingPathExtension
+    let duoi = (ten as NSString).pathExtension
+    var ra = ten
+    var so = 2
+    while !tenDaDung.insert(ra.lowercased()).inserted {
+      ra = duoi.isEmpty ? "\(goc)_\(so)" : "\(goc)_\(so).\(duoi)"
+      so += 1
+    }
+    return url.appendingPathComponent(ra)
   }
 }

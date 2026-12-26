@@ -258,8 +258,8 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 - [x] CI `ios.yml` (xanh ở run 51992155227): dựng `.ipa` không ký; chạy thử trên iPhone 8 + iOS 16 và iPhone mới nhất; mọi tệp chạy trong gói nhận iOS 16
 - [x] Chạy đúng khi không có quyền multicast: lỗi gửi chỉ ghi nhật ký, vẫn quét HTTP (`test_discovery_works_without_multicast`); máy thật thử ở mục 👤 dưới
 - [ ] (iPhone 8 đạt 27/12, run 52018757344; chờ iPhone mới nhất) Gửi/nhận hai chiều giữa app trên máy giả lập và `lotus-share-cli`, kiểm SHA-256; tự động trong CI
-- [x] Phần mở rộng Chia sẻ viết lại (`ShareViewController.swift`): chép xong mới đóng, giữ tên tiếng Việt, thiếu nhóm ứng dụng thì báo lời nhắn, cùng phiên bản với app
-- [x] Đang truyền mà chuyển ứng dụng hoặc khoá màn hình thì xin thêm khoảng 30 giây chạy nền; thư viện Ảnh từ chối thì lưu vào Tệp
+- [x] Phần mở rộng Chia sẻ viết lại (`ShareViewController.swift`): chép xong mới đóng, giữ tên tiếng Việt, thiếu nhóm ứng dụng thì báo lời nhắn, cùng phiên bản với app; CI không thử được, 👤 thử trên máy thật
+- [x] Đang truyền (mọi lượt gửi và nhận) mà chuyển ứng dụng hoặc khoá màn hình thì xin thêm khoảng 30 giây chạy nền, chưa thử trên máy thật; thư viện Ảnh từ chối thì lưu vào Tệp
 - [ ] Rà tiếp phần chỉ iOS có: đổi Wi-Fi, quyền mạng nội bộ bị từ chối (iOS 14+ không báo cho app, cần lời hướng dẫn)
 - [ ] Giao diện trên màn 4,7 inch của iPhone 8: không tràn, không che nút, cỡ chữ lớn, sáng và tối
 - [ ] Cách báo bản mới trên iOS theo ADR-0009 mục 2 điểm 6, sau khi `HD-0289` được trả lời; bản kê thêm nền tảng `ios`

@@ -53,6 +53,12 @@ Future<void> _clear(RootIsolateToken token) async {
                     entry.deleteSync();
                   }
                 }
+
+                // Phần mở rộng Chia sẻ chép mỗi lần vào `chia-se/<UUID>` (ShareViewController.swift).
+                final shared = Directory('$directoryPath/chia-se');
+                if (await shared.exists()) {
+                  await shared.delete(recursive: true);
+                }
               })
         : Future.value(),
   ).wait;

@@ -72,13 +72,12 @@ Không nhắc tên sản phẩm/dự án khác (AGENTS.md B.5); thông báo bả
 - Quyền xin (đều có chuỗi tiếng Việt trong `Info.plist`): Mạng cục bộ (tìm + kết nối thiết bị), Thư viện ảnh (chọn để
   gửi / lưu tệp nhận), Vị trí khi dùng (iOS chỉ cho đọc tên Wi-Fi khi có quyền vị trí - ứng dụng không lấy tọa độ).
   ⚠ Người duyệt hay hỏi quyền vị trí: trả lời đúng mục đích trên; nếu không cần hiện tên Wi-Fi thì cân nhắc bỏ quyền.
-- Chuỗi xin quyền (20/11/2026): `Info.plist` giữ bản **tiếng Anh** (ngôn ngữ chưa có bản dịch, PRODUCT_POLICY 1.4),
-  bản tiếng Việt ở `Runner/vi.lproj/InfoPlist.strings`; `apple.yml` kiểm cả hai có trong `Runner.app`. Thêm ngôn ngữ
-  khác: tạo `<mã>.lproj/InfoPlist.strings` + thêm vào nhóm `InfoPlist.strings` của `project.pbxproj`.
+- Chuỗi xin quyền: chỉ tiếng Việt (ADR-0021 của bộ quy ước), ở `Info.plist` và `Runner/vi.lproj/InfoPlist.strings`, hai nơi phải trùng nhau;
+  `ios.yml` kiểm có chuỗi trong gói.
 
 ## 4. Tuân thủ xuất khẩu mã hóa (Export Compliance)
 
-`Info.plist` hiện ghi `ITSAppUsesNonExemptEncryption = false` (`apple.yml` kiểm giá trị này).
+`Info.plist` hiện ghi `ITSAppUsesNonExemptEncryption = false`.
 
 **Kết luận nghiên cứu 19/11/2026** (nguồn: Apple "Complying with Encryption Export Regulations" + "Determine and upload
 app encryption documentation"):
@@ -95,7 +94,7 @@ app encryption documentation"):
 - Chưa kiểm được: câu hỏi chi tiết trong hộp thoại App Store Connect và yêu cầu riêng của Pháp (trang Apple không nêu).
 
 **Khuyến nghị (👤 quyết trước lần nộp đầu, không ảnh hưởng gì trước đó):** bỏ khóa `ITSAppUsesNonExemptEncryption`
-khỏi `Info.plist` (iOS + macOS) và sửa kiểm ở `apple.yml`, để App Store Connect hỏi ở bản dựng đầu; trả lời đúng thực tế
+khỏi `Info.plist` (iOS + macOS) và sửa kiểm ở `ios.yml`, để App Store Connect hỏi ở bản dựng đầu; trả lời đúng thực tế
 ("dùng thuật toán mã hóa chuẩn thay cho/bổ sung mã hóa của hệ điều hành"), làm theo hộp thoại (tải tài liệu nếu được yêu
 cầu), rồi đặt khóa + `ITSEncryptionExportComplianceCode` theo kết quả. Nếu phải nộp báo cáo cho cơ quan Mỹ: 👤 quyết.
 
@@ -108,7 +107,7 @@ giới hạn, không nội dung do người dùng tạo công khai - tệp chỉ
 
 - iPhone 6,9" (1320 x 2868) bắt buộc; 6,5" tùy hệ thống yêu cầu ngày nộp. Ứng dụng hỗ trợ cả iPad
   (`TARGETED_DEVICE_FAMILY = "1,2"`) => BẮT BUỘC thêm ảnh iPad 13" (2064 x 2752); chụp trên Simulator iPad Pro 13".
-- Nguồn ảnh: phase T8 (ảnh không dữ liệu thật) + ảnh chụp Simulator iPhone Pro Max và iPad Pro 13" của `apple.yml`
+- Nguồn ảnh: phase T8 (ảnh không dữ liệu thật) + ảnh chụp Simulator iPhone Pro Max và iPad Pro 13" (job chụp iPad đã gỡ cùng `apple.yml`, cần dựng lại ở IOS2)
   (`ios-simulator-screenshot`: `ios-simulator.png`, `ipad-13.png` - job đỏ nếu ảnh iPad không đúng cỡ 13"). Lưu bộ chọn lọc ở `assets/store/ios/`.
 - Nội dung 5 ảnh: (1) danh sách thiết bị ở gần, (2) chọn tệp gửi, (3) nhận tệp + PIN, (4) lịch sử, (5) cài đặt ngôn ngữ/
   giao diện. Chữ chú thích vi + en.

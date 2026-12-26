@@ -3,6 +3,8 @@ import Flutter
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
+  /// Phía Dart báo qua kênh, tính mọi lượt gửi và nhận (`foreground_service.dart`).
+  private var dangTruyen = false
   private var viecNen = UIBackgroundTaskIdentifier.invalid
 
   override func application(
@@ -16,11 +18,9 @@ import Flutter
   }
 
   /// Đang truyền tệp mà chuyển ứng dụng hay khoá màn hình: xin iOS thêm thời gian (khoảng 30 giây) để truyền nốt.
-  /// Màn tiến trình giữ màn hình sáng trong lúc truyền, nên dùng luôn cờ đó.
   @objc private func xinChayNen() {
-    let app = UIApplication.shared
-    guard app.isIdleTimerDisabled, viecNen == .invalid else { return }
-    viecNen = app.beginBackgroundTask(withName: "Truyền tệp") { [weak self] in self?.thoiChayNen() }
+    guard dangTruyen, viecNen == .invalid else { return }
+    viecNen = UIApplication.shared.beginBackgroundTask(withName: "Truyền tệp") { [weak self] in self?.thoiChayNen() }
   }
 
   @objc private func thoiChayNen() {
@@ -34,10 +34,16 @@ import Flutter
         name: "ios-delegate-channel",
         binaryMessenger: engineBridge.applicationRegistrar.messenger()
     )
-    channel.setMethodCallHandler { (call: FlutterMethodCall, result: @escaping FlutterResult) in
-        if call.method == "isReduceMotionEnabled" {
+    channel.setMethodCallHandler { [weak self] (call: FlutterMethodCall, result: @escaping FlutterResult) in
+        switch call.method {
+        case "isReduceMotionEnabled":
           result(UIAccessibility.isReduceMotionEnabled)
-        } else {
+        case "setTransferring":
+          let dang = call.arguments as? Bool ?? false
+          self?.dangTruyen = dang
+          if !dang { self?.thoiChayNen() }
+          result(nil)
+        default:
           result(FlutterMethodNotImplemented)
         }
     }
