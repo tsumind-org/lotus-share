@@ -34,6 +34,17 @@
       bản mới, mã băm khớp. `pkg.tsumind.com` có bản mới (run 51784583906, cài thử 8/8 hệ). #245 nâng hai bản kê, đã kiểm trên
       `lotus.tsumind.com` và `lotus.tsudev.com`; bản kê chung đã nâng github + scoop. Phiếu WEB-0053 gửi website chính.
 - [ ] Báo nhầm antivirus 26.12.2502: ĐÃ NỘP cả ba hãng 25/12 (`docs/store/antivirus.md`). Còn: quét lại VirusTotal từ 28/12, ghi ngày gỡ; hãng nào chưa gỡ thì nộp lại.
+- [ ] **ĐANG PHÁT HÀNH 26.12.2701 (bản cầu nối Android)**. #255, #256 đã gộp, `main` = `6fcb5824`. Làm lần lượt:
+      1. Từ 0 giờ 27/12 (số `2701` theo ngày gắn thẻ; sang ngày khác thì đổi số bằng PR), CI của `6fcb5824` xanh: `git tag -a v26.12.2701 6fcb5824 -m "Lotus Share
+         26.12.2701"` rồi đẩy thẻ. KHÔNG gộp #254 trước khi thẻ dựng xong.
+      2. 👤 duyệt hai lần ở run của thẻ: `ky-android` ngay đầu, `release` khi dựng xong.
+      3. Kiểm bản nháp: SHA256SUMS, chứng thực SLSA, mô tả gói, chứng thư APK phải là khoá CŨ `ad1be603…`, `versionCode` 261227010-013; VirusTotal có thể báo nhầm.
+      4. 👤 thử nháp trên Windows + Android thật: cập nhật một chạm từ 26.12.2502 (điền `relaunch.device_check` ở `app-integrity.json`), đổi danh sách mạng/cổng/tên,
+         tắt bật máy chủ, đổi Wi-Fi, gửi nhận hai chiều, mở lại từ khay. Đạt mới 👤 Publish.
+      5. Ngay sau Publish: `gh workflow run website-deploy.yml --ref main`. Khi Scoop + `pkg.tsumind.com` có 2701 mới gộp PR nâng `phien-ban-v2.json` và
+         `phien-ban.json`, chụp lại `ban-quyen.json`, gửi phiếu WEB cho website chính.
+      6. Sau đó: 👤 chạy `./tools/day-khoa-ky-android.sh` (khoá mới CHƯA nạp vào `release`), rồi #254 kèm Android B (PLAN TM7b).
+      Lưu ý: token `gh` được làm mới giữa chừng nên lệnh `--watch` dài có thể dừng với kết quả trống; đọc lại, đừng coi là đạt. Gộp PR STATE này SAU khi đã gắn thẻ.
 - [ ] **Khoá ký Android mới (ADR-0008, chủ dự án duyệt 26/12)**. Đã tạo khoá 26/12; #255 đã gộp (app ghim khoá theo tên gói); bản cầu nối là 26.12.2701.
       Thử máy ảo Android 14 + 16 với hai khoá: các ca của ứng dụng đạt (run 51964802617, 51968797102; kịch bản ở commit `d27e2731`; hộp thoại xin quyền
       có thể mất hơn 40 giây trên máy ảo, kịch bản chờ 60 giây). Bản sao mã hoá
