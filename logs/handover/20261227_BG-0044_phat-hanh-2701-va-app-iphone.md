@@ -56,3 +56,11 @@ Phiếu đã gửi bộ quy ước, chờ trả lời: HD-0289 (lịch iOS, các
 - VirusTotal (run 51979284519): job đỏ vì đúng một tệp, bộ cài Windows x64, bị 1 engine gắn cờ (26.12.2502 là 3/74). Các tệp khác không bị báo lỗi. Bản vẫn
   ở dạng nháp. Báo cáo: https://www.virustotal.com/gui/file/273f4c20729bc6f99d611213f5599e547af5d6abf32dec43bb54396c743411ed
   Việc còn: đọc tên engine, ghi `docs/store/antivirus.md`, nộp báo nhầm cho hãng đó; 👤 chủ dự án quyết Publish.
+
+## 6. Cập nhật 07:30 ngày 27/12/2026
+
+- Mục 3 và mục 4 điểm 1, 3, 5 ĐÃ XONG: #258 gộp ở `895f61ee`, WEB1 gộp ở #259. Việc IOS1 còn lại xem `docs/PLAN.md`.
+- `.ipa` để 👤 tự ký thử: artifact `ios-ipa-chua-ky` của run 52023325514 (giữ 14 ngày). Cần thử phần Chia sẻ và khoá màn hình lúc đang truyền, vì CI không thử được.
+- Job giả lập chạy trên `macos-26`: `macos-15` ba lần liền không được cấp máy.
+- `flutter test` trên máy `dell`: `export PATH=$HOME/.cache/lotus-gtk-sysroot/bin:$HOME/.local/share/flutter-sdk/bin:$PATH`, thêm `--no-pub`.
+- Còn chờ 👤: thử bản nháp 26.12.2701 rồi Publish (mục 2). Phiếu HD-0289 chưa được trả lời; HD-0290 cũng vậy.

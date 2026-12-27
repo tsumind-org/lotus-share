@@ -13,8 +13,11 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] **Phiên kế tiếp đọc `logs/handover/20261227_BG-0044_phat-hanh-2701-va-app-iphone.md` trước**: 26.12.2701 chờ 👤 thử nháp; app iPhone ở PR #258 (Phase IOS1,
-      IOS2 nằm trong PR đó); thứ tự việc ở mục 4 của phiếu. 27/12: cổng iOS xanh ở `600cba8f` (run 51992155227), app chạy được trên iPhone 8 giả lập iOS 16.
+- [ ] **Phiên kế tiếp đọc `logs/handover/20261227_BG-0044_phat-hanh-2701-va-app-iphone.md` mục 6 trước**: 26.12.2701 chờ 👤 thử nháp; làm tiếp Phase IOS1.
+- [x] **#258 đã gộp 27/12** (`895f61ee`): app iPhone gửi/nhận hai chiều đạt trên iPhone 8 (iOS 16) và iPhone mới nhất giả lập, phần Chia sẻ viết lại, xin chạy
+      nền khi đang truyền. Hai phần sau CHƯA thử trên máy thật. Kèm hai lỗi của mọi nền tảng, vào BẢN KẾ sau 26.12.2701: hộp "Mở tệp tin" hết giờ đóng nhầm màn vừa mở
+      (có thể huỷ lượt gửi, có từ các bản trước), cỡ chữ lớn đẩy nút khỏi màn Nhận.
+- [ ] Dependabot #62 (Pillow, GHSA-rr9w-vmjp-9cg9, mức trung bình): chỉ dùng ở `tools/`, không gọi `ImageMath`. 27/12 chưa có bản vá (mới nhất 13.0.0); có thì nâng ghim.
 - [x] **Phase WEB1 (27/12)**: trang Tải về hiện một nút đúng thiết bị, xem `docs/PLAN.md`. Bản phát hành không có gói Windows ARM nên máy đó nhận bộ cài x64.
 - [x] **ƯU TIÊN 1 - PHÁT HÀNH 26.12.2502 XONG 25/12/2026** (rà sâu 24/12: bản vá bảo mật chờ quá trần 24 giờ; gồm GHSA-hxmj mức cao ở #201). Đã gộp 24/12: #216
       Flutter 3.50.3 (Windows x64/ARM64, Linux x64/ARM64, CLI dựng được ở run 51564575498; job Android đỏ vì `ky-android` không nhận nhánh), #217.
