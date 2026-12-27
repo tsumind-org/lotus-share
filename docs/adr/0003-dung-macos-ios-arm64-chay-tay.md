@@ -1,6 +1,6 @@
 # ADR-0003 - Dừng dựng macOS/iOS trong CI, Windows ARM64 chỉ chạy tay
 
-- **Trạng thái**: ĐÃ CHẤP NHẬN - 08/12/2026
+- **Trạng thái**: ĐÃ CHẤP NHẬN - 08/12/2026. Phần iOS đã thay bằng [ADR-0009](0009-ios-song-song-tep-ipa.md) ngày 27/12/2026
 - **Gốc**: bộ quy ước ADR-0009 (thứ tự nền tảng, mục 2.2.1 + 2.4), phiếu `20261202-UT1`, `20261203-KN5R-lotus-share`; cổng
   `check-standards.sh` mục 5g + 5j (bộ quy ước `v13.62.0`)
 

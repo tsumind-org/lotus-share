@@ -20,6 +20,21 @@ void main() {
     }
     expect(completed, isTrue);
   });
+
+  test('dọn lượt chia sẻ cũ, giữ lượt vừa chép', () async {
+    final shared = Directory.systemTemp.createTempSync('chia-se');
+    addTearDown(() => shared.deleteSync(recursive: true));
+    final moi = Directory('${shared.path}/moi')..createSync();
+    File('${moi.path}/Ảnh.png').writeAsStringSync('x');
+
+    await clearSharedFolders(shared);
+    expect(File('${moi.path}/Ảnh.png').existsSync(), isTrue);
+
+    await clearSharedFolders(shared, minAge: const Duration(seconds: -5));
+    expect(shared.listSync(), isEmpty);
+
+    await clearSharedFolders(Directory('${shared.path}/khong-co'));
+  });
 }
 
 class _ControlledDirectory implements Directory {

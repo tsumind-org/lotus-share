@@ -253,6 +253,29 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 
 - [ ] Theo phiếu; MH1 cần 👤 cài `age`/`minisign` trước (không bao giờ xoay khoá ký)
 
+## Phase IOS1 - Hoàn thiện app iPhone bằng .ipa tự ký (ADR-0009, phiếu `HD-0289`)
+
+- [x] CI `ios.yml` (xanh ở run 51992155227): dựng `.ipa` không ký; chạy thử trên iPhone 8 + iOS 16 và iPhone mới nhất; mọi tệp chạy trong gói nhận iOS 16
+- [x] Chạy đúng khi không có quyền multicast: lỗi gửi chỉ ghi nhật ký, vẫn quét HTTP (`test_discovery_works_without_multicast`); máy thật thử ở mục 👤 dưới
+- [ ] (iPhone 8 đạt 27/12, run 52018757344; chờ iPhone mới nhất) Gửi/nhận hai chiều giữa app trên máy giả lập và `lotus-share-cli`, kiểm SHA-256; tự động trong CI
+- [x] Phần mở rộng Chia sẻ viết lại (`ShareViewController.swift`): chép xong mới đóng, giữ tên tiếng Việt, thiếu nhóm ứng dụng thì báo lời nhắn, cùng phiên bản với app; CI không thử được, 👤 thử trên máy thật
+- [x] Đang truyền (mọi lượt gửi và nhận) mà chuyển ứng dụng hoặc khoá màn hình thì xin thêm khoảng 30 giây chạy nền, chưa thử trên máy thật; thư viện Ảnh từ chối thì lưu vào Tệp
+- [ ] Rà tiếp phần chỉ iOS có: đổi Wi-Fi, quyền mạng nội bộ bị từ chối (iOS 14+ không báo cho app, cần lời hướng dẫn)
+- [ ] Giao diện trên màn 4,7 inch của iPhone 8: không tràn, không che nút, cỡ chữ lớn, sáng và tối
+- [ ] Cách báo bản mới trên iOS theo ADR-0009 mục 2 điểm 6, sau khi `HD-0289` được trả lời; bản kê thêm nền tảng `ios`
+- [ ] 👤 Thử trên iPhone thật, gồm một máy iPhone 8 hoặc máy chạy iOS 16: cài, gửi/nhận với Windows và Android, sau 7 ngày cài lại còn dữ liệu; ghi `logs/thu-thiet-bi/`
+- [x] Info.plist chỉ khai tiếng Việt
+- [ ] Rà `docs/store/app-store.md`, ảnh chụp, khai báo quyền riêng tư cho lần nộp đầu
+
+Nghiệm thu: CI xanh trên iPhone 8 giả lập và thử máy thật đạt. Không đăng `.ipa` lên website hay GitHub Release.
+
+## Phase IOS2 - Apple Developer, TestFlight, App Store (sau IOS1)
+
+- [ ] 👤 Đăng ký Apple Developer (99 USD/năm), xin quyền multicast ngay sau đó; theo `docs/vi/APPLE-IOS-MACOS.md` mục 4 (kiểm lại vì viết từ 11/2026)
+- [ ] Chốt bundle id trước lần nộp đầu (đổi được từ `com.tsudev.lotusshare` lúc này, sau đó thì không); 👤 chủ dự án xác nhận
+- [ ] Khôi phục job ký + tải lên TestFlight trong `release-lotus.yml` từ commit `2d0b1012`, chỉ phần iOS; chạy thật các script `scripts/apple/`
+- [ ] Thử TestFlight trên iPhone 8 và máy đời mới, có quyền multicast; nộp App Store; website hiện iPhone với nút App Store
+
 ## Phase WEB1 - Trang Tải về hiện trước bản đúng thiết bị (phiếu `HD-0290`)
 
 - [x] Hàm nhận diện dùng chung cho trang chủ và `/tai-ve/` (`website/public/theme.js`), chạy trong trình duyệt, không gửi dữ liệu; xử lý iPad, Windows ARM, trình duyệt trong Zalo/Facebook

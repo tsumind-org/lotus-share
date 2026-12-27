@@ -1,0 +1,172 @@
+# Dựng app iPhone không ký và chạy thử trên máy giả lập (docs/adr/0009-ios-song-song-tep-ipa.md).
+# Repo công khai nên phút macOS miễn phí. Không dùng secret nào ở đây.
+name: iOS
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'packages/**'
+      - 'cli/**'
+      - 'tools/thu_ios_gia_lap.py'
+      - 'Cargo.lock'
+      - 'rust-toolchain.toml'
+      - 'pubspec.lock'
+      - '.github/workflows/ios.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: '3.50.3'
+  FLUTTER_COMMIT: '493b58a7f990b9f69491a0116208c713946ece77'
+  BUNDLE_ID: 'com.tsudev.lotusshare'
+
+jobs:
+  ipa:
+    name: Tệp .ipa (không ký)
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - &flutter
+        name: Cài Flutter (ghim tag + commit)
+        run: |
+          set -euo pipefail
+          git clone --depth 1 -b "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$FLUTTER_COMMIT"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      # connectivity_plus dùng API của SDK 26.
+      - &xcode
+        name: Chọn Xcode 26
+        run: |
+          set -euo pipefail
+          xc="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1 || true)"
+          [[ -n "$xc" ]] || { echo "::error::Máy chạy không có Xcode 26"; ls -d /Applications/Xcode*.app; exit 1; }
+          sudo xcode-select -s "$xc/Contents/Developer"
+          xcodebuild -version
+      - name: Kiểm khai báo iOS
+        run: |
+          set -euo pipefail
+          plutil -lint app/ios/Runner/Runner.entitlements app/ios/Runner/Info.plist app/ios/Runner/PrivacyInfo.xcprivacy
+          pb() { /usr/libexec/PlistBuddy -c "Print :$1" "$2" 2>/dev/null; }
+          if pb aps-environment app/ios/Runner/Runner.entitlements >/dev/null; then
+            echo "::error::Còn aps-environment: ứng dụng không dùng thông báo đẩy"; exit 1
+          fi
+          for k in NSLocalNetworkUsageDescription NSPhotoLibraryUsageDescription NSPhotoLibraryAddUsageDescription; do
+            [[ -n "$(pb "$k" app/ios/Runner/Info.plist)" ]] || { echo "::error::Info.plist: $k rỗng"; exit 1; }
+          done
+          grep -q "PRODUCT_BUNDLE_IDENTIFIER = $BUNDLE_ID;" app/ios/Runner.xcodeproj/project.pbxproj
+      - name: Dựng bản release không ký
+        working-directory: app
+        run: |
+          set -euo pipefail
+          flutter config --no-analytics
+          flutter pub get
+          flutter build ios --release --no-codesign
+      - name: Kiểm gói và đóng .ipa
+        run: |
+          set -euo pipefail
+          app=app/build/ios/iphoneos/Runner.app
+          doc() { plutil -extract "$1" raw "$app/Info.plist"; }
+          [[ "$(doc CFBundleIdentifier)" == "$BUNDLE_ID" ]]
+          test -f "$app/PrivacyInfo.xcprivacy"
+          # App Store đòi phần mở rộng cùng phiên bản với app.
+          for k in CFBundleShortVersionString CFBundleVersion CFBundleDisplayName; do
+            chia="$(plutil -extract "$k" raw "$app/PlugIns/ShareExtension.appex/Info.plist")"
+            [[ "$chia" == "$(doc "$k")" ]] || { echo "::error::Phần mở rộng Chia sẻ lệch $k: $chia"; exit 1; }
+          done
+          [[ "$(plutil -extract NSLocalNetworkUsageDescription raw "$app/vi.lproj/InfoPlist.strings")" == *"mạng nội bộ"* ]]
+          # iPhone 8 dừng ở iOS 16: mọi tệp chạy trong gói phải là arm64 và nhận iOS 16.0 trở xuống.
+          python3 -I - "$app" <<'PY'
+          import pathlib, re, subprocess, sys
+          hong = []
+          dem = 0
+          for p in sorted(pathlib.Path(sys.argv[1]).rglob("*")):
+              if p.is_symlink() or not p.is_file() or p.read_bytes()[:4] not in (b"\xcf\xfa\xed\xfe", b"\xca\xfe\xba\xbe"):
+                  continue
+              dem += 1
+              arch = subprocess.run(["lipo", "-archs", str(p)], capture_output=True, text=True, check=True).stdout.split()
+              tai = subprocess.run(["otool", "-arch", "arm64", "-l", str(p)], capture_output=True, text=True).stdout
+              m = re.search(r"minos (\d+)\.(\d+)", tai) or re.search(r"LC_VERSION_MIN_IPHONEOS\n.*\n\s+version (\d+)\.(\d+)", tai)
+              muc = (int(m[1]), int(m[2])) if m else None
+              print(p.name, arch, muc)
+              if "arm64" not in arch or muc is None or muc > (16, 0):
+                  hong.append(p.name)
+          if hong or not dem:
+              sys.exit(f"::error::Không chạy được trên iPhone 8: {hong or 'không thấy tệp chạy nào'}")
+          PY
+          ver="$(doc CFBundleShortVersionString)"
+          mkdir -p dist/Payload && cp -R "$app" dist/Payload/
+          cd dist
+          zip -qry "lotus-share_${ver}_ios-arm64-chua-ky.ipa" Payload && rm -rf Payload
+          shasum -a 256 ./*.ipa | tee SHA256SUMS.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ios-ipa-chua-ky
+          path: dist/*
+          retention-days: 14
+          if-no-files-found: error
+
+  gia-lap:
+    name: Chạy thử iPhone 8 (iOS 16) và iPhone mới nhất
+    # macos-15 hay hết máy: 27/12 ba lần liền job bị huỷ vì không được cấp máy.
+    runs-on: macos-26
+    timeout-minutes: 75
+    env:
+      IOS_CU: '16.4'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - *flutter
+      - *xcode
+      # Tải iOS 16 trong lúc dựng app để hai việc chạy song song.
+      - name: Dựng bản giả lập và CLI, tải iOS 16
+        run: |
+          set -euo pipefail
+          # Dịch vụ giả lập phải chạy trước, không thì xcodebuild báo "Unable to connect to simulator".
+          sudo xcodebuild -runFirstLaunch
+          xcrun simctl list runtimes
+          (for lan in 1 2 3; do
+             xcodebuild -downloadPlatform iOS -buildVersion "$IOS_CU" && exit 0
+             sleep 20; xcrun simctl list runtimes
+           done; exit 1) > "$RUNNER_TEMP/tai-ios.log" 2>&1 & tai=$!
+          (cd app && flutter config --no-analytics && flutter pub get && flutter build ios --simulator --debug -t thu/gui_nhan.dart)
+          cargo build --package localsend-cli
+          # Tải hỏng thì vẫn thử iPhone mới nhất; bước iPhone 8 sẽ báo đỏ.
+          wait "$tai" || { tr '\r' '\n' < "$RUNNER_TEMP/tai-ios.log" | tail -30; echo "::warning::Không tải được iOS $IOS_CU"; }
+      - name: Tạo máy giả lập
+        run: |
+          set -euo pipefail
+          moi="$(xcrun simctl list devices available -j | python3 -I -c '
+          import json, sys
+          d = json.load(sys.stdin)["devices"]
+          ios = sorted((k for k in d if "iOS-" in k), key=lambda k: [int(x) for x in k.rsplit("iOS-", 1)[1].split("-")])
+          print(next(m["udid"] for k in reversed(ios) for m in d[k] if m["name"].startswith("iPhone")))')"
+          echo "MOI=$moi" >> "$GITHUB_ENV"
+          cu="$(xcrun simctl create thu-iphone-8 com.apple.CoreSimulator.SimDeviceType.iPhone-8 "com.apple.CoreSimulator.SimRuntime.iOS-${IOS_CU//./-}")" || cu=""
+          echo "CU=$cu" >> "$GITHUB_ENV"
+          xcrun simctl list devices | grep -F -e "thu-iphone-8" -e "$moi"
+      - name: iPhone 8, iOS 16
+        run: |
+          [[ -n "$CU" ]] || { echo "::error::Không tạo được iPhone 8 giả lập với iOS $IOS_CU"; exit 1; }
+          python3 -I tools/thu_ios_gia_lap.py "$CU" app/build/ios/iphonesimulator/Runner.app target/debug/lotus-share-cli shots/iphone-8-ios-16
+      - name: iPhone mới nhất
+        if: ${{ !cancelled() && env.MOI != '' }}
+        run: python3 -I tools/thu_ios_gia_lap.py "$MOI" app/build/ios/iphonesimulator/Runner.app target/debug/lotus-share-cli shots/iphone-moi-nhat
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ios-gia-lap
+          path: shots/
+          retention-days: 14
+          if-no-files-found: ignore

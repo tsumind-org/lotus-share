@@ -18,6 +18,7 @@ import 'package:localsend_app/widget/column_list_view.dart';
 import 'package:localsend_app/widget/custom_icon_button.dart';
 import 'package:localsend_app/widget/lotus_logo_halo.dart';
 import 'package:localsend_app/widget/lotus_share_logo.dart';
+import 'package:localsend_app/widget/one_line_text.dart';
 import 'package:localsend_app/widget/responsive_list_view.dart';
 import 'package:localsend_isolates/util/sleep.dart';
 import 'package:refena_flutter/addons.dart';
@@ -92,10 +93,7 @@ class _ReceiveTabState extends State<ReceiveTab> {
                             },
                           ),
                         ),
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(serverState?.alias ?? alias, style: displayTextStyle(fontSize: 48, weight: 600)),
-                        ),
+                        OneLineText(serverState?.alias ?? alias, style: displayTextStyle(fontSize: 48, weight: 600)),
                         InitialFadeTransition(
                           duration: const Duration(milliseconds: 300),
                           delay: const Duration(milliseconds: 500),
