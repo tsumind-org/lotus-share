@@ -263,10 +263,12 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 - [x] Đổi Wi-Fi và quay lại từ nền: rà mã 29/12, app kiểm lại cổng nhận, mở lại multicast, lấy lại IP mỗi lần quay lại; mạng đổi thì quét lại, cùng mạng thì không (có nút Làm mới)
 - [x] Quyền Mạng cục bộ bị từ chối (`local_network_guard.dart`): dò bằng `NWBrowser`, bị chặn thì hướng dẫn mở Cài đặt; vừa được cho phép thì quét lại; thêm mục ở Khắc phục sự cố.
       Máy giả lập không chặn quyền này nên 👤 thử trên máy thật
-- [ ] Giao diện trên màn 4,7 inch của iPhone 8: không tràn, không che nút, cỡ chữ lớn, sáng và tối. Đã xem Nhận, Gửi, đầu trang Cài đặt (27/12); còn phần dưới Cài đặt, Lịch sử, Giới thiệu, màn truyền tệp
+- [x] Giao diện trên màn 4,7 inch của iPhone 8: không tràn, không che nút, cỡ chữ lớn, sáng và tối. Đã xem ảnh mọi màn 29/12 (run 52401879758); CI đỏ khi có màn tràn
 - [x] Cách báo bản mới trên iOS, phía app (`HD-0289` đã trả lời 28/12, `.standards/docs/APP_INTEGRITY.md` mục 2.2.2), đọc kênh `appstore`: có `latest` mới hơn thì nhắc, đóng được, tối đa một lần mỗi ngày,
       nút Cập nhật mở App Store; bản đang chạy dưới `min` mới khoá; bản kê không có `min` thì chỉ nhắc. Test đủ ba ca. Máy chủ bản kê chưa hỗ trợ `min`, phải có trước lần phát hành iOS đầu
-- [ ] 👤 Thử trên iPhone thật, gồm một máy iPhone 8 hoặc máy chạy iOS 16: cài, gửi/nhận với Windows và Android, sau 7 ngày cài lại còn dữ liệu; ghi `logs/thu-thiet-bi/`
+- [ ] 👤 Thử trên iPhone thật, gồm một máy iPhone 8 hoặc máy chạy iOS 16: cài, gửi/nhận với Windows và Android, sau 7 ngày cài lại còn dữ liệu; ghi `logs/thu-thiet-bi/`.
+      Thử thêm: từ chối quyền Mạng cục bộ lúc mới mở (phải có hướng dẫn, bật lại trong Cài đặt rồi quay lại thì tự thấy máy), nút Chia sẻ, khoá màn hình khi đang truyền,
+      để màn nhận xong còn mở rồi cho máy khác gửi tiếp (phải hỏi nhận bình thường)
 - [x] Info.plist chỉ khai tiếng Việt
 - [x] Rà `docs/store/app-store.md` và khai báo quyền riêng tư (29/12). Ảnh cửa hàng chụp ở IOS2, sau khi chốt bundle id
 
