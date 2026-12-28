@@ -36,7 +36,11 @@ Future<void> main(List<String> args) async {
   // Tràn khung và lỗi dựng giao diện chỉ hiện ở console, phép thử phải thấy được.
   final cu = FlutterError.onError;
   FlutterError.onError = (chiTiet) {
-    loi.writeAsStringSync('${chiTiet.exceptionAsString()}\n${chiTiet.context ?? ''}\n', mode: FileMode.append, flush: true);
+    loi.writeAsStringSync(
+      '${chiTiet.exceptionAsString()}\n${chiTiet.context ?? ''}\n${chiTiet.stack.toString().split('\n').take(6).join('\n')}\n',
+      mode: FileMode.append,
+      flush: true,
+    );
     cu?.call(chiTiet);
   };
 

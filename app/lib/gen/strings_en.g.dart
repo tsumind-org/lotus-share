@@ -601,7 +601,7 @@ class Translations$aboutPage$en {
 
   List<String> get description => [
     'Lotus Share is a free, open-source app that allows you to securely share files and messages with nearby devices over your local network without needing an internet connection.',
-    'This app is available on Android, iOS, macOS, Windows and Linux. You can find all download options on the official homepage.',
+    'This app is available for computers and phones. You can find all download options on the official homepage.',
   ];
 
   /// en: 'Author'

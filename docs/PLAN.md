@@ -268,7 +268,7 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
       nút Cập nhật mở App Store; bản đang chạy dưới `min` mới khoá; bản kê không có `min` thì chỉ nhắc. Test đủ ba ca. Máy chủ bản kê chưa hỗ trợ `min`, phải có trước lần phát hành iOS đầu
 - [ ] 👤 Thử trên iPhone thật, gồm một máy iPhone 8 hoặc máy chạy iOS 16: cài, gửi/nhận với Windows và Android, sau 7 ngày cài lại còn dữ liệu; ghi `logs/thu-thiet-bi/`
 - [x] Info.plist chỉ khai tiếng Việt
-- [ ] Rà `docs/store/app-store.md`, ảnh chụp, khai báo quyền riêng tư cho lần nộp đầu
+- [x] Rà `docs/store/app-store.md` và khai báo quyền riêng tư (29/12). Ảnh cửa hàng chụp ở IOS2, sau khi chốt bundle id
 
 Nghiệm thu: CI xanh trên iPhone 8 giả lập và thử máy thật đạt. Không đăng `.ipa` lên website hay GitHub Release.
 

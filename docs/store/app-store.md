@@ -10,11 +10,10 @@
 | Trường | Giá trị |
 | --- | --- |
 | Tên (Name, tối đa 30) | `Lotus Share` (nếu đã có người dùng: `Lotus Share - Gửi tệp`) |
-| Phụ đề vi (Subtitle, tối đa 30) | `Gửi tệp trong mạng nội bộ` |
-| Phụ đề en | `Share files on local network` |
+| Phụ đề (Subtitle, tối đa 30) | `Gửi tệp trong mạng nội bộ` |
 | Bundle ID | `com.tsudev.lotusshare` (+ `com.tsudev.lotusshare.ShareExtension`) |
 | SKU | `lotus-share-ios` |
-| Ngôn ngữ chính | Vietnamese; thêm bản địa hóa English (U.S.) cùng nội dung |
+| Ngôn ngữ chính | Vietnamese, chỉ một bản tiếng Việt (ADR-0021 của bộ quy ước) |
 | Danh mục | Chính: Utilities (Tiện ích); phụ: Productivity (Năng suất) |
 | Bản quyền | `2026 TsuMIND` |
 | URL hỗ trợ | `https://lotus.tsumind.com/huong-dan/` |
@@ -23,43 +22,29 @@
 
 ## 2. Mô tả
 
-**vi - Văn bản quảng bá (Promotional, tối đa 170):** Gửi ảnh, video, tài liệu giữa iPhone, máy tính và điện thoại
-Android trong cùng Wi-Fi - không cần Internet, không cần tài khoản.
+**Văn bản quảng bá (Promotional, tối đa 170):** Gửi ảnh, video, tài liệu giữa iPhone, máy tính và điện thoại khác trong cùng Wi-Fi. Không cần Internet, không cần tài khoản.
 
-**vi - Mô tả:**
+**Mô tả:**
 
 ```text
 Lotus Share gửi tệp và tin nhắn giữa các thiết bị trong cùng mạng Wi-Fi hoặc mạng LAN. Tệp đi thẳng từ máy này sang máy kia, không qua máy chủ, không cần Internet, không cần tạo tài khoản.
 
-- Gửi ảnh, video, tài liệu, thư mục và đoạn văn bản tới Windows, macOS, Linux, Android và iPhone khác đang chạy Lotus Share.
+- Gửi ảnh, video, tài liệu và đoạn văn bản tới máy tính, điện thoại, máy tính bảng khác đang chạy Lotus Share.
 - Tự tìm thấy thiết bị ở gần; có thể nhập địa chỉ IP khi mạng chặn tìm kiếm.
-- Kết nối được mã hóa HTTPS giữa hai thiết bị; có mã PIN cho người gửi lạ, chặn dò mã PIN.
-- Giao diện theo ngôn ngữ và chế độ sáng/tối của máy; hơn 60 ngôn ngữ, tiếng Việt đầy đủ.
+- Kết nối giữa hai thiết bị được mã hóa; có thể đặt mã PIN cho người gửi.
+- Giao diện sáng hoặc tối theo máy.
 - Không quảng cáo, không theo dõi, không thu thập dữ liệu.
+
+Hai thiết bị phải ở cùng mạng Wi-Fi và cùng mở Lotus Share.
 
 Lotus Share là phần mềm mã nguồn mở (Apache 2.0) của TsuMIND.
 ```
 
-**en - Promotional:** Send photos, videos and documents between iPhone, computers and Android phones on the same Wi-Fi -
-no Internet, no account.
+**Từ khóa (tối đa 100, phẩy không cách):** `gửi tệp,chia sẻ tệp,wifi,lan,truyền ảnh,chuyển ảnh,gửi video,không internet,máy tính,nội bộ`
 
-**en - Description:**
-
-```text
-Lotus Share sends files and messages between devices on the same Wi-Fi or LAN. Files go directly from one device to the other - no server, no Internet, no account.
-
-- Send photos, videos, documents, folders and text to Windows, macOS, Linux, Android and other iPhones running Lotus Share.
-- Finds nearby devices automatically; enter an IP address when the network blocks discovery.
-- HTTPS-encrypted connection between the two devices; PIN for unknown senders with brute-force protection.
-- Follows your system language and light/dark mode; 60+ languages.
-- No ads, no tracking, no data collection.
-
-Lotus Share is open-source software (Apache 2.0) by TsuMIND.
-```
-
-**Từ khóa vi (tối đa 100, phẩy không cách):** `gửi tệp,chia sẻ tệp,wifi,lan,airdrop,truyền ảnh,không internet,máy tính,android`
-**Keywords en:** `file transfer,share files,wifi,lan,send photos,offline,nearby,windows,android,local network`
-⚠ Không dùng nhãn hiệu người khác làm từ khóa nếu App Review từ chối (`airdrop`) - bỏ ngay khi bị nhắc.
+Không nêu tên nền tảng di động khác ("Android") ở tên, mô tả, từ khoá, ảnh, ghi chú phiên bản: Apple từ chối theo Guideline 2.3.10. Viết "điện thoại khác".
+Ngoại lệ là phần ghi chú cho người duyệt (mục 7). ⚠ Kiểm lại nguyên văn điều này lúc nộp, và rà cả chữ trong ứng dụng.
+Không dùng nhãn hiệu của người khác làm từ khoá (`airdrop`).
 
 Mô tả và ứng dụng không có lối góp tiền hay liên kết thanh toán (ADR-0047 bộ quy ước).
 Không nhắc tên sản phẩm/dự án khác (AGENTS.md B.5); thông báo bản quyền gốc chỉ ở Giới thiệu > Giấy phép.
@@ -67,11 +52,12 @@ Không nhắc tên sản phẩm/dự án khác (AGENTS.md B.5); thông báo bả
 ## 3. Quyền riêng tư (App Privacy)
 
 - Nhãn: **Data Not Collected** - ứng dụng không gửi dữ liệu về TsuMIND; mọi trao đổi đi thẳng giữa thiết bị trong mạng
-  nội bộ. Kiểm lại khi T7 thêm đăng nhập tài khoản TsuMIND / Pro (khi đó khai "Contact Info/User ID - App Functionality").
+  nội bộ. Ngoài mạng nội bộ,
+  ứng dụng chỉ tải bản kê phiên bản có chữ ký từ `tsumind.com`, không gửi mã cài đặt hay định danh (ADR-0008 của bộ quy ước).
 - Theo dõi (Tracking): Không. `PrivacyInfo.xcprivacy` khớp: `NSPrivacyTracking=false`, không loại dữ liệu thu thập.
-- Quyền xin (đều có chuỗi tiếng Việt trong `Info.plist`): Mạng cục bộ (tìm + kết nối thiết bị), Thư viện ảnh (chọn để
-  gửi / lưu tệp nhận), Vị trí khi dùng (iOS chỉ cho đọc tên Wi-Fi khi có quyền vị trí - ứng dụng không lấy tọa độ).
-  ⚠ Người duyệt hay hỏi quyền vị trí: trả lời đúng mục đích trên; nếu không cần hiện tên Wi-Fi thì cân nhắc bỏ quyền.
+- Quyền xin (chuỗi tiếng Việt trong `Info.plist`): Mạng cục bộ (tìm và kết nối thiết bị), Thư viện ảnh (chọn để gửi, lưu tệp nhận).
+- Ứng dụng KHÔNG xin quyền Vị trí. Hai chuỗi `NSLocation...` còn trong `Info.plist` vì thư viện `network_info_plus` có nhắc tới API vị trí, thiếu chuỗi thì
+  App Store Connect có thể trả bản dựng về. Người duyệt hỏi thì trả lời đúng như vậy.
 - Chuỗi xin quyền: chỉ tiếng Việt (ADR-0021 của bộ quy ước), ở `Info.plist` và `Runner/vi.lproj/InfoPlist.strings`, hai nơi phải trùng nhau;
   `ios.yml` kiểm có chuỗi trong gói.
 
@@ -105,18 +91,18 @@ giới hạn, không nội dung do người dùng tạo công khai - tệp chỉ
 
 ## 6. Ảnh và xem trước
 
-- iPhone 6,9" (1320 x 2868) bắt buộc; 6,5" tùy hệ thống yêu cầu ngày nộp. Ứng dụng hỗ trợ cả iPad
+- iPhone 6,9" (1320 x 2868) bắt buộc, cỡ nhỏ hơn hệ thống tự thu. PNG hoặc JPEG, không có kênh trong suốt. ⚠ Kiểm lại cỡ ảnh lúc nộp. Ứng dụng hỗ trợ cả iPad
   (`TARGETED_DEVICE_FAMILY = "1,2"`) => BẮT BUỘC thêm ảnh iPad 13" (2064 x 2752); chụp trên Simulator iPad Pro 13".
 - Nguồn ảnh: phase T8 (ảnh không dữ liệu thật) + ảnh chụp Simulator iPhone Pro Max và iPad Pro 13" (job chụp iPad đã gỡ cùng `apple.yml`, cần dựng lại ở IOS2)
   (`ios-simulator-screenshot`: `ios-simulator.png`, `ipad-13.png` - job đỏ nếu ảnh iPad không đúng cỡ 13"). Lưu bộ chọn lọc ở `assets/store/ios/`.
-- Nội dung 5 ảnh: (1) danh sách thiết bị ở gần, (2) chọn tệp gửi, (3) nhận tệp + PIN, (4) lịch sử, (5) cài đặt ngôn ngữ/
-  giao diện. Chữ chú thích vi + en.
+- Nội dung 5 ảnh: (1) danh sách thiết bị ở gần, (2) chọn tệp gửi, (3) nhận tệp + PIN, (4) lịch sử, (5) cài đặt giao
+  diện. Chữ chú thích tiếng Việt; ảnh không có tên hay biểu tượng nền tảng di động khác.
 
 ## 7. Thông tin cho người duyệt (App Review Information)
 
 - Đăng nhập: không cần tài khoản.
 - Ghi chú (en): `Lotus Share transfers files directly between devices on the same local network. To test, install Lotus
-  Share on a second device (free on Windows/macOS/Linux/Android at https://lotus.tsumind.com/tai-ve/), connect both to
+  Share on a second device (free on Windows/Linux/Android at https://lotus.tsumind.com/tai-ve/), connect both to
   the same Wi-Fi, open the app on both: devices appear automatically (multicast networking entitlement granted for
   com.tsudev.lotusshare). If discovery is blocked on your network, add the other device manually by its IP address (shown on its Receive tab).`
 - Liên hệ: 👤 điền họ tên, số điện thoại, email lúc nộp (không ghi vào repo công khai).
@@ -131,3 +117,4 @@ bước 5-6 của `APPLE-IOS-MACOS.md`. Chỉ gửi App Store sau khi TestFlight
 | Ngày | Ai | Đối chiếu gì | Thay đổi |
 | --- | --- | --- | --- |
 | 19/11/2026 | lotus-share-fc | Soạn từ STORE_SUBMISSION 4.3, PRODUCT_POLICY 2.1/3.3, Info.plist, PrivacyInfo | Bản đầu |
+| 29/12/2026 | agent | Info.plist, PrivacyInfo, mã xin quyền, ADR-0008 + ADR-0021 của bộ quy ước, Guideline 2.3.10, cỡ ảnh (qua kết quả tìm kiếm, chưa mở trang gốc) | Bỏ bản tiếng Anh, bỏ tên nền tảng di động khác và từ khoá `airdrop`, sửa mục quyền Vị trí |

@@ -524,7 +524,7 @@ class _Translations$aboutPage$vi extends Translations$aboutPage$en {
   @override
   List<String> get description => [
     'Lotus Share là ứng dụng miễn phí, mã nguồn mở giúp bạn chia sẻ tập tin và tin nhắn một cách an toàn với các thiết bị ở gần qua mạng nội bộ, không cần kết nối Internet.',
-    'Ứng dụng có cho Android, iOS, macOS, Windows và Linux. Mọi tùy chọn tải về có ở trang chủ chính thức.',
+    'Ứng dụng có cho cả máy tính và điện thoại. Mọi tùy chọn tải về có ở trang chủ chính thức.',
   ];
   @override
   String get author => 'Tác giả';

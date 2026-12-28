@@ -12,19 +12,24 @@ class CancelSessionDialog extends StatelessWidget {
     return CustomBottomSheet(
       title: t.dialogs.cancelSession.title,
       description: t.dialogs.cancelSession.content,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          TextButton(
-            onPressed: () => context.pop(false),
-            child: Text(t.general.continueStr),
-          ),
-          ElevatedButton.icon(
-            onPressed: () => context.pop(true),
-            icon: const Icon(Icons.close),
-            label: Text(t.general.cancel),
-          ),
-        ],
+      child: SizedBox(
+        width: double.infinity,
+        child: Wrap(
+          alignment: WrapAlignment.spaceEvenly,
+          spacing: 10,
+          runSpacing: 10,
+          children: [
+            TextButton(
+              onPressed: () => context.pop(false),
+              child: Text(t.general.continueStr),
+            ),
+            ElevatedButton.icon(
+              onPressed: () => context.pop(true),
+              icon: const Icon(Icons.close),
+              label: Text(t.general.cancel),
+            ),
+          ],
+        ),
       ),
     );
   }

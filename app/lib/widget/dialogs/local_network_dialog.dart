@@ -14,19 +14,24 @@ class LocalNetworkDialog extends StatelessWidget {
     return CustomBottomSheet(
       title: t.dialogs.localNetworkUnauthorized.title,
       description: checkPlatform([TargetPlatform.iOS]) ? t.lotus.localNetworkIos.denied : t.dialogs.localNetworkUnauthorized.description,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          TextButton(
-            onPressed: () => context.pop(),
-            child: Text(t.general.close),
-          ),
-          ElevatedButton.icon(
-            onPressed: () async => SystemSettings.app(),
-            icon: const Icon(Icons.settings),
-            label: Text(t.dialogs.localNetworkUnauthorized.gotoSettings),
-          ),
-        ],
+      child: SizedBox(
+        width: double.infinity,
+        child: Wrap(
+          alignment: WrapAlignment.spaceEvenly,
+          spacing: 10,
+          runSpacing: 10,
+          children: [
+            TextButton(
+              onPressed: () => context.pop(),
+              child: Text(t.general.close),
+            ),
+            ElevatedButton.icon(
+              onPressed: () async => SystemSettings.app(),
+              icon: const Icon(Icons.settings),
+              label: Text(t.dialogs.localNetworkUnauthorized.gotoSettings),
+            ),
+          ],
+        ),
       ),
     );
   }

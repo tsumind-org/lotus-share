@@ -14,12 +14,15 @@ class CustomBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return RouterinoBottomSheet(
-      title: title,
-      description: description,
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      borderRadius: 20,
-      child: child,
+    // Cỡ chữ lớn trên màn nhỏ: cuộn thay vì đẩy nút ra ngoài.
+    return SingleChildScrollView(
+      child: RouterinoBottomSheet(
+        title: title,
+        description: description,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        borderRadius: 20,
+        child: child,
+      ),
     );
   }
 }
