@@ -25,7 +25,7 @@ Giới hạn do Apple đặt ra, không sửa được bằng mã:
 5. Giai đoạn 2, khi app đạt nghiệm thu Phase IOS1: chủ dự án đăng ký Apple Developer, xin quyền multicast, thử qua TestFlight rồi phát hành ở App Store.
    Website chỉ hiện iPhone khi đã có kênh cài thật.
 6. Có bản mới trên iPhone: nhắc và mở App Store hoặc TestFlight. Chỉ khoá khi bản đang dùng dưới mức tối thiểu, vì iOS không cho app tự cài bản mới.
-   Điểm này chờ bộ quy ước đồng ý (`HD-0289`); tới lúc đó giữ luật chung.
+   Bộ quy ước đã đồng ý từ v13.177.0 (`HD-0289`, `APP_INTEGRITY.md` mục 2.2.2).
 
 ## 3. Hệ quả
 

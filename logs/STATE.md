@@ -17,7 +17,9 @@
 - [x] **#258 đã gộp 27/12** (`895f61ee`): app iPhone gửi/nhận hai chiều đạt trên iPhone 8 (iOS 16) và iPhone mới nhất giả lập, phần Chia sẻ viết lại, xin chạy
       nền khi đang truyền. Hai phần sau CHƯA thử trên máy thật. Kèm hai lỗi của mọi nền tảng, vào BẢN KẾ sau 26.12.2701: hộp "Mở tệp tin" hết giờ đóng nhầm màn vừa mở
       (có thể huỷ lượt gửi, có từ các bản trước), cỡ chữ lớn đẩy nút khỏi màn Nhận.
-- [ ] **HD-0294 (28/12, `logs/handover/20261228_HD-0294_ten-environment-va-tach-buoc-ky.md`)**: đã nâng bộ quy ước v13.178.0, sửa `scripts/deploy-website.sh` (KN-0090), ghi luật cập nhật
+- [ ] Trước 01/03/2027 (sau đó cổng 5v chặn gộp): `scripts/deploy-website.sh` và `scripts/nhap-token-cloudflare.sh` đổi từ đọc thẳng tệp token sang `tsu-kv` (`SECURITY_BASELINE.md` mục 12.7).
+      Cùng lúc cho `deploy-website.sh` chạy đúng khi gọi qua symlink hoặc khi máy đặt `CDPATH` (rà #261).
+- [ ] **HD-0294 (28/12, #261 đã gộp, `logs/handover/20261228_HD-0294_ten-environment-va-tach-buoc-ky.md`)**: đã nâng bộ quy ước v13.178.0, sửa `scripts/deploy-website.sh` (KN-0090), ghi luật cập nhật
       iOS vào Phase IOS1. Còn: đổi `ky-android` sang `release` theo ADR-0063 mục 2.3, CHỜ Publish 26.12.2701; làm bằng PR #254 và khoá mới (mục Khoá ký Android mới ở dưới).
 - [ ] Dependabot #62 (Pillow, GHSA-rr9w-vmjp-9cg9, mức trung bình): chỉ dùng ở `tools/`, không gọi `ImageMath`. 27/12 chưa có bản vá (mới nhất 13.0.0); có thì nâng ghim.
 - [x] **Phase WEB1 (27/12)**: trang Tải về hiện một nút đúng thiết bị, xem `docs/PLAN.md`. Bản phát hành không có gói Windows ARM nên máy đó nhận bộ cài x64.
