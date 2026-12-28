@@ -72,7 +72,7 @@ amd64), phụ thuộc Python ghim hash ở `support/build/appimage/requirements-
 
 | Thứ | Ở đâu | Ai giữ |
 | --- | --- | --- |
-| Khóa ký APK cũ, `com.tsudev.lotusshare` | CHỈ còn ở secret của Environment `ky-android` (chỉ `main` + thẻ `v*`): ký được, không tải về hay nạp lại được. Tệp gốc đã mất (ADR-0008) | MUST NOT xoá Environment này trước khi ứng dụng tên mới chạy ổn |
+| Khóa ký APK cũ, `com.tsudev.lotusshare` | CHỈ còn ở secret của Environment `ky-android` (chỉ `main` + thẻ `v*`): ký được, không tải về hay nạp lại được. Tệp gốc không còn trên máy `dell`, chưa tìm ra bản sao (ADR-0008) | MUST NOT xoá Environment này trước khi ứng dụng tên mới chạy ổn |
 | Khóa ký APK mới, `com.tsumind.lotusshare` (RSA 4096, PKCS12, hạn 30 năm) | `~/.config/lotus-share/keys/android-release-2026.p12`; mật khẩu ở NƠI KHÁC: `~/.config/tsumind/lotus-share-android-2026.env` (đều 0600, NGOÀI repo). Sao lưu mã hoá: OneDrive của chủ dự án, khôi phục theo ADR-0008 mục 3 | Chủ dự án: mất khóa = người dùng phải gỡ ứng dụng để cài bản sau |
 | Bản khóa mới cho CI | Secret `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` của Environment `release` | Nạp bằng `tools/day-khoa-ky-android.sh` trước khi gộp #254 (kiểm vân tay chứng thư trước khi nạp; mật khẩu qua stdin, không qua argv) |
 | Dấu vân tay chứng thư APK | Ghim trong workflow (`ANDROID_CERT_SHA256`) | Secret bị tráo thì phát hành dừng |
