@@ -262,7 +262,8 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 - [x] Đang truyền (mọi lượt gửi và nhận) mà chuyển ứng dụng hoặc khoá màn hình thì xin thêm khoảng 30 giây chạy nền, chưa thử trên máy thật; thư viện Ảnh từ chối thì lưu vào Tệp
 - [ ] Rà tiếp phần chỉ iOS có: đổi Wi-Fi, quyền mạng nội bộ bị từ chối (iOS 14+ không báo cho app, cần lời hướng dẫn)
 - [ ] Giao diện trên màn 4,7 inch của iPhone 8: không tràn, không che nút, cỡ chữ lớn, sáng và tối. Đã xem Nhận, Gửi, đầu trang Cài đặt (27/12); còn phần dưới Cài đặt, Lịch sử, Giới thiệu, màn truyền tệp
-- [ ] Cách báo bản mới trên iOS theo ADR-0009 mục 2 điểm 6, sau khi `HD-0289` được trả lời; bản kê thêm nền tảng `ios`
+- [ ] Cách báo bản mới trên iOS (`HD-0289` đã trả lời 28/12, `.standards/docs/APP_INTEGRITY.md` mục 2.2.2), đọc kênh `appstore`: có `latest` mới hơn thì nhắc, đóng được, tối đa một lần mỗi ngày,
+      nút Cập nhật mở App Store; bản đang chạy dưới `min` mới khoá; bản kê không có `min` thì chỉ nhắc. Test đủ ba ca. Máy chủ bản kê chưa hỗ trợ `min`, phải có trước lần phát hành iOS đầu
 - [ ] 👤 Thử trên iPhone thật, gồm một máy iPhone 8 hoặc máy chạy iOS 16: cài, gửi/nhận với Windows và Android, sau 7 ngày cài lại còn dữ liệu; ghi `logs/thu-thiet-bi/`
 - [x] Info.plist chỉ khai tiếng Việt
 - [ ] Rà `docs/store/app-store.md`, ảnh chụp, khai báo quyền riêng tư cho lần nộp đầu
