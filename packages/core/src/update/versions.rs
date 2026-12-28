@@ -27,6 +27,8 @@ const MAX_WINDOW_SECS: i64 = 7 * 24 * 60 * 60;
 const TIMEOUT: Duration = Duration::from_secs(5);
 /// Số mục `recent` tối đa được đếm.
 const MAX_RECENT: usize = 10;
+/// Kênh App Store: có bản mới chỉ nhắc, dưới `min` mới khoá (`APP_INTEGRITY.md` 2.2.2).
+const APP_STORE: &str = "appstore";
 
 /// Bản kê + chữ ký đúng từng byte đã nhận. Ai giữ cặp này cũng phải coi là CHƯA kiểm: [`evaluate`] kiểm lại mỗi lần đọc.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -44,6 +46,8 @@ pub struct Status {
     pub latest: String,
     /// Số bản phát hành mới hơn bản đang chạy; `0` = đang là bản mới nhất. Bản kê thiếu `recent` mà đang cũ ⇒ `1`.
     pub behind: u32,
+    /// Bản đang chạy phải khoá. Mọi kênh: khi có bản mới; riêng `appstore`: khi thấp hơn `min` của kênh.
+    pub must_update: bool,
 }
 
 #[derive(Deserialize)]
@@ -68,6 +72,7 @@ fn open(m: &SignedManifest, keys: &[PinnedKey]) -> Option<Envelope> {
 
 fn status(e: &Envelope, channel: &str, platform: &str, current: &str) -> Option<Status> {
     let current = Version::parse(current)?;
+    let app_store = channel == APP_STORE;
     let channel = e.products.get(PRODUCT)?.get("channels")?.get(channel)?;
     // Có mục nền tảng thì chỉ đọc mục đó: `latest` cấp kênh có thể thuộc nền tảng khác (2.1.1).
     let entry = match channel.get("platforms").and_then(|p| p.get(platform)) {
@@ -92,9 +97,20 @@ fn status(e: &Envelope, channel: &str, platform: &str, current: &str) -> Option<
         newer.dedup();
         u32::try_from(newer.len()).unwrap_or(u32::MAX).max(1)
     };
+    let must_update = if app_store {
+        // `min` cao hơn `latest` là khai nhầm: khoá thì người dùng không có bản nào để lên.
+        entry
+            .get("min")
+            .and_then(Value::as_str)
+            .and_then(Version::parse)
+            .is_some_and(|min| min <= newest && current < min)
+    } else {
+        newest > current
+    };
     Some(Status {
         latest: latest.to_owned(),
         behind,
+        must_update,
     })
 }
 

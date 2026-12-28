@@ -123,15 +123,24 @@ class RsVersionStatus {
   final String latest;
   final int behind;
 
+  /// Phải khoá; `false` mà `behind > 0` thì chỉ nhắc (App Store, APP_INTEGRITY.md 2.2.2).
+  final bool mustUpdate;
+
   const RsVersionStatus({
     required this.latest,
     required this.behind,
+    required this.mustUpdate,
   });
 
   @override
-  int get hashCode => latest.hashCode ^ behind.hashCode;
+  int get hashCode => latest.hashCode ^ behind.hashCode ^ mustUpdate.hashCode;
 
   @override
   bool operator ==(Object other) =>
-      identical(this, other) || other is RsVersionStatus && runtimeType == other.runtimeType && latest == other.latest && behind == other.behind;
+      identical(this, other) ||
+      other is RsVersionStatus &&
+          runtimeType == other.runtimeType &&
+          latest == other.latest &&
+          behind == other.behind &&
+          mustUpdate == other.mustUpdate;
 }

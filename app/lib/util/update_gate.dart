@@ -14,11 +14,13 @@ final _logger = Logger('UpdateGate');
 ///
 /// - Mở app: bản kê đã lưu cho biết có bản mới ⇒ khoá ngay, không chờ mạng; không thì tải bản kê mới.
 /// - Đang chạy: kiểm lại mỗi 6 giờ và khi quay lại sau ít nhất 30 phút ở nền.
+/// - iPhone (APP_INTEGRITY.md 2.2.2): có bản mới chỉ nhắc, tối đa một lần mỗi ngày; lõi Rust báo `mustUpdate` mới khoá.
 /// - Không biết (mất mạng, chữ ký sai, bản kê hết hạn) ⇒ không khoá.
 /// - Đang gửi/nhận tệp thì chờ truyền xong rồi mới khoá; trong lúc chờ không nhận phiên mới, và phiên kẹt không giữ cổng mở mãi.
 class UpdateGate {
   static const recheckInterval = Duration(hours: 6);
   static const backgroundThreshold = Duration(minutes: 30);
+  static const remindInterval = Duration(days: 1);
 
   final RsSignedManifest? Function() loadCached;
   final Future<void> Function(RsSignedManifest manifest) save;
@@ -31,6 +33,13 @@ class UpdateGate {
 
   /// Dừng chức năng và hiện modal khoá; gọi nhiều nhất một lần. Giá trị đổi khi bản kê mới hơn bản đệm được tải sau lúc khoá.
   final Future<void> Function(ValueListenable<String> latest) onLock;
+
+  /// Hiện lời nhắc đóng được: có bản mới nhưng chưa phải khoá.
+  final Future<void> Function(String latest) onRemind;
+
+  /// Lần nhắc gần nhất, còn lại sau khi đóng app.
+  final DateTime? Function() loadLastReminder;
+  final Future<void> Function(DateTime at) saveLastReminder;
 
   /// Dấu tiến độ của các phiên đang truyền, đổi khi có byte mới; `null` = không truyền gì.
   final Object? Function() transferProgress;
@@ -48,6 +57,9 @@ class UpdateGate {
     required this.onBadge,
     required this.onPendingLock,
     required this.onLock,
+    required this.onRemind,
+    required this.loadLastReminder,
+    required this.saveLastReminder,
     required this.transferProgress,
     this.transferPollInterval = const Duration(seconds: 2),
     this.transferStallLimit = const Duration(minutes: 5),
@@ -55,6 +67,8 @@ class UpdateGate {
   });
 
   ValueNotifier<String>? _latest;
+  String? _remind;
+  bool _reminding = false;
   bool _checking = false;
   DateTime? _lastCheck;
   DateTime? _hiddenAt;
@@ -116,6 +130,7 @@ class UpdateGate {
     if (_elapsed(_lastCheck, recheckInterval)) {
       await check();
     }
+    await _remindIfDue();
   }
 
   void onHidden() => _hiddenAt = now();
@@ -126,6 +141,7 @@ class UpdateGate {
     if (hiddenAt != null && _elapsed(hiddenAt, backgroundThreshold)) {
       await check();
     }
+    await _remindIfDue();
   }
 
   /// Đồng hồ bị chỉnh lùi thì coi như đã tới hạn, không chờ tới mốc cũ.
@@ -143,7 +159,8 @@ class UpdateGate {
       return;
     }
     // Quyết định khoá trước huy hiệu: lỗi vẽ huy hiệu không được làm mất modal.
-    if (status.behind > 0) {
+    _remind = status.behind > 0 && !status.mustUpdate ? status.latest : null;
+    if (status.mustUpdate) {
       final latest = _latest;
       if (latest != null) {
         latest.value = status.latest;
@@ -157,6 +174,30 @@ class UpdateGate {
     } catch (e) {
       _logger.warning('Could not show update badge', e);
     }
+    await _remindIfDue();
+  }
+
+  /// Đang truyền tệp thì để nhịp sau, không che màn hình truyền.
+  Future<void> _remindIfDue() async {
+    final latest = _remind;
+    if (latest == null || isLocked || _reminding || transferProgress() != null) {
+      return;
+    }
+    _reminding = true;
+    try {
+      if (!_elapsed(loadLastReminder(), remindInterval)) {
+        _reminding = false;
+        return;
+      }
+      await saveLastReminder(now());
+    } catch (e) {
+      // Không ghi được mốc: vẫn nhắc, [_reminding] giữ nguyên nên chỉ một lần trong lần mở này.
+      _logger.warning('Could not save reminder time', e);
+      unawaited(onRemind(latest));
+      return;
+    }
+    // Không chờ người dùng đóng: lượt kiểm phiên bản phải chạy tiếp.
+    unawaited(onRemind(latest).whenComplete(() => _reminding = false));
   }
 
   Future<void> _lock(ValueListenable<String> latest) async {

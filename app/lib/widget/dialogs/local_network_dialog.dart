@@ -1,6 +1,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:localsend_app/gen/strings.g.dart';
+import 'package:localsend_app/util/native/platform_check.dart';
 import 'package:localsend_app/widget/dialogs/custom_bottom_sheet.dart';
 import 'package:routerino/routerino.dart';
 import 'package:system_settings_2/system_settings_2.dart';
@@ -12,7 +13,7 @@ class LocalNetworkDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomBottomSheet(
       title: t.dialogs.localNetworkUnauthorized.title,
-      description: t.dialogs.localNetworkUnauthorized.description,
+      description: checkPlatform([TargetPlatform.iOS]) ? t.lotus.localNetworkIos.denied : t.dialogs.localNetworkUnauthorized.description,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [

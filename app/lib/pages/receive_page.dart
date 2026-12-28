@@ -18,6 +18,7 @@ import 'package:localsend_app/util/native/taskbar_helper.dart';
 import 'package:localsend_app/util/ui/snackbar.dart';
 import 'package:localsend_app/widget/device_bage.dart';
 import 'package:localsend_app/widget/dialogs/open_external_dialog.dart';
+import 'package:localsend_app/widget/fill_or_scroll.dart';
 import 'package:localsend_app/widget/responsive_list_view.dart';
 import 'package:localsend_isolates/model/device.dart';
 import 'package:localsend_isolates/model/dto/file_dto.dart';
@@ -113,161 +114,164 @@ class _ReceivePageState extends State<ReceivePage> with Refena {
                         child: Column(
                           children: [
                             Expanded(
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                children: [
-                                  Column(
-                                    children: [
-                                      if (vm.showSenderInfo && !smallUi)
-                                        Padding(
-                                          padding: const EdgeInsets.only(bottom: 10),
-                                          child: Icon(vm.sender.deviceType.icon, size: 64),
-                                        ),
-                                      Builder(
-                                        builder: (context) {
-                                          final alias = vm.senderName;
-                                          if (alias.isEmpty) {
-                                            return Text('', style: TextStyle(fontSize: smallUi ? 32 : 48));
-                                          }
-                                          return FittedBox(
-                                            child: Text(
-                                              alias,
-                                              style: TextStyle(fontSize: smallUi ? 32 : 48),
-                                              textAlign: TextAlign.center,
-                                            ),
-                                          );
-                                        },
-                                      ),
-                                      if (vm.showSenderInfo && vm.sender.deviceModel != null) ...[
-                                        const SizedBox(height: 10),
-                                        Center(
-                                          child: DeviceBadge(
-                                            backgroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
-                                            foregroundColor: Theme.of(context).colorScheme.onInverseSurface,
-                                            label: vm.sender.deviceModel!,
+                              child: FillOrScroll(
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    Column(
+                                      children: [
+                                        if (vm.showSenderInfo && !smallUi)
+                                          Padding(
+                                            padding: const EdgeInsets.only(bottom: 10),
+                                            child: Icon(vm.sender.deviceType.icon, size: 64),
                                           ),
+                                        Builder(
+                                          builder: (context) {
+                                            final alias = vm.senderName;
+                                            if (alias.isEmpty) {
+                                              return Text('', style: TextStyle(fontSize: smallUi ? 32 : 48));
+                                            }
+                                            return FittedBox(
+                                              child: Text(
+                                                alias,
+                                                style: TextStyle(fontSize: smallUi ? 32 : 48),
+                                                textAlign: TextAlign.center,
+                                              ),
+                                            );
+                                          },
                                         ),
+                                        if (vm.showSenderInfo && vm.sender.deviceModel != null) ...[
+                                          const SizedBox(height: 10),
+                                          Center(
+                                            child: DeviceBadge(
+                                              backgroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
+                                              foregroundColor: Theme.of(context).colorScheme.onInverseSurface,
+                                              label: vm.sender.deviceModel!,
+                                            ),
+                                          ),
+                                        ],
                                       ],
-                                    ],
-                                  ),
+                                    ),
 
-                                  Column(
-                                    children: [
-                                      Text(
-                                        vm.message != null
-                                            ? (vm.link != null ? t.receivePage.subTitleLink : t.receivePage.subTitleMessage)
-                                            : t.receivePage.subTitle(n: vm.files.length),
-                                        style: smallUi ? null : Theme.of(context).textTheme.titleLarge,
-                                        textAlign: TextAlign.center,
-                                      ),
-                                      if (vm.showSenderInfo && vm.message == null)
-                                        Padding(
-                                          padding: const EdgeInsets.only(top: 8),
-                                          child: Row(
-                                            mainAxisAlignment: MainAxisAlignment.center,
+                                    Column(
+                                      children: [
+                                        Text(
+                                          vm.message != null
+                                              ? (vm.link != null ? t.receivePage.subTitleLink : t.receivePage.subTitleMessage)
+                                              : t.receivePage.subTitle(n: vm.files.length),
+                                          style: smallUi ? null : Theme.of(context).textTheme.titleLarge,
+                                          textAlign: TextAlign.center,
+                                        ),
+                                        if (vm.showSenderInfo && vm.message == null)
+                                          Padding(
+                                            padding: const EdgeInsets.only(top: 8),
+                                            child: Wrap(
+                                              alignment: WrapAlignment.center,
+                                              children: [
+                                                TextButton.icon(
+                                                  onPressed: !vm.sender.https
+                                                      ? null
+                                                      : () async => await context.push(
+                                                          () => VerifyPage(
+                                                            fingerprint: CombinedFingerprint.load(context, vm.sender.fingerprint),
+                                                          ),
+                                                        ),
+                                                  style: TextButton.styleFrom(
+                                                    foregroundColor: Theme.of(context).colorScheme.onSurface,
+                                                  ),
+                                                  icon: Icon(Icons.verified_user),
+                                                  label: Text(t.verifyPage.title),
+                                                ),
+                                                TextButton.icon(
+                                                  style: TextButton.styleFrom(
+                                                    foregroundColor: Theme.of(context).colorScheme.onSurface,
+                                                  ),
+                                                  onPressed: () async {
+                                                    await context.push(() => ReceiveOptionsPage(vm));
+                                                  },
+                                                  icon: const Icon(Icons.settings),
+                                                  label: Text(t.receiveOptionsPage.title),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        if (vm.message != null)
+                                          Column(
+                                            crossAxisAlignment: CrossAxisAlignment.stretch,
                                             children: [
-                                              TextButton.icon(
-                                                onPressed: !vm.sender.https
-                                                    ? null
-                                                    : () async => await context.push(
+                                              Padding(
+                                                padding: const EdgeInsets.only(top: 20),
+                                                child: SizedBox(
+                                                  height: 100,
+                                                  child: Card(
+                                                    child: SingleChildScrollView(
+                                                      child: Padding(
+                                                        padding: const EdgeInsets.all(10),
+                                                        child: SelectableText(
+                                                          vm.message!,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                              const SizedBox(height: 10),
+                                              Wrap(
+                                                alignment: WrapAlignment.center,
+                                                spacing: 20,
+                                                runSpacing: 10,
+                                                children: [
+                                                  if (vm.showSenderInfo)
+                                                    ElevatedButton.icon(
+                                                      onPressed: () async => await context.push(
                                                         () => VerifyPage(
                                                           fingerprint: CombinedFingerprint.load(context, vm.sender.fingerprint),
                                                         ),
                                                       ),
-                                                style: TextButton.styleFrom(
-                                                  foregroundColor: Theme.of(context).colorScheme.onSurface,
-                                                ),
-                                                icon: Icon(Icons.verified_user),
-                                                label: Text(t.verifyPage.title),
-                                              ),
-                                              TextButton.icon(
-                                                style: TextButton.styleFrom(
-                                                  foregroundColor: Theme.of(context).colorScheme.onSurface,
-                                                ),
-                                                onPressed: () async {
-                                                  await context.push(() => ReceiveOptionsPage(vm));
-                                                },
-                                                icon: const Icon(Icons.settings),
-                                                label: Text(t.receiveOptionsPage.title),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      if (vm.message != null)
-                                        Column(
-                                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                                          children: [
-                                            Padding(
-                                              padding: const EdgeInsets.only(top: 20),
-                                              child: SizedBox(
-                                                height: 100,
-                                                child: Card(
-                                                  child: SingleChildScrollView(
-                                                    child: Padding(
-                                                      padding: const EdgeInsets.all(10),
-                                                      child: SelectableText(
-                                                        vm.message!,
-                                                      ),
+                                                      icon: Icon(Icons.verified_user),
+                                                      label: Text(t.verifyPage.title),
                                                     ),
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                            const SizedBox(height: 10),
-                                            Wrap(
-                                              alignment: WrapAlignment.center,
-                                              spacing: 20,
-                                              runSpacing: 10,
-                                              children: [
-                                                if (vm.showSenderInfo)
                                                   ElevatedButton.icon(
-                                                    onPressed: () async => await context.push(
-                                                      () => VerifyPage(
-                                                        fingerprint: CombinedFingerprint.load(context, vm.sender.fingerprint),
-                                                      ),
-                                                    ),
-                                                    icon: Icon(Icons.verified_user),
-                                                    label: Text(t.verifyPage.title),
-                                                  ),
-                                                ElevatedButton.icon(
-                                                  onPressed: () {
-                                                    unawaited(
-                                                      Clipboard.setData(ClipboardData(text: vm.message!)),
-                                                    );
-                                                    if (checkPlatformIsDesktop()) {
-                                                      context.showSnackBar(t.general.copiedToClipboard);
-                                                    }
-                                                    vm.onAccept();
-                                                    context.global.dispatch(NavigateAction.popUntil<WebSharePage>());
-                                                  },
-                                                  icon: Icon(Icons.copy),
-                                                  label: Text(t.general.copy),
-                                                ),
-                                                if (vm.link case final link?)
-                                                  ElevatedButton.icon(
-                                                    style: ElevatedButton.styleFrom(
-                                                      backgroundColor: Theme.of(context).colorScheme.primary,
-                                                      foregroundColor: Theme.of(context).colorScheme.onPrimary,
-                                                    ),
-                                                    onPressed: () async {
-                                                      if (!await openReceivedLink(context, link) || !context.mounted) {
-                                                        return;
+                                                    onPressed: () {
+                                                      unawaited(
+                                                        Clipboard.setData(ClipboardData(text: vm.message!)),
+                                                      );
+                                                      if (checkPlatformIsDesktop()) {
+                                                        context.showSnackBar(t.general.copiedToClipboard);
                                                       }
                                                       vm.onAccept();
                                                       context.global.dispatch(NavigateAction.popUntil<WebSharePage>());
                                                     },
-                                                    icon: Icon(Icons.open_in_new),
-                                                    label: Text(t.general.open),
+                                                    icon: Icon(Icons.copy),
+                                                    label: Text(t.general.copy),
                                                   ),
-                                              ],
-                                            ),
-                                          ],
-                                        ),
-                                    ],
-                                  ),
-                                ],
+                                                  if (vm.link case final link?)
+                                                    ElevatedButton.icon(
+                                                      style: ElevatedButton.styleFrom(
+                                                        backgroundColor: Theme.of(context).colorScheme.primary,
+                                                        foregroundColor: Theme.of(context).colorScheme.onPrimary,
+                                                      ),
+                                                      onPressed: () async {
+                                                        if (!await openReceivedLink(context, link) || !context.mounted) {
+                                                          return;
+                                                        }
+                                                        vm.onAccept();
+                                                        context.global.dispatch(NavigateAction.popUntil<WebSharePage>());
+                                                      },
+                                                      icon: Icon(Icons.open_in_new),
+                                                      label: Text(t.general.open),
+                                                    ),
+                                                ],
+                                              ),
+                                            ],
+                                          ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
+                            const SizedBox(height: 10),
                             _Actions(vm),
                           ],
                         ),
@@ -362,8 +366,10 @@ class _Actions extends StatelessWidget {
             }
             return KeyEventResult.ignored;
           },
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          child: Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 20,
+            runSpacing: 10,
             children: [
               ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
@@ -375,7 +381,6 @@ class _Actions extends StatelessWidget {
                 icon: const Icon(Icons.close),
                 label: Text(t.general.decline),
               ),
-              const SizedBox(width: 20),
               ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Theme.of(context).colorScheme.primary,

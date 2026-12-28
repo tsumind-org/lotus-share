@@ -102,6 +102,8 @@ const _versionManifestKey = 'ls_version_manifest';
 // lotus-share: màn hình đang mở lúc bấm Cập nhật ngay, dạng "<tab>|<build đích>" - lần mở đầu của bản mới mở lại đúng chỗ
 // (APP_INTEGRITY.md 2.7.2), rồi xoá.
 const _updateResumeKey = 'ls_update_resume';
+// iPhone: lần nhắc cập nhật gần nhất (mili giây UTC), tối đa một lần mỗi ngày (APP_INTEGRITY.md 2.2.2).
+const _updateReminderKey = 'ls_update_reminder';
 
 final persistenceProvider = Provider<PersistenceService>((ref) {
   throw Exception('persistenceProvider not initialized');
@@ -302,6 +304,15 @@ class PersistenceService {
   /// Một khoá cho cả cặp: ghi dở không để lại bản kê và chữ ký lệch nhau.
   Future<void> setVersionManifest(RsSignedManifest manifest) async {
     await _prefs.setStringList(_versionManifestKey, [manifest.body, manifest.sig]);
+  }
+
+  DateTime? getLastUpdateReminder() {
+    final value = _prefs.getInt(_updateReminderKey);
+    return value == null ? null : DateTime.fromMillisecondsSinceEpoch(value);
+  }
+
+  Future<void> setLastUpdateReminder(DateTime at) async {
+    await _prefs.setInt(_updateReminderKey, at.millisecondsSinceEpoch);
   }
 
   Future<void> setUpdateResume(String value) async {

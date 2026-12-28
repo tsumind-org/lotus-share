@@ -21,14 +21,22 @@ enum UpdateChannel {
   /// APK tải từ Release/website: tải + kiểm + `PackageInstaller`.
   androidApk,
 
+  /// iPhone, iPad: app không tự cài được, chỉ mở App Store (APP_INTEGRITY.md 2.2.2).
+  appStore,
+
   /// Bản theo máy, bản di động, bản tự dựng, nền tảng chưa hỗ trợ: chỉ Tải thủ công.
   manual;
 
-  /// Kênh trong bản kê phiên bản (APP_INTEGRITY.md 2.1). Scoop có mục riêng vì ra bản sau Release; mọi cách cài khác tải từ Release.
-  String get manifestChannel => this == scoop ? 'scoop' : 'github';
+  /// Kênh trong bản kê phiên bản (APP_INTEGRITY.md 2.1). Scoop và App Store có mục riêng vì ra bản sau Release; mọi cách cài khác tải
+  /// từ Release.
+  String get manifestChannel => switch (this) {
+    scoop => 'scoop',
+    appStore => 'appstore',
+    _ => 'github',
+  };
 
   /// Có nút Cập nhật ngay.
-  bool get isAutomatic => this != manual;
+  bool get isAutomatic => this != manual && this != appStore;
 
   /// Có bước tải gói trong app (Scoop tự tải).
   bool get downloads => this == innoUser || this == androidApk;
@@ -152,6 +160,9 @@ Future<UpdateEnvironment> detectUpdateEnvironment() async {
         return UpdateEnvironment.manual;
       }
       return UpdateEnvironment(channel: UpdateChannel.androidApk, target: (platform: 'android', arch: arch), cacheDir: dir);
+    }
+    if (Platform.isIOS) {
+      return const UpdateEnvironment(channel: UpdateChannel.appStore);
     }
   } catch (e) {
     _logger.warning('Could not detect update channel', e);

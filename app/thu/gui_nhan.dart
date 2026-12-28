@@ -3,10 +3,14 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/widgets.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart';
 import 'package:localsend_app/main.dart' as app;
+import 'package:localsend_app/pages/about/about_page.dart';
 import 'package:localsend_app/pages/home_page.dart';
 import 'package:localsend_app/pages/home_page_controller.dart';
+import 'package:localsend_app/pages/receive_history_page.dart';
+import 'package:localsend_app/pages/troubleshoot_page.dart';
 import 'package:localsend_app/provider/network/nearby_devices_provider.dart';
 import 'package:localsend_app/provider/network/scan_facade.dart';
 import 'package:localsend_app/provider/network/send_provider.dart';
@@ -14,6 +18,10 @@ import 'package:localsend_app/provider/network/server/server_provider.dart';
 import 'package:localsend_app/provider/selection/selected_sending_files_provider.dart';
 import 'package:localsend_app/provider/settings_provider.dart';
 import 'package:localsend_app/util/native/cross_file_converters.dart';
+import 'package:localsend_app/util/native/ios_channel.dart';
+import 'package:localsend_app/widget/dialogs/local_network_dialog.dart';
+import 'package:localsend_app/widget/dialogs/update_dialog.dart';
+import 'package:localsend_isolates/model/session_status.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:refena_flutter/refena_flutter.dart';
 import 'package:routerino/routerino.dart';
@@ -75,6 +83,48 @@ Future<String> _lam(String dong, String goc) async {
       Routerino.context.popUntilRoot();
       ref.redux(homePageControllerProvider).dispatch(ChangeTabAction(HomeTab.values.byName(phan.single)));
       return 'OK';
+    case 'trang':
+      final context = Routerino.context;
+      context.popUntilRoot();
+      switch (phan.single) {
+        case 'lich-su':
+          unawaited(context.push(() => const ReceiveHistoryPage()));
+        case 'gioi-thieu':
+          unawaited(context.push(() => const AboutPage()));
+        case 'khac-phuc':
+          unawaited(context.push(() => const TroubleshootPage()));
+        case 'nhac-cap-nhat':
+          unawaited(
+            showDialog<void>(
+              context: context,
+              builder: (_) => const UpdateReminderDialog(current: '26.12.2701', latest: '27.1.0501'),
+            ),
+          );
+        case 'chan-mang':
+          unawaited(context.pushBottomSheet(() => const LocalNetworkDialog()));
+        default:
+          throw ArgumentError(dong);
+      }
+      return 'OK';
+    case 'cuon':
+      // Trả "OK HET" khi đã tới cuối trang.
+      final cuon = _khungCuon();
+      if (cuon == null) {
+        return 'OK HET';
+      }
+      cuon.jumpTo((cuon.pixels + cuon.viewportDimension * 0.85).clamp(0, cuon.maxScrollExtent));
+      await WidgetsBinding.instance.endOfFrame;
+      return cuon.pixels >= cuon.maxScrollExtent ? 'OK HET' : 'OK';
+    case 'luu-nhanh':
+      await ref.notifier(settingsProvider).setQuickSave(phan.single == 'bat');
+      return 'OK';
+    case 'dang-hoi':
+      return ref.read(serverProvider)?.session?.status == SessionStatus.waiting ? 'OK CO' : 'OK CHUA';
+    case 'tu-choi':
+      ref.notifier(serverProvider).declineFileRequest();
+      return 'OK';
+    case 'quyen-mang':
+      return 'OK ${await isLocalNetworkDeniedIOS()}';
     case 'gui':
       final tenMay = phan.join(' ');
       final han = DateTime.now().add(const Duration(seconds: 90));
@@ -97,4 +147,24 @@ Future<String> _lam(String dong, String goc) async {
     default:
       throw ArgumentError(dong);
   }
+}
+
+/// Khung cuộn dọc cao nhất của trang đang hiện trên cùng.
+ScrollPosition? _khungCuon() {
+  ScrollPosition? tim;
+  void duyet(Element e) {
+    if (e is StatefulElement && e.state is ScrollableState) {
+      final viTri = (e.state as ScrollableState).position;
+      final hien = ModalRoute.of(e)?.isCurrent ?? false;
+      if (hien && TickerMode.valuesOf(e).enabled && viTri.axis == Axis.vertical && viTri.hasContentDimensions && viTri.maxScrollExtent > 0) {
+        if (tim == null || viTri.viewportDimension > tim!.viewportDimension) {
+          tim = viTri;
+        }
+      }
+    }
+    e.visitChildren(duyet);
+  }
+
+  WidgetsBinding.instance.rootElement!.visitChildren(duyet);
+  return tim;
 }

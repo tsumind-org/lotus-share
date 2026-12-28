@@ -74,6 +74,7 @@ void main() {
 
   test('kênh nào có nút Cập nhật ngay, kênh nào tự tải gói', () {
     expect(UpdateChannel.manual.isAutomatic, isFalse);
+    expect(UpdateChannel.appStore.isAutomatic, isFalse);
     expect(UpdateChannel.scoop.isAutomatic, isTrue);
     expect(UpdateChannel.scoop.downloads, isFalse);
     expect(UpdateChannel.innoUser.downloads, isTrue);

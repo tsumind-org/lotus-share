@@ -968,6 +968,7 @@ class Translations$lotus$en {
 
   late final Translations$lotus$updateRequired$en updateRequired = Translations$lotus$updateRequired$en.internal(_root);
   late final Translations$lotus$updateBadge$en updateBadge = Translations$lotus$updateBadge$en.internal(_root);
+  late final Translations$lotus$localNetworkIos$en localNetworkIos = Translations$lotus$localNetworkIos$en.internal(_root);
   late final Translations$lotus$updateAvailable$en updateAvailable = Translations$lotus$updateAvailable$en.internal(_root);
   late final Translations$lotus$updateFlow$en updateFlow = Translations$lotus$updateFlow$en.internal(_root);
   late final Translations$lotus$unofficial$en unofficial = Translations$lotus$unofficial$en.internal(_root);
@@ -1899,6 +1900,29 @@ class Translations$lotus$updateBadge$en {
   String get critical => 'Several versions behind - update now';
 }
 
+// Path: lotus.localNetworkIos
+class Translations$lotus$localNetworkIos$en {
+  Translations$lotus$localNetworkIos$en.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// en: 'iPhone is blocking Lotus Share on your Wi-Fi, so it cannot find devices or send and receive files. Open Settings, turn on Local Network for Lotus Share, then come back here.'
+  String get denied =>
+      'iPhone is blocking Lotus Share on your Wi-Fi, so it cannot find devices or send and receive files. Open Settings, turn on Local Network for Lotus Share, then come back here.';
+
+  /// en: 'iPhone cannot find any device and cannot send or receive files.'
+  String get symptom => 'iPhone cannot find any device and cannot send or receive files.';
+
+  /// en: 'Local Network access may be turned off. Open Settings, turn on Local Network for Lotus Share, then come back here. If it is already on, turn it off and on again, or restart your iPhone.'
+  String get solution =>
+      'Local Network access may be turned off. Open Settings, turn on Local Network for Lotus Share, then come back here. If it is already on, turn it off and on again, or restart your iPhone.';
+
+  /// en: 'Open Settings'
+  String get openSettings => 'Open Settings';
+}
+
 // Path: lotus.updateAvailable
 class Translations$lotus$updateAvailable$en {
   Translations$lotus$updateAvailable$en.internal(this._root);
@@ -1913,8 +1937,8 @@ class Translations$lotus$updateAvailable$en {
   /// en: 'You are using version {current}. The new version includes fixes and improvements.'
   String body({required Object current}) => 'You are using version ${current}. The new version includes fixes and improvements.';
 
-  /// en: 'Download'
-  String get download => 'Download';
+  /// en: 'Update'
+  String get update => 'Update';
 
   /// en: 'Later'
   String get later => 'Later';

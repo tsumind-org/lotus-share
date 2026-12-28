@@ -81,6 +81,13 @@ void main() {
     expect(receivedLink('xem https://example.com/'), isNull);
   });
 
+  test('trang App Store: chỉ dựng từ mã số', () {
+    expect(appStoreLink(id: '123456789').toString(), 'https://apps.apple.com/app/id123456789');
+    for (final id in ['', ' 1', '1/../x', '1?x=y', 'id1', '１２']) {
+      expect(appStoreLink(id: id), isNull, reason: id);
+    }
+  });
+
   test('nhật ký chỉ có scheme + host', () {
     expect(linkForLog('https://example.com/bi-mat?token=x'), 'https://example.com');
     expect(linkForLog('https://${'a' * 300}.com/').length, 100);
