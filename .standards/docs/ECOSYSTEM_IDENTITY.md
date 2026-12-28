@@ -1,4 +1,4 @@
-# NHẬN DIỆN HỆ SINH THÁI TSUMIND (v4.6.0)
+# NHẬN DIỆN HỆ SINH THÁI TSUMIND (v4.7.0)
 
 > `https://tsumind.com` là nhà chung của mọi dịch vụ, sản phẩm và công cụ trong hệ
 > sinh thái. Tài liệu này quy định mọi project **tự khai mình thuộc về đâu** như
@@ -110,6 +110,9 @@ Bản quyền:      Copyright (c) {năm} TsuMIND
 ```
 
 Cùng dòng bản quyền đó cho `LICENSE` và `NOTICE`. Trường tác giả, repo fork, ngoại lệ repo UBND: [ADR-0043](adr/0043-danh-tinh-chu-so-huu-va-dong-ban-quyen.md).
+
+Cùng một chủ thể ở mọi chỗ hiển thị (`MUST`, từ v4.7.0, [ADR-0062](adr/0062-khong-chu-dong-gui-ho-so-va-quyen-so-huu.md)): mô tả sản phẩm, trang giới thiệu, siêu dữ liệu, chân trang, hồ sơ cửa hàng
+đều ghi `TsuMIND`; repo UBND ghi `UBND xã Núi Cấm`.
 
 Hộp thoại **Giới thiệu** `MUST` có dấu hiệu, tên sản phẩm, chuỗi phiên bản theo
 [`VERSIONING.md`](VERSIONING.md), và liên kết mở được tới `https://tsumind.com`.
@@ -257,7 +260,8 @@ trên, chỉ các vai trò dưới đây khác:
 Ngôn ngữ thiết kế (tham khảo supabase.com, không chép logo/chữ/ảnh):
 
 - MỘT nền liền mạch từ đầu tới chân trang: không dải nền khác màu giữa các khối, không viền ngang cắt trang;
-  ranh giới là khoảng trống. Xanh chỉ ở điểm nhấn; một quầng xanh lơ **tĩnh** ở đỉnh trang, không chuyển động nền.
+  ranh giới là khoảng trống. Xanh chỉ ở điểm nhấn; một quầng xanh lơ **tĩnh** ở đỉnh trang, không chuyển động nền
+  (riêng `tsumind.com` có nền thiên hà: `DESIGN_SYSTEM.md` mục 1.2.4).
 - Đầu trang dính, kính mờ trên cùng màu nền + một đường hairline; bên phải nút phụ + nút chính cao 32px.
 - Nút chính: nền `primary` + viền `primary-hover`, bo 6px, chữ `font-medium` 14px; nút phụ: nền bề mặt + viền
   `border-control`. Từ ADR-0033 nút chính `SHOULD` dùng gradient cùng tông của `DESIGN_SYSTEM.md` mục 5.1; nền phẳng là dự phòng.

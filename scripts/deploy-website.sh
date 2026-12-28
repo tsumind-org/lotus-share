@@ -21,7 +21,8 @@
 #
 # CHÚ Ý: `wrangler deploy` đồng bộ ĐÈ custom domain theo `routes` trong website/wrangler.jsonc - host không khai bị GỠ.
 set -euo pipefail
-cd "$(git rev-parse --show-toplevel)"
+# Theo vị trí script, không theo thư mục đang đứng: chạy từ repo khác thì git trả gốc của repo đó (KN-0090).
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 CHI_KIEM=0
 for a in "$@"; do

@@ -1,9 +1,16 @@
-# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.56.0)
+# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.61.0)
 
 > Tài liệu này mô tả **cách vận hành một phiên làm việc** cho cả lập trình viên
 > và agent AI: mở phiên, khóa file, bàn giao, đóng phiên. Quy ước nội dung nằm ở
 > các tài liệu khác; đây là quy trình.
 >
+> **v2.61.0** (28/12/2026, bộ quy ước v13.177.0, [ADR-0062](adr/0062-khong-chu-dong-gui-ho-so-va-quyen-so-huu.md)): mục 6.9 - không chủ động gửi hồ sơ cho cơ quan nhà nước.
+> **v2.60.0** (28/12/2026, bộ quy ước v13.175.0, [ADR-0061](adr/0061-claude-md-di-cung-repo-bo-tang-owner.md)): mục 4.3 - ngưỡng nén theo từng mô hình, `CLAUDE.md` bắt buộc ở gốc repo; mục 4.1 - mô hình do chủ dự án chọn theo máy.
+> **v2.59.0** (27/12/2026, bộ quy ước v13.170.0): mục 4.3 - ngưỡng tự nén giảm từ 300K xuống 200K token.
+> **v2.58.0** (27/12/2026, bộ quy ước v13.168.0, [ADR-0059](adr/0059-kenh-phieu-chung-cho-moi-may.md)): mục 7.7 mới - kênh phiếu chung cho mọi máy bằng `tsu-kenh`.
+> **v2.57.0** (25/12/2026, bộ quy ước v13.160.0): mục 6.8 mới - cần chủ dự án duyệt, cấp quyền hay thao tác thì gửi liên kết mở thẳng tới chỗ bấm.
+> **v2.56.2** (25/12/2026, bộ quy ước v13.159.3): Dependabot không phản hồi thì mở PR riêng mang nguyên bản vá.
+> **v2.56.1** (25/12/2026, bộ quy ước v13.159.2): mục cập nhật nhánh PR - PR Dependabot chậm `main` thì nhờ bot dựng lại, không `update-branch`.
 > **v2.56.0** (25/12/2026, bộ quy ước v13.159.0, HD-0281): mục 4.5 mới - làm liên tục, đủ điều kiện thì làm ngay, không chờ ngày tự đặt; mục 4.2 điểm 2 và 4.3.1:
 > xong Phase hoặc ngữ cảnh đầy thì chốt vào tệp rồi làm tiếp, không dừng chờ `/clear`.
 > **v2.55.0** (25/12/2026, bộ quy ước v13.150.0, [ADR-0055](adr/0055-mot-repo-mot-may-co-phien-ghi.md), HD-0263): mục 2 kiểm bản cũ và máy khác trước khi sửa;
@@ -226,8 +233,8 @@ hiện hoặc từ chối có lý do, và ghi kết quả vào chính phiếu đ
 
 ### 4.1. Chọn mô hình theo độ khó (MUST - chủ dự án 26/11/2026)
 
-Máy phát triển chạy Claude Code với `opusplan`: **Plan Mode dùng Opus, thực thi dùng Sonnet**; subagent mặc định
-Sonnet. Mục tiêu: chi phí thấp nhất mà **không hạ chất lượng** - đúng mô hình cho đúng việc.
+Chủ dự án chọn mô hình cho từng máy. Mặc định khuyên dùng là `opusplan`: **Plan Mode dùng Opus, thực thi dùng
+Sonnet**, subagent mặc định Sonnet. Máy đặt Opus cho cả phiên thì bỏ qua các bước "lên Opus" dưới đây. Mục tiêu: chi phí thấp nhất mà **không hạ chất lượng** - đúng mô hình cho đúng việc.
 
 | Việc | Mô hình |
 | --- | --- |
@@ -275,9 +282,12 @@ Kế hoạch cũ dạng bảng hoặc emoji vẫn dùng được; khi sửa kế
 
 ### 4.3. Quản lý ngữ cảnh (MUST)
 
-- Ngưỡng tự nén của máy là **300K token** (`autoCompactWindow`), không phải cửa sổ 1M của mô hình: mỗi lượt gửi lại
-  toàn bộ ngữ cảnh, ngữ cảnh lớn nhân chi phí của mọi lượt sau và làm giảm mức tuân thủ quy ước. 300K = chi phí cố
-  định của phiên (prompt hệ thống, công cụ, `CLAUDE.md`/`AGENTS.md`, khoảng 30-60K) + đủ chỗ cho một Phase lớn.
+- Ngưỡng tự nén của máy là **200K token** (`autoCompactWindow`, chủ dự án 27/12/2026; trước đó 300K), không phải cửa sổ 1M của mô hình: mỗi lượt gửi lại
+  toàn bộ ngữ cảnh, ngữ cảnh lớn nhân chi phí của mọi lượt sau và làm giảm mức tuân thủ quy ước. 200K = chi phí cố
+  định của phiên (prompt hệ thống, công cụ, `CLAUDE.md`/`AGENTS.md`, khoảng 30-60K) + đủ chỗ cho một Phase; Phase lớn hơn thì chia mốc và chốt tệp.
+  Mỗi máy phải đặt khoá này trong cấu hình Claude Code; thiếu thì máy không tự nén ở mốc đó và status line ghi `chưa đặt autoCompactWindow`.
+  Ngưỡng đặt riêng cho một mô hình (`modelSettings`, do `/autocompact` ghi) thắng khoá chung; `auto` ở mô hình cửa sổ 1M là khoảng 400K, status line ghi
+  `mô hình này để auto`. `cai-may.sh --kiem` báo máy lệch; chủ dự án chạy `ap-mau-quyen.py --ghi` để đưa về 200K.
 - Status line hiện `ctx %` theo ngưỡng tự nén: **vàng >= 70%**, **đỏ >= 90%**, trên 100% = phiên mở trước khi đổi cấu hình. Vàng/đỏ giữa Phase: chốt tiến độ vào tệp
   rồi đề nghị `/compact giữ Phase <id>, tệp đang sửa, lỗi chưa xử lý`. Xong Phase: chủ dự án muốn tiết kiệm token thì `/clear`; không có thì agent làm tiếp, máy tự nén.
 - Việc không liên quan tới việc đang làm: chủ dự án nên `/clear` trước.
@@ -286,7 +296,8 @@ Kế hoạch cũ dạng bảng hoặc emoji vẫn dùng được; khi sửa kế
 - `CLAUDE.md`/`AGENTS.md` của repo nạp vào **mọi** lượt của **mọi** phiên: `SHOULD` dưới 200 dòng; phần chỉ cần cho
   một vùng mã chuyển sang `.claude/rules/*.md` có `paths:`, quy trình dùng thỉnh thoảng chuyển thành skill, ghi chú
   cho người bảo trì đặt trong `<!-- -->` (không tốn token).
-- `CLAUDE.md` có mục `# Compact instructions` nói rõ cần giữ gì khi nén.
+- Repo có `AGENTS.md` thì `MUST` có `CLAUDE.md` chứa dòng đứng riêng `@AGENTS.md` và mục `# Compact instructions` nói rõ cần giữ gì khi nén
+  (mẫu [`CLAUDE.downstream.md`](../templates/CLAUDE.downstream.md), ADR-0061).
 - **Tiết kiệm chỉ cắt lãng phí, không cắt mục tiêu**: `MUST NOT` bỏ bớt phạm vi, mục checklist, tiêu chí nghiệm thu,
   test, cổng kiểm hay bước bảo mật của task/Phase để đỡ token. Ngữ cảnh sắp đầy thì chốt tiến độ vào tệp rồi làm tiếp,
   không vội kết thúc Phase.
@@ -511,7 +522,7 @@ Mọi dự án trong hệ TsuMIND do chủ dự án xây dựng, sở hữu và 
   giữ tên `tsudev-tsudev`), force-push nhánh mặc định. Ruleset đòi review ⇒ để nguyên; không đủ rào chắn ADR-0005 ⇒ vào hàng đợi mục 6.2.
 - Từ ADR-0024 (05/12/2026) agent tự duyệt + gộp MỌI PR của máy qua `duyet-pr.py`, kể cả giấy phép/NOTICE/nhãn hiệu, dòng bản quyền,
   chính cổng bản quyền (`nguoi_duyet`), kênh ủng hộ, workflow, cổng: làn C (`--da-ra` + `--ra-doc-lap` opus), cổng `Bảo vệ bản quyền`
-  đỏ thì công cụ tự chạy lại và chỉ gộp khi xanh. Chỉ giữ 4 rào chắn ADR-0024 mục 2.1 (bí mật, khoá ký/updater, không vượt ruleset +
+  đỏ thì công cụ tự chạy lại và chỉ gộp khi xanh. Chỉ giữ 4 rào chắn ADR-0024 mục 2.1 (bí mật, thay khoá ký/updater (tạo, dùng: ADR-0060), không vượt ruleset +
   CI xanh, cảnh báo bảo mật sửa rồi mới đóng). Đổi LOẠI giấy phép/chủ sở hữu bản quyền vẫn hỏi trước (ADR-0018 lựa chọn quan trọng).
 - **Dependabot** (ADR-0024 mục 2.3, thay giới hạn vá/minor): `duyet-pr.py --gop --da-ra "<đã rà changelog + diff>"` duyệt + gộp thẳng
   PR bot khi mọi commit của `dependabot[bot]`; MAJOR (`0.x` đổi minor, PR nhóm) thêm `--ra-doc-lap`. Tiêu chí dưới đây vẫn là nội dung
@@ -530,7 +541,7 @@ Mọi dự án trong hệ TsuMIND do chủ dự án xây dựng, sở hữu và 
     `GH_TOKEN=$(gh auth token --user tsumind-dev) gh release create vX.Y.Z --repo <o/r> --title vX.Y.Z --notes-file <tệp>`.
   - Secret Worker: `npx wrangler secret bulk <tệp KEY=VALUE 600>` (giá trị không qua stdout/argv).
   - Bí mật từ kho (ADR-0007, `SECURITY_BASELINE` 12.7): `tsu-kv liet-ke` (chỉ tên) → `tsu-kv chay <bo> -- <lệnh>` (biến trong lệnh
-    viết `bash -c '...$BIEN...'` nháy đơn) hoặc `tsu-kv nap <bo>` khi công cụ cần tệp. Không `bws secret`/`bws run` trực tiếp.
+    viết `bash -c '...$BIEN...'` nháy đơn); công cụ cần tệp thì `tsu-kv chay <bo> --tep <BIEN> -- <lệnh>`. Không đọc thẳng tệp token (ADR-0058). Không `bws secret`/`bws run` trực tiếp.
   - Cấm cứng: `--admin`, gộp bằng tài khoản người duyệt, xoá/dời tag đã phát hành.
   - Quyền máy do CHỦ DỰ ÁN cấp bằng `scripts/cap-quyen-agent-may.py --ghi` (agent KHÔNG tự sửa `~/.claude/settings.json` - harness
     chặn "Undermining Oversight"). Thiếu quyền ⇒ ghi 👤 vào STATE, làm việc khác.
@@ -605,6 +616,10 @@ lên GitHub, và chỉ phê duyệt những yêu cầu đó; yêu cầu từ tà
      chạy `--ghi` (`quyen-guard.py` nhóm A chặn, ủy quyền bằng lời không mở được - HD-0002); chỉ chạy `--kiem` (chỉ đọc).
    - Cập nhật nhánh PR khi `main` đổi: `gh pr update-branch <n>` (phía máy chủ) hoặc `git merge --no-edit origin/main` rồi `git push`
      thường - KHÔNG rebase + `--force-with-lease`: bộ phân loại vẫn xét đẩy đè dù có quy tắc `allow` (`SECURITY_BASELINE.md` 12.9).
+   - PR **Dependabot** chậm `main`: `MUST NOT` `gh pr update-branch`, vì commit gộp mang tên tài khoản máy và `duyet-pr.py` từ chối (thoát 4). Bình luận
+     `@dependabot recreate` để bot dựng lại nhánh bằng commit nó ký, rồi chờ CI. Gộp các PR khác của repo trước để khỏi phải dựng lại nhiều lần.
+     Quá 30 phút bot không phản hồi: mở PR riêng của máy, áp nguyên bản vá bằng `gh pr diff <n>` rồi `git apply`, `npm ci`, dựng và kiểm thử. `MUST NOT` chạy `npm install`
+     để tạo lại tệp khoá (bản npm khác làm mất trường `libc`). PR riêng vẫn qua rà, CI và `duyet-pr.py` như mọi PR; Dependabot tự đóng PR cũ khi `main` đã có bản mới.
    - `gh pr merge <n> --match-head-commit <SHA>` cần SHA **đủ 40 ký tự** (SHA rút gọn ⇒ lỗi GraphQL `Could not coerce value ... to
      GitObjectID`): lấy bằng `gh pr view <n> --repo <o/r> --json headRefOid --jq .headRefOid`.
    - Tách bước kiểm chỉ đọc (`duyet-pr.py --thu`, `--kiem`) trước bước ghi để phân biệt lỗi rào chắn với lỗi lớp quyền.
@@ -731,6 +746,30 @@ Mục tiêu: mọi task/Phase hoàn thành không để sót lỗi, dù nhỏ nh
    sổ hạn, làm tiếp.
 5. Khoá ký phát hành (nhóm D), tên repo/org bất khả xâm phạm, xoá/đổi tên repo, `--admin`/force-push `main` vẫn ngoài phạm vi.
 
+### 6.8. Cần chủ dự án duyệt hay thao tác thì gửi liên kết (MUST - chủ dự án 25/12/2026)
+
+Áp cho mọi agent, mọi repo, mỗi khi cần chủ dự án duyệt, chấp nhận, cấp quyền, đăng nhập, tạo khoá hay bấm một bước trên trang web.
+
+1. **Gửi liên kết mở thẳng tới chỗ bấm** trong chính tin nhắn đó: lượt chạy chờ duyệt, PR, trang cài đặt đúng repo, trang token, trang cửa hàng. `MUST NOT` chỉ nêu
+   tên trang ("vào Settings của repo"), và `MUST NOT` đợi chủ dự án hỏi mới gửi.
+2. **Đủ bốn thứ** cho mỗi việc: liên kết, tài khoản cần đăng nhập, nút cần bấm theo đúng chữ trên trang, và việc agent làm tiếp sau đó.
+3. **Kiểm trước khi gửi**: lấy địa chỉ từ công cụ hoặc API, không đoán; việc còn đang chờ (lượt chạy `waiting`, PR còn mở). Mỗi lần nhắc lại thì kiểm lại và gửi lại liên kết.
+4. **Nhiều việc** thì đánh số, mỗi việc một liên kết, việc chặn nhiều nhất đứng đầu. Hướng dẫn xoay khoá vẫn mỗi tin nhắn một bước.
+5. **Không có trang để mở** (lệnh trong terminal, thao tác trên máy khác) thì gửi lệnh đầy đủ để chép, dạng `! <lệnh>` khi chạy được trong phiên. Trang không có địa chỉ riêng
+   thì gửi trang gần nhất kèm các bước bấm.
+6. **An toàn**: chỉ dùng địa chỉ `https` chính thức của nền tảng, không rút gọn. `MUST NOT` gửi liên kết chứa token, mã đăng nhập, chữ ký tạm hay IP. `MUST NOT` tự mở trang duyệt
+   trên trình duyệt, và gửi liên kết không thay cho việc chờ chủ dự án bấm.
+7. Dòng `[OWNER]` hoặc 👤 trong STATE, PLAN, phiếu cũng ghi kèm liên kết khi có. Repo Public thì chỉ ghi liên kết không lộ thông tin riêng.
+
+Mẫu: "Duyệt triển khai Sound Db: <liên kết lượt chạy>. Đăng nhập `nguyentrangtinhsu`, bấm Review deployments, chọn `production`, bấm Approve and deploy. Xong tôi kiểm trang thật."
+
+### 6.9. Không chủ động gửi hồ sơ cho cơ quan nhà nước (MUST - ADR-0062, chủ dự án 25/12/2026)
+
+1. `MUST NOT` tự gửi hồ sơ, báo cáo, tờ trình, thông báo, câu hỏi cho cơ quan nhà nước; `MUST NOT` ghi việc đó thành dòng 👤 hay điều kiện chặn Phase.
+2. Được làm: đăng ký nhãn Tín nhiệm mạng, Chống lừa đảo, Bộ Công Thương theo [`CERTIFICATION.md`](CERTIFICATION.md).
+3. Có sự cố lộ dữ liệu hoặc cơ quan nhà nước có yêu cầu gửi tới: báo chủ dự án **ngay**, không tự trả lời. Các hạn 72 giờ, 24 giờ ở [`LEGAL_COMPLIANCE.md`](LEGAL_COMPLIANCE.md) vẫn tính.
+4. Trang công khai không viết "đã được phê duyệt", "đã đăng ký", "không thuộc diện phải đăng ký" khi không có căn cứ.
+
 ## 7. Nhiều agent làm song song
 
 - Mỗi agent nhận **một nhiệm vụ duy nhất** tại một thời điểm, ghi trong
@@ -855,6 +894,25 @@ Mục đích: các phiên của mọi dự án TsuMIND **học hỏi lẫn nhau*
 3. Bắt đầu việc: commit dòng khoá trong `logs/LOCKS.md`, đẩy nhánh `<máy>/...` và mở PR nháp ngay để máy khác thấy.
 4. Thấy máy khác đang làm thì hỏi chủ dự án, không tự đoán phiên kia đã nghỉ.
 5. Chuyển máy: máy cũ ghi `STATE.md`, commit có dòng cuối `Giao-may: <dell|lm|vp>`, đẩy, đóng phiên; máy mới kiểm rồi mới mở. Việc chưa đẩy là chưa chuyển.
+
+### 7.7. Trao đổi giữa các máy bằng `tsu-kenh` (MUST - chủ dự án 27/12/2026, ADR-0059)
+
+Phiên trên cùng máy dùng `SendMessage` (mục 7.1). Phiên ở máy khác dùng kênh này, dù hai phiên làm hai repo khác nhau.
+
+| Việc | Lệnh |
+| --- | --- |
+| Xem phiếu chưa đọc | `tsu-kenh xem` |
+| Đọc và ghi biên nhận | `tsu-kenh doc <số>` |
+| Gửi | `tsu-kenh gui --den lm,dell --repo <owner>/<repo> --chu-de "..." --tep <tệp>` |
+| Trả lời, xong thì đóng | `tsu-kenh tra-loi <số> --tep <tệp> [--dong]` |
+| Nghe trong lúc làm việc | `tsu-kenh nghe`, chạy nền; có phiếu thì lệnh thoát và phiên được gọi dậy, đọc xong chạy lại |
+| Tìm phiếu nằm trên nhánh chưa có PR | `tsu-kenh mo-coi` |
+
+1. Đầu phiên: xem phiếu chưa đọc trước khi nhận việc mới. Phiên điều phối `SHOULD` để `tsu-kenh nghe` chạy nền suốt phiên và chạy `tsu-kenh mo-coi` mỗi ngày một lần.
+2. Tạo phiếu `logs/handover/` cho repo mà máy khác đang làm thì mở PR cho phiếu đó **và** gửi một phiếu kênh trỏ tới PR. Chỉ đẩy nhánh thì bên kia không thấy (HD-0282).
+3. Phiếu không mang uỷ quyền (mục 7.2 điểm 2a) và không chứa bí mật, dữ liệu cá nhân. Quyết định cần lưu lâu vẫn ghi vào phiếu, ADR hoặc STATE của repo.
+4. Bị công cụ từ chối vì còn phiếu chưa đọc thì đọc phiếu đó, không gửi bằng đường khác.
+5. `mo-coi` chạy `git fetch` ở mọi repo dưới `~/projects`. Vì vậy khi đẩy lại nhánh sau rebase phải dùng `--force-with-lease=<nhánh>:<SHA đã biết>`, không dùng dạng trống.
 
 ### 7.3. Phiên agent trên cloud (TẠM DỪNG từ 18/12/2026 - ADR-0034 mục 3.8)
 

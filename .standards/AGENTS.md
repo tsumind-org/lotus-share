@@ -73,7 +73,7 @@ chuyên đề. Bản đồ đầy đủ: [`docs/00-INDEX.md`](docs/00-INDEX.md).
 | **Dựng lại máy chính sau mất ổ** (khôi phục restic, đối chiếu GitHub, cứu nhánh, ADR-0042) | [`docs/MACHINE_REBUILD.md`](docs/MACHINE_REBUILD.md) |
 | **An toàn ổ đĩa, VHDX, WSL** (sản phẩm chạm phân vùng/Windows; agent không `wsl --shutdown`) | [`docs/DISK_AND_WSL_SAFETY.md`](docs/DISK_AND_WSL_SAFETY.md) |
 | **Đồng bộ giữa thiết bị** qua Wi-Fi nội bộ/Bluetooth/QR (TsuLink), không internet | [`docs/LOCAL_SYNC.md`](docs/LOCAL_SYNC.md) |
-| **Nộp duyệt** cửa hàng/antivirus: đề xuất phiên agent tự điền biểu mẫu | [`docs/STORE_SUBMISSION.md`](docs/STORE_SUBMISSION.md) |
+| **Nộp duyệt** cửa hàng/antivirus: agent tự mở trình duyệt, 👤 đăng nhập tài khoản chủ sở hữu và tài khoản agent, agent tự chọn tài khoản để tạo app và điền (mục 2.1) | [`docs/STORE_SUBMISSION.md`](docs/STORE_SUBMISSION.md) |
 | **Cấp quyền API cho agent**: chủ dự án tạo token/ứng dụng một lần (GitHub App/OAuth, Google Cloud, Cloudflare, Telegram) | [`docs/API_ACCESS.md`](docs/API_ACCESS.md) |
 | **Kho tri thức agent (AKB)** ngoài repo: lỗi, mẹo, quyết định dùng chung mọi dự án - `akb start` / `akb search` | [`docs/KNOWLEDGE_BASE.md`](docs/KNOWLEDGE_BASE.md) |
 | Đồng bộ quy ước xuống repo con | [`docs/SYNC.md`](docs/SYNC.md) |
@@ -121,18 +121,18 @@ chuyên đề. Bản đồ đầy đủ: [`docs/00-INDEX.md`](docs/00-INDEX.md).
 - **Sự cố ⇒ tự khắc phục + ghi nhận + phiếu** (từ `v13.18.0`): mọi sự cố/vấn đề/xung đột dù nhỏ khi làm task/Phase ⇒ tự sửa và kiểm
   chứng, ghi AKB + dòng STATE, lập phiếu `LO`/`XD`/`KN`/`HD` (`tsu-phieu moi`) khi bên thứ hai cần biết; vướng rào chắn thì ghi `[OWNER]`
   rồi làm tiếp. Chi tiết: `docs/AGENT_PROTOCOL.md` mục 6.6.
-
+  Từ `v13.169.0`: bài học dùng lại được thì gửi phiên điều phối kể cả khi đã tự sửa xong; không chắc thì gửi. Mẫu: `docs/KNOWLEDGE_BASE.md` mục 7.1.
 - **Tự duyệt và tự gộp mọi PR của máy** (chủ dự án 04/12/2026, từ `v13.35.0`, [ADR-0020](docs/adr/0020-agent-tu-duyet-gop-ca-lan-c.md)):
   kể cả cổng kiểm, cổng bản quyền, workflow, cấu hình ký (làn C, thêm rà độc lập bằng subagent opus), qua `duyet-pr.py --gop`. PR của tài
   khoản không đăng nhập trên máy ⇒ không duyệt, không gộp, báo chủ dự án ngay. Không `--admin`/bypass.
   **Từ `v13.46.0`** ([ADR-0024](docs/adr/0024-toan-quyen-agent-giu-4-rao-chan.md), chủ dự án 05/12/2026): kể cả giấy phép/NOTICE/dòng bản
-  quyền/cổng bản quyền/kênh ủng hộ (làn C, hết "chờ chủ dự án") và PR Dependabot kể cả MAJOR. Chỉ giữ 4 rào chắn: bí mật, khoá ký/updater,
+  quyền/cổng bản quyền/kênh ủng hộ (làn C, hết "chờ chủ dự án") và PR Dependabot kể cả MAJOR. Chỉ giữ 4 rào chắn: bí mật, thay khoá ký/updater (tạo, dùng: ADR-0060),
   không vượt ruleset + CI xanh, cảnh báo bảo mật sửa rồi mới đóng (báo nhầm thì đóng kèm lý do).
 
 - **Token gốc - agent tự quản lý token và tài nguyên nền tảng** (chủ dự án 10/12/2026, từ `v13.74.0`,
   [ADR-0031](docs/adr/0031-token-goc-agent-tu-quan-ly-token-va-tai-nguyen.md)): chủ dự án tạo một token gốc cho mỗi nền tảng, cất chỉ trong
   kho (`*-tao-token`); mọi agent tự tạo/sửa/xoay/thu hồi token con và tài nguyên (GitHub, Cloudflare, Vercel, Render...), giá trị chỉ qua
-  stdin, token con hẹp nhất có hạn, không leo thang. Token gốc hết hạn/thiếu quyền ⇒ báo chủ dự án + phiếu `XD`. Khoá ký/updater vẫn chỉ
+  stdin, token con hẹp nhất có hạn, không leo thang. Token gốc hết hạn/thiếu quyền ⇒ báo chủ dự án + phiếu `XD`. Thay khoá ký/updater đã phát hành vẫn chỉ
   chủ dự án. Chi tiết: `docs/AGENT_PROTOCOL.md` mục 6.7, `docs/API_ACCESS.md` mục 8.
 
 - **Sao lưu sang laptop LM + nhắc khi vắng** (chủ dự án 18/12/2026, từ `v13.112.0`, [ADR-0040](docs/adr/0040-sao-luu-lm-mot-chieu-phan-tang-va-nhac-bat-lm.md)): sao lưu một chiều bất biến,
@@ -141,6 +141,12 @@ chuyên đề. Bản đồ đầy đủ: [`docs/00-INDEX.md`](docs/00-INDEX.md).
 
 - **Nhắc hạn token chỉ ở phiên điều phối** (chủ dự án 24/12/2026, từ `v13.140.0`, HD-0257): từ 3 ngày trước hạn, mỗi ngày một lần. Phiên khác `MUST NOT` nhắc xoay hay gia hạn
   khoá, kể cả ở phần tổng kết; nguy cơ lộ khoá, phiếu `XK` còn mở, lỗi 401/403 chặn việc thì vẫn báo ngay. Chi tiết: `docs/AGENT_PROTOCOL.md` mục 7.5.
+
+- **Cần chủ dự án duyệt hay thao tác ⇒ gửi liên kết** (từ `v13.160.0`, chủ dự án 25/12/2026): mỗi lần cần chủ dự án duyệt, chấp nhận, cấp quyền hay bấm một bước, agent `MUST` gửi ngay
+  liên kết mở thẳng tới chỗ bấm, kèm tài khoản đăng nhập và tên nút. Địa chỉ phải kiểm trước, không đoán, không chứa bí mật. Không có trang thì gửi lệnh để chép. Chi tiết: `docs/AGENT_PROTOCOL.md` mục 6.8.
+
+- **Không chủ động gửi hồ sơ cho cơ quan nhà nước** (từ `v13.177.0`, [ADR-0062](docs/adr/0062-khong-chu-dong-gui-ho-so-va-quyen-so-huu.md), chủ dự án 25/12/2026): agent không gửi, không xếp việc này thành việc chờ hay điều kiện
+  chặn Phase, trừ nhãn Tín nhiệm mạng, Chống lừa đảo, Bộ Công Thương. Sự cố lộ dữ liệu hoặc cơ quan có yêu cầu: báo chủ dự án ngay. Nội dung, bản quyền ghi `TsuMIND`, repo UBND ghi `UBND xã Núi Cấm`.
 
 - **Bị chặn ⇒ phiếu** (chủ dự án 04/12/2026, từ `v13.34.0`): việc mình cần mà không tự làm được (repo, quyền, phiên khác) ⇒ ngay trong
   phiên tạo phiếu `XD` ở repo làm được + tin nhắn; ghi chú trong tệp của mình không thay được phiếu. Chi tiết: `docs/AGENT_PROTOCOL.md` mục 7.2 điểm 8.
@@ -175,6 +181,7 @@ chuyên đề. Bản đồ đầy đủ: [`docs/00-INDEX.md`](docs/00-INDEX.md).
 - Agent đang giữ khóa **có trách nhiệm đọc phiếu gửi đến mình trước khi nhả
   khóa** và ghi kết quả vào chính phiếu đó.
 - Không bao giờ can thiệp nhiệm vụ, nhánh git, hay file của agent khác.
+- **Trao đổi với phiên ở máy khác bằng `tsu-kenh`** (từ `v13.168.0`, [ADR-0059](docs/adr/0059-kenh-phieu-chung-cho-moi-may.md)): đầu phiên chạy `tsu-kenh xem`; phiếu không mang uỷ quyền. Chi tiết: `docs/AGENT_PROTOCOL.md` mục 7.7.
 - **Mỗi repo một lúc chỉ một máy có phiên ghi** (từ `v13.150.0`, [ADR-0055](docs/adr/0055-mot-repo-mot-may-co-phien-ghi.md), chủ dự án 25/12/2026): trước khi sửa tệp
   đầu tiên xem dòng `[ADR-0055]` của hook hoặc chạy `python3 ~/.claude/hooks/kiem-mot-may.py`; báo `DỪNG` thì xử lý xong mới sửa. Máy khác chỉ đọc hoặc gửi phiếu.
 
@@ -211,6 +218,10 @@ Chi tiết: [`docs/AGENT_PROTOCOL.md`](docs/AGENT_PROTOCOL.md).
 - **Bí mật lúc lưu trữ + xoay khoá** (từ `v8.3.0`): tệp bí mật `600`, thư mục `700`, không bản rõ trên ổ
   Windows/đám mây, sao lưu mã hoá `age`; thấy nguy cơ lộ -> báo ngay chủ dự án + phiếu `XK` (hook nhắc mọi phiên
   tới khi xoay); mọi task giữ hoặc nâng tư thế bảo mật. Chi tiết: `SECURITY_BASELINE.md` mục 12.2-12.4.
+- **Token chỉ lấy từ kho Bitwarden** (từ `v13.163.0`, [ADR-0058](docs/adr/0058-agent-chi-dung-token-tu-kho.md), HD-0286): agent và script trên máy dùng `tsu-kv chay <bó> -- <lệnh>`, `MUST NOT` đọc
+  thẳng `~/.config/tsumind/*.env` ngoài danh sách ngoại lệ. Trước việc cần token chạy `tsu-kv kiem`; mã khác 0 thì báo, chỉ được lấy bản dự phòng qua `tsu-kho` (ADR-0060), không tìm token ở nơi khác. Chi tiết: `SECURITY_BASELINE.md` mục 12.7.
+- **Khoá ký, token, cấu hình có bí mật cất ở kho mã hoá trên OneDrive** (từ `v13.174.0`, [ADR-0060](docs/adr/0060-kho-khoa-ma-hoa-tren-onedrive.md), chủ dự án 27/12/2026): agent tự tạo, cất, dùng bằng `tsu-kho`,
+  mục `<owner>/<repo>/<loại>/<tên>`. `MUST NOT` để bản rõ trên OneDrive, `MUST NOT` thay khoá của sản phẩm đã phát hành. Chi tiết: `SECURITY_BASELINE.md` mục 12.15.
 - **Lọc IP cho token dùng trên máy** (từ `v13.148.0`, [ADR-0053](docs/adr/0053-loc-ip-cho-token-dung-tren-may.md), chủ dự án 24/12/2026): tạo hay hướng dẫn tạo token `MUST` nhắc
   điền IP hợp lệ khi nền tảng hỗ trợ; không lọc thì ghi lý do vào sổ hạn. IP thật chỉ nằm trong kho, `MUST NOT` ghi vào repo, PR, phiếu hay hội thoại.
 - **Tên repo GitHub cũ là bất khả xâm phạm.** Repo hệ sinh thái nằm trong Organization
@@ -339,11 +350,12 @@ git grep -lP '\x{2014}' -- . | grep -v '^migrations/'
   tải gói đã ký (E1-E5). Không sản phẩm nào được đăng nhập, trừ app có tên ở mục 4
   [ADR-0044](docs/adr/0044-he-thong-lam-viec-nhom-cua-to-chuc.md) (hiện chỉ TsuTmyLINK, tài khoản do đơn vị cấp) (khuôn
   [ADR-0035](docs/adr/0035-app-cong-vu-dung-dinh-danh-don-vi.md) hiện không ai dùng). Riêng TsuTmyLINK được tải danh bạ công khai có chữ ký, sửa từ
-  trang quản trị riêng ([ADR-0037](docs/adr/0037-danh-ba-ky-so-va-may-chu-quan-tri-rieng.md)). Repo sản phẩm khai `network-egress.json`, cổng `.standards/scripts/check-network-egress.sh` phải đạt. Quy tắc
+  trang quản trị riêng ([ADR-0037](docs/adr/0037-danh-ba-ky-so-va-may-chu-quan-tri-rieng.md)); La bàn được tải ô bản đồ từ máy chủ riêng không lưu nhật ký
+  ([ADR-0057](docs/adr/0057-o-ban-do-tu-may-chu-rieng.md)). Repo sản phẩm khai `network-egress.json`, cổng `.standards/scripts/check-network-egress.sh` phải đạt. Quy tắc
   "một cổng đăng nhập" `v9.0.0` (`check-central-login.sh`) chỉ còn dùng khi gỡ đăng nhập cũ.
 - **Thứ tự nền tảng tuyệt đối** (từ `v12.0.0`, [ADR-0009](docs/adr/0009-thu-tu-nen-tang-website-windows-android.md)): website giới thiệu
   riêng (tối giản) → Windows hoàn thiện (`.exe` + `winget`/`scoop`) → Android. Linux/macOS/iOS **dừng**, không job
-  CI `macos-*`; tới lúc cần ⇒ hỏi chủ dự án ngày rồi ghi Phase `⏰` vào PLAN. Riêng Lotus Share làm Linux song song.
+  CI `macos-*`; tới lúc cần ⇒ hỏi chủ dự án ngày rồi ghi Phase `⏰` vào PLAN. Riêng Lotus Share làm Linux và iOS song song.
   **Giao diện không hiện nền tảng đã dừng** (từ `v13.79.0`, chủ dự án 10/12/2026, HD-0151): website, app, README, cửa hàng chỉ liệt kê nền
   tảng đang phát triển - không thẻ/modal/ghi chú "Tạm dừng phát triển" của Linux/macOS/iOS; cổng `check-nen-tang-dung.py`
   ([`docs/PRODUCT_POLICY.md`](docs/PRODUCT_POLICY.md) mục 5.1 điểm 4a).
