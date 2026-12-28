@@ -213,6 +213,8 @@ impl From<RsSignedManifest> for SignedManifest {
 pub struct RsVersionStatus {
     pub latest: String,
     pub behind: u32,
+    /// Phải khoá; `false` mà `behind > 0` thì chỉ nhắc (App Store, APP_INTEGRITY.md 2.2.2).
+    pub must_update: bool,
 }
 
 /// Kiểm lại bản kê đã lưu (chữ ký, hạn) rồi so với bản đang chạy; không mạng. `None` = không biết ⇒ không khoá.
@@ -226,6 +228,7 @@ pub fn evaluate_version_manifest(
     versions::evaluate(&manifest.into(), &channel, &platform, &current).map(|s| RsVersionStatus {
         latest: s.latest,
         behind: s.behind,
+        must_update: s.must_update,
     })
 }
 

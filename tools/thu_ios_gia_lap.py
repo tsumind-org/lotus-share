@@ -126,7 +126,7 @@ def cho(viec: str, dat: Callable[[], bool], giay: float) -> None:
         time.sleep(0.5)
 
 
-def ra_lenh(may: MayIos | MayLinux, lenh: str, giay: float = 30) -> None:
+def ra_lenh(may: MayIos | MayLinux, lenh: str, giay: float = 30) -> str:
     xong = may.thu / "xong"
     xong.unlink(missing_ok=True)
     tam = may.thu / "lenh.tam"
@@ -134,8 +134,62 @@ def ra_lenh(may: MayIos | MayLinux, lenh: str, giay: float = 30) -> None:
     tam.rename(may.thu / "lenh")
     cho(f"app làm lệnh '{lenh}'", xong.exists, giay)
     ket_qua = xong.read_text(encoding="utf-8")
-    if ket_qua != "OK":
+    if not ket_qua.startswith("OK"):
         raise Hong(f"lệnh '{lenh}': {ket_qua}")
+    return ket_qua[2:].strip()
+
+
+# Cỡ chữ thường ở nền sáng và tối, cỡ chữ lớn của mục Trợ năng ở nền sáng.
+KIEU = (("light", "large"), ("dark", "large"), ("light", "accessibility-large"))
+
+
+def chup_moi_kieu(may: MayIos | MayLinux, ten: str) -> None:
+    """Chụp màn đang hiện ở ba kiểu rồi trả về kiểu đầu."""
+    for sang_toi, co_chu in KIEU:
+        may.giao_dien(sang_toi, co_chu)
+        time.sleep(1.5)
+        may.chup(f"{ten}-{sang_toi}-{co_chu}")
+    may.giao_dien(*KIEU[0])
+
+
+def chup_ca_trang(may: MayIos | MayLinux, ten: str) -> None:
+    """Chụp từ đầu tới cuối trang."""
+    for doan in range(1, 25):
+        time.sleep(1)
+        may.chup(f"{ten}-{doan:02}")
+        if ra_lenh(may, "cuon") == "HET":
+            time.sleep(1)
+            may.chup(f"{ten}-{doan + 1:02}-cuoi")
+            return
+    raise Hong(f"{ten}: cuộn mãi chưa tới cuối trang")
+
+
+def thu_man_nhan(may: MayIos | MayLinux, cli: str, ra: pathlib.Path) -> None:
+    """Màn hỏi nhận tệp: tắt lưu nhanh, CLI gửi, chụp, rồi từ chối."""
+    ra_lenh(may, "luu-nhanh tat")
+    vao = ra / "Tệp có tên khá dài để xem màn nhận hiển thị thế nào.txt"
+    vao.write_text("thử", encoding="utf-8")
+    nhat_ky = ra / "cli-gui-hoi.log"
+    with open(nhat_ky, "wb") as f:
+        gui = subprocess.Popen(
+            [cli, "--alias", "May gui CI", "--port", str(CONG_APP + 2), "--khong-kiem-cap-nhat", "send", "--to", "127.0.0.1", str(vao)],
+            stdout=f,
+            stderr=subprocess.STDOUT,
+            stdin=subprocess.DEVNULL,
+        )
+    try:
+        cho("app hiện màn hỏi nhận tệp", lambda: gui.poll() is not None or ra_lenh(may, "dang-hoi") == "CO", 60)
+        if gui.poll() is not None:
+            raise Hong(f"CLI dừng trước khi app hỏi: {nhat_ky.read_text(encoding='utf-8', errors='replace')[-500:]}")
+        chup_moi_kieu(may, "5-hoi-nhan")
+        ra_lenh(may, "tu-choi")
+        gui.wait(timeout=30)
+    finally:
+        if gui.poll() is None:
+            gui.kill()
+            gui.wait()
+        vao.unlink()
+    ra_lenh(may, "luu-nhanh bat")
 
 
 def cong_mo() -> bool:
@@ -227,24 +281,40 @@ def thu(may: MayIos | MayLinux, cli: str, ra: pathlib.Path) -> None:
         cho("app tìm thấy CLI và hỏi gửi", lambda: xong.exists() or "Y/N" in doc_cli(fd, nhat_ky), 120)
         if xong.exists():
             raise Hong(f"app không gửi được: {xong.read_text(encoding='utf-8')}")
-        may.chup("3-cho-dong-y")
+        chup_moi_kieu(may, "3-cho-dong-y")
         os.write(fd, b"y")
         cho("app gửi xong", lambda: bool(doc_cli(fd, nhat_ky)) and xong.exists(), 120)
         if xong.read_text(encoding="utf-8") != "OK":
             raise Hong(f"app gửi lỗi: {xong.read_text(encoding='utf-8')}")
         cho_tep(dich / TEN_GUI, bam(di), "CLI lưu tệp đúng SHA-256")
         print(f"ĐẠT: app -> CLI, {KICH_THUOC} byte, đúng SHA-256")
-        may.chup("4-gui-xong")
+        chup_moi_kieu(may, "4-gui-xong")
     finally:
         os.kill(pid, 15)
         os.waitpid(pid, 0)
 
-    for sang_toi, co_chu in (("light", "large"), ("dark", "large"), ("light", "accessibility-large")):
+    thu_man_nhan(may, cli, ra)
+
+    # Máy giả lập không chặn mạng cục bộ: câu trả lời phải là "không bị chặn".
+    if isinstance(may, MayIos) and ra_lenh(may, "quyen-mang") != "false":
+        raise Hong("app báo nhầm là bị chặn mạng cục bộ")
+
+    for sang_toi, co_chu in KIEU:
         may.giao_dien(sang_toi, co_chu)
-        for tab in ("receive", "send", "settings"):
+        kieu = f"man-{sang_toi}-{co_chu}"
+        for tab in ("receive", "send"):
             ra_lenh(may, f"tab {tab}")
             time.sleep(2)
-            may.chup(f"man-{sang_toi}-{co_chu}-{tab}")
+            may.chup(f"{kieu}-{tab}")
+        ra_lenh(may, "tab settings")
+        chup_ca_trang(may, f"{kieu}-settings")
+        for trang in ("lich-su", "gioi-thieu", "khac-phuc"):
+            ra_lenh(may, f"trang {trang}")
+            chup_ca_trang(may, f"{kieu}-{trang}")
+        for hop in ("nhac-cap-nhat", "chan-mang"):
+            ra_lenh(may, f"trang {hop}")
+            time.sleep(1.5)
+            may.chup(f"{kieu}-{hop}")
 
     if not may.con_chay():
         raise Hong("app đã thoát")

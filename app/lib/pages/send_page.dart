@@ -15,6 +15,7 @@ import 'package:localsend_app/util/native/taskbar_helper.dart';
 import 'package:localsend_app/widget/animations/initial_fade_transition.dart';
 import 'package:localsend_app/widget/animations/initial_slide_transition.dart';
 import 'package:localsend_app/widget/dialogs/error_dialog.dart';
+import 'package:localsend_app/widget/fill_or_scroll.dart';
 import 'package:localsend_app/widget/list_tile/device_list_tile.dart';
 import 'package:localsend_app/widget/responsive_list_view.dart';
 import 'package:localsend_isolates/model/device.dart';
@@ -117,51 +118,53 @@ class _SendPageState extends State<SendPage> with Refena {
                 child: Column(
                   children: [
                     Expanded(
-                      child: Column(
-                        children: [
-                          InitialSlideTransition(
-                            origin: const Offset(0, -1),
-                            duration: const Duration(milliseconds: 400),
-                            child: DeviceListTile(
-                              device: myDevice,
-                            ),
-                          ),
-                          const SizedBox(height: 20),
-                          const InitialFadeTransition(
-                            duration: Duration(milliseconds: 300),
-                            delay: Duration(milliseconds: 400),
-                            child: Icon(Icons.arrow_downward),
-                          ),
-                          const SizedBox(height: 20),
-                          Hero(
-                            tag: 'device-${targetDevice.ip}',
-                            child: DeviceListTile(
-                              device: targetDevice,
-                              nameOverride: targetFavoriteEntry?.alias,
-                            ),
-                          ),
-                          InitialFadeTransition(
-                            duration: const Duration(milliseconds: 300),
-                            delay: const Duration(milliseconds: 400),
-                            child: Padding(
-                              padding: const EdgeInsets.only(top: 8),
-                              child: TextButton.icon(
-                                onPressed: !targetDevice.https
-                                    ? null
-                                    : () async => await context.push(
-                                        () => VerifyPage(
-                                          fingerprint: CombinedFingerprint.load(context, targetDevice.fingerprint),
-                                        ),
-                                      ),
-                                style: TextButton.styleFrom(
-                                  foregroundColor: Theme.of(context).colorScheme.onSurface,
-                                ),
-                                icon: Icon(Icons.verified_user),
-                                label: Text(t.verifyPage.title),
+                      child: FillOrScroll(
+                        child: Column(
+                          children: [
+                            InitialSlideTransition(
+                              origin: const Offset(0, -1),
+                              duration: const Duration(milliseconds: 400),
+                              child: DeviceListTile(
+                                device: myDevice,
                               ),
                             ),
-                          ),
-                        ],
+                            const SizedBox(height: 20),
+                            const InitialFadeTransition(
+                              duration: Duration(milliseconds: 300),
+                              delay: Duration(milliseconds: 400),
+                              child: Icon(Icons.arrow_downward),
+                            ),
+                            const SizedBox(height: 20),
+                            Hero(
+                              tag: 'device-${targetDevice.ip}',
+                              child: DeviceListTile(
+                                device: targetDevice,
+                                nameOverride: targetFavoriteEntry?.alias,
+                              ),
+                            ),
+                            InitialFadeTransition(
+                              duration: const Duration(milliseconds: 300),
+                              delay: const Duration(milliseconds: 400),
+                              child: Padding(
+                                padding: const EdgeInsets.only(top: 8),
+                                child: TextButton.icon(
+                                  onPressed: !targetDevice.https
+                                      ? null
+                                      : () async => await context.push(
+                                          () => VerifyPage(
+                                            fingerprint: CombinedFingerprint.load(context, targetDevice.fingerprint),
+                                          ),
+                                        ),
+                                  style: TextButton.styleFrom(
+                                    foregroundColor: Theme.of(context).colorScheme.onSurface,
+                                  ),
+                                  icon: Icon(Icons.verified_user),
+                                  label: Text(t.verifyPage.title),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                     if (sendState != null)

@@ -1,5 +1,6 @@
 import UIKit
 import Flutter
+import Network
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
@@ -29,6 +30,31 @@ import Flutter
     viecNen = .invalid
   }
 
+  /// iOS không có hàm hỏi quyền Mạng cục bộ. Dò Bonjour thì hệ thống trả lỗi chính sách khi người dùng đã từ chối.
+  /// Hết 2 giây không có lỗi đó thì coi như không bị chặn (được phép, hoặc hộp xin quyền còn đang hiện).
+  private func kiemQuyenMangCucBo(_ traLoi: @escaping (Bool) -> Void) {
+    let boDo = NWBrowser(for: .bonjour(type: "_http._tcp", domain: nil), using: NWParameters())
+    var daTra = false
+    let ketThuc = { (biChan: Bool) in
+      guard !daTra else { return }
+      daTra = true
+      boDo.stateUpdateHandler = nil
+      boDo.cancel()
+      traLoi(biChan)
+    }
+    boDo.stateUpdateHandler = { trangThai in
+      switch trangThai {
+      case .waiting(.dns(let ma)), .failed(.dns(let ma)):
+        // kDNSServiceErr_PolicyDenied
+        if ma == -65570 { ketThuc(true) }
+      default:
+        break
+      }
+    }
+    boDo.start(queue: .main)
+    DispatchQueue.main.asyncAfter(deadline: .now() + 2) { ketThuc(false) }
+  }
+
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     let channel = FlutterMethodChannel(
         name: "ios-delegate-channel",
@@ -38,6 +64,9 @@ import Flutter
         switch call.method {
         case "isReduceMotionEnabled":
           result(UIAccessibility.isReduceMotionEnabled)
+        case "isLocalNetworkDenied":
+          guard let self = self else { return result(false) }
+          self.kiemQuyenMangCucBo { result($0) }
         case "setTransferring":
           let dang = call.arguments as? Bool ?? false
           self?.dangTruyen = dang

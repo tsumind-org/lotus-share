@@ -3675,10 +3675,11 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   RsVersionStatus dco_decode_rs_version_status(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 2) throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    if (arr.length != 3) throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
     return RsVersionStatus(
       latest: dco_decode_String(arr[0]),
       behind: dco_decode_u_32(arr[1]),
+      mustUpdate: dco_decode_bool(arr[2]),
     );
   }
 
@@ -5172,7 +5173,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_latest = sse_decode_String(deserializer);
     var var_behind = sse_decode_u_32(deserializer);
-    return RsVersionStatus(latest: var_latest, behind: var_behind);
+    var var_mustUpdate = sse_decode_bool(deserializer);
+    return RsVersionStatus(latest: var_latest, behind: var_behind, mustUpdate: var_mustUpdate);
   }
 
   @protected
@@ -6651,6 +6653,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.latest, serializer);
     sse_encode_u_32(self.behind, serializer);
+    sse_encode_bool(self.mustUpdate, serializer);
   }
 
   @protected

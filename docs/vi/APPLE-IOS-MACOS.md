@@ -23,7 +23,7 @@ Chạy khi PR đụng `app/`, `packages/`, `cli/`, khoá phụ thuộc; chạy t
 | Job | Làm gì | Sản phẩm (artifact 14 ngày) |
 | --- | --- | --- |
 | `ipa` | Kiểm khai báo, dựng bản release không ký, kiểm gói (mã app, phần Chia sẻ cùng phiên bản, mọi tệp chạy nhận iOS 16) rồi đóng `.ipa` | `ios-ipa-chua-ky` (`lotus-share_<ver>_ios-arm64-chua-ky.ipa` + SHA256SUMS) |
-| `gia-lap` | Trên iPhone 8 + iOS 16 và iPhone mới nhất giả lập: mở app, gửi và nhận 20 MB hai chiều với CLI, đối chiếu SHA-256, chụp ba màn chính ở nền sáng, nền tối và cỡ chữ lớn (`tools/thu_ios_gia_lap.py`) | `ios-gia-lap` |
+| `gia-lap` | Trên iPhone 8 + iOS 16 và iPhone mới nhất giả lập: mở app, gửi và nhận 20 MB hai chiều với CLI, đối chiếu SHA-256, chụp mọi màn (Nhận, Gửi, hỏi nhận, truyền tệp, Cài đặt, Lịch sử, Giới thiệu, Khắc phục sự cố) ở nền sáng, nền tối và cỡ chữ lớn, tràn khung là đỏ (`tools/thu_ios_gia_lap.py`) | `ios-gia-lap` |
 
 CI chưa thử phần Chia sẻ và phần chạy nền; hai phần này phải thử trên máy thật.
 

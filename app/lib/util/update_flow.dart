@@ -405,6 +405,7 @@ class RustUpdateBackend implements UpdateBackend {
           AndroidInstallResult.storage => UpdateInstallOutcome.storage,
           AndroidInstallResult.failed => UpdateInstallOutcome.failed,
         };
+      case UpdateChannel.appStore:
       case UpdateChannel.manual:
         return UpdateInstallOutcome.unsupported;
     }

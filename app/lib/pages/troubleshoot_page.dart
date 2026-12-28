@@ -13,6 +13,7 @@ import 'package:localsend_app/widget/custom_icon_button.dart';
 import 'package:localsend_app/widget/dialogs/not_available_on_platform_dialog.dart';
 import 'package:localsend_app/widget/responsive_list_view.dart';
 import 'package:refena_flutter/refena_flutter.dart';
+import 'package:system_settings_2/system_settings_2.dart';
 
 class TroubleshootPage extends StatelessWidget {
   const TroubleshootPage();
@@ -54,6 +55,15 @@ class TroubleshootPage extends StatelessWidget {
                   TargetPlatform.windows: _NativeFixAction(openWindowsFirewallSettings),
                   TargetPlatform.macOS: _NativeFixAction(() => macos_channel.openFirewallSettings()),
                 },
+              ),
+            ),
+          if (checkPlatform([TargetPlatform.iOS]))
+            _TroubleshootItem(
+              symptomText: t.lotus.localNetworkIos.symptom,
+              solutionText: t.lotus.localNetworkIos.solution,
+              primaryButton: _FixButton(
+                label: t.lotus.localNetworkIos.openSettings,
+                onTapMap: {TargetPlatform.iOS: _NativeFixAction(SystemSettings.app)},
               ),
             ),
           _TroubleshootItem(

@@ -39,8 +39,8 @@ Uri? _parseStrict(String raw) {
   return uri;
 }
 
-/// Lối ra do chính app quyết định: `https` cổng 443 tới `tsumind.com` hoặc `*.tsumind.com` (so theo nhãn). App chưa có trang cửa
-/// hàng nào nên chưa có đích cửa hàng trong danh sách.
+/// Lối ra do chính app quyết định: `https` cổng 443 tới `tsumind.com` hoặc `*.tsumind.com` (so theo nhãn). Trang App Store
+/// đi riêng qua [appStoreLink].
 Uri? allowedAppLink(String raw) {
   final uri = _parseStrict(raw);
   if (uri == null || uri.port != 443) {
@@ -48,6 +48,12 @@ Uri? allowedAppLink(String raw) {
   }
   return uri.host == _ecosystemHost || uri.host.endsWith('.$_ecosystemHost') ? uri : null;
 }
+
+/// Mã số của Lotus Share trên App Store. Trống tới khi tạo ứng dụng ở App Store Connect; MUST điền trước lần phát hành iOS đầu.
+const appStoreId = '';
+
+/// Trang sản phẩm trên App Store, dựng từ mã số ghim trong mã nguồn. `null` khi chưa có mã số.
+Uri? appStoreLink({String id = appStoreId}) => RegExp(r'^[0-9]+$').hasMatch(id) ? Uri.https('apps.apple.com', '/app/id$id') : null;
 
 /// Liên kết là nội dung tin nhắn do thiết bị khác gửi: không danh sách trắng tên miền (ADR 0006) nhưng đủ kiểm cú pháp, và nơi gọi luôn
 /// phải hỏi người dùng trước khi mở.
