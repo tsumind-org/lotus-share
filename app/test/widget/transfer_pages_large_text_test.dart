@@ -56,6 +56,8 @@ const _file = FileDto(id: '1', fileName: 'gui-di.txt', size: 1, fileType: FileTy
 class _Server extends ServerService {
   var closed = 0;
 
+  void newSession(String id) => state = state!.copyWith(session: state!.session!.copyWith(sessionId: id));
+
   @override
   ServerState? init() => const ServerState(
     alias: 'x',
@@ -252,6 +254,69 @@ void main() {
       expect(find.byType(LocalNetworkDialog), findsNothing);
     });
   }
+
+  // Màn nhận cũ (tắt tự hoàn thành) còn mở thì yêu cầu mới tới: phiên đổi và màn mới được đẩy lên trước khi vẽ khung hình nào
+  // (app ở nền). Màn cũ MUST NOT gỡ màn mới: gỡ màn hỏi nhận là tự từ chối người gửi.
+  testWidgets('yêu cầu mới tới khi màn nhận cũ còn mở ⇒ chỉ màn cũ biến mất', (tester) async {
+    await tester.runAsync(() => LocaleSettings.setLocale(AppLocale.vi));
+    final server = _Server();
+    final container = RefenaContainer(
+      overrides: [
+        settingsProvider.overrideWithNotifier((ref) => _SettingsService(MockPersistenceService())),
+        serverProvider.overrideWithNotifier((ref) => server),
+        sendProvider.overrideWithNotifier((ref) => _Send()),
+        selectedReceivingFilesProvider.overrideWithNotifier((ref) => _Selected()),
+      ],
+    );
+    Routerino.navigatorKey = container.read(navigationProvider).key;
+    await tester.pumpWidget(
+      RefenaScope.withContainer(
+        container: container,
+        child: TranslationProvider(
+          child: MaterialApp(
+            theme: getTheme(ColorMode.lotus, Colors.purple, Brightness.light, null),
+            navigatorKey: Routerino.navigatorKey,
+            home: const Scaffold(body: Text('trang chủ')),
+          ),
+        ),
+      ),
+    );
+    unawaited(Routerino.context.pushImmediately(() => const ProgressPage(showAppBar: false, closeSessionOnClose: true, sessionId: 'nhan')));
+    await tester.pumpAndSettle();
+    expect(find.byType(ProgressPage), findsOneWidget);
+
+    var declined = 0;
+    server.newSession('moi');
+    final vm = ViewProvider(
+      (ref) => ReceivePageVm(
+        status: SessionStatus.waiting,
+        sender: _sender,
+        senderName: _sender.alias,
+        showSenderInfo: true,
+        files: const [_file],
+        message: null,
+        onAccept: () {},
+        onDecline: () => declined++,
+        onClose: () {},
+      ),
+    );
+    unawaited(Routerino.context.pushImmediately(() => ReceivePage(vm)));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(declined, 0);
+    expect(find.byType(ReceivePage), findsOneWidget);
+    expect(find.byType(ProgressPage, skipOffstage: false), findsNothing);
+
+    // Lưu nhanh: màn mới là màn truyền tệp của phiên mới.
+    server.newSession('moi-2');
+    unawaited(Routerino.context.pushImmediately(() => const ProgressPage(showAppBar: false, closeSessionOnClose: true, sessionId: 'moi-2')));
+    await tester.pumpAndSettle();
+    server.newSession('moi-3');
+    unawaited(Routerino.context.pushImmediately(() => const ProgressPage(showAppBar: false, closeSessionOnClose: true, sessionId: 'moi-3')));
+    await tester.pumpAndSettle();
+    expect(tester.widgetList<ProgressPage>(find.byType(ProgressPage, skipOffstage: false)).map((p) => p.sessionId), ['moi-3']);
+    expect(declined, 0);
+  });
 
   testWidgets('FillOrScroll: đủ chỗ thì dàn đều hết chiều cao, thiếu chỗ thì cuộn', (tester) async {
     Future<void> pump(double height) => tester.pumpWidget(

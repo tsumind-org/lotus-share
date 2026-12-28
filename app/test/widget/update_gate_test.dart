@@ -31,6 +31,7 @@ class _Env {
   Completer<RsSignedManifest?>? pendingRefresh;
   var refreshes = 0;
   Object? progress;
+  var asking = false;
   var pending = 0;
   var saveFails = false;
   var loadFails = false;
@@ -44,6 +45,7 @@ class _Env {
   DateTime? lastReminder;
   var reminderSaveFails = false;
   Completer<void>? openReminder;
+  Completer<void>? savingReminder;
   final reminders = <String>[];
   DateTime clock = DateTime(2026, 12, 25, 8);
 
@@ -71,8 +73,12 @@ class _Env {
       reminders.add(latest);
       await openReminder?.future;
     },
+    canRemind: () => progress == null && !asking,
     loadLastReminder: () => lastReminder,
-    saveLastReminder: (at) async => reminderSaveFails ? throw StateError('đĩa đầy') : lastReminder = at,
+    saveLastReminder: (at) async {
+      await savingReminder?.future;
+      reminderSaveFails ? throw StateError('đĩa đầy') : lastReminder = at;
+    },
     transferProgress: () => progress,
     now: () => clock,
   );
@@ -324,6 +330,38 @@ void main() {
       env.gate.dispose();
     });
 
+    testWidgets('đang hỏi nhận tệp ⇒ chờ xong mới nhắc', (tester) async {
+      env
+        ..asking = true
+        ..server = _manifest(_newer);
+      await env.gate.start();
+      expect(env.reminders, isEmpty);
+      env.asking = false;
+      await env.gate.onShown();
+      expect(env.reminders, [_newer]);
+      env.gate.dispose();
+    });
+
+    testWidgets('khoá trong lúc đang ghi mốc nhắc ⇒ không nhắc chồng lên modal khoá', (tester) async {
+      for (final saveFails in [false, true]) {
+        final e = _Env()
+          ..mustUpdate = false
+          ..reminderSaveFails = saveFails
+          ..savingReminder = Completer()
+          ..stored = _manifest(_newer);
+        final starting = e.gate.start();
+        await tester.pump();
+        e
+          ..mustUpdate = true
+          ..server = _manifest(_newer);
+        await e.gate.check();
+        expect(e.locks, [_newer]);
+        e.savingReminder!.complete();
+        await starting;
+        expect(e.reminders, isEmpty);
+      }
+    });
+
     testWidgets('không ghi được mốc nhắc ⇒ chỉ nhắc một lần trong lần mở này', (tester) async {
       env
         ..reminderSaveFails = true
@@ -393,6 +431,7 @@ void main() {
       transferProgress: () => null,
       onPendingLock: () {},
       onRemind: (_) async => fail('không được nhắc'),
+      canRemind: () => true,
       loadLastReminder: () => null,
       saveLastReminder: (_) async {},
       onLock: (latest) => showPersistentDialog(

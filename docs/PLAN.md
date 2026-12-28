@@ -260,7 +260,7 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 - [x] (đạt trên cả hai máy 27/12, run 52023325514) Gửi/nhận hai chiều giữa app trên máy giả lập và `lotus-share-cli`, kiểm SHA-256; tự động trong CI
 - [x] Phần mở rộng Chia sẻ viết lại (`ShareViewController.swift`): chép xong mới đóng, giữ tên tiếng Việt, thiếu nhóm ứng dụng thì báo lời nhắn, cùng phiên bản với app; CI không thử được, 👤 thử trên máy thật
 - [x] Đang truyền (mọi lượt gửi và nhận) mà chuyển ứng dụng hoặc khoá màn hình thì xin thêm khoảng 30 giây chạy nền, chưa thử trên máy thật; thư viện Ảnh từ chối thì lưu vào Tệp
-- [x] Đổi Wi-Fi và quay lại từ nền: rà mã 29/12, app kiểm lại cổng nhận, mở lại multicast, lấy lại IP rồi quét lại mỗi lần quay lại
+- [x] Đổi Wi-Fi và quay lại từ nền: rà mã 29/12, app kiểm lại cổng nhận, mở lại multicast, lấy lại IP mỗi lần quay lại; mạng đổi thì quét lại, cùng mạng thì không (có nút Làm mới)
 - [x] Quyền Mạng cục bộ bị từ chối (`local_network_guard.dart`): dò bằng `NWBrowser`, bị chặn thì hướng dẫn mở Cài đặt; vừa được cho phép thì quét lại; thêm mục ở Khắc phục sự cố.
       Máy giả lập không chặn quyền này nên 👤 thử trên máy thật
 - [ ] Giao diện trên màn 4,7 inch của iPhone 8: không tràn, không che nút, cỡ chữ lớn, sáng và tối. Đã xem Nhận, Gửi, đầu trang Cài đặt (27/12); còn phần dưới Cài đặt, Lịch sử, Giới thiệu, màn truyền tệp
@@ -275,7 +275,8 @@ Nghiệm thu: CI xanh trên iPhone 8 giả lập và thử máy thật đạt. K
 ## Phase IOS2 - Apple Developer, TestFlight, App Store (sau IOS1)
 
 - [ ] 👤 Đăng ký Apple Developer (99 USD/năm), xin quyền multicast ngay sau đó; theo `docs/vi/APPLE-IOS-MACOS.md` mục 4 (kiểm lại vì viết từ 11/2026)
-- [ ] Tạo ứng dụng ở App Store Connect rồi điền `appStoreId` ở `app/lib/util/link_policy.dart` TRƯỚC khi dựng bản nộp; còn trống thì nút Cập nhật mở trang Tải về
+- [ ] Rà chữ "Android" còn hiện trong app iPhone (Guideline 2.3.10): `whatsNew` v1_18_0
+- [ ] Tạo ứng dụng ở App Store Connect rồi điền `appStoreId` ở `app/lib/util/link_policy.dart` TRƯỚC khi dựng bản nộp; còn trống thì nút Cập nhật mở trang Tải về. Job TestFlight phải chặn khi còn trống
 - [ ] Khai kênh `appstore`, nền tảng `ios` trong `app-integrity.json` và bản kê; máy chủ bản kê phải nhận trường `min`
 - [ ] Chốt bundle id trước lần nộp đầu (đổi được từ `com.tsudev.lotusshare` lúc này, sau đó thì không); 👤 chủ dự án xác nhận
 - [ ] Khôi phục job ký + tải lên TestFlight trong `release-lotus.yml` từ commit `2d0b1012`, chỉ phần iOS; chạy thật các script `scripts/apple/`

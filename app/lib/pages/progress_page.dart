@@ -221,6 +221,14 @@ class _ProgressPageState extends State<ProgressPage> with Refena {
         if (!mounted) {
           return;
         }
+        final route = ModalRoute.of(context);
+        if (route != null && !route.isCurrent) {
+          // Có màn khác nằm trên (yêu cầu mới vừa tới): chỉ gỡ màn này. Gỡ cả màn hỏi nhận là tự từ chối người gửi.
+          if (route.isActive) {
+            Navigator.of(context).removeRoute(route);
+          }
+          return;
+        }
         if (ref.read(serverProvider)?.webUpload == true) {
           context.global.dispatch(NavigateAction.popUntil<WebSharePage>());
         } else {

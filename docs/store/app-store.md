@@ -93,8 +93,7 @@ giới hạn, không nội dung do người dùng tạo công khai - tệp chỉ
 
 - iPhone 6,9" (1320 x 2868) bắt buộc, cỡ nhỏ hơn hệ thống tự thu. PNG hoặc JPEG, không có kênh trong suốt. ⚠ Kiểm lại cỡ ảnh lúc nộp. Ứng dụng hỗ trợ cả iPad
   (`TARGETED_DEVICE_FAMILY = "1,2"`) => BẮT BUỘC thêm ảnh iPad 13" (2064 x 2752); chụp trên Simulator iPad Pro 13".
-- Nguồn ảnh: phase T8 (ảnh không dữ liệu thật) + ảnh chụp Simulator iPhone Pro Max và iPad Pro 13" (job chụp iPad đã gỡ cùng `apple.yml`, cần dựng lại ở IOS2)
-  (`ios-simulator-screenshot`: `ios-simulator.png`, `ipad-13.png` - job đỏ nếu ảnh iPad không đúng cỡ 13"). Lưu bộ chọn lọc ở `assets/store/ios/`.
+- Nguồn ảnh: chụp ở IOS2 trên máy giả lập iPhone Pro Max và iPad Pro 13" bằng dữ liệu mẫu; hiện chưa có job chụp cỡ này. Lưu bộ chọn lọc ở `assets/store/ios/`.
 - Nội dung 5 ảnh: (1) danh sách thiết bị ở gần, (2) chọn tệp gửi, (3) nhận tệp + PIN, (4) lịch sử, (5) cài đặt giao
   diện. Chữ chú thích tiếng Việt; ảnh không có tên hay biểu tượng nền tảng di động khác.
 

@@ -82,6 +82,7 @@ Future<void> runUpdateCheck(Ref ref) async {
         for (final s in ref.read(sendProvider).values) (s.sessionId, s.status),
       ], ref.notifier(fileTransferProvider));
     },
+    canRemind: () => !_transferActive(ref),
     loadLastReminder: persistence.getLastUpdateReminder,
     saveLastReminder: persistence.setLastUpdateReminder,
     onRemind: (latest) async {

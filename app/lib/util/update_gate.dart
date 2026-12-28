@@ -37,6 +37,9 @@ class UpdateGate {
   /// Hiện lời nhắc đóng được: có bản mới nhưng chưa phải khoá.
   final Future<void> Function(String latest) onRemind;
 
+  /// `false` khi đang truyền tệp hoặc đang hỏi nhận: hoãn lời nhắc, không che màn đó.
+  final bool Function() canRemind;
+
   /// Lần nhắc gần nhất, còn lại sau khi đóng app.
   final DateTime? Function() loadLastReminder;
   final Future<void> Function(DateTime at) saveLastReminder;
@@ -58,6 +61,7 @@ class UpdateGate {
     required this.onPendingLock,
     required this.onLock,
     required this.onRemind,
+    required this.canRemind,
     required this.loadLastReminder,
     required this.saveLastReminder,
     required this.transferProgress,
@@ -177,10 +181,9 @@ class UpdateGate {
     await _remindIfDue();
   }
 
-  /// Đang truyền tệp thì để nhịp sau, không che màn hình truyền.
   Future<void> _remindIfDue() async {
     final latest = _remind;
-    if (latest == null || isLocked || _reminding || transferProgress() != null) {
+    if (latest == null || isLocked || _reminding || !canRemind()) {
       return;
     }
     _reminding = true;
@@ -190,10 +193,15 @@ class UpdateGate {
         return;
       }
       await saveLastReminder(now());
+      if (isLocked) {
+        return; // khoá trong lúc ghi mốc: modal khoá thay lời nhắc
+      }
     } catch (e) {
       // Không ghi được mốc: vẫn nhắc, [_reminding] giữ nguyên nên chỉ một lần trong lần mở này.
       _logger.warning('Could not save reminder time', e);
-      unawaited(onRemind(latest));
+      if (!isLocked) {
+        unawaited(onRemind(latest));
+      }
       return;
     }
     // Không chờ người dùng đóng: lượt kiểm phiên bản phải chạy tiếp.

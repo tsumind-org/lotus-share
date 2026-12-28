@@ -268,6 +268,9 @@ Future<void> postInit(BuildContext context, Ref ref, bool appStart) async {
       isDenied: isLocalNetworkDeniedIOS,
       onDenied: () async {
         _logger.warning('Local network permission denied.');
+        if (ref.read(appLockProvider)) {
+          return; // không đè lên modal khoá
+        }
         final context = Routerino.navigatorKey.currentContext;
         if (context != null && context.mounted) {
           await context.pushBottomSheet(() => const LocalNetworkDialog());

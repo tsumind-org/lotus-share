@@ -31,9 +31,7 @@ Future<void> main(List<String> args) async {
   final goc = Platform.environment['LOTUS_THU'] ?? '${(await _thuVien()).path}/thu';
   final loi = File('$goc/loi');
 
-  await app.main(args);
-
-  // Tràn khung và lỗi dựng giao diện chỉ hiện ở console, phép thử phải thấy được.
+  // Tràn khung và lỗi dựng giao diện chỉ hiện ở console, phép thử phải thấy được. Gắn trước khi mở app để thấy cả lỗi lúc khởi động.
   final cu = FlutterError.onError;
   FlutterError.onError = (chiTiet) {
     loi.writeAsStringSync(
@@ -43,6 +41,13 @@ Future<void> main(List<String> args) async {
     );
     cu?.call(chiTiet);
   };
+
+  final ghiLoi = FlutterError.onError;
+
+  await app.main(args);
+  if (FlutterError.onError != ghiLoi) {
+    throw StateError('app thay FlutterError.onError: phép thử không thấy lỗi giao diện nữa');
+  }
 
   final lenh = File('$goc/lenh');
   final xong = File('$goc/xong');
