@@ -52,11 +52,11 @@ export const TRANG_HE_SINH_THAI: string = TEN_MIEN.heSinhThai;
 /** Tệp .md của repo -> đường dẫn trên website. Tệp khác của repo: chỉ giữ chữ, không liên kết (không dẫn tới GitHub của hệ). */
 export const TRANG_MD: Record<string, string> = {
   'README.md': '/',
-  'SECURITY.md': '/bao-mat/',
-  'docs/vi/KIEN-TRUC-BAO-MAT.md': '/bao-mat/kien-truc/',
-  'CHANGELOG.md': '/nhat-ky/',
-  'NOTICE': '/ban-quyen/#thong-bao-sua-doi',
-  'LICENSE': '/ban-quyen/#giay-phep-apache',
+  'SECURITY.md': '/security/',
+  'docs/vi/KIEN-TRUC-BAO-MAT.md': '/security/architecture/',
+  'CHANGELOG.md': '/changelog/',
+  'NOTICE': '/license/#thong-bao-sua-doi',
+  'LICENSE': '/license/#giay-phep-apache',
 };
 
 export function docTep(duongDan: string): string {

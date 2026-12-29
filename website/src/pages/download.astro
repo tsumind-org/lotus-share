@@ -54,10 +54,10 @@ const HINH: Record<string, string> = {
   linux: '<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m7 9.5 3 2.5-3 2.5M12.5 15H17"/>',
 };
 // Mã QR sinh lúc build, vẽ bằng SVG tĩnh: điện thoại mở trang này rồi tự thấy nút đúng máy.
-const qr = encode(`${SITE}/tai-ve/`, { border: 2, ecc: 'M' });
+const qr = encode(`${SITE}/download/`, { border: 2, ecc: 'M' });
 const qrVe = qr.data.flatMap((hang, y) => hang.map((den, x) => (den ? `M${x} ${y}h1v1h-1z` : ''))).join('');
 ---
-<Trang tieuDe="Tải về" moTa="Tải Lotus Share cho Windows, Android và Linux; mã SHA-256 của từng gói, cách kiểm tra tệp tải về và hướng dẫn cài đặt từng hệ điều hành." duongDan="/tai-ve/">
+<Trang tieuDe="Tải về" moTa="Tải Lotus Share cho Windows, Android và Linux; mã SHA-256 của từng gói, cách kiểm tra tệp tải về và hướng dẫn cài đặt từng hệ điều hành." duongDan="/download/">
   <div class="khung tai-ve">
     <article class="van-ban">
       <h1>Tải Lotus Share</h1>
@@ -80,7 +80,7 @@ const qrVe = qr.data.flatMap((hang, y) => hang.map((den, x) => (den ? `M${x} ${y
             {CHUA_CO.map((c) => (
               <section class={`may may--${c.may}`} id={`tai-${c.may}`} data-may={c.may} aria-labelledby={`ten-${c.may}`}>
                 <h2 id={`ten-${c.may}`}>Chưa có bản cho {c.ten}</h2>
-                <p>Lotus Share hiện chạy trên Windows 10 và 11, Android 7.0 trở lên và Linux. Hãy mở <strong>{host}/tai-ve</strong> trên một trong các máy đó để tải.</p>
+                <p>Lotus Share hiện chạy trên Windows 10 và 11, Android 7.0 trở lên và Linux. Hãy mở <strong>{host}/download</strong> trên một trong các máy đó để tải.</p>
               </section>
             ))}
           </div>
@@ -98,16 +98,16 @@ const qrVe = qr.data.flatMap((hang, y) => hang.map((den, x) => (den ? `M${x} ${y
           </section>
 
           <div class="qua-dien-thoai">
-            <svg viewBox={`0 0 ${qr.size} ${qr.size}`} width="132" height="132" role="img" aria-label={`Mã QR mở ${host}/tai-ve`} shape-rendering="crispEdges">
+            <svg viewBox={`0 0 ${qr.size} ${qr.size}`} width="132" height="132" role="img" aria-label={`Mã QR mở ${host}/download`} shape-rendering="crispEdges">
               <rect width={qr.size} height={qr.size} fill="#fff" /><path d={qrVe} fill="#000" />
             </svg>
             <div>
               <h2>Cài cho điện thoại</h2>
-              <p>Mở camera của điện thoại, đưa vào mã này rồi bấm vào liên kết hiện ra. Hoặc gõ <strong>{host}/tai-ve</strong>.</p>
+              <p>Mở camera của điện thoại, đưa vào mã này rồi bấm vào liên kết hiện ra. Hoặc gõ <strong>{host}/download</strong>.</p>
             </div>
           </div>
 
-          <p class="tai-ve__ghi-chu">Phát hành ngày {ban.ngay}. <a href="/nhat-ky/">Có gì mới</a>. Chỉ tải từ trang này hoặc các kho cài bằng lệnh bên dưới. Trang nhận ra loại máy ngay trong trình duyệt của bạn, không gửi thông tin đó đi đâu.</p>
+          <p class="tai-ve__ghi-chu">Phát hành ngày {ban.ngay}. <a href="/changelog/">Có gì mới</a>. Chỉ tải từ trang này hoặc các kho cài bằng lệnh bên dưới. Trang nhận ra loại máy ngay trong trình duyệt của bạn, không gửi thông tin đó đi đâu.</p>
         </>
       ) : (
         <div class="chu-y">
@@ -221,7 +221,7 @@ const qrVe = qr.data.flatMap((hang, y) => hang.map((den, x) => (den ? `M${x} ${y
         <summary><h3 id="kiem-tra">Kiểm tra tệp và chữ ký</h3></summary>
         <p>Mọi gói được GitHub Actions build từ mã nguồn công khai. Nút tải chuyển thẳng tới tệp của bản phát hành, trang này không lưu bản sao.</p>
         <p>So mã SHA-256 của tệp bạn tải với mã ghi ở trên (hoặc trong tệp <code>SHA256SUMS.txt</code> của bản phát hành). Tệp <code>SHA256SUMS.txt</code> được ký bằng Sigstore và mọi gói có chứng thực nguồn gốc bản build (SLSA), nên bạn kiểm được gói đến từ đúng quy trình phát hành: xem <a href="#kiem-chung">lệnh kiểm chứng</a> bên dưới.</p>
-        <p>Cách bản phát hành được build và ký: <a href="/chinh-sach-ky-ma/">Chính sách ký mã (Code signing policy)</a>.</p>
+        <p>Cách bản phát hành được build và ký: <a href="/code-signing-policy/">Chính sách ký mã (Code signing policy)</a>.</p>
         <p>Windows (PowerShell):</p>
         <pre tabindex="0"><code>{`Get-FileHash .\\${vd} -Algorithm SHA256`}</code></pre>
         <p>Linux:</p>

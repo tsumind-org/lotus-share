@@ -1,15 +1,15 @@
 {
-  "chupNgay": "25/12/2026",
+  "chupNgay": "29/12/2026",
   "nguon": "GitHub REST /repos/{owner}/{repo}/contributors + /releases; website/scripts/ban-quyen-github.mjs",
   "tacGia": {
     "ten": "TsuMIND",
-    "commit": 394
+    "commit": 413
   },
   "dongTacGia": {
     "repo": "localsend/localsend",
     "login": "Tienisto",
     "ten": "Tien Nam Do",
-    "commit": 1481,
+    "commit": 1482,
     "anh": "38380847.jpg",
     "hoSo": "https://github.com/Tienisto"
   },

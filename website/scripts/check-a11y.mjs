@@ -43,7 +43,7 @@ await Promise.all(CHE_DO.map(async (cheDo) => {
       await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
       await kiem(page, `${cheDo} ${path}`);
       // Trang Tải về: quét thêm khối của từng loại máy (public/theme.js chỉ hiện một khối).
-      if (path === '/tai-ve/') {
+      if (path === '/download/') {
         for (const may of ['windows', 'android', 'linux-arm', 'iphone', 'mac', 'khac', 'khong-ro']) {
           await page.evaluate((m) => { document.documentElement.dataset.thietBi = m; document.documentElement.dataset.mayThat = m; document.documentElement.dataset.trongApp = ''; }, may);
           await kiem(page, `${cheDo} ${path} (${may})`);

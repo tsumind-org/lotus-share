@@ -64,7 +64,7 @@ Nên làm A1-A4 và B1-B2 **ngay** vì phần chờ duyệt nằm ở phía Sign
 
 ### A3. Kiểm trang chính sách ký mã (1 phút)
 
-Mở <https://lotus.tsumind.com/chinh-sach-ky-ma/>: có câu "Free code signing provided by SignPath.io, certificate by
+Mở <https://lotus.tsumind.com/code-signing-policy/>: có câu "Free code signing provided by SignPath.io, certificate by
 SignPath Foundation" (2 liên kết), mục "Committers and reviewers" / "Approvers", câu "This program will not transfer any
 information...". Chân trang chủ và trang Tải về có liên kết "Code signing policy".
 
@@ -79,8 +79,8 @@ information...". Chân trang chủ và trang Tải về có liên kết "Code si
 | Project name | Lotus Share |
 | Repository URL | https://github.com/tsumind-org/lotus-share |
 | Project homepage | https://lotus.tsumind.com |
-| Download page | https://lotus.tsumind.com/tai-ve/ |
-| Code signing policy URL | https://lotus.tsumind.com/chinh-sach-ky-ma/ |
+| Download page | https://lotus.tsumind.com/download/ |
+| Code signing policy URL | https://lotus.tsumind.com/code-signing-policy/ |
 | License | Apache-2.0 |
 | Short description | Cross-platform app to share files and messages between nearby devices on the local network, without Internet or accounts. |
 | Long description / notes | Lotus Share is a Vietnamese-first, security-hardened fork of LocalSend (Apache-2.0, whose Windows releases are signed via SignPath). It stays protocol-compatible with LocalSend v2. Release binaries are built only on GitHub-hosted runners by `.github/workflows/release-lotus.yml` from immutable, admin-only tags `v*-lotus.*`; every change to `main`, including upstream merges, requires a reviewed pull request and all required checks. Releases already ship SHA256SUMS signed with Sigstore and SLSA build provenance. |
@@ -100,7 +100,7 @@ xem quy tắc tên repo trong CLAUDE.md toàn cục):
 
 > The repository is a fork of localsend/localsend that contains the full upstream git history, but it was created as a
 > standalone repository rather than with GitHub's fork button, so GitHub does not show the "forked from" label. The fork relationship is stated in the README,
-> NOTICE, the in-app About screen and https://lotus.tsumind.com/ban-quyen/. Upstream is configured as the `upstream`
+> NOTICE, the in-app About screen and https://lotus.tsumind.com/license/. Upstream is configured as the `upstream`
 > remote; upstream changes are merged only through reviewed pull requests (for example PR #29, merging upstream
 > 2e7ef197). Our release branch `main` is based on upstream `main`, which is the branch LocalSend signs. If the GitHub
 > fork label is required, we can ask GitHub Support to attach the repository to the localsend/localsend fork network.

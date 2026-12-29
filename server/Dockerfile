@@ -1,7 +1,8 @@
 # Build from the repository root (workspace root):
 #   docker build -f server/Dockerfile .
 # lotus-share: ảnh gốc ghim digest (đo 18/11/2026; Dependabot docker cập nhật). Đổi thẻ thì đổi cả digest.
-FROM rust:1.100@sha256:d8efef4176c256ac3b3a94cb964ce570e37906df5a818b4e8a0993a886b5932f AS builder
+# Cùng Debian với ảnh chạy: thẻ không ghi tên Debian dựng trên trixie (glibc 2.41), tệp chạy không mở được trên bookworm (glibc 2.36).
+FROM rust:1.100-bookworm@sha256:ee8a3230f0354f37138a93947f3e75893448215e160623e125340aa2da114b1d AS builder
 
 WORKDIR /app
 

@@ -12,6 +12,8 @@ gỡ cờ hoặc chủ dự án chấp nhận). Lần trước: `logs/handover/2
 Các tệp khác: 0 cờ. DeepInstinct và Cylance, từng gắn cờ bộ cài 26.12.2502, không gắn cờ bản này. Nhãn của APEX là nhãn chung, không tên họ mã độc: nhiều khả
 năng là báo nhầm. **Chưa nộp** cho SecureAge (chờ chủ dự án đồng ý gửi; kênh ở mục 2).
 
+Quét lại ngày 29/12: 26.12.2502 vẫn 3 cờ (ngày phân tích VirusTotal trả về còn là 26/12, cần xem lại); 26.12.2701 còn 1 cờ APEX theo lượt 27/12.
+
 ## 1. Bản 26.12.2502 (quét và đọc tên engine 25/12/2026)
 
 | Tệp | SHA-256 | Engine (nhãn) |

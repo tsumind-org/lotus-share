@@ -6,7 +6,7 @@ import 'package:test/test.dart';
 
 void main() {
   test('trang tải về cố định trong ứng dụng', () {
-    expect(updateDownloadUrl, 'https://lotus.tsumind.com/tai-ve/');
+    expect(updateDownloadUrl, 'https://lotus.tsumind.com/download/');
   });
 
   test('APK Android mang build * 10 + mã ABI ⇒ đọc ra số build phát hành', () {

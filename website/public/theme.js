@@ -91,7 +91,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ganNut);
   else ganNut();
 
-  // Nhận diện thiết bị cho nút tải (Phase WEB1, phiếu HD-0290), dùng chung cho trang chủ và /tai-ve/. Chạy trong <head> nên CSS chọn đúng
+  // Nhận diện thiết bị cho nút tải (Phase WEB1, phiếu HD-0290), dùng chung cho trang chủ và /download/. Chạy trong <head> nên CSS chọn đúng
   // khối ngay khung hình đầu. Kết quả chỉ nằm ở thuộc tính data-thiet-bi của <html>: không lưu, không gửi đi đâu.
   // Không chắc thì trả 'khong-ro' để trang hiện thẻ chọn, không đoán.
   function nhanDien() {

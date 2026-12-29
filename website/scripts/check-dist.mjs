@@ -5,6 +5,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DONG_301, DUONG_CU } from './duong-cu.mjs';
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '../dist');
 // Tên miền: một nguồn ../ten-mien.json (phiếu 20261201-TMD1).
@@ -57,7 +58,7 @@ function kiemTra(tep, html) {
   }
   // Em-dash/en-dash trong phần chữ do trang này viết. Nhật ký thay đổi và văn bản giấy phép sao
   // nguyên văn nên được bỏ qua.
-  if (!/^\/(nhat-ky|ban-quyen)\//.test(ten)) {
+  if (!/^\/(changelog|license)\//.test(ten)) {
     const chu = html.replace(/<pre[\s\S]*?<\/pre>/g, '').replace(/<[^>]+>/g, ' ');
     if (/[\u2013\u2014]/.test(chu)) loi.push(`${ten}: có em-dash/en-dash trong chữ hiển thị`);
   }
@@ -83,6 +84,19 @@ if (!existsSync(join(dist, 'theme.js'))) loi.push('thiếu dist/theme.js');
 const chuyenHuong = new Set(existsSync(join(dist, '_redirects'))
   ? readFileSync(join(dist, '_redirects'), 'utf8').split('\n').filter(Boolean).map((d) => d.split(' ')[0])
   : []);
+// Đường dẫn cũ (HD-0245) phải 301 thẳng tới trang có thật, và không trang nào còn liên kết tới (bỏ khỏi tập được phép).
+{
+  const dong = existsSync(join(dist, '_redirects')) ? readFileSync(join(dist, '_redirects'), 'utf8').split('\n') : [];
+  for (const d of DONG_301) if (!dong.includes(d)) loi.push(`_redirects: thiếu dòng "${d}"`);
+  for (const [cu, moi] of DUONG_CU) {
+    if (!existsSync(join(dist, moi, 'index.html'))) loi.push(`_redirects: đích ${moi} của ${cu} không có trang`);
+    if (existsSync(join(dist, cu, 'index.html'))) loi.push(`dist còn trang ở đường dẫn cũ ${cu}/`);
+    for (const x of [cu, `${cu}/`]) {
+      chuyenHuong.delete(x);
+      for (const [ten, duong] of lienKet) if (duong === x) loi.push(`${ten}: còn liên kết tới đường dẫn cũ ${x}`);
+    }
+  }
+}
 for (const [ten, duong] of lienKet) {
   const dich = join(dist, decodeURI(duong));
   if (!chuyenHuong.has(duong) && !existsSync(dich) && !existsSync(join(dich, 'index.html'))) loi.push(`${ten}: liên kết nội bộ gãy: ${duong}`);

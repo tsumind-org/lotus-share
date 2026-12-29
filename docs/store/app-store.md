@@ -16,7 +16,7 @@
 | Ngôn ngữ chính | Vietnamese, chỉ một bản tiếng Việt (ADR-0021 của bộ quy ước) |
 | Danh mục | Chính: Utilities (Tiện ích); phụ: Productivity (Năng suất) |
 | Bản quyền | `2026 TsuMIND` |
-| URL hỗ trợ | `https://lotus.tsumind.com/huong-dan/` |
+| URL hỗ trợ | `https://lotus.tsumind.com/docs/` |
 | URL tiếp thị | `https://lotus.tsumind.com` |
 | URL chính sách quyền riêng tư | `https://tsumind.com/privacy` |
 
@@ -101,7 +101,7 @@ giới hạn, không nội dung do người dùng tạo công khai - tệp chỉ
 
 - Đăng nhập: không cần tài khoản.
 - Ghi chú (en): `Lotus Share transfers files directly between devices on the same local network. To test, install Lotus
-  Share on a second device (free on Windows/Linux/Android at https://lotus.tsumind.com/tai-ve/), connect both to
+  Share on a second device (free on Windows/Linux/Android at https://lotus.tsumind.com/download/), connect both to
   the same Wi-Fi, open the app on both: devices appear automatically (multicast networking entitlement granted for
   com.tsudev.lotusshare). If discovery is blocked on your network, add the other device manually by its IP address (shown on its Receive tab).`
 - Liên hệ: 👤 điền họ tên, số điện thoại, email lúc nộp (không ghi vào repo công khai).

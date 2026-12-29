@@ -10,7 +10,7 @@ công bố bản vá kèm ghi công (nếu bạn muốn).
 
 ## Phiên bản được hỗ trợ
 
-Chỉ bản phát hành mới nhất tại <https://lotus.tsumind.com/tai-ve/>.
+Chỉ bản phát hành mới nhất tại <https://lotus.tsumind.com/download/>.
 
 ## Tham khảo
 

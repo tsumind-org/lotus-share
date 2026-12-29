@@ -58,7 +58,7 @@ async function kiemCa(c) {
     Object.defineProperty(navigator, 'userAgentData', { get: () => (chip === null ? undefined : { getHighEntropyValues: () => Promise.resolve({ architecture: chip, bitness: bit }) }) });
   }, { cham: c.cham ?? 0, chip: c.chip ?? null, bit: c.bit ?? '64' });
   const page = await moTrang(ctx, c.ten);
-  await page.goto(`${base}/tai-ve/`, { waitUntil: 'load' });
+  await page.goto(`${base}/download/`, { waitUntil: 'load' });
   const may = await page.locator('html').getAttribute('data-thiet-bi') ?? '';
   ky(new RegExp(`^${c.may}$`).test(may), `${c.ten}: nhận ra "${may}", cần "${c.may}"`);
   const nut = await page.locator(NUT_CHINH).evaluateAll((ds) => ds.map((a) => a.getAttribute('href') ?? ''));
@@ -80,7 +80,7 @@ async function kiemCa(c) {
 async function kiemNeo() {
   const ctx = await browser.newContext({ userAgent: WIN });
   const page = await moTrang(ctx, 'đổi máy');
-  await page.goto(`${base}/tai-ve/`, { waitUntil: 'load' });
+  await page.goto(`${base}/download/`, { waitUntil: 'load' });
   await page.locator('.chon-may a', { hasText: 'Android' }).click();
   await page.waitForFunction(() => document.documentElement.dataset.thietBi === 'android');
   ky(await page.locator(NUT_CHINH).count() === 1 && /\.apk$/.test(await page.locator(NUT_CHINH).getAttribute('href') ?? ''), 'đổi sang Android: sai nút chính');
@@ -89,7 +89,7 @@ async function kiemNeo() {
   await page.waitForFunction(() => document.documentElement.dataset.thietBi === 'windows', undefined, { timeout: 5000 }).catch(() => loi.push('bấm Back: không trở lại khối Windows'));
   for (const neo of ['cai-bang-lenh', 'chon-goi', 'kiem-tra', 'kiem-chung', 'windows', 'linux', 'android', 'khong-thay-nhau', 'chuyen-doi', 'tai-nhanh', 'goi-windows-x64']) {
     await page.goto('about:blank');
-    await page.goto(`${base}/tai-ve/#${neo}`, { waitUntil: 'load' });
+    await page.goto(`${base}/download/#${neo}`, { waitUntil: 'load' });
     const kq = await page.evaluate((n) => {
       const e = document.getElementById(n);
       const r = e?.getBoundingClientRect();
@@ -97,6 +97,10 @@ async function kiemNeo() {
     }, neo);
     ky(kq.mo && kq.trongMan, `neo #${neo}: ${JSON.stringify(kq)}`);
   }
+  // Ứng dụng và tài liệu đã phát hành mở /tai-ve/ (HD-0245): 301 phải giữ chuỗi truy vấn và neo.
+  await page.goto('about:blank');
+  await page.goto(`${base}/tai-ve/?tu=app#kiem-tra`, { waitUntil: 'load' });
+  ky(page.url() === `${base}/download/?tu=app#kiem-tra`, `đường dẫn cũ /tai-ve/ dẫn tới ${page.url()}`);
   await ctx.close();
 }
 
@@ -105,13 +109,13 @@ async function kiemUaData() {
   const hong = await browser.newContext({ userAgent: WIN });
   await hong.addInitScript(() => Object.defineProperty(navigator, 'userAgentData', { get: () => ({ getHighEntropyValues() { throw new Error('bị chặn'); } }) }));
   const p1 = await moTrang(hong, 'userAgentData ném lỗi');
-  await p1.goto(`${base}/tai-ve/#kiem-tra`, { waitUntil: 'load' });
+  await p1.goto(`${base}/download/#kiem-tra`, { waitUntil: 'load' });
   ky(await p1.locator('details[open] #kiem-tra').count() === 1 && await p1.locator(NUT_CHINH).count() === 1, 'userAgentData ném lỗi: trang hỏng');
   await hong.close();
   const muon = await browser.newContext({ userAgent: LINUX });
   await muon.addInitScript(() => Object.defineProperty(navigator, 'userAgentData', { get: () => ({ getHighEntropyValues: () => new Promise((r) => { Object.assign(window, { traLoi: () => r({ architecture: 'arm', bitness: '64' }) }); }) }) }));
   const p2 = await moTrang(muon, 'userAgentData trả lời muộn');
-  await p2.goto(`${base}/tai-ve/`, { waitUntil: 'load' });
+  await p2.goto(`${base}/download/`, { waitUntil: 'load' });
   await p2.locator('.chon-may a', { hasText: 'Android' }).click();
   await p2.waitForFunction(() => document.documentElement.dataset.thietBi === 'android');
   await p2.evaluate(async () => { /** @type {any} */ (window).traLoi(); await new Promise((r) => setTimeout(r, 50)); });
@@ -124,7 +128,7 @@ async function kiemUaData() {
 async function kiemKhongJs() {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
-  await page.goto(`${base}/tai-ve/`);
+  await page.goto(`${base}/download/`);
   ky(await page.locator('.chon-may a').count() === 3 && await page.locator(NUT_CHINH).count() === 0, 'tắt JavaScript: cần 3 thẻ chọn, chưa có nút chính');
   for (const [ten, tai] of /** @type {[string, RegExp][]} */ ([['Windows', /setup\.exe$/], ['Android', /\.apk$/], ['Linux', /\.AppImage$/]])) {
     await page.locator('.chon-may a', { hasText: ten }).click();
