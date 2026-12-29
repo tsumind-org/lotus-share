@@ -20,9 +20,10 @@
 - [x] **Phiên 29/12: HD-0245 + token qua kho**: website đổi sang đường dẫn tiếng Anh, đường cũ 301 (`website/scripts/duong-cu.mjs`, `/ung-ho` về trang chủ theo ADR-0047);
       `scripts/deploy-website.sh` lấy token qua `tsu-kv`, chạy đúng khi có `CDPATH`/symlink; bỏ `nhap-token-cloudflare.sh`; `server/Dockerfile` dựng trên bookworm (CHƯA dựng thử,
       máy không có docker). Chụp lại `ban-quyen.json` (issue #263). Còn: `tools/day-khoa-ky-android.sh` vẫn đọc thẳng tệp khoá ký (do chủ dự án chạy, xét ngoại lệ ADR-0058 mục 3 trước 01/03/2027).
-- [ ] HD-0248: đã chuyển lệnh kiểm chứng khỏi trang tải sang README (30/12). Sau deploy chạy `quet-lien-ket-web.py lotus.tsumind.com`, ĐẠT thì đóng; lệnh Scoop chờ phiên `tsumind`.
+- [ ] HD-0248: đã chuyển lệnh kiểm chứng khỏi trang tải sang README (30/12). Production ĐẠT 30/12 (13 trang, 0 vi phạm). Chỉ còn lệnh `scoop bucket add`, chờ phiên `tsumind` thử xong bằng Scoop thật.
 - [x] 30/12: #266 lên production, 16 đường cũ 301 đúng, phiếu HD-0245 và HD-0101 đóng, issue #263 đóng. Gửi HD-0318 (báo nhầm antivirus toàn hệ) cho phiên điều phối.
-- [ ] Từ 02/01/2027: chạy workflow **Đo lại VirusTotal** cho 26.12.2502 và 26.12.2701, ghi ngày gỡ vào `docs/store/antivirus.md`, hãng chưa gỡ thì nộp lại.
+- [ ] Đo lại VirusTotal 30/12: 26.12.2502 còn 2/74 (Cylance, DeepInstinct; APEX đã gỡ), 26.12.2701 còn 1/74 (APEX, mới nộp). Từ 02/01/2027 chạy lại workflow **Đo lại VirusTotal**,
+      ghi ngày gỡ vào `docs/store/antivirus.md`, hãng chưa gỡ thì nộp lại.
 - [ ] Token CI `lotus-share-ci-20261225` (hạn 23/01/2027) rộng hơn cần (có DNS Write): xoay sang token hẹp trước hạn.
 - [ ] **HD-0294 (28/12, #261 đã gộp, `logs/handover/20261228_HD-0294_ten-environment-va-tach-buoc-ky.md`)**: đã nâng bộ quy ước v13.178.0, sửa `scripts/deploy-website.sh` (KN-0090), ghi luật cập nhật
       iOS vào Phase IOS1. Còn: đổi `ky-android` sang `release` theo ADR-0063 mục 2.3, CHỜ Publish 26.12.2701; làm bằng PR #254 và khoá mới (mục Khoá ký Android mới ở dưới).

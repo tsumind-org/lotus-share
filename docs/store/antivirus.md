@@ -18,7 +18,7 @@ năng là báo nhầm. Đã nộp cho SecureAge ngày 30/12/2026.
 
 Đo lại từ ngày 02/01/2027 bằng workflow **Đo lại VirusTotal** (`virustotal-do-lai.yml`, nhập SHA-256): hãng gỡ thì ghi ngày, chưa gỡ thì nộp lại.
 
-Quét lại ngày 29/12: 26.12.2502 vẫn 3 cờ (ngày phân tích VirusTotal trả về còn là 26/12, cần xem lại); 26.12.2701 còn 1 cờ APEX theo lượt 27/12.
+Phân tích lại ngày 30/12/2026 (giờ Việt Nam, trong ngày nộp): bộ cài 26.12.2701 còn 1 cờ APEX (run 52586904988); bộ cài 26.12.2502 còn 2 cờ, APEX đã gỡ (run 52586897769).
 
 ## 1. Bản 26.12.2502 (quét và đọc tên engine 25/12/2026)
 
@@ -36,9 +36,9 @@ bộ cài. Bản `.zip` Windows chứa cùng ứng dụng: 0 cờ.
 
 | Engine | Tệp | Ngày nộp | Mã hồ sơ | Ngày gỡ |
 | --- | --- | --- | --- | --- |
-| SecureAge (APEX) | bộ cài Windows x64 | 25/12/2026 | trang báo đã nhận, không cấp mã | |
-| Deep Instinct | bộ cài Windows x64 | 25/12/2026 | email, không có mã | |
-| Arctic Wolf (Cylance) | bộ cài Windows x64 | 25/12/2026 | email, không có mã | |
+| SecureAge (APEX) | bộ cài Windows x64 | 25/12/2026 | trang báo đã nhận, không cấp mã | đã gỡ, đo 30/12/2026 |
+| Deep Instinct | bộ cài Windows x64 | 25/12/2026 | email, không có mã | chưa gỡ (đo 30/12/2026) |
+| Arctic Wolf (Cylance) | bộ cài Windows x64 | 25/12/2026 | email, không có mã | chưa gỡ (đo 30/12/2026) |
 
 ## 1b. Bản 26.12.2501 (KHÔNG phát hành, KHÔNG nộp; giữ để đối chiếu)
 
