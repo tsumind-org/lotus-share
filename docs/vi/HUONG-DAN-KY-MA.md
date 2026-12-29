@@ -40,10 +40,10 @@ Nên làm A1-A4 và B1-B2 **ngay** vì phần chờ duyệt nằm ở phía Sign
 | Giấy phép OSI, không cấp phép kép thương mại | Apache-2.0 | Đạt |
 | Không mã độc, không thành phần độc quyền | Đã gỡ `in_app_purchase`, StoreKit (PR #18) | Đạt |
 | Đang bảo trì, đã phát hành đúng dạng cần ký | `v1.18.2-lotus.3` (exe, zip, CLI) | Đạt |
-| Chức năng mô tả trên trang tải | `lotus.tsumind.com/tai-ve/` | Đạt |
+| Chức năng mô tả trên trang tải | `lotus.tsumind.com/download/` | Đạt |
 | Build từ mã nguồn kiểm chứng được, mỗi lần ký được duyệt tay | GitHub Actions + nhãn bất biến; SignPath bắt duyệt | Đạt |
 | **MFA cho mọi thành viên** (GitHub và SignPath) | Org `tsumind-org` (tên cũ `tsudev-org`) đã bắt buộc 2FA (đo 12/11/2026) | Đạt (A1, A2 xong) |
-| Trang "Code signing policy": câu ghi công có 2 liên kết, vai trò "Committers and reviewers" / "Approvers", tuyên bố quyền riêng tư; liên kết từ trang chủ và trang tải | `lotus.tsumind.com/chinh-sach-ky-ma/` - đủ (bổ sung phần tiếng Anh 12/11/2026) | Đạt |
+| Trang "Code signing policy": câu ghi công có 2 liên kết, vai trò "Committers and reviewers" / "Approvers", tuyên bố quyền riêng tư; liên kết từ trang chủ và trang tải | `lotus.tsumind.com/code-signing-policy/` - đủ (bổ sung phần tiếng Anh 12/11/2026) | Đạt |
 | Metadata: tên sản phẩm = tên dự án, phiên bản như nhau | `Runner.rc`: ProductName "Lotus Share"; Inno AppName "Lotus Share" | Đạt (đặt tên dự án SignPath là "Lotus Share") |
 | **Bản fork phải "dùng fork hiển nhiên, ví dụ tính năng fork của GitHub"** | `tsumind-org/lotus-share` **không** phải GitHub fork (`fork=false`) | Rủi ro - trả lời theo A5 |
 

@@ -13,4 +13,4 @@
 ## Hệ quả
 
 - Hộp thoại hỏi trước khi mở liên kết ngoài app (ADR-0006) giữ nguyên.
-- `/ung-ho/` trả trang 404.
+- `/ung-ho/` trả trang 404. (Từ 29/12/2026: 301 về trang chủ, theo ADR-0047 của bộ quy ước.)
