@@ -89,8 +89,8 @@ chuyên đề. Bản đồ đầy đủ: [`docs/00-INDEX.md`](docs/00-INDEX.md).
   đường dẫn.
 - Task lớn phải chia nhỏ; làm xong phần nào chốt phần đó vào log ngay, để mất
   phiên không mất công.
-- **Mô hình + Phase + ngữ cảnh** (từ `v8.1.0`): Sonnet thực thi, lên Opus khi việc khó
-  (`EnterPlanMode` hoặc subagent `model: "opus"`); làm từng Phase của
+- **Mô hình + Phase + ngữ cảnh** (từ `v13.181.0`, chủ dự án 29/12/2026): mọi máy mặc định `opusplan`. Việc khó giao subagent `opus`, việc
+  thường đủ lớn giao `sonnet`, việc máy móc giao `haiku`; agent được tự gọi subagent, không hỏi từng lần. Làm từng Phase của
   `docs/PLAN.md`, xong Phase thì đánh `[x]`, cập nhật STATE, commit rồi làm tiếp Phase kế.
   Chi tiết: [`docs/AGENT_PROTOCOL.md`](docs/AGENT_PROTOCOL.md) mục 4.1-4.3.
 - **Làm liên tục, đủ điều kiện thì làm ngay** (từ `v13.159.0`, chủ dự án 25/12/2026, HD-0281): mọi dự án của hệ, kể cả UBND. Ngày trong kế hoạch là hạn chót, không phải

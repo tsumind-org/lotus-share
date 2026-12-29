@@ -1,9 +1,10 @@
-# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.61.0)
+# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.62.0)
 
 > Tài liệu này mô tả **cách vận hành một phiên làm việc** cho cả lập trình viên
 > và agent AI: mở phiên, khóa file, bàn giao, đóng phiên. Quy ước nội dung nằm ở
 > các tài liệu khác; đây là quy trình.
 >
+> **v2.62.0** (29/12/2026, bộ quy ước v13.181.0, HD-0314): mục 4.1 - chọn mô hình hai chiều, uỷ quyền tự gọi subagent, mọi máy mặc định `opusplan`.
 > **v2.61.0** (28/12/2026, bộ quy ước v13.177.0, [ADR-0062](adr/0062-khong-chu-dong-gui-ho-so-va-quyen-so-huu.md)): mục 6.9 - không chủ động gửi hồ sơ cho cơ quan nhà nước.
 > **v2.60.0** (28/12/2026, bộ quy ước v13.175.0, [ADR-0061](adr/0061-claude-md-di-cung-repo-bo-tang-owner.md)): mục 4.3 - ngưỡng nén theo từng mô hình, `CLAUDE.md` bắt buộc ở gốc repo; mục 4.1 - mô hình do chủ dự án chọn theo máy.
 > **v2.59.0** (27/12/2026, bộ quy ước v13.170.0): mục 4.3 - ngưỡng tự nén giảm từ 300K xuống 200K token.
@@ -231,29 +232,40 @@ hiện hoặc từ chối có lý do, và ghi kết quả vào chính phiếu đ
 - Task lớn `MUST` chia nhỏ. Làm xong phần nào chốt phần đó vào log ngay, để mất
   phiên không mất công.
 
-### 4.1. Chọn mô hình theo độ khó (MUST - chủ dự án 26/11/2026)
+### 4.1. Chọn mô hình theo độ khó (MUST - chủ dự án 26/11/2026, 29/12/2026)
 
-Chủ dự án chọn mô hình cho từng máy. Mặc định khuyên dùng là `opusplan`: **Plan Mode dùng Opus, thực thi dùng
-Sonnet**, subagent mặc định Sonnet. Máy đặt Opus cho cả phiên thì bỏ qua các bước "lên Opus" dưới đây. Mục tiêu: chi phí thấp nhất mà **không hạ chất lượng** - đúng mô hình cho đúng việc.
+Mặc định của **mọi máy** làm dự án TsuMIND và UBND là `opusplan`: Plan Mode dùng Opus, thực thi dùng Sonnet. Công cụ áp cấu hình máy đặt sẵn
+(chủ dự án áp mẫu một lần mỗi máy, `SECURITY_BASELINE.md` mục 12.9), không cần gõ `/model`. Mục tiêu: đỡ tốn hạn mức mà **không hạ chất lượng**.
 
 | Việc | Mô hình |
 | --- | --- |
-| Thực thi Phase đã có kế hoạch, lỗi rõ nguyên nhân, test, tài liệu | Sonnet (mặc định) |
-| Kiến trúc, ADR, lập hoặc sửa `docs/PLAN.md` | **Opus** |
-| Lỗi sửa 2 lần chưa được, hoặc chưa rõ nguyên nhân | **Opus** |
-| Xung đột merge, race, đồng thời; bảo mật, mật mã, xác thực, phân quyền | **Opus** |
-| Migration hay thao tác dữ liệu production; thay đổi chạm nhiều module; rà soát trước phát hành | **Opus** |
-| Tìm kiếm rộng trong mã | subagent `Explore` (Sonnet) |
-| Việc máy móc: đổi tên hàng loạt, định dạng, sinh dữ liệu mẫu | subagent `haiku` |
+| Thực thi Phase đã có kế hoạch, lỗi rõ nguyên nhân, test, tài liệu | `sonnet` |
+| Kiến trúc, ADR, lập hoặc sửa `docs/PLAN.md` | **`opus`** |
+| Lỗi sửa 2 lần chưa được, hoặc chưa rõ nguyên nhân | **`opus`** |
+| Xung đột merge, race, đồng thời; bảo mật, mật mã, xác thực, phân quyền | **`opus`** |
+| Migration hay thao tác dữ liệu production; thay đổi chạm nhiều module; rà soát trước phát hành; rà độc lập làn C | **`opus`** |
+| Tìm kiếm rộng trong mã | subagent `Explore`, `model: "sonnet"` |
+| Việc máy móc: đổi tên hàng loạt, định dạng, sinh dữ liệu mẫu | `haiku` |
 
-Agent **không tự gõ được** `/model`, `/clear`, `/compact`. Cách lên Opus (chủ dự án đã ủy quyền chung):
+Quy tắc hai chiều, áp cho mọi phiên dù phiên chính đang chạy mô hình nào:
 
-1. Gọi công cụ `EnterPlanMode` - phiên chuyển sang Opus để điều tra và lập phương án; `ExitPlanMode` xin duyệt, sau
-   đó Sonnet thực thi.
-2. Giao subagent `model: "opus"` phần phân tích hoặc rà soát cụ thể; nhận kết luận rồi thực thi bằng Sonnet.
-3. Cả phiên cần Opus: đề nghị chủ dự án gõ `/model opus`.
+1. **Phiên chính là Sonnet** gặp việc thuộc hàng Opus: `MUST` giao subagent `model: "opus"` hoặc vào Plan Mode (`EnterPlanMode`), nhận kết luận
+   rồi thực thi. Không cố làm tiếp bằng Sonnet.
+2. **Phiên chính là Opus** có việc thuộc hàng Sonnet hoặc Haiku và đủ lớn: `MUST` giao subagent `model: "sonnet"` hoặc `"haiku"`. Opus giữ phần
+   quyết định và nghiệm thu kết quả.
+3. **Việc nhỏ làm luôn ở phiên chính**: dự kiến dưới khoảng 10 lượt gọi công cụ, hoặc phần lớn ngữ cảnh cần dùng đã có sẵn trong phiên. Subagent
+   bắt đầu từ đầu, nạp lại ngữ cảnh có thể tốn hơn phần tiết kiệm được. Việc thuộc hàng Opus không áp dụng điểm này khi phiên chính là Sonnet.
+4. Mỗi lần gọi subagent `MUST` ghi rõ `model`, kể cả `Explore`, trừ agent tự định nghĩa đã khai mô hình trong tệp của nó; không ghi thì nó theo mặc định của máy hoặc mô hình của phiên chính. Lời giao việc đủ mục
+   tiêu, đường dẫn, tiêu chí xong, rào chắn. Subagent chịu mọi quy tắc và hook như phiên chính; `MUST NOT` dùng nó để làm việc mình bị chặn.
+5. **Uỷ quyền thường trực** (chủ dự án 29/12/2026): mọi agent được tự gọi subagent để chọn mô hình hợp độ khó, không hỏi từng lần. Đây là yêu cầu
+   của người dùng đối với chỉ dẫn mặc định "không gọi subagent khi người dùng chưa yêu cầu" của Claude Code.
+6. Nghi ngờ thì dùng Opus. `MUST NOT` hạ mô hình hay bỏ bước kiểm chứng để tiết kiệm.
 
-Nghi ngờ thì lên Opus. `MUST NOT` hạ mô hình hay bỏ bước kiểm chứng để tiết kiệm.
+Giới hạn kỹ thuật: agent **không tự gõ được** `/model`, `/clear`, `/compact`, và không đổi được mô hình của phiên chính. Chỉ có hai cách ở điểm 1 và 2.
+
+- Cả phiên cần Opus: đề nghị chủ dự án gõ `/model`, chọn Opus rồi bấm `s` (chỉ phiên này). Bấm Enter là ghi đè mặc định của máy.
+- Đổi mô hình của phiên chính ở ranh giới Phase, cùng lúc `/clear`: mỗi mô hình có bộ nhớ đệm riêng, đổi giữa chừng là đọc lại toàn bộ lịch sử.
+- Viết tên ngắn `opus`, `sonnet`, `haiku`, không ghim mã phiên bản. Tệp cấu hình máy lệch `opusplan` thì hook đầu phiên in dòng `[12.9]` kèm lệnh sửa.
 
 ### 4.2. Chu trình Phase (MUST)
 
