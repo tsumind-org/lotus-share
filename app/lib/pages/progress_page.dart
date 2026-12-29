@@ -13,6 +13,7 @@ import 'package:localsend_app/provider/file_transfer_provider.dart';
 import 'package:localsend_app/provider/network/send_provider.dart';
 import 'package:localsend_app/provider/network/server/server_provider.dart';
 import 'package:localsend_app/provider/settings_provider.dart';
+import 'package:localsend_app/util/native/keep_awake.dart';
 import 'package:localsend_app/util/native/open_file.dart';
 import 'package:localsend_app/util/native/open_folder.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
@@ -31,7 +32,6 @@ import 'package:localsend_isolates/util/file_speed_helper.dart';
 import 'package:refena_flutter/addons.dart';
 import 'package:refena_flutter/refena_flutter.dart';
 import 'package:routerino/routerino.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 
 /// Extra space needed below the file list while the progress details are expanded.
@@ -84,22 +84,15 @@ class _ProgressPageState extends State<ProgressPage> with Refena {
     // init
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_useWakelock) {
-        try {
-          unawaited(WakelockPlus.enable());
-        } catch (_) {}
+        KeepAwake.instance.hold(this);
 
-        // Poll for completion and disable the wakelock once.
-        // We must NOT call WakelockPlus.enable() repeatedly here: on Linux (FreeDesktop D-Bus ScreenSaver)
-        // each enable() acquires a new inhibit cookie while disable() only releases one, so re-calling
-        // enable() every 30s leaks inhibit locks that keep the screen awake indefinitely (issue #3209).
+        // Poll for completion and release the wakelock once.
         _wakelockPlusTimer = Timer.periodic(const Duration(seconds: 30), (timer) {
           // an empty iterable (session already removed) also counts as finished
           final finished = ref.read(fileTransferProvider).getStatuses(widget.sessionId).isFinishedOrError;
           if (finished) {
             timer.cancel();
-            try {
-              unawaited(WakelockPlus.disable());
-            } catch (_) {}
+            KeepAwake.instance.release(this);
           }
         });
       }
@@ -192,11 +185,7 @@ class _ProgressPageState extends State<ProgressPage> with Refena {
     _finishTimer?.cancel();
     _wakelockPlusTimer?.cancel();
     TaskbarHelper.clearProgressBar(); // ignore: discarded_futures
-    if (_useWakelock) {
-      try {
-        WakelockPlus.disable(); // ignore: discarded_futures
-      } catch (_) {}
-    }
+    KeepAwake.instance.release(this);
   }
 
   @override

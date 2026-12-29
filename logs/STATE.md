@@ -21,10 +21,10 @@
       Cùng lúc cho `deploy-website.sh` chạy đúng khi gọi qua symlink hoặc khi máy đặt `CDPATH` (rà #261).
 - [ ] **HD-0294 (28/12, #261 đã gộp, `logs/handover/20261228_HD-0294_ten-environment-va-tach-buoc-ky.md`)**: đã nâng bộ quy ước v13.178.0, sửa `scripts/deploy-website.sh` (KN-0090), ghi luật cập nhật
       iOS vào Phase IOS1. Còn: đổi `ky-android` sang `release` theo ADR-0063 mục 2.3, CHỜ Publish 26.12.2701; làm bằng PR #254 và khoá mới (mục Khoá ký Android mới ở dưới).
-- [ ] **Phase IOS1, đợt 29/12 (PR #264)**: app iPhone đọc kênh `appstore`, chỉ nhắc cập nhật, dưới `min` mới khoá (trước đó đọc kênh `github` nên bị khoá theo bản Windows/Android);
+- [ ] **Phase IOS1, đợt 29/12 (#264 đã gộp)**: app iPhone đọc kênh `appstore`, chỉ nhắc cập nhật, dưới `min` mới khoá (trước đó đọc kênh `github` nên bị khoá theo bản Windows/Android);
       dò quyền Mạng cục bộ bị từ chối; sửa tràn giao diện ở cỡ chữ lớn; hồ sơ App Store rà lại. Kèm lỗi của MỌI nền tảng, vào BẢN KẾ sau 26.12.2701: màn gửi đã xong còn mở mà
       máy khác gửi tới thì màn đó hiện sai và nút Hoàn thành đóng nhầm phiên nhận (`progress_page.dart`, test `transfer_pages_large_text_test.dart`).
-      Còn 👤 thử máy thật (`docs/PLAN.md` IOS1). Cầu nối Rust-Dart: sinh bằng `~/.cache/frb212/bin` (2.12.0), bản 2.13.0 ở `~/.cargo/bin` tự nâng phụ thuộc và xoá `*.mapper.dart`.
+      Màn truyền cũ đóng cũng không còn tắt giữ sáng của màn mới (`keep_awake.dart`). Còn 👤 thử máy thật (`docs/PLAN.md` IOS1). Cầu nối Rust-Dart: sinh bằng `~/.cache/frb212/bin` (2.12.0), bản 2.13.0 ở `~/.cargo/bin` tự nâng phụ thuộc và xoá `*.mapper.dart`.
 - [ ] Dependabot #62 (Pillow, GHSA-rr9w-vmjp-9cg9, mức trung bình): chỉ dùng ở `tools/`, không gọi `ImageMath`. 27/12 chưa có bản vá (mới nhất 13.0.0); có thì nâng ghim.
 - [x] **Phase WEB1 (27/12)**: trang Tải về hiện một nút đúng thiết bị, xem `docs/PLAN.md`. Bản phát hành không có gói Windows ARM nên máy đó nhận bộ cài x64.
 - [x] **ƯU TIÊN 1 - PHÁT HÀNH 26.12.2502 XONG 25/12/2026** (rà sâu 24/12: bản vá bảo mật chờ quá trần 24 giờ; gồm GHSA-hxmj mức cao ở #201). Đã gộp 24/12: #216
