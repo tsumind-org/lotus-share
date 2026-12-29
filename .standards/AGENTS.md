@@ -169,6 +169,9 @@ chuyên đề. Bản đồ đầy đủ: [`docs/00-INDEX.md`](docs/00-INDEX.md).
   (D-18): **mọi tên `tsudev` thành `tsumind`**, kể cả org `tsudev-org` → `tsumind-org` (đổi tên org, quy trình mục 0.6). Repo con làm phần của mình theo phiếu `TM7`, không tự đổi tên repo/org/tên
   miền ngoài kế hoạch [`docs/PLAN.md`](docs/PLAN.md).
 
+- **Hết phút CI hay chạm giới hạn nền tảng ⇒ tự khắc phục** (từ `v13.179.0`, [ADR-0064](docs/adr/0064-may-chay-ci-du-phong.md), chủ dự án 28/12/2026): repo Private dùng máy chạy CI dự phòng; không trả tiền, không công khai repo,
+  không nới cổng, không chạy job ký trên máy. Chi tiết: `docs/AGENT_PROTOCOL.md` mục 6.10.
+
 ## 3. Đội ngũ agent và chống giẫm chân
 
 - Mỗi agent nhận **một nhiệm vụ duy nhất** tại một thời điểm, ghi rõ trong

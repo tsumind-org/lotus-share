@@ -770,6 +770,12 @@ Mẫu: "Duyệt triển khai Sound Db: <liên kết lượt chạy>. Đăng nh�
 3. Có sự cố lộ dữ liệu hoặc cơ quan nhà nước có yêu cầu gửi tới: báo chủ dự án **ngay**, không tự trả lời. Các hạn 72 giờ, 24 giờ ở [`LEGAL_COMPLIANCE.md`](LEGAL_COMPLIANCE.md) vẫn tính.
 4. Trang công khai không viết "đã được phê duyệt", "đã đăng ký", "không thuộc diện phải đăng ký" khi không có căn cứ.
 
+### 6.10. Hết phút CI hoặc chạm giới hạn nền tảng
+
+Theo [ADR-0064](adr/0064-may-chay-ci-du-phong.md) (chủ dự án 28/12/2026): agent tự khắc phục bằng phương án phù hợp nhất và ghi một dòng lý do, không đứng chờ hết tháng. Hết phút GitHub Actions ở repo Private thì dùng máy
+chạy CI dự phòng (`scripts/runner-ci/README.md`). Không trả tiền, không công khai repo, không nới cổng, không gộp khi CI chưa xanh, không đưa job ký lên máy: cần thì hỏi chủ dự án.
+
+
 ## 7. Nhiều agent làm song song
 
 - Mỗi agent nhận **một nhiệm vụ duy nhất** tại một thời điểm, ghi trong
