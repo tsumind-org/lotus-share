@@ -20,7 +20,10 @@
 - [x] **Phiên 29/12: HD-0245 + token qua kho**: website đổi sang đường dẫn tiếng Anh, đường cũ 301 (`website/scripts/duong-cu.mjs`, `/ung-ho` về trang chủ theo ADR-0047);
       `scripts/deploy-website.sh` lấy token qua `tsu-kv`, chạy đúng khi có `CDPATH`/symlink; bỏ `nhap-token-cloudflare.sh`; `server/Dockerfile` dựng trên bookworm (CHƯA dựng thử,
       máy không có docker). Chụp lại `ban-quyen.json` (issue #263). Còn: `tools/day-khoa-ky-android.sh` vẫn đọc thẳng tệp khoá ký (do chủ dự án chạy, xét ngoại lệ ADR-0058 mục 3 trước 01/03/2027).
-- [ ] HD-0248: `quet-lien-ket-web.py lotus.tsumind.com` còn báo 2 địa chỉ GitHub nằm trong lệnh kiểm chứng ở trang tải (lệnh bắt buộc có tên repo).
+- [ ] HD-0248: đã chuyển lệnh kiểm chứng khỏi trang tải sang README (30/12). Production ĐẠT 30/12 (13 trang, 0 vi phạm). Chỉ còn lệnh `scoop bucket add`, chờ phiên `tsumind` thử xong bằng Scoop thật.
+- [x] 30/12: #266 lên production, 16 đường cũ 301 đúng, phiếu HD-0245 và HD-0101 đóng, issue #263 đóng. Gửi HD-0318 (báo nhầm antivirus toàn hệ) cho phiên điều phối.
+- [ ] Đo lại VirusTotal 30/12: 26.12.2502 còn 2/74 (Cylance, DeepInstinct; APEX đã gỡ), 26.12.2701 còn 1/74 (APEX, mới nộp). Từ 02/01/2027 chạy lại workflow **Đo lại VirusTotal**,
+      ghi ngày gỡ vào `docs/store/antivirus.md`, hãng chưa gỡ thì nộp lại.
 - [ ] Token CI `lotus-share-ci-20261225` (hạn 23/01/2027) rộng hơn cần (có DNS Write): xoay sang token hẹp trước hạn.
 - [ ] **HD-0294 (28/12, #261 đã gộp, `logs/handover/20261228_HD-0294_ten-environment-va-tach-buoc-ky.md`)**: đã nâng bộ quy ước v13.178.0, sửa `scripts/deploy-website.sh` (KN-0090), ghi luật cập nhật
       iOS vào Phase IOS1. Còn: đổi `ky-android` sang `release` theo ADR-0063 mục 2.3, CHỜ Publish 26.12.2701; làm bằng PR #254 và khoá mới (mục Khoá ký Android mới ở dưới).
@@ -55,7 +58,7 @@
       1. XONG 27/12: thẻ `v26.12.2701` tại `6fcb5824`, run 51979284519.
       2. XONG 27/12: đã duyệt `ky-android` và `release`, có bản nháp 32 tệp.
       3. XONG 27/12: 30/30 mã băm + SLSA, 7/7 mô tả gói, 4 APK khoá CŨ `ad1be603…`, `versionCode` 261227010-013. VirusTotal: chỉ APEX gắn cờ
-         bộ cài Windows x64 (`docs/store/antivirus.md` mục 0); còn nộp báo nhầm cho SecureAge khi chủ dự án đồng ý.
+         bộ cài Windows x64 (`docs/store/antivirus.md` mục 0); đã nộp báo nhầm cho SecureAge 30/12.
       4. 👤 thử nháp trên Windows + Android thật: cập nhật một chạm từ 26.12.2502 (điền `relaunch.device_check` ở `app-integrity.json`), đổi danh sách mạng/cổng/tên,
          tắt bật máy chủ, đổi Wi-Fi, gửi nhận hai chiều, mở lại từ khay. Đạt mới 👤 Publish.
       5. Ngay sau Publish: `gh workflow run website-deploy.yml --ref main`. Khi Scoop + `pkg.tsumind.com` có 2701 mới gộp PR nâng `phien-ban-v2.json` và
@@ -107,7 +110,7 @@
       thẻ `-bookworm` và dựng thử. Trước 31/01/2027 xem lại `walkdir` 3 (vá đua symlink).
 - [ ] Việc nhỏ từ lượt rà #216: gỡ khối `tray_manager_plugin` chết ở `app/linux/CMakeLists.txt`, nâng `flutter: ^3.47.0` ở 2 `pubspec.yaml`,
       bỏ `newDsl=false`/`builtInKotlin=false` trước AGP 10.
-- [ ] Phiếu mở mới 23/12: HD-0243 (dòng bản quyền), HD-0245 (đường dẫn website tiếng Anh + 301), HD-0248 (gỡ GitHub khỏi trang, hạn 31/01/2027).
+- [ ] Phiếu mở mới 23/12: HD-0243 (đã đóng), HD-0245 (đã đóng), HD-0248 (gỡ GitHub khỏi trang, hạn 31/01/2027).
       HD-0227 hết hiệu lực (ADR-0047 gỡ hẳn ủng hộ, #214). HD-0233/0234/0235 đi cùng HD-0148.
 - [x] **Phiếu HD-0222 XONG 25/12, bản vá đã ra ở 26.12.2502** (ĐÃ VÁ #201; 24/12 thêm workflow theo dõi + vá lộ PIN trong lỗi + giới hạn tin nhắn, #217, workflow chạy thật xanh run 51572696471; xem mục Kết quả của phiếu): rà 10 advisory đã công bố của LocalSend với mã còn giữ (vá hoặc ghi
       "không ảnh hưởng: <lý do>"; mức cao chạm mã còn giữ ⇒ vá + phát hành theo `SECURITY.md`), rồi áp workflow theo dõi advisory (cần đồng bộ
@@ -136,7 +139,7 @@
       Gộp #166, deploy ĐẠT; phiếu ĐÓNG. Lệch số tsumind.com 240 ≠ 250 ⇒ phiếu LO-0032 (repo tsudev). Workflow `ban-quyen.yml` CHỈ KIỂM
       (10/12: commit của github-actions[bot] bị `duyet-pr.py` chặn, PR #168 đóng): lệch ⇒ issue nhãn `ban-quyen`; agent thấy issue mở ⇒
       `cd website && GITHUB_TOKEN=$(gh auth token --user tsumind-tsudev) npm run chup:ban-quyen` + PR, gộp xong đóng issue.
-- [ ] **Phiếu HD-0101** (10/12, bộ quy ước 13.73.0, ADR-0030): gỡ hẳn TsuMIND Pro + modal xác nhận trước khi mở liên kết ra ngoài app;
+- [x] **Phiếu HD-0101** (10/12, bộ quy ước 13.73.0, ADR-0030): gỡ hẳn TsuMIND Pro + modal xác nhận trước khi mở liên kết ra ngoài app;
       gộp vào lần phát hành kế (cùng HD-0068, HD-0080). Chi tiết `logs/handover/20261210_HD-0101_go-pro-va-modal-ngoai-app.md`.
 - [ ] 👤 `forkPrivacyUrl` (`app/lib/config/fork_config.dart`, vùng chủ dự án) đang mở `tsumind.com/privacy`; đề xuất trỏ
       `lotus.tsumind.com/privacy/` (trang riêng mới, có bảng kết nối mạng của app) - chờ chủ dự án duyệt.
