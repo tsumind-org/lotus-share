@@ -55,7 +55,7 @@ void main() {
     final cases = {
       'https://tsumind.com/apps?app=x': 'https://tsumind.com/apps?app=x',
       'HTTPS://TSUMIND.COM/': 'https://tsumind.com/',
-      'https://lotus.tsumind.com/tai-ve/': 'https://lotus.tsumind.com/tai-ve/',
+      'https://lotus.tsumind.com/download/': 'https://lotus.tsumind.com/download/',
       'https://tsumind.com:443/': 'https://tsumind.com/',
       'https://tsumind.com/a%20b': 'https://tsumind.com/a%20b',
     };

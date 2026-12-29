@@ -1,7 +1,7 @@
 import 'package:localsend_app/config/fork_config.dart';
 
 /// Trang tải về cố định trong ứng dụng - không bao giờ lấy URL từ bản kê phiên bản.
-const updateDownloadUrl = '$forkHomepageUrl/tai-ve/';
+const updateDownloadUrl = '$forkHomepageUrl/download/';
 
 /// Mức huy hiệu "bản cũ" ở góc dưới phải biểu tượng (APP_INTEGRITY.md 2.6). Chỉ báo - không thay modal cập nhật.
 enum UpdateBadgeLevel {

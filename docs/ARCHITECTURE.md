@@ -98,11 +98,11 @@ Ba loại thư mục thật theo mã hiện tại (chương trình thay được
   trạng thái 5 cột ngăn hairline + lệnh Scoop có nút Chép) → Riêng tư và an toàn → Câu hỏi thường gặp (`<details>` gốc, không
   JS) → Mã nguồn mở → chân trang (khối "Thuộc hệ sinh thái TsuMIND", pháp lý).
 - **Điểm nhấn riêng**: dải "Ba bước" (sản phẩm dùng ngay, không tài khoản); tên thiết bị tiếng Việt ("Sen Hồng Nhanh
-  Nhẹn") trong ảnh chụp; trang `/tai-ve/` hiện một nút tải đúng thiết bị
+  Nhẹn") trong ảnh chụp; trang `/download/` hiện một nút tải đúng thiết bị
   đang mở (nhận diện ở `website/public/theme.js`, chỉ trong trình duyệt; kiểm bằng `npm run check:thiet-bi`), bảng SHA-256 và lệnh cài nằm trong mục đóng sẵn; tiêu đề Quicksand + bo góc tròn
   (`tokens/products/lotus`).
-- **Trang khác**: `/tai-ve/`, `/huong-dan/`, `/nhat-ky/` (nhật ký phiên bản), `/bao-mat/` + `/bao-mat/kien-truc/`,
-  `/chinh-sach-ky-ma/`, `/ban-quyen/`, `/privacy/`, `/terms/`, `/phien-ban-v2.json` (bắt buộc cập nhật), `/phien-ban.json` (cho bản cũ), `/tai/*` (chuyển hướng tải).
+- **Trang khác**: `/download/`, `/docs/`, `/changelog/` (nhật ký phiên bản), `/security/` + `/security/architecture/`,
+  `/code-signing-policy/`, `/license/`, `/privacy/`, `/terms/`, `/phien-ban-v2.json` (bắt buộc cập nhật), `/phien-ban.json` (cho bản cũ), `/tai/*` (chuyển hướng tải).
 
 **Đối chiếu `PRODUCT_POLICY.md` 5.1** (02/12/2026, cập nhật 09/12/2026 - Phase NN1c):
 
@@ -111,9 +111,9 @@ Ba loại thư mục thật theo mã hiện tại (chương trình thay được
 | Hero có hình | Đạt |
 | Tính năng | Đạt |
 | Nền tảng + tải về ghi rõ trạng thái | Đạt - khối "Có trên Windows, Android, Linux"; macOS, iOS "Tạm dừng phát triển" (ADR-0009; Linux là ngoại lệ làm song song); lệnh Scoop có nút Chép, winget thêm khi được duyệt |
-| Bảo mật và quyền riêng tư | Đạt (khối trang chủ + `/bao-mat/`) |
+| Bảo mật và quyền riêng tư | Đạt (khối trang chủ + `/security/`) |
 | Câu hỏi thường gặp | Đạt (trang chủ, 7 câu) |
-| Nhật ký phiên bản | Đạt (`/nhat-ky/`) |
+| Nhật ký phiên bản | Đạt (`/changelog/`) |
 | `/privacy`, `/terms` | Đạt - phần riêng của Lotus Share, dẫn về chính sách chung `tsumind.com`; bảng kết nối mạng đối chiếu `packages/core/src/update/versions.rs` |
 | Khối hệ sinh thái | Đạt (chân trang) |
 | CSP không `unsafe-inline` script, HSTS, `nosniff`, `frame-ancestors 'none'`, `Permissions-Policy` | Đạt (`public/_headers`) |

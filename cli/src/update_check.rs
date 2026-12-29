@@ -16,7 +16,7 @@ macro_rules! trang_san_pham {
 
 /// Không dự phòng host cũ: host đó chuyển hướng 301 đường này, mà ở đây không theo chuyển hướng.
 pub const MANIFEST_URL: &str = concat!(trang_san_pham!(), "/phien-ban-v2.json");
-pub const DOWNLOAD_URL: &str = concat!(trang_san_pham!(), "/tai-ve/");
+pub const DOWNLOAD_URL: &str = concat!(trang_san_pham!(), "/download/");
 const TIMEOUT: Duration = Duration::from_secs(3);
 /// Tệp phiên bản chỉ vài chục byte; đọc tối đa ngần này để máy chủ lạ không làm đầy bộ nhớ.
 const MAX_BODY: usize = 16 * 1024;

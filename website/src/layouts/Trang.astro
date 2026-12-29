@@ -13,7 +13,7 @@ import { SAN_PHAM, SITE, TRANG_HE_SINH_THAI } from '../lib/noi-dung';
 interface Props {
   tieuDe?: string;     // Tên trang; bỏ trống ở trang chủ
   moTa: string;        // 120-160 ký tự
-  duongDan: string;    // ví dụ "/tai-ve/"
+  duongDan: string;    // ví dụ "/download/"
 }
 const { tieuDe, moTa, duongDan } = Astro.props;
 const title = tieuDe ? `${tieuDe} - ${SAN_PHAM} | TsuMIND` : `${SAN_PHAM} | TsuMIND`;
@@ -21,8 +21,8 @@ const ogTitle = tieuDe ? `${tieuDe} - ${SAN_PHAM}` : SAN_PHAM;
 const url = `${SITE}${duongDan}`;
 const nam = new Date().getFullYear();
 const menu = [
-  { href: '/huong-dan/', ten: 'Hướng dẫn' },
-  { href: '/bao-mat/', ten: 'Bảo mật' },
+  { href: '/docs/', ten: 'Hướng dẫn' },
+  { href: '/security/', ten: 'Bảo mật' },
 ];
 // Ba lựa chọn như tsumind.com (phiếu 20261110-05 mục 3); public/theme.js đọc data-chon-giao-dien.
 // Icon 16px nét 1.5, cùng hình với ThemeToggle của tsumind.com; màu theo currentColor.
@@ -77,7 +77,7 @@ const dangO = (href: string) => duongDan.startsWith(href);
           </ul>
         </nav>
         <div class="dau-trang__nut">
-          <a class={`nut ${dangO('/tai-ve/') ? 'nut--phu' : 'nut--chinh'} nut--nho`} href="/tai-ve/" aria-current={dangO('/tai-ve/') ? 'page' : undefined}>Tải về</a>
+          <a class={`nut ${dangO('/download/') ? 'nut--phu' : 'nut--chinh'} nut--nho`} href="/download/" aria-current={dangO('/download/') ? 'page' : undefined}>Tải về</a>
         </div>
       </div>
     </header>
@@ -95,7 +95,7 @@ const dangO = (href: string) => duongDan.startsWith(href);
             </a>
             <p class="he-sinh-thai__dong">Thuộc hệ sinh thái TsuMIND (trước đây là TsuDEV)</p><!-- TMNC-EXCEPTION: câu chuyển tiếp bắt buộc, ECOSYSTEM_IDENTITY mục 4.4 -->
             <p>Lotus Share là ứng dụng chia sẻ tệp trong mạng nội bộ của TsuMIND, mã nguồn mở theo
-              <a href="/ban-quyen/">giấy phép Apache 2.0</a>.</p>
+              <a href="/license/">giấy phép Apache 2.0</a>.</p>
           </div>
           <nav aria-label="Hệ sinh thái TsuMIND">
             <ul class="chan-trang__lien-ket">
@@ -106,9 +106,9 @@ const dangO = (href: string) => duongDan.startsWith(href);
           </nav>
           <nav aria-label="Dự án">
             <ul class="chan-trang__lien-ket">
-              <li><a href="/nhat-ky/">Nhật ký thay đổi</a></li>
-              <li><a href="/ban-quyen/">Bản quyền</a></li>
-              <li><a href="/chinh-sach-ky-ma/">Chính sách ký mã (Code signing policy)</a></li>
+              <li><a href="/changelog/">Nhật ký thay đổi</a></li>
+              <li><a href="/license/">Bản quyền</a></li>
+              <li><a href="/code-signing-policy/">Chính sách ký mã (Code signing policy)</a></li>
               <li><a href="mailto:contact@tsumind.com">Báo lỗi, góp ý</a></li>
             </ul>
           </nav>

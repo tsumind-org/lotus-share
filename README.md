@@ -15,7 +15,7 @@ A product of [TsuMIND](https://tsumind.com), independent since 2.0 (own protocol
 built on Apache-2.0 open-source code; the original copyright notices are kept in [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 - Website: <https://lotus.tsumind.com>
-- Downloads: <https://lotus.tsumind.com/tai-ve/> or [GitHub Releases](https://github.com/tsumind-org/lotus-share/releases/latest)
+- Downloads: <https://lotus.tsumind.com/download/> or [GitHub Releases](https://github.com/tsumind-org/lotus-share/releases/latest)
 - Platforms: Windows (x64, ARM64), Linux (x64, ARM64: AppImage, tar.gz, APT/RPM at `pkg.tsumind.com`), Android,
   plus the command-line tool `lotus-share-cli`
 
@@ -24,7 +24,7 @@ built on Apache-2.0 open-source code; the original copyright notices are kept in
 | Channel | Command |
 | --- | --- |
 | Scoop (Windows) | `scoop bucket add tsumind https://tsumind.com/git/scoop-bucket` then `scoop install tsumind/lotus-share` |
-| APT / RPM (Linux) | see <https://lotus.tsumind.com/tai-ve/> (signed repository `pkg.tsumind.com`) |
+| APT / RPM (Linux) | see <https://lotus.tsumind.com/download/> (signed repository `pkg.tsumind.com`) |
 
 ## Features
 

@@ -17,8 +17,11 @@
 - [x] **#258 đã gộp 27/12** (`895f61ee`): app iPhone gửi/nhận hai chiều đạt trên iPhone 8 (iOS 16) và iPhone mới nhất giả lập, phần Chia sẻ viết lại, xin chạy
       nền khi đang truyền. Hai phần sau CHƯA thử trên máy thật. Kèm hai lỗi của mọi nền tảng, vào BẢN KẾ sau 26.12.2701: hộp "Mở tệp tin" hết giờ đóng nhầm màn vừa mở
       (có thể huỷ lượt gửi, có từ các bản trước), cỡ chữ lớn đẩy nút khỏi màn Nhận.
-- [ ] Trước 01/03/2027 (sau đó cổng 5v chặn gộp): `scripts/deploy-website.sh` và `scripts/nhap-token-cloudflare.sh` đổi từ đọc thẳng tệp token sang `tsu-kv` (`SECURITY_BASELINE.md` mục 12.7).
-      Cùng lúc cho `deploy-website.sh` chạy đúng khi gọi qua symlink hoặc khi máy đặt `CDPATH` (rà #261).
+- [x] **Phiên 29/12: HD-0245 + token qua kho**: website đổi sang đường dẫn tiếng Anh, đường cũ 301 (`website/scripts/duong-cu.mjs`, `/ung-ho` về trang chủ theo ADR-0047);
+      `scripts/deploy-website.sh` lấy token qua `tsu-kv`, chạy đúng khi có `CDPATH`/symlink; bỏ `nhap-token-cloudflare.sh`; `server/Dockerfile` dựng trên bookworm (CHƯA dựng thử,
+      máy không có docker). Chụp lại `ban-quyen.json` (issue #263). Còn: `tools/day-khoa-ky-android.sh` vẫn đọc thẳng tệp khoá ký (do chủ dự án chạy, xét ngoại lệ ADR-0058 mục 3 trước 01/03/2027).
+- [ ] HD-0248: `quet-lien-ket-web.py lotus.tsumind.com` còn báo 2 địa chỉ GitHub nằm trong lệnh kiểm chứng ở trang tải (lệnh bắt buộc có tên repo).
+- [ ] Token CI `lotus-share-ci-20261225` (hạn 23/01/2027) rộng hơn cần (có DNS Write): xoay sang token hẹp trước hạn.
 - [ ] **HD-0294 (28/12, #261 đã gộp, `logs/handover/20261228_HD-0294_ten-environment-va-tach-buoc-ky.md`)**: đã nâng bộ quy ước v13.178.0, sửa `scripts/deploy-website.sh` (KN-0090), ghi luật cập nhật
       iOS vào Phase IOS1. Còn: đổi `ky-android` sang `release` theo ADR-0063 mục 2.3, CHỜ Publish 26.12.2701; làm bằng PR #254 và khoá mới (mục Khoá ký Android mới ở dưới).
 - [ ] **Phase IOS1, đợt 29/12 (#264 đã gộp)**: app iPhone đọc kênh `appstore`, chỉ nhắc cập nhật, dưới `min` mới khoá (trước đó đọc kênh `github` nên bị khoá theo bản Windows/Android);

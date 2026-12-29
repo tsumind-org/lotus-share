@@ -1,4 +1,4 @@
-// Chụp số liệu GitHub cho trang /ban-quyen/ (phiếu 20261125-BQ1): tác giả, đồng tác giả, contributors của repo gốc
+// Chụp số liệu GitHub cho trang /license/ (phiếu 20261125-BQ1): tác giả, đồng tác giả, contributors của repo gốc
 // localsend/localsend + repo lotus-share, danh sách phiên bản (Release). Mẫu: tsutramon `website/scripts/ban-quyen-github.mjs`.
 //
 //   node scripts/ban-quyen-github.mjs           # tải, ghi src/data/ban-quyen.json + ảnh đại diện public/ban-quyen/anh/

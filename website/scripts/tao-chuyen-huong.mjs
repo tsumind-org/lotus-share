@@ -4,6 +4,7 @@
 import { existsSync, readFileSync, rmdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DONG_301 } from './duong-cu.mjs';
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '../dist');
 const nguon = join(dist, 'tai/chuyen-huong.txt');
@@ -18,8 +19,9 @@ if (sai.length) {
   console.error(`Dòng chuyển hướng không hợp lệ:\n${sai.join('\n')}`);
   process.exit(1);
 }
-writeFileSync(join(dist, '_redirects'), dong.join('\n') + (dong.length ? '\n' : ''));
+// Đường dẫn cũ của trang đứng đầu tệp: đích luôn là đường dẫn trên cùng miền (duong-cu.mjs).
+writeFileSync(join(dist, '_redirects'), DONG_301.concat(dong).join('\n') + '\n');
 rmSync(nguon);
 try { rmdirSync(dirname(nguon)); } catch { /* thư mục còn tệp khác */ }
 const nhanh = dong.map((d) => d.split(' ')[0] ?? '').filter((d) => !d.startsWith('/tai/tep/'));
-console.log(`_redirects: ${dong.length} đường dẫn tải (tải nhanh: ${nhanh.join(', ') || 'chưa có bản phát hành'})`);
+console.log(`_redirects: ${DONG_301.length} dòng 301 cho đường dẫn cũ, ${dong.length} đường dẫn tải (tải nhanh: ${nhanh.join(', ') || 'chưa có bản phát hành'})`);
