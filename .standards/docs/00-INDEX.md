@@ -94,6 +94,7 @@
 - [ADR-0060](adr/0060-kho-khoa-ma-hoa-tren-onedrive.md) - **kho khoá ký, token, cấu hình mã hoá trên OneDrive**, agent tự cất và tự dùng qua `tsu-kho`, `v13.174.0`
 - [ADR-0062](adr/0062-khong-chu-dong-gui-ho-so-va-quyen-so-huu.md) - **không chủ động gửi hồ sơ cho cơ quan nhà nước**; nội dung, bản quyền thuộc TsuMIND (repo UBND: UBND xã Núi Cấm), `v13.177.0`
 - [ADR-0063](adr/0063-ten-environment-va-tach-buoc-ky.md) - **một bộ tên GitHub Environment** (`release` để ký, `production` để triển khai), tách job dựng khỏi job ký, `v13.178.0`
+- [ADR-0064](adr/0064-may-chay-ci-du-phong.md) - **máy chạy CI dự phòng** cho repo Private khi hết phút GitHub Actions; quyền agent tự khắc phục khi vướng giới hạn và điều không được làm, `v13.179.0`
 - [ADR-0061](adr/0061-claude-md-di-cung-repo-bo-tang-owner.md) - **`CLAUDE.md` đi cùng repo**, nhập `AGENTS.md`; bỏ tầng owner; cổng 5w, `v13.175.0`
 - [ADR-0058](adr/0058-agent-chi-dung-token-tu-kho.md) - **agent chỉ dùng token lấy từ kho Bitwarden**, ngoại lệ là danh sách đóng, cổng 5v, `v13.163.0`
 - Các ADR khác: [`adr/`](adr/) (0001-0007, 0013-0017).
