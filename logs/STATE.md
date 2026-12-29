@@ -22,6 +22,7 @@
       máy không có docker). Chụp lại `ban-quyen.json` (issue #263). Còn: `tools/day-khoa-ky-android.sh` vẫn đọc thẳng tệp khoá ký (do chủ dự án chạy, xét ngoại lệ ADR-0058 mục 3 trước 01/03/2027).
 - [ ] HD-0248: đã chuyển lệnh kiểm chứng khỏi trang tải sang README (30/12). Production ĐẠT 30/12 (13 trang, 0 vi phạm). Chỉ còn lệnh `scoop bucket add`, chờ phiên `tsumind` thử xong bằng Scoop thật.
 - [x] 30/12: #266 lên production, 16 đường cũ 301 đúng, phiếu HD-0245 và HD-0101 đóng, issue #263 đóng. Gửi HD-0318 (báo nhầm antivirus toàn hệ) cho phiên điều phối.
+- [x] 30/12: bộ quy ước v13.181.0 (#268): ADR-0064, mục 4.1 chọn mô hình hai chiều (HD-0314). Không đổi cổng nào của repo.
 - [ ] Đo lại VirusTotal 30/12: 26.12.2502 còn 2/74 (Cylance, DeepInstinct; APEX đã gỡ), 26.12.2701 còn 1/74 (APEX, mới nộp). Từ 02/01/2027 chạy lại workflow **Đo lại VirusTotal**,
       ghi ngày gỡ vào `docs/store/antivirus.md`, hãng chưa gỡ thì nộp lại.
 - [ ] Token CI `lotus-share-ci-20261225` (hạn 23/01/2027) rộng hơn cần (có DNS Write): xoay sang token hẹp trước hạn.
