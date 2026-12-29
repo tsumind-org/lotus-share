@@ -11,7 +11,6 @@ const theoNenTang = NEN_TANG.map((nt) => ({ ...nt, goi: ban?.goi.filter((g) => g
 const laBoCaiWin = (ten: string) => /^lotus-share(-\d[^-]*-windows-x86-64|_\d[^_]*_windows-x64)(-setup)?\.exe$/.test(ten);
 const vd = ban?.goi.find((g) => laBoCaiWin(g.ten))?.ten ?? 'lotus-share_<phiên bản>_windows-x64-setup.exe';
 const nhanh = goiNhanh(ban);
-// Lệnh kiểm chứng (Sigstore, SLSA, apksigner): một nguồn ở docs/vi/PHAT-HANH.md mục 4, hiện thành khối lệnh sao chép được.
 const host = new URL(SITE).host;
 const theoMa = new Map(nhanh.map((n) => [n.ma, n.goi]));
 const BUOC_WINDOWS = [

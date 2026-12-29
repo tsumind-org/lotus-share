@@ -51,9 +51,12 @@ cosign verify-blob SHA256SUMS.txt --bundle SHA256SUMS.txt.sigstore.json \
 
 # 3) File was built on GitHub Actions from this repository (SLSA provenance)
 gh attestation verify lotus-share_<version>_windows-x64-setup.exe --repo tsumind-org/lotus-share
+
+# 4) APK signing certificate (Android SDK build-tools)
+apksigner verify --print-certs lotus-share_<version>_android-universal.apk
 ```
 
-APK signing certificate: [docs/vi/PHAT-HANH.md](docs/vi/PHAT-HANH.md) (Vietnamese).
+Expected APK certificate fingerprint: [docs/vi/PHAT-HANH.md](docs/vi/PHAT-HANH.md), section 3 (Vietnamese).
 
 Bản phát hành trước 30/11/2026 (khi org GitHub còn tên `tsudev-org`) mang danh tính ký cũ / Releases built before 30/11/2026 carry the old signing identity: dùng / use `tsudev-org/lotus-share` thay cho / instead of `tsumind-org/lotus-share` (TMNC-EXCEPTION).
 
