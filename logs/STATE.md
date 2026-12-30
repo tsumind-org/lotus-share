@@ -27,7 +27,7 @@
       ghi ngày gỡ vào `docs/store/antivirus.md`, hãng chưa gỡ thì nộp lại.
 - [ ] Token CI `lotus-share-ci-20261225` (hạn 23/01/2027) rộng hơn cần (có DNS Write): xoay sang token hẹp trước hạn.
 - [ ] **HD-0294 (28/12, #261 đã gộp, `logs/handover/20261228_HD-0294_ten-environment-va-tach-buoc-ky.md`)**: đã nâng bộ quy ước v13.178.0, sửa `scripts/deploy-website.sh` (KN-0090), ghi luật cập nhật
-      iOS vào Phase IOS1. Còn: đổi `ky-android` sang `release` theo ADR-0063 mục 2.3, CHỜ Publish 26.12.2701; làm bằng PR #254 và khoá mới (mục Khoá ký Android mới ở dưới).
+      iOS vào Phase IOS1. Còn: đổi `ky-android` sang `release` theo ADR-0063 mục 2.3, mã đã gộp ở #254 (31/12), áp dụng lần đầu ở 26.12.3101; đóng khi bản đó công bố.
 - [ ] **Phase IOS1, đợt 29/12 (#264 đã gộp)**: app iPhone đọc kênh `appstore`, chỉ nhắc cập nhật, dưới `min` mới khoá (trước đó đọc kênh `github` nên bị khoá theo bản Windows/Android);
       dò quyền Mạng cục bộ bị từ chối; sửa tràn giao diện ở cỡ chữ lớn; hồ sơ App Store rà lại. Kèm lỗi của MỌI nền tảng, vào BẢN KẾ sau 26.12.2701: màn gửi đã xong còn mở mà
       máy khác gửi tới thì màn đó hiện sai và nút Hoàn thành đóng nhầm phiên nhận (`progress_page.dart`, test `transfer_pages_large_text_test.dart`).

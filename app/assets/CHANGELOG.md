@@ -4,15 +4,16 @@
 
 - **Android: ứng dụng mới, cài cạnh ứng dụng cũ**. Android không tự chuyển dữ liệu giữa hai ứng dụng.
   - Đang dùng 26.12.2701: làm theo hướng dẫn hiện trong ứng dụng, gồm xuất dữ liệu, cài bản mới, mở bản mới rồi gỡ bản cũ.
-  - Đang dùng bản cũ hơn: vào Cài đặt > Sao lưu ra tệp > Xuất ra tệp, rồi mới cài bản này. Bản chưa có mục Sao lưu thì cập nhật lên 26.12.2701 trước.
-  - Tệp sao lưu có thiết bị yêu thích và cài đặt chung. Tên thiết bị, mã PIN, danh sách mạng và thư mục lưu cần đặt lại; lịch sử nhận không chuyển được. Máy khác đã lưu
-    thiết bị này cần lưu lại.
+  - Đang dùng 26.12.2502: bấm Cập nhật ngay để lên 26.12.2701, rồi làm theo hướng dẫn ở bản đó.
+  - Đang dùng 26.11.1901 trở về trước: các bản này chưa xuất được dữ liệu, đừng gỡ. Tải 26.12.2701 tại lotus.tsumind.com/tai/android-chuyen-tiep, cài đè lên, rồi làm theo hướng dẫn.
+  - Tệp sao lưu có thiết bị yêu thích và cài đặt chung. Tên và kiểu thiết bị, cổng, mã PIN, Lưu nhanh, danh sách mạng và thư mục lưu cần đặt lại; lịch sử nhận không chuyển
+    được. Máy khác đã lưu thiết bị này cần lưu lại.
   - Mở bản mới khi bản cũ còn trên máy thì được nhắc một lần để nhập dữ liệu và gỡ bản cũ.
 - Android: chia sẻ tệp từ ứng dụng khác luôn tìm máy nhận, kể cả khi Lotus Share đang mở sẵn.
 - Android: thông báo chạm để mở lại sau khi cập nhật được hiện lại nếu hệ thống xoá mất.
 - Dừng, đổi tên hoặc cổng rồi bấm Bắt đầu thì máy khác thấy ngay tên và cổng mới.
 - Mạng Wi-Fi đã chặn không còn hiện ở trang Nhận và không còn bị quét.
-- Máy khác gửi tới khi màn gửi vừa xong còn mở: màn đó không còn hiện sai, nút Hoàn thành không còn đóng nhầm lượt nhận. Màn hình vẫn giữ sáng cho lượt truyền mới.
+- Máy khác gửi tới khi màn gửi vừa xong còn mở: màn đó không còn hiện sai, nút Hoàn thành không còn đóng nhầm lượt nhận. Trên máy tính, màn hình vẫn giữ sáng cho lượt truyền mới.
 - Hộp thoại Mở tệp tin hết giờ không còn đóng nhầm màn vừa mở.
 - Cỡ chữ lớn không còn đẩy nút ra khỏi màn Nhận.
 - CLI: gửi tới địa chỉ IP không còn báo thiếu máy nhận khi máy đó trả lời chậm.
