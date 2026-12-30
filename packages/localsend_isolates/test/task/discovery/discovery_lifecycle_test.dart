@@ -195,6 +195,21 @@ void main() {
     await service.stopListener();
   });
 
+  test('máy chủ bật lên trong lúc khám phá đang khởi động ⇒ vẫn trả lời thông báo', () async {
+    sync((s) => s.copyWith(serverRunning: false));
+    final gate = _api.answerGate = Completer<void>();
+    unawaited(service.startListener().drain<void>());
+    await pumpEventQueue();
+    sync((s) => s.copyWith(serverRunning: true));
+    gate.complete();
+    await pumpEventQueue();
+    expect(_api.started.single.answering, isTrue);
+    sync((s) => s.copyWith(serverRunning: false));
+    await pumpEventQueue();
+    expect(_api.started.single.answering, isFalse);
+    await service.stopListener();
+  });
+
   test('dừng rồi bắt đầu lại mà không đổi gì ⇒ giữ nguyên bản đang chạy', () async {
     await stopThenStart((s) => s);
     expect(_api.started, hasLength(1));
@@ -230,11 +245,13 @@ SyncState _syncState() => SyncState(
 class _Api implements RustLibApi {
   final started = <_Discovery>[];
   Completer<void>? startGate;
+  Completer<void>? answerGate;
   var failStart = false;
 
   void reset() {
     started.clear();
     startGate = null;
+    answerGate = null;
     failStart = false;
   }
 
@@ -258,6 +275,7 @@ class _Discovery implements RsDiscovery {
 
   final Map<Symbol, dynamic> args;
   final calls = <String>[];
+  var answering = true;
   final _devices = StreamController<RsStoredDevice>();
   bool get stopped => _devices.isClosed;
 
@@ -268,7 +286,10 @@ class _Discovery implements RsDiscovery {
   Future<void> announce() async => calls.add('announce');
 
   @override
-  Future<void> setAnswerAnnouncements({required bool answer}) async {}
+  Future<void> setAnswerAnnouncements({required bool answer}) async {
+    await _api.answerGate?.future;
+    answering = answer;
+  }
 
   @override
   Future<void> discoverStaged({
