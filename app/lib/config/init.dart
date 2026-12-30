@@ -384,6 +384,10 @@ class _HandleShareIntentAction extends AsyncGlobalAction {
     if (ref.read(appLockProvider)) {
       return;
     }
+    // lotus-share: the application may have been in the background for hours; the send tab only scans when it is opened
+    // for the first time with an empty list, so the wanted device would stay missing until a manual refresh.
+    ref.dispatchAsync(StartSmartScan()); // ignore: unawaited_futures
+
     final message = payload.content;
     if (message != null && message.trim().isNotEmpty) {
       ref.redux(selectedSendingFilesProvider).dispatch(AddMessageAction(message: message));
