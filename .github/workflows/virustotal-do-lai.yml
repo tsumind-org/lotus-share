@@ -23,7 +23,7 @@ jobs:
   do-lai:
     name: Đọc kết quả VirusTotal
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - name: Đọc kết quả theo SHA-256
         env:
@@ -32,7 +32,7 @@ jobs:
           PHAN_TICH_LAI: ${{ inputs.phan_tich_lai }}
         run: |
           set -euo pipefail
-          read -ra ds <<<"$SHA"
+          read -ra ds <<<"${SHA//$'\n'/ }"   # xuống dòng cũng là dấu ngăn, không được bỏ sót phần sau
           (( ${#ds[@]} >= 1 && ${#ds[@]} <= 40 )) || { echo "::error::Cần từ 1 đến 40 SHA-256."; exit 1; }
           for s in "${ds[@]}"; do
             [[ "$s" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::SHA-256 không hợp lệ (cần 64 ký tự hex chữ thường)."; exit 1; }
@@ -62,7 +62,8 @@ jobs:
             jq -er '
               def sach: tostring | gsub("[^A-Za-z0-9 ._:!/()-]"; "_");
               .data.attributes as $a
-              | if ($a.last_analysis_stats // {} | add // 0) == 0 then error("số đếm rỗng") else . end
+              | if ($a.last_analysis_stats // {} | (.malicious // 0) + (.suspicious // 0) + (.undetected // 0) + (.harmless // 0)) == 0
+                then error("không engine nào có kết luận") else . end
               | "SHA-256: \(.data.id)",
                 "Phân tích lúc: \($a.last_analysis_date | todate)",
                 "Tổng: \($a.last_analysis_stats | tojson)",
