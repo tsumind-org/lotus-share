@@ -191,7 +191,7 @@ Future<bool> _beforeInstall(BuildContext context, Ref ref, int? targetBuild, {re
     return true; // app này không bị thay: không có gì để mở lại
   }
   if (checkPlatform([TargetPlatform.android])) {
-    // Android 15+ chặn tự mở lại app sau khi cài: thông báo "chạm để mở lại" là đường duy nhất - xin quyền khi app còn ở trên cùng.
+    // Android 14+ chặn tự mở lại app sau khi cài: thông báo "chạm để mở lại" là đường duy nhất - xin quyền khi app còn ở trên cùng.
     try {
       await Permission.notification.request();
     } catch (e) {
