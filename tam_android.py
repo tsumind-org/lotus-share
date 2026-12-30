@@ -35,7 +35,7 @@ threading.Thread(target=http.server.ThreadingHTTPServer(("127.0.0.1", 8099), May
 
 def adb(*a: str, kt: bool = False) -> str:
     try:
-        r = subprocess.run(["adb", *a], capture_output=True, text=True, timeout=180)
+        r = subprocess.run(["adb", *a], capture_output=True, text=True, errors="replace", timeout=180)
     except subprocess.TimeoutExpired:
         return ""
     if kt and r.returncode:
@@ -242,7 +242,7 @@ def chuyen_doi() -> None:
         cham(r"^Show roots$", 5)
         time.sleep(1)
         cham(r"^Downloads$", 10)
-    cham(r"lotus-share-sao-luu-", 15)
+    cham(r"^lotus-share-sao-luu-", 15)
     time.sleep(5)
     cd = sh(f"cat {tep_cd(MOI)}")
     kq("May thu nghiem" in cd and re.search(r'ls_theme">dark<', cd), "dữ liệu đã sang ứng dụng mới")
