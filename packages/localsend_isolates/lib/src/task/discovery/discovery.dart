@@ -123,8 +123,11 @@ class DiscoveryService {
         _logger.warning('Discovery runs without multicast (group: ${syncState.multicastGroup}, port: ${syncState.port}): $multicastError');
       }
 
-      if (!_ref.read(syncProvider).serverRunning) {
-        await discovery.setAnswerAnnouncements(answer: false);
+      // lotus-share: the server may start or stop during the call, when the listener above does not know this instance yet.
+      var answering = true;
+      while (!_stopped && answering != _ref.read(syncProvider).serverRunning) {
+        answering = !answering;
+        await discovery.setAnswerAnnouncements(answer: answering);
       }
 
       if (_stopped) {

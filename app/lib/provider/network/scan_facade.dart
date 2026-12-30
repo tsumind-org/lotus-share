@@ -24,6 +24,12 @@ class StartSmartScan extends AsyncGlobalAction {
     if (ref.read(appLockProvider)) {
       return;
     }
+    // lotus-share: files shared from another app open the send tab before the first address lookup has finished.
+    // Scanning without addresses finds nobody where multicast is blocked, and that first lookup triggers no new scan.
+    if (!ref.read(localIpProvider).initialized) {
+      await ref.redux(localIpProvider).dispatchAsync(FetchLocalIpAction());
+    }
+
     final favorites = ref.read(favoritesProvider);
     final settings = ref.read(settingsProvider);
     final networkInterfaces = ref.read(localIpProvider).localIps.take(maxInterfaces).toList();

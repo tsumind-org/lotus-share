@@ -244,7 +244,7 @@ def thu(may: MayIos | MayLinux, cli: str, ra: pathlib.Path) -> None:
     # CLI -> app
     vao = ra / TEN_NHAN
     vao.write_bytes(os.urandom(KICH_THUOC))
-    # Máy giả lập vừa khởi động có khi trả lời chậm hơn hạn 1 giây của lượt dò, nên thử lại khi CLI chưa tìm thấy máy.
+    # Máy giả lập vừa khởi động có khi trả lời chậm hơn cả lượt dò dài (5 giây) của CLI, nên thử lại khi CLI chưa tìm thấy máy.
     for lan in range(5):
         gui = subprocess.run(
             [cli, "--alias", "May gui CI", "--port", str(CONG_APP + 2), "--khong-kiem-cap-nhat", "send", "--to", "127.0.0.1", str(vao)],

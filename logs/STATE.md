@@ -64,7 +64,7 @@
          tắt bật máy chủ, đổi Wi-Fi, gửi nhận hai chiều, mở lại từ khay. Đạt mới 👤 Publish.
          Đã thử 30/12 thay chủ dự án (chủ dự án uỷ quyền). Windows thật ĐẠT: gửi nhận hai chiều với 26.12.2502 và CLI, cài đè 26.12.2502 bằng đúng tham số của
          cập nhật một chạm (tự mở lại, giữ danh tính), dừng/bắt đầu/khởi động lại máy chủ, đổi tên, đổi cổng, nhận ra Wi-Fi mới sau khi bấm Khởi động lại.
-         Android máy ảo API 34 ĐẠT 4/4 (run 52637287188). TRƯỢT hai lỗi, có thể vá ở bản kế, sửa ở #272: Dừng → đổi tên/cổng → Bắt đầu vẫn quảng bá tên và cổng cũ
+         Android máy ảo API 34 ĐẠT 4/4 (run 52637287188). TRƯỢT hai lỗi, sẽ có ở bản kế, #272 ĐÃ GỘP 30/12 (chưa thử bản dựng có #272 trên Windows thật): Dừng → đổi tên/cổng → Bắt đầu vẫn quảng bá tên và cổng cũ
          (26.12.2502 cũng có); mạng Wi-Fi đã chặn vẫn hiện và vẫn bị quét. CHƯA thử: cập nhật một chạm thật (cần Publish, nên `device_check` còn trống),
          tự nhận ra đổi Wi-Fi khi không bấm gì, điện thoại thật. ĐÃ PUBLISH 30/12 16:57, chủ dự án chấp nhận đích danh cờ APEX 1/74.
       5. Website và Scoop đã có 2701 (30/12). CHỜ 👤 bấm duyệt Environment `packages` ở linux-packages run 52726164337 (môi trường ký, agent không duyệt được:
@@ -99,8 +99,12 @@
 - [ ] Điểm thấp từ lượt rà bản kê có chữ ký (opus 26/12): khoá từ bản đệm lúc chưa có mạng thì không tải lại bản kê tới khi mở lại app; đặt lại chứng chỉ ở
       trang gỡ lỗi phải khởi động lại máy chủ + khám phá; test cho `declineNewSessions`, khoá lúc máy chủ đang khởi động, modal dựng lại theo phiên bản.
 - [ ] Bản phát hành kế, thử trên bản release thật: `OnChangedObserver` (đổi danh sách mạng, dừng máy chủ có hiệu lực ngay).
-- [ ] Android: chia sẻ tệp từ ứng dụng khác thì 75 giây vẫn không tự tìm thấy máy nhận, cả 26.12.2502 và 26.12.2701 (2/2 lần mỗi bản, máy ảo API 34, run 52638576013);
-      gửi thủ công được; mở bằng bộ chọn tệp thì 26.12.2701 thấy sau 4 giây (2/2). #250 chưa giải quyết ca này. Chưa rõ nguyên nhân.
+- [x] CLI `send --to <IP>` báo "Không tìm thấy thiết bị nhận" khi máy nhận trả lời chậm hơn 500 ms (lộ ra ở lượt thử iPhone giả lập của #276).
+      Nay chưa thấy máy thì dò địa chỉ đó thêm một lần, chờ tối đa 5 giây. Đo với máy nhận chậm 0,9 giây: bản cũ trượt, bản mới gửi được.
+- [x] Android: chia sẻ tệp từ ứng dụng khác khi ứng dụng đang mở sẵn thì không tự tìm thấy máy nhận (26.12.2502, 26.12.2701). Nguyên nhân: nhận tệp chia sẻ
+      không khởi động lượt quét nào (nhật ký run 52692796023); mở từ trạng thái tắt thì vẫn thấy. Sửa 30/12 (`init.dart`, `scan_facade.dart`): máy ảo API 34
+      đạt 4/4, thấy sau 4 giây (run 52719525423, khoá ký tạm).
+      Kịch bản thử ở commit `38e7fa13` (nhánh tạm đã xoá). Còn thử trên điện thoại thật ở bản kế.
 - [ ] Khoá định kỳ cắt ngang lượt tải qua liên kết web (rà opus 25/12): thêm sự kiện kết thúc lượt tải web từ lõi Rust rồi tính vào `transferProgress`.
 - [ ] CLI còn đọc `phien-ban-v2.json` chưa ký: chuyển sang bản kê chung cùng lúc quyết định CLI có khoá khi có bản mới không (ADR-0004 mục 2.9).
 - [ ] AppImage và tar.gz Linux không kèm `libGLESv2.so.2` (bản 26.11.1901 cũng vậy): máy thiếu gói `libgles2` thì ứng dụng dừng ngay khi mở. Gói APT/RPM
@@ -115,10 +119,9 @@
       17:33 còn 1 vi phạm = Pillow GHSA-rr9w-vmjp-9cg9, chưa có bản vá, lý do ở THREAT_MODEL mục 3.
       Rà opus bắt rustls 0.23.48 đổi mặc định nhóm khoá ⇒ ghim `kx_groups` trong `tls_provider()` + test, sửa đặc tả v2 và ADR-0005;
       phiếu HD-0259 gửi tsufiles; AKB LES-20261224-2003-a8a4.
-- [ ] `server/Dockerfile`: dựng trên `rust:1.100` (trixie) nhưng chạy trên `debian:bookworm` (glibc cũ hơn) - có thể không chạy; đổi sang
-      thẻ `-bookworm` và dựng thử. Trước 31/01/2027 xem lại `walkdir` 3 (vá đua symlink).
-- [ ] Việc nhỏ từ lượt rà #216: gỡ khối `tray_manager_plugin` chết ở `app/linux/CMakeLists.txt`, nâng `flutter: ^3.47.0` ở 2 `pubspec.yaml`,
-      bỏ `newDsl=false`/`builtInKotlin=false` trước AGP 10.
+- [ ] `server/Dockerfile`: đã dựng trên `rust:1.100-bookworm`, cùng glibc với ảnh chạy; còn dựng thử. Trước 31/01/2027 xem lại `walkdir` 3 (vá đua symlink).
+- [ ] Việc nhỏ từ lượt rà #216: đã gỡ khối `tray_manager_plugin` chết và nâng `flutter: ^3.47.0`. Còn: bỏ `newDsl=false`/`builtInKotlin=false` trước AGP 10;
+      nay giữ theo mẫu của Flutter 3.50.
 - [ ] Phiếu mở mới 23/12: HD-0243 (đã đóng), HD-0245 (đã đóng), HD-0248 (gỡ GitHub khỏi trang, hạn 31/01/2027).
       HD-0227 hết hiệu lực (ADR-0047 gỡ hẳn ủng hộ, #214). HD-0233/0234/0235 đi cùng HD-0148.
 - [x] **Phiếu HD-0222 XONG 25/12, bản vá đã ra ở 26.12.2502** (ĐÃ VÁ #201; 24/12 thêm workflow theo dõi + vá lộ PIN trong lỗi + giới hạn tin nhắn, #217, workflow chạy thật xanh run 51572696471; xem mục Kết quả của phiếu): rà 10 advisory đã công bố của LocalSend với mã còn giữ (vá hoặc ghi
