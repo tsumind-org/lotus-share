@@ -66,9 +66,10 @@
          cập nhật một chạm (tự mở lại, giữ danh tính), dừng/bắt đầu/khởi động lại máy chủ, đổi tên, đổi cổng, nhận ra Wi-Fi mới sau khi bấm Khởi động lại.
          Android máy ảo API 34 ĐẠT 4/4 (run 52637287188). TRƯỢT hai lỗi, có thể vá ở bản kế, sửa ở #272: Dừng → đổi tên/cổng → Bắt đầu vẫn quảng bá tên và cổng cũ
          (26.12.2502 cũng có); mạng Wi-Fi đã chặn vẫn hiện và vẫn bị quét. CHƯA thử: cập nhật một chạm thật (cần Publish, nên `device_check` còn trống),
-         tự nhận ra đổi Wi-Fi khi không bấm gì, điện thoại thật. CHƯA Publish: bộ cài còn cờ APEX 1/74, chờ gỡ hoặc 👤 chấp nhận (DISTRIBUTION_TRUST 3.1).
-      5. Ngay sau Publish: `gh workflow run website-deploy.yml --ref main`. Khi Scoop + `pkg.tsumind.com` có 2701 mới gộp PR nâng `phien-ban-v2.json` và
-         `phien-ban.json`, chụp lại `ban-quyen.json`, gửi phiếu WEB cho website chính.
+         tự nhận ra đổi Wi-Fi khi không bấm gì, điện thoại thật. ĐÃ PUBLISH 30/12 16:57, chủ dự án chấp nhận đích danh cờ APEX 1/74.
+      5. Website và Scoop đã có 2701 (30/12). CHỜ 👤 bấm duyệt Environment `packages` ở linux-packages run 52726164337 (môi trường ký, agent không duyệt được:
+         ADR-0022 mục 2.2.1). `pkg.tsumind.com` có 2701 rồi mới gộp PR nâng bản kê (nhánh `chore/ban-ke-26122701`), vì gộp là khoá ngay mọi bản cũ.
+         Gộp xong: thử ngay cập nhật một chạm thật từ 26.12.2502 trên Windows, điền `device_check`. Phiếu WEB-0058 đã đặt ở website chính.
       6. Sau đó: 👤 chạy `./tools/day-khoa-ky-android.sh` (khoá mới CHƯA nạp vào `release`), rồi #254 kèm Android B (PLAN TM7b).
       Lưu ý: token `gh` được làm mới giữa chừng nên lệnh `--watch` dài có thể dừng với kết quả trống; đọc lại, đừng coi là đạt.
 - [ ] **Khoá ký Android mới (ADR-0008, chủ dự án duyệt 26/12)**. Đã tạo khoá 26/12; #255 đã gộp (app ghim khoá theo tên gói); bản cầu nối là 26.12.2701.
