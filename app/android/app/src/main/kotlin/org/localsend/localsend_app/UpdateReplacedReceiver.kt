@@ -10,6 +10,7 @@ import android.os.Looper
 ///
 /// Khi cài đè, Android huỷ mọi thông báo của gói (REASON_PACKAGE_CHANGED), có lúc SAU khi receiver này đã hiện thông báo: đo trên
 /// Android 14 mất 3 trên 12 lượt, muộn nhất gần 1 giây. Vì vậy hiện ngay rồi kiểm lại, bị huỷ thì hiện lại.
+/// Giới hạn: người dùng vuốt bỏ trong 6 giây đầu thì thông báo cũng hiện lại (tối đa ba lần).
 class UpdateReplacedReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return

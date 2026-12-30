@@ -58,8 +58,9 @@
 - [x] **ĐÃ PHÁT HÀNH 26.12.2701 (bản cầu nối Android) 30/12/2026 16:57**. Chủ dự án chấp nhận đích danh cờ APEX 1/74. Website, Scoop, `pkg.tsumind.com` và bản kê
       (#277) đều đã lên 2701; phiếu WEB-0058 đã gửi website chính.
       Cập nhật một chạm thật từ 26.12.2502: Windows ĐẠT (run 52741498512, tự mở lại sau 4 giây, giữ danh tính); Android 16 ĐẠT (run 52742404530); Android 14 cập nhật
-      được cả 12 lượt nhưng 3 lượt mất thông báo "chạm để mở" (run 52742404530, 52743535231, 52758392683), sửa ở nhánh `fix/android-thong-bao-sau-cap-nhat` (#278), vào bản kế; đo có đối chứng
-      ở run 52764423069: bản sửa hiện lại 48/48, bản 2701 0/45 (kịch bản ở commit `8eada950`; app phải mở một lần trước, nếu không Android không gửi `MY_PACKAGE_REPLACED`).
+      được cả 12 lượt nhưng 3 lượt mất thông báo "chạm để mở" (run 52742404530, 52743535231, 52758392683), sửa ở nhánh `fix/android-thong-bao-sau-cap-nhat` (#278), vào bản kế; đo trên
+      máy ảo Android 14 và 16 bằng `tools/do_thong_bao_cap_nhat.py`. MÔ PHỎNG, kịch bản chủ động huỷ ngay sau khi hiện (run 52764423069): bản sửa còn 48/48, 2701 còn 0/45 (loại 3
+      lượt lệnh huỷ không kịp chạy). Đo tự nhiên (run 52763015446): 72/72 so với 69/72, 3 lượt thiếu là chưa gửi, không phải bị huỷ ⇒ CHƯA quan sát được bản sửa cứu một lượt bị hệ điều hành huỷ thật.
       Hai lỗi đã biết trong 2701, sửa ở #272 cho bản kế: Dừng → đổi tên/cổng → Bắt đầu vẫn quảng bá tên và cổng cũ; mạng Wi-Fi đã chặn vẫn bị quét.
 - [ ] **Việc còn sau 26.12.2701**: 👤 chạy `./tools/day-khoa-ky-android.sh` (khoá mới CHƯA nạp vào `release`), rồi #254 kèm Android B (PLAN TM7b). CHƯA thử: bản dựng có #272
       trên Windows thật, tự nhận ra đổi Wi-Fi khi không bấm gì, điện thoại thật. winget-pkgs#507314 còn mở. Lưu ý: lệnh `--watch` dài có thể dừng sớm với kết quả trống.

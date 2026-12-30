@@ -45,10 +45,7 @@ final _logger = Logger('UpdateDialog');
 Future<void> runUpdateCheck(Ref ref) async {
   // Bản debug/profile ký bằng khoá gỡ lỗi: không phải bản phát hành nên không kiểm.
   if (kReleaseMode && checkPlatform([TargetPlatform.android])) {
-    final blocked = await blockIfUnofficial(
-      read: readAppSignatureAndroid,
-      onUnofficial: () => lockApp(ref),
-    );
+    final blocked = await blockIfUnofficial(read: readAppSignatureAndroid, onUnofficial: () => lockApp(ref));
     if (blocked) {
       return;
     }
@@ -147,12 +144,7 @@ Future<void> _showUpdateDialog(
             ? null
             : () => UpdateFlow(
                 channel: env.channel,
-                backend: RustUpdateBackend(
-                  env: env,
-                  latest: latest,
-                  current: current,
-                  exitApp: () => _exitForUpdate(ref),
-                ),
+                backend: RustUpdateBackend(env: env, latest: latest, current: current, exitApp: () => _exitForUpdate(ref)),
                 beforeInstall: ({required newApp}) => _beforeInstall(modalContext, ref, buildOfVersion(latest), newApp: newApp),
                 // App còn chạy mà cài không xong (huỷ, lỗi): bỏ dấu, lần mở sau không báo "chưa hoàn tất" sai.
                 onInstallAborted: () => ref.read(persistenceProvider).takeUpdateResume(),
@@ -191,7 +183,7 @@ Future<bool> _beforeInstall(BuildContext context, Ref ref, int? targetBuild, {re
     return true; // app này không bị thay: không có gì để mở lại
   }
   if (checkPlatform([TargetPlatform.android])) {
-    // Android 15+ chặn tự mở lại app sau khi cài: thông báo "chạm để mở lại" là đường duy nhất - xin quyền khi app còn ở trên cùng.
+    // Android 14+ chặn tự mở lại app sau khi cài: thông báo "chạm để mở lại" là đường duy nhất - xin quyền khi app còn ở trên cùng.
     try {
       await Permission.notification.request();
     } catch (e) {
@@ -355,11 +347,7 @@ class _UpdateDialogState extends State<UpdateDialog> {
       case UpdatePhase.downloading:
         actions = [TextButton(onPressed: flow!.cancel, child: Text(t.general.cancel))];
       case UpdatePhase.confirmNewApp:
-        actions = [
-          exportButton,
-          manualButton,
-          FilledButton(onPressed: flow!.start, child: Text(strings.newAppInstall)),
-        ];
+        actions = [exportButton, manualButton, FilledButton(onPressed: flow!.start, child: Text(strings.newAppInstall))];
       case UpdatePhase.newAppInstalled:
         actions = [
           exportButton,
@@ -369,17 +357,10 @@ class _UpdateDialogState extends State<UpdateDialog> {
         ];
       case UpdatePhase.installing:
         actions = [
-          if (flow!.canRetryInstall) ...[
-            manualButton,
-            FilledButton(onPressed: flow.start, child: Text(strings.retry)),
-          ],
+          if (flow!.canRetryInstall) ...[manualButton, FilledButton(onPressed: flow.start, child: Text(strings.retry))],
         ];
       case UpdatePhase.failed:
-        actions = [
-          exportButton,
-          manualButton,
-          FilledButton(onPressed: flow!.start, child: Text(strings.retry)),
-        ];
+        actions = [exportButton, manualButton, FilledButton(onPressed: flow!.start, child: Text(strings.retry))];
     }
 
     return PopScope(
@@ -405,10 +386,7 @@ class _UpdateDialogState extends State<UpdateDialog> {
                 UpdatePhase.newAppInstalled => strings.newAppInstalled,
                 _ => body,
               }),
-              if (phase == UpdatePhase.idle && widget.previousIncomplete) ...[
-                const SizedBox(height: 16),
-                Text(strings.previousIncomplete),
-              ],
+              if (phase == UpdatePhase.idle && widget.previousIncomplete) ...[const SizedBox(height: 16), Text(strings.previousIncomplete)],
               if (phase == UpdatePhase.downloading) ...[
                 const SizedBox(height: 16),
                 LinearProgressIndicator(value: flow!.fraction),

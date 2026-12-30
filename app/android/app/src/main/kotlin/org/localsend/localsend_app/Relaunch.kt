@@ -85,7 +85,7 @@ object Relaunch {
 
     /// Dự phòng khi Android chặn mở màn hình từ nền: thông báo "đã cập nhật, chạm để mở". Cùng luật [shouldRelaunch]; app mở được
     /// bằng đường nào thì [markHandled] cũng gỡ thông báo. Không tự `startActivity` ở đây (từ nền, Android 10+ chặn im lặng).
-    /// Trả về đã gửi thông báo hay chưa.
+    /// Trả về đã gọi gửi thông báo hay chưa (người dùng tắt quyền thông báo thì hệ điều hành bỏ qua, vẫn trả `true`).
     fun notifyIfSelfUpdated(context: Context): Boolean {
         val app = context.applicationContext
         val state = installState(app) ?: return false
