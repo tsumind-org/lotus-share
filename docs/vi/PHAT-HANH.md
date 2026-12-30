@@ -42,6 +42,8 @@ Từ 2.0 Lotus Share có định danh, thư mục cấu hình (Windows `%APPDATA
 2. Cập nhật `website/public/phien-ban-v2.json` và `phien-ban.json` (số nhân 10 cho bản cũ; xem `docs/vi/CAP-NHAT-BAT-BUOC.md`): `moiNhat` = số build mới; nâng
    `toiThieu` khi bản cũ không còn dùng được (đổi giao thức, lỗ hổng bảo mật). Deploy website SAU khi bản phát hành
    đã Publish, để người dùng bị yêu cầu cập nhật luôn tải được bản mới.
+   **Từ 26.12.3101: GIỮ cả hai tệp ở 26.12.2701** cho tới khi 26.12.2502 gần như không còn (PLAN TM7b): bản đó đọc tệp này và không cài được
+   gói Android tên mới, nâng lên là khoá người dùng mà không có đường cập nhật.
 3. Mọi cổng kiểm xanh trên `main`, rồi gắn nhãn có chú thích và đẩy:
 
    ```bash

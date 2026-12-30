@@ -27,7 +27,7 @@
       ghi ngày gỡ vào `docs/store/antivirus.md`, hãng chưa gỡ thì nộp lại.
 - [ ] Token CI `lotus-share-ci-20261225` (hạn 23/01/2027) rộng hơn cần (có DNS Write): xoay sang token hẹp trước hạn.
 - [ ] **HD-0294 (28/12, #261 đã gộp, `logs/handover/20261228_HD-0294_ten-environment-va-tach-buoc-ky.md`)**: đã nâng bộ quy ước v13.178.0, sửa `scripts/deploy-website.sh` (KN-0090), ghi luật cập nhật
-      iOS vào Phase IOS1. Còn: đổi `ky-android` sang `release` theo ADR-0063 mục 2.3, CHỜ Publish 26.12.2701; làm bằng PR #254 và khoá mới (mục Khoá ký Android mới ở dưới).
+      iOS vào Phase IOS1. Còn: đổi `ky-android` sang `release` theo ADR-0063 mục 2.3, mã đã gộp ở #254 (31/12), áp dụng lần đầu ở 26.12.3101; đóng khi bản đó công bố.
 - [ ] **Phase IOS1, đợt 29/12 (#264 đã gộp)**: app iPhone đọc kênh `appstore`, chỉ nhắc cập nhật, dưới `min` mới khoá (trước đó đọc kênh `github` nên bị khoá theo bản Windows/Android);
       dò quyền Mạng cục bộ bị từ chối; sửa tràn giao diện ở cỡ chữ lớn; hồ sơ App Store rà lại. Kèm lỗi của MỌI nền tảng, vào BẢN KẾ sau 26.12.2701: màn gửi đã xong còn mở mà
       máy khác gửi tới thì màn đó hiện sai và nút Hoàn thành đóng nhầm phiên nhận (`progress_page.dart`, test `transfer_pages_large_text_test.dart`).
@@ -62,22 +62,20 @@
       máy ảo Android 14 và 16 bằng `tools/do_thong_bao_cap_nhat.py`. MÔ PHỎNG, kịch bản chủ động huỷ ngay sau khi hiện (run 52764423069): bản sửa còn 48/48, 2701 còn 0/45 (loại 3
       lượt lệnh huỷ không kịp chạy). Đo tự nhiên (run 52763015446): 72/72 so với 69/72, 3 lượt thiếu là chưa gửi, không phải bị huỷ ⇒ CHƯA quan sát được bản sửa cứu một lượt bị hệ điều hành huỷ thật.
       Hai lỗi đã biết trong 2701, sửa ở #272 cho bản kế: Dừng → đổi tên/cổng → Bắt đầu vẫn quảng bá tên và cổng cũ; mạng Wi-Fi đã chặn vẫn bị quét.
-- [ ] 31/12/2026: #254 CI xanh trừ iOS (thiếu máy macOS, đã chạy lại); `flutter test` + `test_ky_apk.py` 13/13 đạt; rà opus làn C ĐẠT. Còn: chạy thử `release-lotus.yml` từ nhánh (build thử) để thử `gop_goi` trên artifact thật, rồi gộp.
-- [ ] (lịch sử) **ĐIỂM DỪNG 30/12/2026 22:25 (chủ dự án khởi động lại máy)**: Android B đã đẩy lên #254 (nháp), worktree `~/worktrees/tsumind-org/lotus-share/android-b`; #279 (mypy) đã gộp.
-      ĐẠT trên máy: `flutter analyze`, `test_gop_goi.py` 10/10, `test_ky_mo_ta_goi.py` 7/7, mypy, actionlint, i18n, website build. CHƯA CÓ KẾT QUẢ (máy quá tải, hết giờ): `flutter test`, gồm test mới
-      `old_app_dialog_test.dart`; `test_ky_apk.py` (cần `JAVA_HOME`, `ANDROID_HOME`). Kotlin chưa biên dịch.
-      Tiếp: xem CI #254, sửa nếu đỏ → rà opus làn C (kèm `gop_goi.py`) → bỏ nháp, gộp → phát hành. Dọn: worktree `kieu`, `tam-cap-nhat-windows`; nhánh `fix/kieu-kich-ban-do`, `tam/*`.
-- [ ] **Việc còn sau 26.12.2701**: khoá Android mới đã nạp vào `release` 30/12 (vân tay khớp). Tiếp: gộp #254 kèm Android B, rồi phát hành bản kế (#272, #278, #254): ghi chú phát hành
-      dặn máy chưa qua 26.12.2701 xuất dữ liệu trước; 👤 duyệt một lần ở `release`; giữ `phien-ban-v2.json` ở 26.12.2701 (PLAN TM7b). CHƯA thử: bản dựng có #272
-      trên Windows thật, tự nhận ra đổi Wi-Fi khi không bấm gì, điện thoại thật. winget-pkgs#507314 còn mở. Lưu ý: lệnh `--watch` dài có thể dừng sớm với kết quả trống.
+- [ ] **PHÁT HÀNH 26.12.3101 (Android tên gói mới `com.tsumind.lotusshare`, khoá ký mới)**. #254 đã gộp 31/12/2026 (`1e509146`), `main` xanh cả năm workflow; bản dựng thử toàn tuyến
+      xanh (run 52788261808). Máy ảo Android 14 + 16, khoá tạm, 2701 → mã mới: mọi ca của ứng dụng ĐẠT, gồm xuất dữ liệu, cài cạnh nhau, nhập, gỡ bản cũ từ hai phía, gói ký khoá lạ bị từ
+      chối, cập nhật kế trên tên mới (run 52799390358, 52804246049, 52805680849; kịch bản ở commit `bb171ddb`). Các nhóm báo đỏ trong ba lượt đó là lỗi kịch bản: chạm nhầm nút xem
+      trước, giải mã logcat, chờ thông báo quá ngắn (Android báo cập nhật xong muộn 15 giây), `uiautomator` tự sập. Không lượt nào xanh trọn 8/8 nhóm.
+      Tiếp: gộp PR số bản → thẻ `v26.12.3101` → 👤 duyệt một lần ở `release` → kiểm bản nháp (job `ky-goi` chạy lần đầu với khoá thật) → 👤 Publish → chạy `website-deploy.yml` → phiếu WEB.
+      Giữ `phien-ban-v2.json` ở 26.12.2701 (PLAN TM7b). CHƯA thử: bản dựng có #272 trên Windows thật, tự nhận ra đổi Wi-Fi khi không bấm gì, điện thoại Android thật.
+      winget-pkgs#507314 còn mở. Dọn build: ~1 GB.
 - [ ] **Khoá ký Android mới (ADR-0008, chủ dự án duyệt 26/12)**. Đã tạo khoá 26/12; #255 đã gộp (app ghim khoá theo tên gói); bản cầu nối là 26.12.2701.
       Thử máy ảo Android 14 + 16 với hai khoá: các ca của ứng dụng đạt (run 51964802617, 51968797102; kịch bản ở commit `d27e2731`; hộp thoại xin quyền
       có thể mất hơn 40 giây trên máy ảo, kịch bản chờ 60 giây). Bản sao mã hoá
-      `lotus-share-khoa-android-2026.age` ở OneDrive chủ dự án, thư mục `Lotus Share` (đang đầy, nên thêm bản thứ hai). Thứ tự: phát hành bản cầu nối (ký khoá cũ qua `ky-android`) → nạp khoá vào `release` (xong 30/12) → gộp #254 kèm Android B (việc cần đổi: PLAN TM7b) và phát hành → 👤 xoá `ky-android`. MUST NOT gộp #254 hay xoá `ky-android` trước bản cầu nối.
+      `lotus-share-khoa-android-2026.age` ở OneDrive chủ dự án, thư mục `Lotus Share` (đang đầy, nên thêm bản thứ hai). Thứ tự: phát hành bản cầu nối (ký khoá cũ qua `ky-android`) → nạp khoá vào `release` (xong 30/12) → gộp #254 kèm Android B (xong 31/12) và phát hành 26.12.3101 → 👤 xoá `ky-android`. MUST NOT xoá `ky-android` trước khi 26.12.3101 đã công bố và chạy ổn.
 - [ ] BẢN KẾ (chủ dự án giao 25/12, phiếu HD-0278 gửi phiên điều phối): mỗi bản chỉ duyệt MỘT lần ở `release`. Job Android dựng APK chưa ký, không khai Environment;
       một job ký `environment: release` chạy sau mọi job dựng: `apksigner` ký APK rồi `ky_mo_ta_goi.py` ký mô tả gói, mỗi secret chỉ vào đúng bước. Không gộp
-      thẳng `ky-android` khi khoá còn ở job dựng (Gradle/pub thấy được cả khoá updater). Mã xong ở PR nháp #254; thứ tự theo mục Khoá ký
-      Android mới ở trên. Không làm khi còn bản nháp chờ Publish.
+      thẳng `ky-android` khi khoá còn ở job dựng (Gradle/pub thấy được cả khoá updater). Mã đã gộp ở #254 (31/12); áp dụng lần đầu ở 26.12.3101, đóng mục này khi bản đó công bố. Không làm khi còn bản nháp chờ Publish.
 - [x] Rà opus #254 (có từ trước PR): ở `publish`, artifact của job khác có thể đè tệp không phải APK (vd. bộ cài Windows) vì gộp chung `dist`. Cập nhật một chạm từ chối do
       lệch mã băm, người tải tay thì không được bảo vệ. Sửa 30/12 trong #254: `tools/gop_goi.py` chỉ nhận đúng tên tệp của từng artifact và đối chiếu cỡ, SHA-256 với mô tả đã ký.
 - [x] BẢN KẾ (thử Android máy ảo 25/12): lượt dò đầu sau khi khởi động đôi lúc không thấy gì (run 51771407712, 51772703636). Sửa 26/12: lượt quét tới

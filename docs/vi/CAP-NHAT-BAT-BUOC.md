@@ -52,6 +52,7 @@ Chỉ tác động ứng dụng tới 26.12.2502 và CLI. Ứng dụng mới hơ
    **Ngay sau Publish**, chạy tay workflow Website deploy trên `main` (`gh workflow run website-deploy.yml --ref main`), CHƯA sửa hai tệp phiên bản:
    ứng dụng sau 26.12.2502 đã bị khoá theo bản kê chung, còn trang Tải về lấy bản mới nhất lúc dựng website; không dựng lại thì
    người dùng AppImage, tar.gz, ZIP bị khoá mà trang vẫn đưa bản cũ.
+   **Từ 26.12.3101: bỏ qua bước 3 và 4, GIỮ hai tệp phiên bản ở 26.12.2701** cho tới khi 26.12.2502 gần như không còn (PLAN TM7b).
 3. Sửa `website/public/phien-ban-v2.json`: `phienBan` + `moiNhat` = bản vừa phát hành, thêm số build đó vào ĐẦU `ganDay`
    (bỏ mục thứ 11); nâng `toiThieu` nếu cần (mục 2, cần chủ dự án duyệt). Build website kiểm `toiThieu <= moiNhat <=
    số build pubspec` và khuôn `ganDay`. Sửa `phien-ban.json` theo: cùng `phienBan`, `moiNhat` (và `toiThieu` khi > 26111901) nhân 10.
