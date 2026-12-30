@@ -3,7 +3,7 @@
 Chuẩn: `.standards/docs/DISTRIBUTION_TRUST.md` mục 3 và 3.1 (nộp trong 48 giờ kể từ khi phát hiện; Release giữ ở nháp tới khi
 gỡ cờ hoặc chủ dự án chấp nhận). Lần trước: `logs/handover/20261118-02_bao-nham-virustotal-26111801.md`.
 
-## 0. Bản 26.12.2701 (quét 27/12/2026, còn ở nháp)
+## 0. Bản 26.12.2701 (quét 27/12/2026; phát hành 30/12/2026, chủ dự án chấp nhận cờ APEX 1/74)
 
 | Tệp | SHA-256 | Engine (nhãn) |
 | --- | --- | --- |

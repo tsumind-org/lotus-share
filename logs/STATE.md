@@ -13,7 +13,7 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] **Phiên kế tiếp đọc `logs/handover/20261227_BG-0044_phat-hanh-2701-va-app-iphone.md` mục 6 trước**: 26.12.2701 chờ 👤 thử nháp; làm tiếp Phase IOS1.
+- [ ] **Phiên kế tiếp đọc `logs/handover/20261227_BG-0044_phat-hanh-2701-va-app-iphone.md` mục 6 trước**: 26.12.2701 đã phát hành 30/12; Phase IOS1 còn chờ 👤 thử iPhone thật.
 - [x] **#258 đã gộp 27/12** (`895f61ee`): app iPhone gửi/nhận hai chiều đạt trên iPhone 8 (iOS 16) và iPhone mới nhất giả lập, phần Chia sẻ viết lại, xin chạy
       nền khi đang truyền. Hai phần sau CHƯA thử trên máy thật. Kèm hai lỗi của mọi nền tảng, vào BẢN KẾ sau 26.12.2701: hộp "Mở tệp tin" hết giờ đóng nhầm màn vừa mở
       (có thể huỷ lượt gửi, có từ các bản trước), cỡ chữ lớn đẩy nút khỏi màn Nhận.
@@ -55,23 +55,13 @@
       bản mới, mã băm khớp. `pkg.tsumind.com` có bản mới (run 51784583906, cài thử 8/8 hệ). #245 nâng hai bản kê, đã kiểm trên
       `lotus.tsumind.com` và `lotus.tsudev.com`; bản kê chung đã nâng github + scoop. Phiếu WEB-0053 gửi website chính.
 - [ ] Báo nhầm antivirus 26.12.2502: ĐÃ NỘP cả ba hãng 25/12 (`docs/store/antivirus.md`). Còn: quét lại VirusTotal từ 28/12, ghi ngày gỡ; hãng nào chưa gỡ thì nộp lại.
-- [ ] **ĐANG PHÁT HÀNH 26.12.2701 (bản cầu nối Android)**. #255, #256 đã gộp, `main` = `6fcb5824`. Làm lần lượt:
-      1. XONG 27/12: thẻ `v26.12.2701` tại `6fcb5824`, run 51979284519.
-      2. XONG 27/12: đã duyệt `ky-android` và `release`, có bản nháp 32 tệp.
-      3. XONG 27/12: 30/30 mã băm + SLSA, 7/7 mô tả gói, 4 APK khoá CŨ `ad1be603…`, `versionCode` 261227010-013. VirusTotal: chỉ APEX gắn cờ
-         bộ cài Windows x64 (`docs/store/antivirus.md` mục 0); đã nộp báo nhầm cho SecureAge 30/12.
-      4. 👤 thử nháp trên Windows + Android thật: cập nhật một chạm từ 26.12.2502 (điền `relaunch.device_check` ở `app-integrity.json`), đổi danh sách mạng/cổng/tên,
-         tắt bật máy chủ, đổi Wi-Fi, gửi nhận hai chiều, mở lại từ khay. Đạt mới 👤 Publish.
-         Đã thử 30/12 thay chủ dự án (chủ dự án uỷ quyền). Windows thật ĐẠT: gửi nhận hai chiều với 26.12.2502 và CLI, cài đè 26.12.2502 bằng đúng tham số của
-         cập nhật một chạm (tự mở lại, giữ danh tính), dừng/bắt đầu/khởi động lại máy chủ, đổi tên, đổi cổng, nhận ra Wi-Fi mới sau khi bấm Khởi động lại.
-         Android máy ảo API 34 ĐẠT 4/4 (run 52637287188). TRƯỢT hai lỗi, sẽ có ở bản kế, #272 ĐÃ GỘP 30/12 (chưa thử bản dựng có #272 trên Windows thật): Dừng → đổi tên/cổng → Bắt đầu vẫn quảng bá tên và cổng cũ
-         (26.12.2502 cũng có); mạng Wi-Fi đã chặn vẫn hiện và vẫn bị quét. CHƯA thử: cập nhật một chạm thật (cần Publish, nên `device_check` còn trống),
-         tự nhận ra đổi Wi-Fi khi không bấm gì, điện thoại thật. ĐÃ PUBLISH 30/12 16:57, chủ dự án chấp nhận đích danh cờ APEX 1/74.
-      5. Website, Scoop và `pkg.tsumind.com` đã có 2701 (30/12; chủ dự án duyệt `packages`, 8/8 lượt cài thật ĐẠT ở linux-packages run 52726164337).
-         PR #277 nâng bản kê: gộp là khoá ngay mọi bản cũ. Gộp xong: thử ngay cập nhật một chạm thật từ 26.12.2502 trên Windows, điền `device_check`.
-         Phiếu WEB-0058 đã đặt ở website chính.
-      6. Sau đó: 👤 chạy `./tools/day-khoa-ky-android.sh` (khoá mới CHƯA nạp vào `release`), rồi #254 kèm Android B (PLAN TM7b).
-      Lưu ý: token `gh` được làm mới giữa chừng nên lệnh `--watch` dài có thể dừng với kết quả trống; đọc lại, đừng coi là đạt.
+- [x] **ĐÃ PHÁT HÀNH 26.12.2701 (bản cầu nối Android) 30/12/2026 16:57**. Chủ dự án chấp nhận đích danh cờ APEX 1/74. Website, Scoop, `pkg.tsumind.com` và bản kê
+      (#277) đều đã lên 2701; phiếu WEB-0058 đã gửi website chính.
+      Cập nhật một chạm thật từ 26.12.2502: Windows ĐẠT (run 52741498512, tự mở lại sau 4 giây, giữ danh tính); Android 16 ĐẠT (run 52742404530); Android 14 cập nhật
+      được cả 12 lượt nhưng 3 lượt mất thông báo "chạm để mở" (run 52742404530, 52743535231, 52758392683), sửa ở nhánh `fix/android-thong-bao-sau-cap-nhat`, vào bản kế.
+      Hai lỗi đã biết trong 2701, sửa ở #272 cho bản kế: Dừng → đổi tên/cổng → Bắt đầu vẫn quảng bá tên và cổng cũ; mạng Wi-Fi đã chặn vẫn bị quét.
+- [ ] **Việc còn sau 26.12.2701**: 👤 chạy `./tools/day-khoa-ky-android.sh` (khoá mới CHƯA nạp vào `release`), rồi #254 kèm Android B (PLAN TM7b). CHƯA thử: bản dựng có #272
+      trên Windows thật, tự nhận ra đổi Wi-Fi khi không bấm gì, điện thoại thật. winget-pkgs#507314 còn mở. Lưu ý: lệnh `--watch` dài có thể dừng sớm với kết quả trống.
 - [ ] **Khoá ký Android mới (ADR-0008, chủ dự án duyệt 26/12)**. Đã tạo khoá 26/12; #255 đã gộp (app ghim khoá theo tên gói); bản cầu nối là 26.12.2701.
       Thử máy ảo Android 14 + 16 với hai khoá: các ca của ứng dụng đạt (run 51964802617, 51968797102; kịch bản ở commit `d27e2731`; hộp thoại xin quyền
       có thể mất hơn 40 giây trên máy ảo, kịch bản chờ 60 giây). Bản sao mã hoá
