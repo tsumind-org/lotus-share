@@ -310,6 +310,11 @@ def cap_nhat_ke() -> None:
     while time.time() < het and not dung_ban(MOI):
         time.sleep(1)
     kq(dung_ban(MOI), f"cài đè xong: {ma(MOI)}")
+    # Máy ảo chậm: Android có lúc phát MY_PACKAGE_REPLACED 15 giây sau khi cài xong; receiver còn kiểm lại tới giây thứ 6.
+    dau_cho = time.time()
+    while time.time() - dau_cho < 60 and "lotus_share_update" not in sh("dumpsys notification --noredact"):
+        time.sleep(1)
+    print(f"  chờ thông báo {time.time() - dau_cho:.0f} giây")
     time.sleep(8)
     if not tren_cung().startswith(MOI + "/"):
         kq("lotus_share_update" in sh("dumpsys notification --noredact"), "có thông báo để chạm")
