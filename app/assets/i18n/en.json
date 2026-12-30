@@ -635,6 +635,13 @@
       "newAppOpen": "Open new app",
       "newAppRemoveOld": "Remove old app"
     },
+    "oldApp": {
+      "title": "The old Lotus Share app is still installed",
+      "body": "The old app no longer receives updates. If you have not moved your favorite devices and settings here yet: open the old app and export its data to a file, then tap Import data here. Removing the old app permanently deletes data you have not exported.",
+      "later": "Later",
+      "import": "Import data",
+      "remove": "Remove old app"
+    },
     "unofficial": {
       "title": "Unofficial version",
       "body": "This app has been modified or was not downloaded from an official source, so it cannot connect to TsuMIND. Please download the official version from tsumind.com.",

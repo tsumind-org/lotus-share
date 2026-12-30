@@ -37,9 +37,9 @@ android {
     }
 
     defaultConfig {
-        // lotus-share: định danh cài đặt riêng. Giữ nguyên `namespace`
+        // lotus-share: định danh cài đặt riêng (đổi từ com.tsudev.lotusshare ngày 30/12/2026, khoá ký riêng: ADR-0008). Giữ nguyên `namespace`
         // (package Kotlin + tên kênh nền tảng) để gộp upstream ít xung đột.
-        applicationId "com.tsudev.lotusshare"
+        applicationId "com.tsumind.lotusshare"
         // You can update the following values to match your application needs.
         // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-build-configuration.
         minSdkVersion flutter.minSdkVersion
@@ -65,7 +65,8 @@ android {
 
     buildTypes {
         release {
-            signingConfig signingConfigs.release
+            // lotus-share: không có key.properties thì ra APK CHƯA ký (bản phát hành ký ở job riêng, tools/ky_apk.py).
+            signingConfig rootProject.file('key.properties').exists() ? signingConfigs.release : null
         }
         debug {
             applicationIdSuffix ".debug"

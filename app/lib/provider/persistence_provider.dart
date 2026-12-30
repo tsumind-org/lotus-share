@@ -104,6 +104,7 @@ const _versionManifestKey = 'ls_version_manifest';
 const _updateResumeKey = 'ls_update_resume';
 // iPhone: lần nhắc cập nhật gần nhất (mili giây UTC), tối đa một lần mỗi ngày (APP_INTEGRITY.md 2.2.2).
 const _updateReminderKey = 'ls_update_reminder';
+const _oldAppReminderKey = 'ls_old_app_reminder';
 
 final persistenceProvider = Provider<PersistenceService>((ref) {
   throw Exception('persistenceProvider not initialized');
@@ -313,6 +314,12 @@ class PersistenceService {
 
   Future<void> setLastUpdateReminder(DateTime at) async {
     await _prefs.setInt(_updateReminderKey, at.millisecondsSinceEpoch);
+  }
+
+  bool isOldAppReminderShown() => _prefs.getBool(_oldAppReminderKey) ?? false;
+
+  Future<void> setOldAppReminderShown() async {
+    await _prefs.setBool(_oldAppReminderKey, true);
   }
 
   Future<void> setUpdateResume(String value) async {

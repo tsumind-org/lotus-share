@@ -118,7 +118,7 @@ Sau `dart run slang`, chạy `python3 -I tools/fix_slang_format.py` (dấu `;` c
   `ban-quyen` - agent chụp lại trên máy (`npm run chup:ban-quyen`) và mở PR bằng danh tính máy.
   Không thêm ghi công ở chỗ khác.
 - Hướng dẫn kỹ thuật (isolate, lõi Rust, FOSS build): `docs/KIEN-TRUC-KY-THUAT.md`.
-- Định danh cài đặt (`com.tsudev.lotusshare`, `lotus_share`, AppId Inno) và quy trình phát hành, khóa ký: `docs/vi/PHAT-HANH.md`.
+- Định danh cài đặt (Android `com.tsumind.lotusshare`; Linux, macOS, iOS giữ `com.tsudev.lotusshare`; `lotus_share`, AppId Inno) và quy trình phát hành, khóa ký: `docs/vi/PHAT-HANH.md`.
   Khóa ký APK nằm ngoài repo (`~/.config/lotus-share/keys/`); KHÔNG BAO GIỜ commit.
 - Logo/icon: thay `support/brand/lotus-share/logo-source.png` -> `tools/prepare_brand.py` (tách nền, bản 1024, WebP/AVIF,
   màu nhấn) -> `tools/gen_icons.py` (icon mọi nền tảng) -> `website/scripts/brand_assets.py` (favicon, OG). Không sửa tay tệp icon.

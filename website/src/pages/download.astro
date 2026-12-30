@@ -141,9 +141,17 @@ const qrVe = qr.data.flatMap((hang, y) => hang.map((den, x) => (den ? `M${x} ${y
           <li>Tải tệp <code>.apk</code> trên điện thoại, mở tệp và cho phép <em>Cài ứng dụng không rõ nguồn gốc</em> cho trình duyệt.</li>
           <li>Cấp quyền truy cập ảnh/tệp khi được hỏi để gửi và lưu tệp.</li>
         </ol>
-        <p>Mọi APK ký bằng khóa của TsuMIND. Dấu vân tay SHA-256 của chứng thư ký (đối chiếu bằng <code>apksigner verify --print-certs</code>):</p>
+        <p>Mọi APK ký bằng khóa của TsuMIND. Đối chiếu dấu vân tay SHA-256 của chứng thư ký bằng <code>apksigner verify --print-certs</code>. Các bản sau 26.12.2701 có mã định danh <code>com.tsumind.lotusshare</code>:</p>
+        <pre tabindex="0"><code>cbc4239d29c0f27b31576e58ea978b60ae63784cd18fb89123542af7b4c0f01c</code></pre>
+        <p>Từ 26.12.2701 trở về trước, mã định danh là <code>com.tsudev.lotusshare</code>, ký bằng khóa khác:</p>
         <pre tabindex="0"><code>ad1be603b39b0c211c3ac4c4f890e1c85509209807a029380738089399be1f45</code></pre>
-        <p>Mã định danh ứng dụng là <code>com.tsudev.lotusshare</code>.</p>
+        <h4 id="android-chuyen">Chuyển từ bản 26.12.2701 trở về trước</h4>
+        <p>Bản mới cài thành một ứng dụng riêng, nằm cạnh bản cũ. Android không tự chuyển thiết bị yêu thích và cài đặt sang.</p>
+        <ol>
+          <li><strong>Đang dùng 26.12.2701</strong>: làm theo hướng dẫn hiện trong ứng dụng khi có bản mới.</li>
+          <li><strong>Đang dùng bản cũ hơn</strong>: trong ứng dụng cũ, xuất dữ liệu ra tệp trước. Sau đó cài bản mới từ trang này, mở bản mới và nhập tệp vừa xuất.</li>
+          <li>Kiểm tra bản mới đã có đủ thiết bị yêu thích rồi mới gỡ bản cũ. Gỡ bản cũ là xóa hẳn dữ liệu chưa xuất.</li>
+        </ol>
       </details>
       <details class="mo-them">
         <summary><h3 id="linux">Hướng dẫn chi tiết cho Linux</h3></summary>
@@ -233,7 +241,7 @@ const qrVe = qr.data.flatMap((hang, y) => hang.map((den, x) => (den ? `M${x} ${y
       </details>
       <details class="mo-them">
         <summary><h3 id="chuyen-doi">Đã cài bản tsudev-lotus?</h3></summary>
-        <p>Từ ngày 11/11/2026 ứng dụng đổi tên thành <strong>Lotus Share</strong> với định danh mới (<code>com.tsudev.lotusshare</code>), nên hệ điều hành coi đây là một ứng dụng khác: bản cũ <strong>không tự cập nhật</strong> sang Lotus Share.</p>
+        <p>Từ ngày 11/11/2026 ứng dụng đổi tên thành <strong>Lotus Share</strong> với định danh mới, nên hệ điều hành coi đây là một ứng dụng khác: bản cũ <strong>không tự cập nhật</strong> sang Lotus Share.</p>
         <ol>
           <li>Cài Lotus Share theo hướng dẫn ở trên.</li>
           <li>Gỡ bản cũ tên <em>tsudev-lotus</em> (Windows: bộ cài Lotus Share từ bản sau 1.18.2-lotus.4 tự gỡ, hoặc Cài đặt &gt; Ứng dụng; Android: giữ biểu tượng &gt; Gỡ cài đặt; Linux: xóa tệp AppImage cũ).</li>

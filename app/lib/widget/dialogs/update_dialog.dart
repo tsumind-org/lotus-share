@@ -9,6 +9,7 @@ import 'package:localsend_app/gen/strings.g.dart';
 import 'package:localsend_app/pages/home_page.dart';
 import 'package:localsend_app/pages/home_page_controller.dart';
 import 'package:localsend_app/pages/settings_backup_page.dart';
+import 'package:localsend_app/provider/app_lock_provider.dart';
 import 'package:localsend_app/provider/file_transfer_provider.dart';
 import 'package:localsend_app/provider/network/send_provider.dart';
 import 'package:localsend_app/provider/network/server/server_provider.dart';
@@ -24,6 +25,7 @@ import 'package:localsend_app/util/update_channel.dart';
 import 'package:localsend_app/util/update_check.dart';
 import 'package:localsend_app/util/update_flow.dart';
 import 'package:localsend_app/util/update_gate.dart';
+import 'package:localsend_app/widget/dialogs/old_app_dialog.dart';
 import 'package:localsend_app/widget/dialogs/open_external_dialog.dart';
 import 'package:localsend_app/widget/dialogs/persistent_dialog.dart';
 import 'package:localsend_app/widget/dialogs/unofficial_dialog.dart';
@@ -64,6 +66,10 @@ Future<void> runUpdateCheck(Ref ref) async {
   final incomplete = await _afterUpdate(ref, releaseBuild(int.tryParse(version.buildNumber)));
   final env = await detectUpdateEnvironment();
 
+  if (checkPlatform([TargetPlatform.android])) {
+    unawaited(_remindOldApp(ref));
+  }
+
   await UpdateGate(
     loadCached: persistence.getVersionManifest,
     save: persistence.setVersionManifest,
@@ -101,6 +107,17 @@ Future<void> runUpdateCheck(Ref ref) async {
       await _showUpdateDialog(ref, env: env, current: version.version, latest: latest, incomplete: incomplete);
     },
   ).start();
+}
+
+/// Nhắc gỡ bản mang tên gói cũ, sau khi cổng phiên bản đã kịp xét bản kê đã lưu và lời hỏi quyền lúc mở app đã xong.
+Future<void> _remindOldApp(Ref ref) async {
+  await Future<void>.delayed(const Duration(seconds: 3));
+  final persistence = ref.read(persistenceProvider);
+  await remindOldApp(
+    alreadyShown: persistence.isOldAppReminderShown,
+    markShown: persistence.setOldAppReminderShown,
+    canShow: () => !ref.read(appLockProvider) && !_transferActive(ref),
+  );
 }
 
 /// Trả `true` khi lần cập nhật trước chưa hoàn tất (vẫn là bản cũ).

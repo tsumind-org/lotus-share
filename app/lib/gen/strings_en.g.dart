@@ -971,6 +971,7 @@ class Translations$lotus$en {
   late final Translations$lotus$localNetworkIos$en localNetworkIos = Translations$lotus$localNetworkIos$en.internal(_root);
   late final Translations$lotus$updateAvailable$en updateAvailable = Translations$lotus$updateAvailable$en.internal(_root);
   late final Translations$lotus$updateFlow$en updateFlow = Translations$lotus$updateFlow$en.internal(_root);
+  late final Translations$lotus$oldApp$en oldApp = Translations$lotus$oldApp$en.internal(_root);
   late final Translations$lotus$unofficial$en unofficial = Translations$lotus$unofficial$en.internal(_root);
   late final Translations$lotus$backup$en backup = Translations$lotus$backup$en.internal(_root);
   late final Translations$lotus$messageInput$en messageInput = Translations$lotus$messageInput$en.internal(_root);
@@ -2035,6 +2036,31 @@ class Translations$lotus$updateFlow$en {
 
   /// en: 'Remove old app'
   String get newAppRemoveOld => 'Remove old app';
+}
+
+// Path: lotus.oldApp
+class Translations$lotus$oldApp$en {
+  Translations$lotus$oldApp$en.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// en: 'The old Lotus Share app is still installed'
+  String get title => 'The old Lotus Share app is still installed';
+
+  /// en: 'The old app no longer receives updates. If you have not moved your favorite devices and settings here yet: open the old app and export its data to a file, then tap Import data here. Removing the old app permanently deletes data you have not exported.'
+  String get body =>
+      'The old app no longer receives updates. If you have not moved your favorite devices and settings here yet: open the old app and export its data to a file, then tap Import data here. Removing the old app permanently deletes data you have not exported.';
+
+  /// en: 'Later'
+  String get later => 'Later';
+
+  /// en: 'Import data'
+  String get import => 'Import data';
+
+  /// en: 'Remove old app'
+  String get remove => 'Remove old app';
 }
 
 // Path: lotus.unofficial

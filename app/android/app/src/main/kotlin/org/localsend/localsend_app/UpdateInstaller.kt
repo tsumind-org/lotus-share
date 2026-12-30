@@ -9,10 +9,12 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings
 import java.io.File
 import java.io.IOException
 import java.security.MessageDigest
@@ -22,14 +24,18 @@ import java.security.MessageDigest
 /// Gói đã được lõi Rust kiểm chữ ký mô tả + SHA-256. Ở đây kiểm thêm đúng gói, đúng chứng thư, không hạ cấp, và băm lại
 /// trên chính luồng ghi vào phiên - tệp bị tráo giữa lúc kiểm và lúc ghi thì phiên bị huỷ.
 
-/// SHA-256 chứng thư ký APK phát hành - cùng giá trị `ANDROID_CERT_SHA256` của `release-lotus.yml` (test Dart chặn lệch).
+/// Tên gói cũ, dùng tới bản 26.12.2701. Ứng dụng mang tên mới chỉ tìm gói này để nhắc gỡ.
+private const val PREDECESSOR_PACKAGE = "com.tsudev.lotusshare"
+
+/// SHA-256 chứng thư ký tên gói cũ [PREDECESSOR_PACKAGE].
 private const val PINNED_CERT_SHA256 = "ad1be603b39b0c211c3ac4c4f890e1c85509209807a029380738089399be1f45"
 
-/// Tên gói mới của Lotus Share (Phase TM7b, ADR-0004 mục 2.10). APK cập nhật mang tên này, ký bằng khoá riêng, được cài thành
-/// ứng dụng mới bên cạnh bản đang chạy; Android không cho cài đè khi tên gói khác nhau.
+/// Tên gói đang phát hành (Phase TM7b, ADR-0004 mục 2.10). Bản mang tên cũ cài nó thành ứng dụng mới bên cạnh, vì Android không
+/// cho cài đè khi tên gói khác nhau.
 private const val SUCCESSOR_PACKAGE = "com.tsumind.lotusshare"
 
-/// SHA-256 chứng thư ký tên gói mới (ADR-0008). Mỗi tên gói chỉ nhận đúng khoá của nó.
+/// SHA-256 chứng thư ký tên gói mới (ADR-0008) - cùng giá trị `ANDROID_CERT_SHA256` của `release-lotus.yml` (test Dart chặn lệch).
+/// Mỗi tên gói chỉ nhận đúng khoá của nó.
 private const val SUCCESSOR_CERT_SHA256 = "cbc4239d29c0f27b31576e58ea978b60ae63784cd18fb89123542af7b4c0f01c"
 
 /// Mã lỗi trả về Dart (khớp `AndroidInstallResult`).
@@ -171,6 +177,21 @@ object UpdateInstaller {
     fun openSuccessor(activity: Context): Boolean {
         if (!successorInstalled(activity)) return false
         val intent = activity.packageManager.getLaunchIntentForPackage(SUCCESSOR_PACKAGE) ?: return false
+        return runCatching { activity.startActivity(intent) }.isSuccess
+    }
+
+    /// Bản mang tên cũ còn trên máy và đúng chứng thư của nó. Chỉ có nghĩa ở ứng dụng mang tên mới.
+    fun predecessorInstalled(context: Context): Boolean {
+        if (context.packageName != SUCCESSOR_PACKAGE) return false
+        return runCatching {
+            signedByPinned(context.packageManager.getPackageInfo(PREDECESSOR_PACKAGE, signatureFlags())) == true
+        }.getOrDefault(false)
+    }
+
+    /// Trang thông tin ứng dụng của bản cũ, nơi có nút Gỡ cài đặt; `false` = không còn trên máy hoặc không mở được.
+    fun openPredecessorDetails(activity: Context): Boolean {
+        if (!predecessorInstalled(activity)) return false
+        val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", PREDECESSOR_PACKAGE, null))
         return runCatching { activity.startActivity(intent) }.isSuccess
     }
 
