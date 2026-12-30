@@ -100,7 +100,8 @@
 - [ ] Bản phát hành kế, thử trên bản release thật: `OnChangedObserver` (đổi danh sách mạng, dừng máy chủ có hiệu lực ngay).
 - [x] Android: chia sẻ tệp từ ứng dụng khác khi ứng dụng đang mở sẵn thì không tự tìm thấy máy nhận (26.12.2502, 26.12.2701). Nguyên nhân: nhận tệp chia sẻ
       không khởi động lượt quét nào (nhật ký run 52692796023); mở từ trạng thái tắt thì vẫn thấy. Sửa 30/12 (`init.dart`, `scan_facade.dart`): máy ảo API 34
-      đạt 4/4, thấy sau 4 giây (run 52719525423, khoá ký tạm). Còn thử trên điện thoại thật ở bản kế.
+      đạt 4/4, thấy sau 4 giây (run 52719525423, khoá ký tạm).
+      Kịch bản thử ở commit `38e7fa13` (nhánh tạm đã xoá). Còn thử trên điện thoại thật ở bản kế.
 - [ ] Khoá định kỳ cắt ngang lượt tải qua liên kết web (rà opus 25/12): thêm sự kiện kết thúc lượt tải web từ lõi Rust rồi tính vào `transferProgress`.
 - [ ] CLI còn đọc `phien-ban-v2.json` chưa ký: chuyển sang bản kê chung cùng lúc quyết định CLI có khoá khi có bản mới không (ADR-0004 mục 2.9).
 - [ ] AppImage và tar.gz Linux không kèm `libGLESv2.so.2` (bản 26.11.1901 cũng vậy): máy thiếu gói `libgles2` thì ứng dụng dừng ngay khi mở. Gói APT/RPM
