@@ -119,8 +119,8 @@
       Rà opus bắt rustls 0.23.48 đổi mặc định nhóm khoá ⇒ ghim `kx_groups` trong `tls_provider()` + test, sửa đặc tả v2 và ADR-0005;
       phiếu HD-0259 gửi tsufiles; AKB LES-20261224-2003-a8a4.
 - [ ] `server/Dockerfile`: đã dựng trên `rust:1.100-bookworm`, cùng glibc với ảnh chạy; còn dựng thử. Trước 31/01/2027 xem lại `walkdir` 3 (vá đua symlink).
-- [ ] Việc nhỏ từ lượt rà #216: gỡ khối `tray_manager_plugin` chết ở `app/linux/CMakeLists.txt`, nâng `flutter: ^3.47.0` ở 2 `pubspec.yaml`,
-      bỏ `newDsl=false`/`builtInKotlin=false` trước AGP 10.
+- [ ] Việc nhỏ từ lượt rà #216: đã gỡ khối `tray_manager_plugin` chết và nâng `flutter: ^3.47.0`. Còn: bỏ `newDsl=false`/`builtInKotlin=false` trước AGP 10;
+      nay giữ theo mẫu của Flutter 3.50.
 - [ ] Phiếu mở mới 23/12: HD-0243 (đã đóng), HD-0245 (đã đóng), HD-0248 (gỡ GitHub khỏi trang, hạn 31/01/2027).
       HD-0227 hết hiệu lực (ADR-0047 gỡ hẳn ủng hộ, #214). HD-0233/0234/0235 đi cùng HD-0148.
 - [x] **Phiếu HD-0222 XONG 25/12, bản vá đã ra ở 26.12.2502** (ĐÃ VÁ #201; 24/12 thêm workflow theo dõi + vá lộ PIN trong lỗi + giới hạn tin nhắn, #217, workflow chạy thật xanh run 51572696471; xem mục Kết quả của phiếu): rà 10 advisory đã công bố của LocalSend với mã còn giữ (vá hoặc ghi
