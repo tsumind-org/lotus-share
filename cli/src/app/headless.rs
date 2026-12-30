@@ -18,6 +18,9 @@ use std::sync::atomic::Ordering;
 use std::time::Duration;
 use tokio::sync::mpsc;
 
+/// How long the last probe of an address given as `--to` waits for an answer.
+const PATIENT_TIMEOUT: Duration = Duration::from_secs(5);
+
 pub(super) async fn run(
     mut storage: Repository,
     target: TargetSelector,
@@ -55,6 +58,9 @@ pub(super) async fn run(
     tick.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
 
     let mut send: Option<SendState> = None;
+    // Discovery waits only briefly for each address, so a slow device at the
+    // requested one gets a single longer probe before it counts as missing.
+    let mut patient_channel = target.direct_channel();
     let result = loop {
         let event = tokio::select! {
             Some(event) = events_rx.recv() => event,
@@ -72,6 +78,18 @@ pub(super) async fn run(
             AppEvent::Tick => render_progress(&mut ui, &mut send),
             AppEvent::Log { category, text } => ui.log(category, &text),
             AppEvent::DiscoveryFinished => {
+                if let Some(channel) = patient_channel.take()
+                    && target.resolve(&discovery.devices()).is_err()
+                {
+                    let (discovery, events_tx) = (discovery.clone(), events_tx.clone());
+                    tokio::spawn(async move {
+                        let _ = discovery
+                            .discover_patiently(&channel, PATIENT_TIMEOUT)
+                            .await;
+                        let _ = events_tx.send(AppEvent::DiscoveryFinished).await;
+                    });
+                    continue;
+                }
                 match start_send(&mut ui, &storage, &discovery, &target, &payload, &events_tx) {
                     Ok(state) => send = Some(state),
                     Err(reason) => break Err(anyhow::anyhow!(reason)),

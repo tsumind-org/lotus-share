@@ -1,15 +1,15 @@
 {
-  "chupNgay": "25/12/2026",
+  "chupNgay": "30/12/2026",
   "nguon": "GitHub REST /repos/{owner}/{repo}/contributors + /releases; website/scripts/ban-quyen-github.mjs",
   "tacGia": {
     "ten": "TsuMIND",
-    "commit": 394
+    "commit": 422
   },
   "dongTacGia": {
     "repo": "localsend/localsend",
     "login": "Tienisto",
     "ten": "Tien Nam Do",
-    "commit": 1481,
+    "commit": 1482,
     "anh": "38380847.jpg",
     "hoSo": "https://github.com/Tienisto"
   },
@@ -1721,7 +1721,7 @@
         },
         {
           "login": "vreoo",
-          "ten": "nibras shami",
+          "ten": "Nibras Shami",
           "commit": 1,
           "anh": "74427567.png",
           "hoSo": "https://github.com/vreoo"
@@ -1798,9 +1798,15 @@
   ],
   "phienBan": [
     {
+      "tag": "v26.12.2701",
+      "ngay": "30/12/2026",
+      "moiNhat": true,
+      "thuNghiem": false
+    },
+    {
       "tag": "v26.12.2502",
       "ngay": "25/12/2026",
-      "moiNhat": true,
+      "moiNhat": false,
       "thuNghiem": false
     },
     {

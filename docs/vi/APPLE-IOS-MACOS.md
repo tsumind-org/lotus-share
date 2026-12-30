@@ -8,28 +8,29 @@
 
 | Nền tảng | Hôm nay | Khi có Mac + Apple Developer Program (dự kiến đầu 2027) |
 | --- | --- | --- |
-| iOS | CI dựng `.ipa` KHÔNG ký + chạy thử trên Simulator mỗi PR (`.github/workflows/apple.yml`); chủ dự án tự ký lại bằng Apple ID cá nhân để thử trên iPhone của mình (mục 2) | TestFlight -> App Store (job `ios` trong `release-lotus.yml`, đã viết sẵn, tự bật khi có `vars.APPLE_TEAM_ID`) |
-| macOS | DMG ký ad-hoc trong mỗi bản phát hành; CI dựng + chạy thử mỗi PR | Ký Developer ID + Hardened Runtime + công chứng + staple (bước đã viết sẵn trong job `macos`) |
+| iOS | CI dựng `.ipa` KHÔNG ký + chạy thử trên Simulator mỗi PR (`.github/workflows/ios.yml`); chủ dự án tự ký lại bằng Apple ID cá nhân để thử trên iPhone của mình (mục 2) | TestFlight rồi App Store; job ký khôi phục từ commit `2d0b1012` (PLAN Phase IOS2) |
+| macOS | Đang dừng (ADR-0003), không có CI | Chưa có lịch; job ký cũ còn ở commit `2d0b1012` |
 
 Tại sao chưa có iOS cho người dùng: (1) ký và phân phối iOS bắt buộc Apple Developer Program (99 USD/năm), (2) tìm
 thiết bị bằng multicast trên iOS 14+ cần quyền `com.apple.developer.networking.multicast` mà Apple chỉ cấp cho tài khoản
 trả phí, (3) iOS không cho cài ứng dụng ngoài App Store/TestFlight trừ bản ký bằng Apple ID cá nhân (7 ngày, chỉ máy
 của chính người ký).
 
-## 1. CI không ký - `.github/workflows/apple.yml`
+## 1. CI không ký - `.github/workflows/ios.yml`
 
-Chạy khi PR đụng `app/`, `packages/`, khóa phụ thuộc; khi `main` đổi `app/ios`, `app/macos`; thứ Hai hằng tuần (bắt
-sớm lỗi do Xcode của máy chạy đổi); chạy tay `gh workflow run apple.yml`. Repo công khai => phút macOS miễn phí.
+Chạy khi PR đụng `app/`, `packages/`, `cli/`, khoá phụ thuộc; chạy tay `gh workflow run ios.yml`. Repo công khai nên phút macOS miễn phí.
 
 | Job | Làm gì | Sản phẩm (artifact 14 ngày) |
 | --- | --- | --- |
-| `ios` | Kiểm tĩnh (entitlements có multicast, không còn `aps-environment`, chuỗi xin quyền, mã hóa xuất khẩu, bundle id) -> `flutter build ios --release --no-codesign` -> kiểm gói (bundle id, tên, `PrivacyInfo.xcprivacy` nằm trong `.app`, arm64) -> đóng `.ipa` không ký -> dựng bản Simulator, đặt ngôn ngữ máy `vi`, cài, mở, kiểm còn chạy sau 45 giây và KHÔNG có dấu hiệu `LOTUS_SHARE_INIT_ERROR` (màn hình lỗi khởi động - sự cố 26.11.1801 tiến trình vẫn sống), chụp màn hình; lặp lại trên iPad Pro 13" giả lập (ảnh App Store 2064x2752, kiểm cỡ) | `ios-unsigned-ipa` (`Lotus-Share-<ver>-unsigned.ipa` + SHA256SUMS), `ios-simulator-screenshot` |
-| `macos` | `flutter build macos --release` -> kiểm entitlements Release trong chữ ký Xcode (sandbox, mạng) -> ký ad-hoc GIỐNG bản phát hành -> chạy thẳng tệp thực thi, kiểm còn chạy sau 30 giây và không có `LOTUS_SHARE_INIT_ERROR`, chụp màn hình | `macos-screenshot` |
+| `ipa` | Kiểm khai báo, dựng bản release không ký, kiểm gói (mã app, phần Chia sẻ cùng phiên bản, mọi tệp chạy nhận iOS 16) rồi đóng `.ipa` | `ios-ipa-chua-ky` (`lotus-share_<ver>_ios-arm64-chua-ky.ipa` + SHA256SUMS) |
+| `gia-lap` | Trên iPhone 8 + iOS 16 và iPhone mới nhất giả lập: mở app, gửi và nhận 20 MB hai chiều với CLI, đối chiếu SHA-256, chụp mọi màn (Nhận, Gửi, hỏi nhận, truyền tệp, Cài đặt, Lịch sử, Giới thiệu, Khắc phục sự cố) ở nền sáng, nền tối và cỡ chữ lớn, tràn khung là đỏ (`tools/thu_ios_gia_lap.py`) | `ios-gia-lap` |
 
-Lỗi thường gặp: máy chạy chưa có Xcode 26 (connectivity_plus cần SDK 26) => đọc nhật ký bước "Chọn Xcode 26";
-ứng dụng sập trên Simulator => bước in 80 dòng log cuối của tiến trình `Runner`.
+CI chưa thử phần Chia sẻ và phần chạy nền; hai phần này phải thử trên máy thật.
 
-Tải `.ipa`: `gh run download <run-id> -R tsumind-org/lotus-share -n ios-unsigned-ipa`.
+Lỗi thường gặp: job bị huỷ với lời "not acquired by Runner" là GitHub hết máy macOS, chạy lại job.
+
+Tải `.ipa`: `gh run download <run-id> -R tsumind-org/lotus-share -n ios-ipa-chua-ky`, rồi `sha256sum -c SHA256SUMS.txt`. Chỉ lấy từ lượt chạy của
+nhánh thuộc repo này: PR từ bên ngoài cũng tạo được artifact cùng tên.
 `MUST NOT` đăng `.ipa` không ký lên Release hay gửi cho người khác (PRODUCT_POLICY 2.1).
 
 ## 2. Thử trên iPhone thật bây giờ (Apple ID miễn phí, máy Windows)
@@ -40,12 +41,13 @@ Chỉ để 👤 thử trên máy của chính mình. Mật khẩu Apple ID ch�
    hiện sau khi đã cài thử một ứng dụng ký bằng tài khoản phát triển lần đầu - nếu chưa thấy, làm bước 3 trước rồi bật.
 2. Windows: cài iTunes + iCloud bản tải từ apple.com (không dùng bản Microsoft Store - công cụ ký cần thư viện của bản
    apple.com), rồi cài **Sideloadly** (sideloadly.io). Kiểm lại công cụ còn hỗ trợ phiên bản iOS của máy trước khi dùng.
-3. Cắm cáp, bấm "Tin cậy" trên iPhone. Sideloadly: kéo `Lotus-Share-<ver>-unsigned.ipa` vào, nhập Apple ID, Start.
+3. Cắm cáp, bấm "Tin cậy" trên iPhone. Sideloadly: kéo `lotus-share_<ver>_ios-arm64-chua-ky.ipa` (artifact `ios-ipa-chua-ky` của
+   workflow iOS) vào, nhập Apple ID, Start.
 4. iPhone: Cài đặt > Cài đặt chung > Quản lý VPN & Thiết bị > tin cậy Apple ID của mình.
-5. Giới hạn của bản ký Apple ID miễn phí: hết hạn sau **7 ngày** (cài lại), tối đa 3 ứng dụng; KHÔNG có quyền multicast
-   => **iPhone không tự thấy thiết bị khác**. Cách thử gửi/nhận: trên iPhone bấm nút thêm thiết bị bằng tay (Nhập địa
-   chỉ -> Địa chỉ IP của máy tính, xem ở thẻ Nhận của máy tính); chiều ngược lại máy tính nhập IP của iPhone. Máy tính và
-   iPhone cùng Wi-Fi; máy tính đã mở cổng 53420 (bộ cài Windows tự mở).
+5. Giới hạn của bản ký Apple ID miễn phí: hết hạn sau **7 ngày** (cài lại), tối đa 3 ứng dụng; KHÔNG có quyền multicast. Ứng dụng
+   vẫn quét từng địa chỉ trong mạng nên các máy phải thấy nhau sau vài giây; không thấy thì nhập địa chỉ IP bằng tay và ghi lại, vì
+   phần này chưa thử trên máy thật. Máy tính và iPhone cùng Wi-Fi; máy tính đã mở cổng 53420 (bộ cài Windows tự mở).
+   Nút Chia sẻ của iPhone có thể không dùng được ở bản tự ký vì công cụ ký đổi nhóm ứng dụng; khi đó phải hiện lời nhắn, không được sập.
 6. Ghi kết quả vào `logs/thu-thiet-bi/YYYYMMDD-iphone.md`: đời máy, phiên bản iOS, bản Lotus Share, lần đầu mở có đúng
    ngôn ngữ + giao diện của máy không, gửi/nhận tệp (cả hai chiều) với Windows/Android, lỗi gặp (kèm ảnh).
 7. (Không bắt buộc) đọc log thiết bị từ WSL: `usbipd-win` chuyển USB vào WSL, rồi `idevicesyslog` (libimobiledevice).

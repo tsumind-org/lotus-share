@@ -524,7 +524,7 @@ class _Translations$aboutPage$vi extends Translations$aboutPage$en {
   @override
   List<String> get description => [
     'Lotus Share là ứng dụng miễn phí, mã nguồn mở giúp bạn chia sẻ tập tin và tin nhắn một cách an toàn với các thiết bị ở gần qua mạng nội bộ, không cần kết nối Internet.',
-    'Ứng dụng có cho Android, iOS, macOS, Windows và Linux. Mọi tùy chọn tải về có ở trang chủ chính thức.',
+    'Ứng dụng có cho cả máy tính và điện thoại. Mọi tùy chọn tải về có ở trang chủ chính thức.',
   ];
   @override
   String get author => 'Tác giả';
@@ -865,6 +865,8 @@ class _Translations$lotus$vi extends Translations$lotus$en {
   late final _Translations$lotus$updateRequired$vi updateRequired = _Translations$lotus$updateRequired$vi._(_root);
   @override
   late final _Translations$lotus$updateBadge$vi updateBadge = _Translations$lotus$updateBadge$vi._(_root);
+  @override
+  late final _Translations$lotus$localNetworkIos$vi localNetworkIos = _Translations$lotus$localNetworkIos$vi._(_root);
   @override
   late final _Translations$lotus$updateAvailable$vi updateAvailable = _Translations$lotus$updateAvailable$vi._(_root);
   @override
@@ -1643,6 +1645,25 @@ class _Translations$lotus$updateBadge$vi extends Translations$lotus$updateBadge$
   String get critical => 'Đã cũ nhiều phiên bản - cần cập nhật ngay';
 }
 
+// Path: lotus.localNetworkIos
+class _Translations$lotus$localNetworkIos$vi extends Translations$lotus$localNetworkIos$en {
+  _Translations$lotus$localNetworkIos$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+  final TranslationsVi _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get denied =>
+      'iPhone đang chặn Lotus Share kết nối trong Wi-Fi nên không tìm thấy thiết bị và không gửi, nhận được tệp. Hãy mở Cài đặt, bật Mạng cục bộ cho Lotus Share rồi quay lại đây.';
+  @override
+  String get symptom => 'iPhone không tìm thấy thiết bị nào và cũng không gửi, nhận được tệp.';
+  @override
+  String get solution =>
+      'Có thể quyền Mạng cục bộ đang tắt. Mở Cài đặt, bật Mạng cục bộ cho Lotus Share rồi quay lại đây. Nếu quyền đã bật mà vẫn lỗi, hãy tắt rồi bật lại, hoặc khởi động lại iPhone.';
+  @override
+  String get openSettings => 'Mở Cài đặt';
+}
+
 // Path: lotus.updateAvailable
 class _Translations$lotus$updateAvailable$vi extends Translations$lotus$updateAvailable$en {
   _Translations$lotus$updateAvailable$vi._(TranslationsVi root) : this._root = root, super.internal(root);
@@ -1655,7 +1676,7 @@ class _Translations$lotus$updateAvailable$vi extends Translations$lotus$updateAv
   @override
   String body({required Object current}) => 'Bạn đang dùng phiên bản ${current}. Bản mới có sửa lỗi và cải tiến.';
   @override
-  String get download => 'Tải bản mới';
+  String get update => 'Cập nhật';
   @override
   String get later => 'Để sau';
 }

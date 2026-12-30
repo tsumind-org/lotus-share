@@ -13,6 +13,27 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] **Phiên kế tiếp đọc `logs/handover/20261227_BG-0044_phat-hanh-2701-va-app-iphone.md` mục 6 trước**: 26.12.2701 đã phát hành 30/12; Phase IOS1 còn chờ 👤 thử iPhone thật.
+- [x] **#258 đã gộp 27/12** (`895f61ee`): app iPhone gửi/nhận hai chiều đạt trên iPhone 8 (iOS 16) và iPhone mới nhất giả lập, phần Chia sẻ viết lại, xin chạy
+      nền khi đang truyền. Hai phần sau CHƯA thử trên máy thật. Kèm hai lỗi của mọi nền tảng, vào BẢN KẾ sau 26.12.2701: hộp "Mở tệp tin" hết giờ đóng nhầm màn vừa mở
+      (có thể huỷ lượt gửi, có từ các bản trước), cỡ chữ lớn đẩy nút khỏi màn Nhận.
+- [x] **Phiên 29/12: HD-0245 + token qua kho**: website đổi sang đường dẫn tiếng Anh, đường cũ 301 (`website/scripts/duong-cu.mjs`, `/ung-ho` về trang chủ theo ADR-0047);
+      `scripts/deploy-website.sh` lấy token qua `tsu-kv`, chạy đúng khi có `CDPATH`/symlink; bỏ `nhap-token-cloudflare.sh`; `server/Dockerfile` dựng trên bookworm (CHƯA dựng thử,
+      máy không có docker). Chụp lại `ban-quyen.json` (issue #263). Còn: `tools/day-khoa-ky-android.sh` vẫn đọc thẳng tệp khoá ký (do chủ dự án chạy, xét ngoại lệ ADR-0058 mục 3 trước 01/03/2027).
+- [ ] HD-0248: đã chuyển lệnh kiểm chứng khỏi trang tải sang README (30/12). Production ĐẠT 30/12 (13 trang, 0 vi phạm). Chỉ còn lệnh `scoop bucket add`, chờ phiên `tsumind` thử xong bằng Scoop thật.
+- [x] 30/12: #266 lên production, 16 đường cũ 301 đúng, phiếu HD-0245 và HD-0101 đóng, issue #263 đóng. Gửi HD-0318 (báo nhầm antivirus toàn hệ) cho phiên điều phối.
+- [x] 30/12: bộ quy ước v13.181.0 (#268): ADR-0064, mục 4.1 chọn mô hình hai chiều (HD-0314). Không đổi cổng nào của repo.
+- [ ] Đo lại VirusTotal 30/12: 26.12.2502 còn 2/74 (Cylance, DeepInstinct; APEX đã gỡ), 26.12.2701 còn 1/74 (APEX, mới nộp). Từ 02/01/2027 chạy lại workflow **Đo lại VirusTotal**,
+      ghi ngày gỡ vào `docs/store/antivirus.md`, hãng chưa gỡ thì nộp lại.
+- [ ] Token CI `lotus-share-ci-20261225` (hạn 23/01/2027) rộng hơn cần (có DNS Write): xoay sang token hẹp trước hạn.
+- [ ] **HD-0294 (28/12, #261 đã gộp, `logs/handover/20261228_HD-0294_ten-environment-va-tach-buoc-ky.md`)**: đã nâng bộ quy ước v13.178.0, sửa `scripts/deploy-website.sh` (KN-0090), ghi luật cập nhật
+      iOS vào Phase IOS1. Còn: đổi `ky-android` sang `release` theo ADR-0063 mục 2.3, CHỜ Publish 26.12.2701; làm bằng PR #254 và khoá mới (mục Khoá ký Android mới ở dưới).
+- [ ] **Phase IOS1, đợt 29/12 (#264 đã gộp)**: app iPhone đọc kênh `appstore`, chỉ nhắc cập nhật, dưới `min` mới khoá (trước đó đọc kênh `github` nên bị khoá theo bản Windows/Android);
+      dò quyền Mạng cục bộ bị từ chối; sửa tràn giao diện ở cỡ chữ lớn; hồ sơ App Store rà lại. Kèm lỗi của MỌI nền tảng, vào BẢN KẾ sau 26.12.2701: màn gửi đã xong còn mở mà
+      máy khác gửi tới thì màn đó hiện sai và nút Hoàn thành đóng nhầm phiên nhận (`progress_page.dart`, test `transfer_pages_large_text_test.dart`).
+      Màn truyền cũ đóng cũng không còn tắt giữ sáng của màn mới (`keep_awake.dart`). Còn 👤 thử máy thật (`docs/PLAN.md` IOS1). Cầu nối Rust-Dart: sinh bằng `~/.cache/frb212/bin` (2.12.0), bản 2.13.0 ở `~/.cargo/bin` tự nâng phụ thuộc và xoá `*.mapper.dart`.
+- [ ] Dependabot #62 (Pillow, GHSA-rr9w-vmjp-9cg9, mức trung bình): chỉ dùng ở `tools/`, không gọi `ImageMath`. 27/12 chưa có bản vá (mới nhất 13.0.0); có thì nâng ghim.
+- [x] **Phase WEB1 (27/12)**: trang Tải về hiện một nút đúng thiết bị, xem `docs/PLAN.md`. Bản phát hành không có gói Windows ARM nên máy đó nhận bộ cài x64.
 - [x] **ƯU TIÊN 1 - PHÁT HÀNH 26.12.2502 XONG 25/12/2026** (rà sâu 24/12: bản vá bảo mật chờ quá trần 24 giờ; gồm GHSA-hxmj mức cao ở #201). Đã gộp 24/12: #216
       Flutter 3.50.3 (Windows x64/ARM64, Linux x64/ARM64, CLI dựng được ở run 51564575498; job Android đỏ vì `ky-android` không nhận nhánh), #217.
       #225 sửa `versionCode` APK tách ABI sai do Flutter 3.50 + cổng `aapt2`. #232 (rà opus 2 lượt, lượt 2 ĐẠT): có bản mới là KHOÁ
@@ -34,18 +55,25 @@
       bản mới, mã băm khớp. `pkg.tsumind.com` có bản mới (run 51784583906, cài thử 8/8 hệ). #245 nâng hai bản kê, đã kiểm trên
       `lotus.tsumind.com` và `lotus.tsudev.com`; bản kê chung đã nâng github + scoop. Phiếu WEB-0053 gửi website chính.
 - [ ] Báo nhầm antivirus 26.12.2502: ĐÃ NỘP cả ba hãng 25/12 (`docs/store/antivirus.md`). Còn: quét lại VirusTotal từ 28/12, ghi ngày gỡ; hãng nào chưa gỡ thì nộp lại.
+- [x] **ĐÃ PHÁT HÀNH 26.12.2701 (bản cầu nối Android) 30/12/2026 16:57**. Chủ dự án chấp nhận đích danh cờ APEX 1/74. Website, Scoop, `pkg.tsumind.com` và bản kê
+      (#277) đều đã lên 2701; phiếu WEB-0058 đã gửi website chính.
+      Cập nhật một chạm thật từ 26.12.2502: Windows ĐẠT (run 52741498512, tự mở lại sau 4 giây, giữ danh tính); Android 16 ĐẠT (run 52742404530); Android 14 cập nhật
+      được cả 12 lượt nhưng 3 lượt mất thông báo "chạm để mở" (run 52742404530, 52743535231, 52758392683), sửa ở nhánh `fix/android-thong-bao-sau-cap-nhat` (#278), vào bản kế; đo trên
+      máy ảo Android 14 và 16 bằng `tools/do_thong_bao_cap_nhat.py`. MÔ PHỎNG, kịch bản chủ động huỷ ngay sau khi hiện (run 52764423069): bản sửa còn 48/48, 2701 còn 0/45 (loại 3
+      lượt lệnh huỷ không kịp chạy). Đo tự nhiên (run 52763015446): 72/72 so với 69/72, 3 lượt thiếu là chưa gửi, không phải bị huỷ ⇒ CHƯA quan sát được bản sửa cứu một lượt bị hệ điều hành huỷ thật.
+      Hai lỗi đã biết trong 2701, sửa ở #272 cho bản kế: Dừng → đổi tên/cổng → Bắt đầu vẫn quảng bá tên và cổng cũ; mạng Wi-Fi đã chặn vẫn bị quét.
+- [ ] **Việc còn sau 26.12.2701**: 👤 chạy `./tools/day-khoa-ky-android.sh` (khoá mới CHƯA nạp vào `release`), rồi #254 kèm Android B (PLAN TM7b). CHƯA thử: bản dựng có #272
+      trên Windows thật, tự nhận ra đổi Wi-Fi khi không bấm gì, điện thoại thật. winget-pkgs#507314 còn mở. Lưu ý: lệnh `--watch` dài có thể dừng sớm với kết quả trống.
+- [ ] **Khoá ký Android mới (ADR-0008, chủ dự án duyệt 26/12)**. Đã tạo khoá 26/12; #255 đã gộp (app ghim khoá theo tên gói); bản cầu nối là 26.12.2701.
+      Thử máy ảo Android 14 + 16 với hai khoá: các ca của ứng dụng đạt (run 51964802617, 51968797102; kịch bản ở commit `d27e2731`; hộp thoại xin quyền
+      có thể mất hơn 40 giây trên máy ảo, kịch bản chờ 60 giây). Bản sao mã hoá
+      `lotus-share-khoa-android-2026.age` ở OneDrive chủ dự án, thư mục `Lotus Share` (đang đầy, nên thêm bản thứ hai). Thứ tự: phát hành bản cầu nối (ký khoá cũ qua `ky-android`) → 👤 `tools/day-khoa-ky-android.sh` → gộp #254 kèm Android B (việc cần đổi: PLAN TM7b) và phát hành → 👤 xoá `ky-android`. MUST NOT gộp #254 hay xoá `ky-android` trước bản cầu nối.
 - [ ] BẢN KẾ (chủ dự án giao 25/12, phiếu HD-0278 gửi phiên điều phối): mỗi bản chỉ duyệt MỘT lần ở `release`. Job Android dựng APK chưa ký, không khai Environment;
       một job ký `environment: release` chạy sau mọi job dựng: `apksigner` ký APK rồi `ky_mo_ta_goi.py` ký mô tả gói, mỗi secret chỉ vào đúng bước. Không gộp
-      thẳng `ky-android` khi khoá còn ở job dựng (Gradle/pub thấy được cả khoá updater). Thứ tự: 👤 nạp keystore vào `release` (sửa `tools/day-khoa-ky-android.sh`
-      cho nhận tên Environment) → PR, rà opus → phát hành thật, khớp chứng thư → 👤 xoá `ky-android`. Không làm khi còn bản nháp chờ Publish.
-      26/12: phần mã xong ở PR nháp #254 (job `ky-goi` + `tools/ky_apk.py`; build thử run 51920242757 đạt, ký thử đủ 4 APK thật). Có test ký bằng khoá tạm (`tools/test_ky_apk.py`)
-      và bước ký thử trên APK thật trong job `android`; Tsu Guard đã nới đúng mẫu `khoa-thu-*.p12`. CHƯA gộp, chờ 👤 kho khoá ở mục dưới.
-      Rà độc lập opus hai lượt ở `b50bec19`: phần mã đạt. Còn: nạp khoá vào `release` → bỏ nháp, gộp. Máy có JDK 21 ở `~/.cache/lotus-tmp/jre21/jdk`.
+      thẳng `ky-android` khi khoá còn ở job dựng (Gradle/pub thấy được cả khoá updater). Mã xong ở PR nháp #254; thứ tự theo mục Khoá ký
+      Android mới ở trên. Không làm khi còn bản nháp chờ Publish.
 - [ ] Rà opus #254 (có từ trước PR): ở `publish`, artifact của job khác có thể đè tệp không phải APK (vd. bộ cài Windows) vì gộp chung `dist`. Cập nhật một chạm từ chối do
       lệch mã băm, người tải tay thì không được bảo vệ. Hướng: mỗi artifact chỉ được chứa đúng tên tệp của nó, hoặc đối chiếu SHA-256 với `_update-*.json`.
-- [ ] 👤 **GẤP: kho khoá ký APK không có trên máy `dell`** (phát hiện 26/12). Thiếu cả thư mục `~/.config/lotus-share/keys/`; báo cáo 17/12 còn thấy, ổ hỏng 21/12, dựng
-      lại 22/12 và danh sách khôi phục (`MACHINE_REBUILD.md`) không có thư mục này. Tìm ở bản sao ngoại tuyến của chủ dự án hoặc bản sao lưu trên LM. MUST NOT xoá
-      Environment `ky-android` (bản duy nhất chắc chắn còn, không tải về được) tới khi có lại tệp khoá và `release` đã ký một bản thật. Phiếu XD-0111 (bộ quy ước).
 - [x] BẢN KẾ (thử Android máy ảo 25/12): lượt dò đầu sau khi khởi động đôi lúc không thấy gì (run 51771407712, 51772703636). Sửa 26/12: lượt quét tới
       trước khi khám phá khởi động xong bị bỏ qua, nhất là khi chia sẻ tệp mở thẳng tab Gửi; quét ngay sau đổi mạng thì chạy trên bản đang đóng, mất
       kết quả. Nay lượt quét chờ tối đa 10 giây (`discovery.dart`). Còn: đo lặp lại trên máy ảo ở bản phát hành kế.
@@ -58,13 +86,19 @@
 - [x] BẢN KẾ (ADR-0004 mục 2.9, 25/12): ứng dụng đọc bản kê chung có chữ ký (`update/versions.rs`), lưu bản gần nhất, kiểm lại sau 30 phút ở nền/6 giờ
       (`update_gate.dart`); đang truyền tệp thì chờ xong mới khoá; máy chủ bị khoá thì không trang nào bật lại được. Bỏ `toiThieu` ở ứng dụng. Còn thử ở bản
       phát hành kế: Windows + Android thật, để app chạy qua lúc nâng bản kê.
-- [x] BẢN KẾ (TM7b Android A, 26/12, #251 đã gộp): bản cầu nối Android nhận gói tên mới `com.tsumind.lotusshare` cùng chứng thư (ADR-0004 mục 2.10). Thử máy ảo
+- [x] BẢN KẾ (TM7b Android A, 26/12, #251 đã gộp): bản cầu nối Android nhận gói tên mới `com.tsumind.lotusshare` (ADR-0004 mục 2.10; khoá riêng từ #255). Thử máy ảo
       Android 14 + 16 ĐẠT 26/12, kèm sửa #253 (`docs/PLAN.md` TM7b). Kịch bản thử dùng lại cho Android B: commit `9e4644c5` (nhánh tạm đã xoá, lấy bằng
       `git fetch origin 9e4644c5ea5183b90d6a225f936cb19b6b67506c`; tệp `tam_android.py`, `tam_va.py`, `tam-android.yml`). Bản thử ký khoá tạm, tải gói từ
       máy chủ thử; chưa thử trên điện thoại thật. Android B chỉ làm sau khi bản kế đã phát hành.
 - [ ] Điểm thấp từ lượt rà bản kê có chữ ký (opus 26/12): khoá từ bản đệm lúc chưa có mạng thì không tải lại bản kê tới khi mở lại app; đặt lại chứng chỉ ở
       trang gỡ lỗi phải khởi động lại máy chủ + khám phá; test cho `declineNewSessions`, khoá lúc máy chủ đang khởi động, modal dựng lại theo phiên bản.
 - [ ] Bản phát hành kế, thử trên bản release thật: `OnChangedObserver` (đổi danh sách mạng, dừng máy chủ có hiệu lực ngay).
+- [x] CLI `send --to <IP>` báo "Không tìm thấy thiết bị nhận" khi máy nhận trả lời chậm hơn 500 ms (lộ ra ở lượt thử iPhone giả lập của #276).
+      Nay chưa thấy máy thì dò địa chỉ đó thêm một lần, chờ tối đa 5 giây. Đo với máy nhận chậm 0,9 giây: bản cũ trượt, bản mới gửi được.
+- [x] Android: chia sẻ tệp từ ứng dụng khác khi ứng dụng đang mở sẵn thì không tự tìm thấy máy nhận (26.12.2502, 26.12.2701). Nguyên nhân: nhận tệp chia sẻ
+      không khởi động lượt quét nào (nhật ký run 52692796023); mở từ trạng thái tắt thì vẫn thấy. Sửa 30/12 (`init.dart`, `scan_facade.dart`): máy ảo API 34
+      đạt 4/4, thấy sau 4 giây (run 52719525423, khoá ký tạm).
+      Kịch bản thử ở commit `38e7fa13` (nhánh tạm đã xoá). Còn thử trên điện thoại thật ở bản kế.
 - [ ] Khoá định kỳ cắt ngang lượt tải qua liên kết web (rà opus 25/12): thêm sự kiện kết thúc lượt tải web từ lõi Rust rồi tính vào `transferProgress`.
 - [ ] CLI còn đọc `phien-ban-v2.json` chưa ký: chuyển sang bản kê chung cùng lúc quyết định CLI có khoá khi có bản mới không (ADR-0004 mục 2.9).
 - [ ] AppImage và tar.gz Linux không kèm `libGLESv2.so.2` (bản 26.11.1901 cũng vậy): máy thiếu gói `libgles2` thì ứng dụng dừng ngay khi mở. Gói APT/RPM
@@ -79,11 +113,10 @@
       17:33 còn 1 vi phạm = Pillow GHSA-rr9w-vmjp-9cg9, chưa có bản vá, lý do ở THREAT_MODEL mục 3.
       Rà opus bắt rustls 0.23.48 đổi mặc định nhóm khoá ⇒ ghim `kx_groups` trong `tls_provider()` + test, sửa đặc tả v2 và ADR-0005;
       phiếu HD-0259 gửi tsufiles; AKB LES-20261224-2003-a8a4.
-- [ ] `server/Dockerfile`: dựng trên `rust:1.100` (trixie) nhưng chạy trên `debian:bookworm` (glibc cũ hơn) - có thể không chạy; đổi sang
-      thẻ `-bookworm` và dựng thử. Trước 31/01/2027 xem lại `walkdir` 3 (vá đua symlink).
-- [ ] Việc nhỏ từ lượt rà #216: gỡ khối `tray_manager_plugin` chết ở `app/linux/CMakeLists.txt`, nâng `flutter: ^3.47.0` ở 2 `pubspec.yaml`,
-      bỏ `newDsl=false`/`builtInKotlin=false` trước AGP 10.
-- [ ] Phiếu mở mới 23/12: HD-0243 (dòng bản quyền), HD-0245 (đường dẫn website tiếng Anh + 301), HD-0248 (gỡ GitHub khỏi trang, hạn 31/01/2027).
+- [ ] `server/Dockerfile`: đã dựng trên `rust:1.100-bookworm`, cùng glibc với ảnh chạy; còn dựng thử. Trước 31/01/2027 xem lại `walkdir` 3 (vá đua symlink).
+- [ ] Việc nhỏ từ lượt rà #216: đã gỡ khối `tray_manager_plugin` chết và nâng `flutter: ^3.47.0`. Còn: bỏ `newDsl=false`/`builtInKotlin=false` trước AGP 10;
+      nay giữ theo mẫu của Flutter 3.50.
+- [ ] Phiếu mở mới 23/12: HD-0243 (đã đóng), HD-0245 (đã đóng), HD-0248 (gỡ GitHub khỏi trang, hạn 31/01/2027).
       HD-0227 hết hiệu lực (ADR-0047 gỡ hẳn ủng hộ, #214). HD-0233/0234/0235 đi cùng HD-0148.
 - [x] **Phiếu HD-0222 XONG 25/12, bản vá đã ra ở 26.12.2502** (ĐÃ VÁ #201; 24/12 thêm workflow theo dõi + vá lộ PIN trong lỗi + giới hạn tin nhắn, #217, workflow chạy thật xanh run 51572696471; xem mục Kết quả của phiếu): rà 10 advisory đã công bố của LocalSend với mã còn giữ (vá hoặc ghi
       "không ảnh hưởng: <lý do>"; mức cao chạm mã còn giữ ⇒ vá + phát hành theo `SECURITY.md`), rồi áp workflow theo dõi advisory (cần đồng bộ
@@ -112,7 +145,7 @@
       Gộp #166, deploy ĐẠT; phiếu ĐÓNG. Lệch số tsumind.com 240 ≠ 250 ⇒ phiếu LO-0032 (repo tsudev). Workflow `ban-quyen.yml` CHỈ KIỂM
       (10/12: commit của github-actions[bot] bị `duyet-pr.py` chặn, PR #168 đóng): lệch ⇒ issue nhãn `ban-quyen`; agent thấy issue mở ⇒
       `cd website && GITHUB_TOKEN=$(gh auth token --user tsumind-tsudev) npm run chup:ban-quyen` + PR, gộp xong đóng issue.
-- [ ] **Phiếu HD-0101** (10/12, bộ quy ước 13.73.0, ADR-0030): gỡ hẳn TsuMIND Pro + modal xác nhận trước khi mở liên kết ra ngoài app;
+- [x] **Phiếu HD-0101** (10/12, bộ quy ước 13.73.0, ADR-0030): gỡ hẳn TsuMIND Pro + modal xác nhận trước khi mở liên kết ra ngoài app;
       gộp vào lần phát hành kế (cùng HD-0068, HD-0080). Chi tiết `logs/handover/20261210_HD-0101_go-pro-va-modal-ngoai-app.md`.
 - [ ] 👤 `forkPrivacyUrl` (`app/lib/config/fork_config.dart`, vùng chủ dự án) đang mở `tsumind.com/privacy`; đề xuất trỏ
       `lotus.tsumind.com/privacy/` (trang riêng mới, có bảng kết nối mạng của app) - chờ chủ dự án duyệt.

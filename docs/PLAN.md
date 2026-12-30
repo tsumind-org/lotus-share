@@ -115,8 +115,12 @@ Nghiệm thu: website build + a11y + theme 0 lỗi; `check-hosts.sh lotus` đạ
       Thử trên máy ảo Android 14 + 16 ĐẠT 26/12 (run 51838470475, 8/8): cài, huỷ, bỏ màn xác nhận 60 giây, về nền ngay sau khi bấm cài, mở bản mới, gỡ
       bản cũ, gói giả trùng tên ký khoá lạ, chưa cho phép nguồn cài, cập nhật thường cùng tên gói. Sửa một lỗi: Thử lại đưa màn cài cũ của Android lên
       (#253). Thấp, để sau: hỏi lại khi bấm Gỡ bản cũ mà chưa xuất dữ liệu
-- [ ] Android B - đổi `applicationId` `com.tsumind.lotusshare` (cùng keystore, `ANDROID_CERT_SHA256` không đổi) ở bản phát hành SAU bản có Android A;
+- [ ] Android B - đổi `applicationId` `com.tsumind.lotusshare` (khoá ký MỚI, ADR-0008), làm trong PR #254, phát hành SAU bản có Android A. Cùng đổi: `ANDROID_CERT_SHA256`;
+      `PACKAGE` + `KEY_ALIAS` ở `tools/ky_apk.py` và alias bước ký thử (`lotus-share`); giữ `tools/day-khoa-ky-android.sh` của #255; `dinh_danh_cai_dat_test.dart`;
+      chú thích ở `UpdateInstaller.kt`, `app-integrity.json`; `/tai-ve/` (hai vân tay, tên gói, dặn xuất dữ liệu); `PHAT-HANH.md`, `ARCHITECTURE.md`, ADR-0004 mục 2.6;
       app mới thấy gói cũ ⇒ nhắc một lần nhập Sao lưu + gỡ bản cũ; ghi chú phát hành + trang Tải về dặn máy chưa qua bản cầu nối xuất dữ liệu trước
+      Lúc phát hành Android B: giữ `phien-ban-v2.json` ở bản cầu nối 26.12.2701 cho tới khi 26.12.2502 gần như không còn, vì 2502 đọc tệp này và không cài được
+      gói tên mới (đánh đổi: Windows 2502 cập nhật hai lần, CLI chậm được nhắc)
 - [ ] 👤 Cửa hàng: listing mới nếu đổi `applicationId` (không tự gỡ listing cũ)
 - [ ] (nhóm 5 đã gỡ khỏi `allowlist-legacy.txt` 15/12) nhóm 4 thu về đúng tệp Linux/macOS/iOS giữ vĩnh viễn sau Android B
 
@@ -248,3 +252,43 @@ mục 0): không có chặn "tuyệt đối" trên máy người dùng - điều
 ## Phase SEC3 - Rà soát bảo mật + làm sạch mã (phiếu `20261126-SEC3`, `20261201-MH1`, `20261125-INT1`)
 
 - [ ] Theo phiếu; MH1 cần 👤 cài `age`/`minisign` trước (không bao giờ xoay khoá ký)
+
+## Phase IOS1 - Hoàn thiện app iPhone bằng .ipa tự ký (ADR-0009, phiếu `HD-0289`)
+
+- [x] CI `ios.yml` (xanh ở run 51992155227): dựng `.ipa` không ký; chạy thử trên iPhone 8 + iOS 16 và iPhone mới nhất; mọi tệp chạy trong gói nhận iOS 16
+- [x] Chạy đúng khi không có quyền multicast: lỗi gửi chỉ ghi nhật ký, vẫn quét HTTP (`test_discovery_works_without_multicast`); máy thật thử ở mục 👤 dưới
+- [x] (đạt trên cả hai máy 27/12, run 52023325514) Gửi/nhận hai chiều giữa app trên máy giả lập và `lotus-share-cli`, kiểm SHA-256; tự động trong CI
+- [x] Phần mở rộng Chia sẻ viết lại (`ShareViewController.swift`): chép xong mới đóng, giữ tên tiếng Việt, thiếu nhóm ứng dụng thì báo lời nhắn, cùng phiên bản với app; CI không thử được, 👤 thử trên máy thật
+- [x] Đang truyền (mọi lượt gửi và nhận) mà chuyển ứng dụng hoặc khoá màn hình thì xin thêm khoảng 30 giây chạy nền, chưa thử trên máy thật; thư viện Ảnh từ chối thì lưu vào Tệp
+- [x] Đổi Wi-Fi và quay lại từ nền: rà mã 29/12, app kiểm lại cổng nhận, mở lại multicast, lấy lại IP mỗi lần quay lại; mạng đổi thì quét lại, cùng mạng thì không (có nút Làm mới)
+- [x] Quyền Mạng cục bộ bị từ chối (`local_network_guard.dart`): dò bằng `NWBrowser`, bị chặn thì hướng dẫn mở Cài đặt; vừa được cho phép thì quét lại; thêm mục ở Khắc phục sự cố.
+      Máy giả lập không chặn quyền này nên 👤 thử trên máy thật
+- [x] Giao diện trên màn 4,7 inch của iPhone 8: không tràn, không che nút, cỡ chữ lớn, sáng và tối. Đã xem ảnh mọi màn 29/12 (run 52401879758); CI đỏ khi có màn tràn
+- [x] Cách báo bản mới trên iOS, phía app (`HD-0289` đã trả lời 28/12, `.standards/docs/APP_INTEGRITY.md` mục 2.2.2), đọc kênh `appstore`: có `latest` mới hơn thì nhắc, đóng được, tối đa một lần mỗi ngày,
+      nút Cập nhật mở App Store; bản đang chạy dưới `min` mới khoá; bản kê không có `min` thì chỉ nhắc. Test đủ ba ca. Máy chủ bản kê chưa hỗ trợ `min`, phải có trước lần phát hành iOS đầu
+- [ ] 👤 Thử trên iPhone thật, gồm một máy iPhone 8 hoặc máy chạy iOS 16: cài, gửi/nhận với Windows và Android, sau 7 ngày cài lại còn dữ liệu; ghi `logs/thu-thiet-bi/`.
+      Thử thêm: từ chối quyền Mạng cục bộ lúc mới mở (phải có hướng dẫn, bật lại trong Cài đặt rồi quay lại thì tự thấy máy), nút Chia sẻ, khoá màn hình khi đang truyền,
+      để màn nhận xong còn mở rồi cho máy khác gửi tiếp (phải hỏi nhận bình thường)
+- [x] Info.plist chỉ khai tiếng Việt
+- [x] Rà `docs/store/app-store.md` và khai báo quyền riêng tư (29/12). Ảnh cửa hàng chụp ở IOS2, sau khi chốt bundle id
+
+Nghiệm thu: CI xanh trên iPhone 8 giả lập và thử máy thật đạt. Không đăng `.ipa` lên website hay GitHub Release.
+
+## Phase IOS2 - Apple Developer, TestFlight, App Store (sau IOS1)
+
+- [ ] 👤 Đăng ký Apple Developer (99 USD/năm), xin quyền multicast ngay sau đó; theo `docs/vi/APPLE-IOS-MACOS.md` mục 4 (kiểm lại vì viết từ 11/2026)
+- [ ] Rà chữ "Android" còn hiện trong app iPhone (Guideline 2.3.10): `whatsNew` v1_18_0
+- [ ] Tạo ứng dụng ở App Store Connect rồi điền `appStoreId` ở `app/lib/util/link_policy.dart` TRƯỚC khi dựng bản nộp; còn trống thì nút Cập nhật mở trang Tải về. Job TestFlight phải chặn khi còn trống
+- [ ] Khai kênh `appstore`, nền tảng `ios` trong `app-integrity.json` và bản kê; máy chủ bản kê phải nhận trường `min`
+- [ ] Chốt bundle id trước lần nộp đầu (đổi được từ `com.tsudev.lotusshare` lúc này, sau đó thì không); 👤 chủ dự án xác nhận
+- [ ] Khôi phục job ký + tải lên TestFlight trong `release-lotus.yml` từ commit `2d0b1012`, chỉ phần iOS; chạy thật các script `scripts/apple/`
+- [ ] Thử TestFlight trên iPhone 8 và máy đời mới, có quyền multicast; nộp App Store; website hiện iPhone với nút App Store
+
+## Phase WEB1 - Trang Tải về hiện trước bản đúng thiết bị (phiếu `HD-0290`)
+
+- [x] Hàm nhận diện dùng chung cho trang chủ và `/tai-ve/` (`website/public/theme.js`), chạy trong trình duyệt, không gửi dữ liệu; xử lý iPad, Windows ARM, trình duyệt trong Zalo/Facebook
+- [x] Màn đầu một nút chính kèm các bước cài; lệnh cài, danh sách gói, mã băm và kiểm chứng vào mục đóng sẵn; các liên kết neo cũ vẫn mở đúng chỗ
+- [x] Không chắc thì cho chọn; luôn có lối đổi thiết bị; mã QR khi mở trên máy tính; tắt JavaScript vẫn đủ thẻ hệ điều hành
+- [x] Kiểm tự động bằng 16 loại máy mẫu: máy có bản thì đúng một nút chính, máy chưa có bản hoặc không chắc thì chỉ có thẻ chọn (`check:thiet-bi`, chạy trong job Website); đạt CSP, WCAG, kiểm dist
+
+Nghiệm thu: người dùng Windows, Android, Linux, iPhone mở trang đều thấy đúng một nút chính (iPhone: lời nhắn chưa có bản cho tới khi IOS2 xong).

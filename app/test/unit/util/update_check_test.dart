@@ -6,7 +6,7 @@ import 'package:test/test.dart';
 
 void main() {
   test('trang tải về cố định trong ứng dụng', () {
-    expect(updateDownloadUrl, 'https://lotus.tsumind.com/tai-ve/');
+    expect(updateDownloadUrl, 'https://lotus.tsumind.com/download/');
   });
 
   test('APK Android mang build * 10 + mã ABI ⇒ đọc ra số build phát hành', () {
@@ -27,9 +27,13 @@ void main() {
     expect(buildOfVersion(version), int.parse(build));
   });
 
-  test('kênh trong bản kê: chỉ Scoop có mục riêng', () {
+  test('kênh trong bản kê: Scoop và App Store có mục riêng', () {
     for (final c in UpdateChannel.values) {
-      expect(c.manifestChannel, c == UpdateChannel.scoop ? 'scoop' : 'github');
+      expect(c.manifestChannel, switch (c) {
+        UpdateChannel.scoop => 'scoop',
+        UpdateChannel.appStore => 'appstore',
+        _ => 'github',
+      });
     }
   });
 }

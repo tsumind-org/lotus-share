@@ -33,10 +33,11 @@ Future<bool> openReceivedLink(BuildContext context, Uri uri, {LaunchExternal lau
   return _confirmAndLaunch(context, uri, destination: strings.link, body: strings.bodyReceived, launch: launch);
 }
 
-/// Nút "Tải bản mới" của modal khoá cập nhật: nằm trong luồng cập nhật nên không hỏi thêm (PRODUCT_POLICY 3.9 điểm 3), vẫn qua danh
+/// Nút "Tải bản mới"/"Cập nhật" của modal khoá và lời nhắc cập nhật: nằm trong luồng cập nhật nên không hỏi thêm (PRODUCT_POLICY 3.9 điểm 3), vẫn qua danh
 /// sách trắng.
-Future<void> openUpdatePage(String url) async {
-  final uri = allowedAppLink(url);
+/// [store]: trang cửa hàng từ `appStoreLink`, có thì mở thay [url].
+Future<void> openUpdatePage(String url, {Uri? store}) async {
+  final uri = store ?? allowedAppLink(url);
   if (uri == null) {
     _logger.warning('Blocked update link: ${linkForLog(url)}');
     return;

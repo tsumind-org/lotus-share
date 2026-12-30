@@ -1,4 +1,4 @@
-// Sinh khối "Cài bằng lệnh" của trang /tai-ve/ LÚC BUILD từ catalog chính thức của các kho gói (phiếu 20261114-02).
+// Sinh khối "Cài bằng lệnh" của trang /download/ LÚC BUILD từ catalog chính thức của các kho gói (phiếu 20261114-02).
 //
 //   node scripts/cai-bang-lenh.mjs          # tải catalog, ghi src/data/cai-bang-lenh.json
 //

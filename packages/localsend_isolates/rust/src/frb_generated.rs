@@ -5336,9 +5336,11 @@ impl SseDecode for crate::api::update::RsVersionStatus {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_latest = <String>::sse_decode(deserializer);
         let mut var_behind = <u32>::sse_decode(deserializer);
+        let mut var_mustUpdate = <bool>::sse_decode(deserializer);
         return crate::api::update::RsVersionStatus {
             latest: var_latest,
             behind: var_behind,
+            must_update: var_mustUpdate,
         };
     }
 }
@@ -6927,6 +6929,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::update::RsVersionStatus {
         [
             self.latest.into_into_dart().into_dart(),
             self.behind.into_into_dart().into_dart(),
+            self.must_update.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -8410,6 +8413,7 @@ impl SseEncode for crate::api::update::RsVersionStatus {
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.latest, serializer);
         <u32>::sse_encode(self.behind, serializer);
+        <bool>::sse_encode(self.must_update, serializer);
     }
 }
 

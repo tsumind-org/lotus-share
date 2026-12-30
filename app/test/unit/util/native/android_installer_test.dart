@@ -75,12 +75,29 @@ void main() {
     }
   });
 
-  test('vân tay chứng thư ghim trong Kotlin trùng release-lotus.yml', () {
-    final pinned = RegExp(r'PINNED_CERT_SHA256 = "([0-9a-f]{64})"').firstMatch(File(_kotlin).readAsStringSync())?.group(1);
+  test('vân tay ghim cho applicationId đang dựng trùng release-lotus.yml', () {
+    final gradle = File('android/app/build.gradle').readAsStringSync();
+    final constant = switch (RegExp(r'applicationId "([^"]+)"').firstMatch(gradle)?.group(1)) {
+      'com.tsudev.lotusshare' => 'PINNED_CERT_SHA256',
+      'com.tsumind.lotusshare' => 'SUCCESSOR_CERT_SHA256',
+      final other => fail('applicationId lạ: $other'),
+    };
+    final pinned = RegExp('$constant = "([0-9a-f]{64})"').firstMatch(File(_kotlin).readAsStringSync())?.group(1);
     final workflow = File('../.github/workflows/release-lotus.yml').readAsStringSync();
     final released = RegExp(r"ANDROID_CERT_SHA256: '([0-9a-f]{64})'").firstMatch(workflow)?.group(1);
 
     expect(pinned, isNotNull);
     expect(pinned, released);
+  });
+
+  test('tên gói mới ghim khoá riêng, trùng vân tay của script nạp khoá (ADR-0008)', () {
+    final kotlin = File(_kotlin).readAsStringSync();
+    final successor = RegExp(r'SUCCESSOR_CERT_SHA256 = "([0-9a-f]{64})"').firstMatch(kotlin)?.group(1);
+    final uploaded = RegExp(r'WANT="([0-9a-f]{64})"').firstMatch(File('../tools/day-khoa-ky-android.sh').readAsStringSync())?.group(1);
+
+    expect(successor, isNotNull);
+    expect(successor, uploaded);
+    expect(kotlin, isNot(contains('PINNED_CERT_SHA256 = "$successor"')));
+    expect(kotlin, contains('if (info.packageName == SUCCESSOR_PACKAGE) SUCCESSOR_CERT_SHA256 else PINNED_CERT_SHA256'));
   });
 }

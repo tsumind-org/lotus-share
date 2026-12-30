@@ -15,6 +15,7 @@ import 'package:localsend_app/provider/network/server/server_provider.dart';
 import 'package:localsend_app/provider/persistence_provider.dart';
 import 'package:localsend_app/provider/version_provider.dart';
 import 'package:localsend_app/util/app_lock.dart';
+import 'package:localsend_app/util/link_policy.dart';
 import 'package:localsend_app/util/native/android_installer.dart';
 import 'package:localsend_app/util/native/app_signature.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
@@ -32,6 +33,7 @@ import 'package:localsend_isolates/util/file_size_helper.dart';
 import 'package:logging/logging.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:refena_flutter/refena_flutter.dart';
+import 'package:routerino/routerino.dart';
 
 final _logger = Logger('UpdateDialog');
 
@@ -79,6 +81,18 @@ Future<void> runUpdateCheck(Ref ref) async {
         if (receiving != null) (receiving.sessionId, receiving.status),
         for (final s in ref.read(sendProvider).values) (s.sessionId, s.status),
       ], ref.notifier(fileTransferProvider));
+    },
+    canRemind: () => !_transferActive(ref),
+    loadLastReminder: persistence.getLastUpdateReminder,
+    saveLastReminder: persistence.setLastUpdateReminder,
+    onRemind: (latest) async {
+      final context = Routerino.navigatorKey.currentContext;
+      if (context != null && context.mounted) {
+        await showDialog<void>(
+          context: context,
+          builder: (_) => UpdateReminderDialog(current: version.version, latest: latest),
+        );
+      }
     },
     onPendingLock: () => ref.notifier(serverProvider).declineNewSessions(),
     onLock: (latest) async {
@@ -177,7 +191,7 @@ Future<bool> _beforeInstall(BuildContext context, Ref ref, int? targetBuild, {re
     return true; // app này không bị thay: không có gì để mở lại
   }
   if (checkPlatform([TargetPlatform.android])) {
-    // Android 15+ chặn tự mở lại app sau khi cài: thông báo "chạm để mở lại" là đường duy nhất - xin quyền khi app còn ở trên cùng.
+    // Android 14+ chặn tự mở lại app sau khi cài: thông báo "chạm để mở lại" là đường duy nhất - xin quyền khi app còn ở trên cùng.
     try {
       await Permission.notification.request();
     } catch (e) {
@@ -204,6 +218,35 @@ Future<void> _exitForUpdate(Ref ref) async {
     _logger.warning('Could not stop server before update', e);
   }
   exit(0);
+}
+
+/// iPhone: lời nhắc có bản mới, đóng được (APP_INTEGRITY.md 2.2.2). Nền tảng khác MUST NOT dùng: có bản mới là khoá.
+class UpdateReminderDialog extends StatelessWidget {
+  final String current;
+  final String latest;
+
+  const UpdateReminderDialog({required this.current, required this.latest, super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = t.lotus.updateAvailable;
+    return AlertDialog(
+      scrollable: true,
+      icon: const Icon(Icons.system_update),
+      title: Text(strings.title(latest: latest)),
+      content: Text(strings.body(current: current)),
+      actions: [
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(strings.later)),
+        FilledButton(
+          onPressed: () async {
+            Navigator.of(context).pop();
+            await openUpdatePage(updateDownloadUrl, store: appStoreLink());
+          },
+          child: Text(strings.update),
+        ),
+      ],
+    );
+  }
 }
 
 /// Modal cập nhật trong vùng giao diện của app (HD-0203: không toàn màn, không luôn-trên-cùng; cửa sổ vẫn thu nhỏ/ẩn được).
@@ -304,7 +347,10 @@ class _UpdateDialogState extends State<UpdateDialog> {
             manualButton,
             FilledButton(onPressed: flow.start, child: Text(strings.updateNow)),
           ] else
-            FilledButton(onPressed: () async => openUpdatePage(updateDownloadUrl), child: Text(t.lotus.updateRequired.download)),
+            FilledButton(
+              onPressed: () async => openUpdatePage(updateDownloadUrl, store: widget.channel == UpdateChannel.appStore ? appStoreLink() : null),
+              child: Text(widget.channel == UpdateChannel.appStore ? t.lotus.updateAvailable.update : t.lotus.updateRequired.download),
+            ),
         ];
       case UpdatePhase.downloading:
         actions = [TextButton(onPressed: flow!.cancel, child: Text(t.general.cancel))];

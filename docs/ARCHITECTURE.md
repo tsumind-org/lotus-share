@@ -11,7 +11,7 @@ Tệp khai báo kiến trúc theo bộ quy ước (`LANGUAGE_SELECTION.md` 5.2-5
 | Lõi (giao thức, HTTPS, mã hoá, khám phá thiết bị) | Rust (`packages/core`) | Dùng lại cho mọi nền tảng + CLI |
 | Giao diện | Flutter / Dart (`app/`) | Kotlin/Swift/C++ chỉ ở lớp nền tảng sinh sẵn |
 | Công cụ dòng lệnh | Rust (`cli/`, `lotus-share-cli`) | |
-| Website sản phẩm | Astro tĩnh (`website/`) trên Cloudflare Workers | Không JavaScript phía trình duyệt |
+| Website sản phẩm | Astro tĩnh (`website/`) trên Cloudflare Workers | JavaScript phía trình duyệt chỉ có `theme.js` |
 
 Stack khớp bảng mục 5.2 ("Sản phẩm đa nền tảng": lõi Rust + Flutter). Khoảng trống so với 6 quy tắc 5.2 xử lý ở
 `docs/PLAN.md` Phase **NN1b** (không viết lại stack - mục 8 điểm 5).
@@ -27,11 +27,14 @@ Loại sản phẩm: **đa nền tảng (máy tính + điện thoại)** - bản
 | --- | --- | --- |
 | **GĐ1 (hiện tại)** | Windows + Android | Đã phát hành (bộ cài + zip Windows x64/ARM64, APK Android); winget đang chờ duyệt, Google Play chưa nộp |
 | GĐ2 | Linux | **Đã phát hành trước** (AppImage, `.deb`/`.rpm` qua APT/RPM, tar.gz) - giữ nguyên, không gỡ (quy tắc 4) |
-| GĐ3 | macOS + iOS | macOS `.dmg` (chưa ký) đã phát hành - giữ nguyên; iOS: chỉ `.ipa` không ký để thử (`apple.yml`), chưa phát hành |
+| GĐ3 | macOS | `.dmg` đã phát hành - giữ nguyên, đang dừng (ADR-0003) |
+| Song song | iOS | Đang làm từ 27/12/2026, thử bằng `.ipa` tự ký, phát hành sau qua Apple Developer (`docs/adr/0009-ios-song-song-tep-ipa.md`) |
+
+Lịch nền tảng (ADR-0009): iOS từ 27/12/2026 (chủ dự án ấn định, phiếu `HD-0289`)
 
 - **Đang ở GĐ1.** Việc mới ưu tiên Windows + Android. Linux và macOS là bản đã có từ trước v11.0.0 (sản phẩm gốc đa
   nền tảng) - tiếp tục dựng/phát hành trong `release-lotus.yml` để người dùng hiện có không mất cập nhật; không thêm
-  job CI mới cho macOS/iOS (quy tắc 3). Job `apple.yml` đã có giữ nguyên (NN1 mục 2.1).
+  job CI mới cho macOS (quy tắc 3). iOS có `ios.yml`.
 - Không đảo thứ tự giai đoạn: Linux/macOS phát hành sớm là di sản, không phải quyết định ưu tiên mới (không cần AKB
   `decision`).
 - Khả năng chuyển nền tảng: lõi Rust không gọi API riêng hệ điều hành ngoài mô-đun có `cfg(target_os)` (Android SAF);
@@ -90,15 +93,16 @@ Ba loại thư mục thật theo mã hiện tại (chương trình thay được
   chuyển hướng theo `TSUMIND_MIGRATION.md`.
 - **Kiểu hero**: *ảnh chụp app lớn tràn phải* - bố cục chữ ký `trinh-dien` (`DESIGN_SYSTEM.md` 1.2.2): chữ + 2 nút bên
   trái, ảnh chụp thật màn hình Nhận (một ảnh cho Sáng, một cho Tối) tràn mép phải, hoạ tiết **cánh sen** tĩnh (SVG
-  `CanhSen.astro`) phía sau. Không chuyển động, không JavaScript.
+  `CanhSen.astro`) phía sau. Không chuyển động; JavaScript chỉ đổi nhãn nút tải theo thiết bị.
 - **Thứ tự khối trang chủ**: hero → "Ba bước là xong" (dải 3 bước đánh số ngang) → Tính năng (lưới bento) → Nền tảng (dải
   trạng thái 5 cột ngăn hairline + lệnh Scoop có nút Chép) → Riêng tư và an toàn → Câu hỏi thường gặp (`<details>` gốc, không
   JS) → Mã nguồn mở → chân trang (khối "Thuộc hệ sinh thái TsuMIND", pháp lý).
 - **Điểm nhấn riêng**: dải "Ba bước" (sản phẩm dùng ngay, không tài khoản); tên thiết bị tiếng Việt ("Sen Hồng Nhanh
-  Nhẹn") trong ảnh chụp; trang `/tai-ve/` có bảng SHA-256 và lệnh cài từng hệ điều hành; tiêu đề Quicksand + bo góc tròn
+  Nhẹn") trong ảnh chụp; trang `/download/` hiện một nút tải đúng thiết bị
+  đang mở (nhận diện ở `website/public/theme.js`, chỉ trong trình duyệt; kiểm bằng `npm run check:thiet-bi`), bảng SHA-256 và lệnh cài nằm trong mục đóng sẵn; tiêu đề Quicksand + bo góc tròn
   (`tokens/products/lotus`).
-- **Trang khác**: `/tai-ve/`, `/huong-dan/`, `/nhat-ky/` (nhật ký phiên bản), `/bao-mat/` + `/bao-mat/kien-truc/`,
-  `/chinh-sach-ky-ma/`, `/ban-quyen/`, `/privacy/`, `/terms/`, `/phien-ban-v2.json` (bắt buộc cập nhật), `/phien-ban.json` (cho bản cũ), `/tai/*` (chuyển hướng tải).
+- **Trang khác**: `/download/`, `/docs/`, `/changelog/` (nhật ký phiên bản), `/security/` + `/security/architecture/`,
+  `/code-signing-policy/`, `/license/`, `/privacy/`, `/terms/`, `/phien-ban-v2.json` (bắt buộc cập nhật), `/phien-ban.json` (cho bản cũ), `/tai/*` (chuyển hướng tải).
 
 **Đối chiếu `PRODUCT_POLICY.md` 5.1** (02/12/2026, cập nhật 09/12/2026 - Phase NN1c):
 
@@ -107,9 +111,9 @@ Ba loại thư mục thật theo mã hiện tại (chương trình thay được
 | Hero có hình | Đạt |
 | Tính năng | Đạt |
 | Nền tảng + tải về ghi rõ trạng thái | Đạt - khối "Có trên Windows, Android, Linux"; macOS, iOS "Tạm dừng phát triển" (ADR-0009; Linux là ngoại lệ làm song song); lệnh Scoop có nút Chép, winget thêm khi được duyệt |
-| Bảo mật và quyền riêng tư | Đạt (khối trang chủ + `/bao-mat/`) |
+| Bảo mật và quyền riêng tư | Đạt (khối trang chủ + `/security/`) |
 | Câu hỏi thường gặp | Đạt (trang chủ, 7 câu) |
-| Nhật ký phiên bản | Đạt (`/nhat-ky/`) |
+| Nhật ký phiên bản | Đạt (`/changelog/`) |
 | `/privacy`, `/terms` | Đạt - phần riêng của Lotus Share, dẫn về chính sách chung `tsumind.com`; bảng kết nối mạng đối chiếu `packages/core/src/update/versions.rs` |
 | Khối hệ sinh thái | Đạt (chân trang) |
 | CSP không `unsafe-inline` script, HSTS, `nosniff`, `frame-ancestors 'none'`, `Permissions-Policy` | Đạt (`public/_headers`) |

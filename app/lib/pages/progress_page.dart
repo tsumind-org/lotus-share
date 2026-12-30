@@ -7,11 +7,13 @@ import 'package:flutter/material.dart';
 import 'package:localsend_app/config/theme.dart';
 import 'package:localsend_app/gen/strings.g.dart';
 import 'package:localsend_app/model/state/server/receive_session_state.dart';
+import 'package:localsend_app/model/state/server/server_state.dart';
 import 'package:localsend_app/pages/web_share_page.dart';
 import 'package:localsend_app/provider/file_transfer_provider.dart';
 import 'package:localsend_app/provider/network/send_provider.dart';
 import 'package:localsend_app/provider/network/server/server_provider.dart';
 import 'package:localsend_app/provider/settings_provider.dart';
+import 'package:localsend_app/util/native/keep_awake.dart';
 import 'package:localsend_app/util/native/open_file.dart';
 import 'package:localsend_app/util/native/open_folder.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
@@ -30,7 +32,6 @@ import 'package:localsend_isolates/util/file_speed_helper.dart';
 import 'package:refena_flutter/addons.dart';
 import 'package:refena_flutter/refena_flutter.dart';
 import 'package:routerino/routerino.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 
 /// Extra space needed below the file list while the progress details are expanded.
@@ -70,6 +71,12 @@ class _ProgressPageState extends State<ProgressPage> with Refena {
   /// so there is no reason to also keep the screen on.
   bool get _useWakelock => checkPlatformIsNot([TargetPlatform.android]);
 
+  /// Phiên nhận của chính màn này. Màn gửi còn mở mà máy khác gửi tới thì máy chủ có phiên nhận khác: MUST NOT hiện hay đóng nhầm nó.
+  ReceiveSessionState? _receiveSession(ServerState? server) {
+    final session = server?.session;
+    return session?.sessionId == widget.sessionId ? session : null;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -77,22 +84,15 @@ class _ProgressPageState extends State<ProgressPage> with Refena {
     // init
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_useWakelock) {
-        try {
-          unawaited(WakelockPlus.enable());
-        } catch (_) {}
+        KeepAwake.instance.hold(this);
 
-        // Poll for completion and disable the wakelock once.
-        // We must NOT call WakelockPlus.enable() repeatedly here: on Linux (FreeDesktop D-Bus ScreenSaver)
-        // each enable() acquires a new inhibit cookie while disable() only releases one, so re-calling
-        // enable() every 30s leaks inhibit locks that keep the screen awake indefinitely (issue #3209).
+        // Poll for completion and release the wakelock once.
         _wakelockPlusTimer = Timer.periodic(const Duration(seconds: 30), (timer) {
           // an empty iterable (session already removed) also counts as finished
           final finished = ref.read(fileTransferProvider).getStatuses(widget.sessionId).isFinishedOrError;
           if (finished) {
             timer.cancel();
-            try {
-              unawaited(WakelockPlus.disable());
-            } catch (_) {}
+            KeepAwake.instance.release(this);
           }
         });
       }
@@ -115,7 +115,7 @@ class _ProgressPageState extends State<ProgressPage> with Refena {
       }
 
       setState(() {
-        final receiveSession = ref.read(serverProvider)?.session;
+        final receiveSession = _receiveSession(ref.read(serverProvider));
         if (receiveSession != null) {
           _files = receiveSession.files.values.map((f) => f.file).toList();
         } else {
@@ -138,7 +138,7 @@ class _ProgressPageState extends State<ProgressPage> with Refena {
   }
 
   void _exit({required bool closeSession}) async {
-    final receiveSession = ref.read(serverProvider.select((s) => s?.session));
+    final receiveSession = _receiveSession(ref.read(serverProvider));
     final sendSession = ref.read(sendProvider)[widget.sessionId];
     final SessionStatus? status = receiveSession?.status ?? sendSession?.status;
     final keepSession = !closeSession && (status == SessionStatus.sending || status == SessionStatus.finishedWithErrors);
@@ -159,7 +159,7 @@ class _ProgressPageState extends State<ProgressPage> with Refena {
       false => true,
     };
     if (result) {
-      final receiveSession = ref.read(serverProvider)?.session;
+      final receiveSession = _receiveSession(ref.read(serverProvider));
       final sendState = ref.read(sendProvider)[widget.sessionId];
 
       if (receiveSession != null) {
@@ -185,11 +185,7 @@ class _ProgressPageState extends State<ProgressPage> with Refena {
     _finishTimer?.cancel();
     _wakelockPlusTimer?.cancel();
     TaskbarHelper.clearProgressBar(); // ignore: discarded_futures
-    if (_useWakelock) {
-      try {
-        WakelockPlus.disable(); // ignore: discarded_futures
-      } catch (_) {}
-    }
+    KeepAwake.instance.release(this);
   }
 
   @override
@@ -202,7 +198,7 @@ class _ProgressPageState extends State<ProgressPage> with Refena {
 
     // No select: comparing the selected session runs the dart_mappable deep equality
     // over the whole files map on every state change.
-    final receiveSession = ref.watch(serverProvider)?.session;
+    final receiveSession = _receiveSession(ref.watch(serverProvider));
     final sendSession = ref.watch(sendProvider)[widget.sessionId];
 
     final SessionState? commonSessionState = receiveSession ?? sendSession;
@@ -212,6 +208,14 @@ class _ProgressPageState extends State<ProgressPage> with Refena {
       // in background gets removed while this page is still open.
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) {
+          return;
+        }
+        final route = ModalRoute.of(context);
+        if (route != null && !route.isCurrent) {
+          // Có màn khác nằm trên (yêu cầu mới vừa tới): chỉ gỡ màn này. Gỡ cả màn hỏi nhận là tự từ chối người gửi.
+          if (route.isActive) {
+            Navigator.of(context).removeRoute(route);
+          }
           return;
         }
         if (ref.read(serverProvider)?.webUpload == true) {
@@ -275,7 +279,8 @@ class _ProgressPageState extends State<ProgressPage> with Refena {
             ListView.builder(
               padding: EdgeInsets.only(
                 top: MediaQuery.of(context).padding.top + 20,
-                bottom: 150 + (_advanced ? _advancedProgressPanelExtraPadding : 0) + getNavBarPadding(context),
+                bottom:
+                    MediaQuery.textScalerOf(context).scale(150) + (_advanced ? _advancedProgressPanelExtraPadding : 0) + getNavBarPadding(context),
                 left: 15,
                 right: 30,
               ),
@@ -390,19 +395,23 @@ class _ProgressPageState extends State<ProgressPage> with Refena {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Row(
-                                children: [
-                                  Flexible(
-                                    child: Text(
-                                      fileName,
-                                      style: const TextStyle(fontSize: 16, height: 1),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.fade,
-                                      softWrap: false,
+                              // Cỡ chữ quá lớn thì phần dung lượng chiếm hết dòng, không còn chỗ cho tên tệp.
+                              MediaQuery.withClampedTextScaling(
+                                maxScaleFactor: 2,
+                                child: Row(
+                                  children: [
+                                    Flexible(
+                                      child: Text(
+                                        fileName,
+                                        style: const TextStyle(fontSize: 16, height: 1),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.fade,
+                                        softWrap: false,
+                                      ),
                                     ),
-                                  ),
-                                  Text(' (${file.size.asReadableFileSize})', style: const TextStyle(fontSize: 16, height: 1)),
-                                ],
+                                    Text(' (${file.size.asReadableFileSize})', style: const TextStyle(fontSize: 16, height: 1)),
+                                  ],
+                                ),
                               ),
                               const SizedBox(height: 5),
                               if (fileStatus == FileStatus.sending)
@@ -523,30 +532,33 @@ class _ProgressPageState extends State<ProgressPage> with Refena {
                             ),
                           ),
                           const SizedBox(height: 5),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              TextButton.icon(
-                                style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.onSurface),
-                                onPressed: () {
-                                  setState(() => _advanced = !_advanced);
-                                },
-                                icon: const Icon(Icons.info),
-                                label: Text(_advanced ? t.general.hide : t.general.advanced),
-                              ),
-                              TextButton.icon(
-                                style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.onSurface),
-                                onPressed: () => _exit(closeSession: true),
-                                icon: Icon(status == SessionStatus.sending ? Icons.close : Icons.check_circle),
-                                label: Text(
-                                  status == SessionStatus.sending
-                                      ? t.general.cancel
-                                      : _finishTimer != null
-                                      ? '${t.general.done} ($_finishCounter)'
-                                      : t.general.done,
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: Wrap(
+                              alignment: WrapAlignment.end,
+                              children: [
+                                TextButton.icon(
+                                  style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.onSurface),
+                                  onPressed: () {
+                                    setState(() => _advanced = !_advanced);
+                                  },
+                                  icon: const Icon(Icons.info),
+                                  label: Text(_advanced ? t.general.hide : t.general.advanced),
                                 ),
-                              ),
-                            ],
+                                TextButton.icon(
+                                  style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.onSurface),
+                                  onPressed: () => _exit(closeSession: true),
+                                  icon: Icon(status == SessionStatus.sending ? Icons.close : Icons.check_circle),
+                                  label: Text(
+                                    status == SessionStatus.sending
+                                        ? t.general.cancel
+                                        : _finishTimer != null
+                                        ? '${t.general.done} ($_finishCounter)'
+                                        : t.general.done,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ],
                       ),

@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:localsend_isolates/util/future_queue.dart';
 import 'package:logging/logging.dart';
@@ -27,9 +28,19 @@ class ForegroundService {
   static String? _lastTitle;
   static String? _lastText;
 
-  /// The service exists on Android only. On iOS the app keeps running in the background anyway,
+  /// The service exists on Android only. iOS only grants about 30 more seconds, see [_tellIos],
   /// and on desktop there is nothing to keep alive.
   static bool get _isSupported => defaultTargetPlatform == TargetPlatform.android;
+
+  static const _iosChannel = MethodChannel('ios-delegate-channel');
+
+  /// Lets AppDelegate.swift ask iOS for extra background time while a transfer is running.
+  static void _tellIos({required bool transferring}) {
+    if (defaultTargetPlatform != TargetPlatform.iOS) {
+      return;
+    }
+    _queue.add(() => _iosChannel.invokeMethod<void>('setTransferring', transferring));
+  }
 
   /// Whether the service is currently keeping the process alive.
   static bool get isRunning => _running;
@@ -53,6 +64,7 @@ class ForegroundService {
     required String title,
     required String text,
   }) {
+    _tellIos(transferring: true);
     if (!_isSupported) {
       return;
     }
@@ -123,6 +135,7 @@ class ForegroundService {
 
   /// Stops the service and removes the notification. Does nothing if it is not running.
   static void stop() {
+    _tellIos(transferring: false);
     if (!_isSupported) {
       return;
     }

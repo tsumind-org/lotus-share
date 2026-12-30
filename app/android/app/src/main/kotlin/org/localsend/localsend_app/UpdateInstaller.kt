@@ -25,9 +25,12 @@ import java.security.MessageDigest
 /// SHA-256 chứng thư ký APK phát hành - cùng giá trị `ANDROID_CERT_SHA256` của `release-lotus.yml` (test Dart chặn lệch).
 private const val PINNED_CERT_SHA256 = "ad1be603b39b0c211c3ac4c4f890e1c85509209807a029380738089399be1f45"
 
-/// Tên gói mới của Lotus Share (Phase TM7b, ADR-0004 mục 2.10). APK cập nhật mang tên này, cùng chứng thư ghim, được cài thành
+/// Tên gói mới của Lotus Share (Phase TM7b, ADR-0004 mục 2.10). APK cập nhật mang tên này, ký bằng khoá riêng, được cài thành
 /// ứng dụng mới bên cạnh bản đang chạy; Android không cho cài đè khi tên gói khác nhau.
 private const val SUCCESSOR_PACKAGE = "com.tsumind.lotusshare"
+
+/// SHA-256 chứng thư ký tên gói mới (ADR-0008). Mỗi tên gói chỉ nhận đúng khoá của nó.
+private const val SUCCESSOR_CERT_SHA256 = "cbc4239d29c0f27b31576e58ea978b60ae63784cd18fb89123542af7b4c0f01c"
 
 /// Mã lỗi trả về Dart (khớp `AndroidInstallResult`).
 private const val ERROR_BUSY = "UPDATE_BUSY"
@@ -196,7 +199,7 @@ object UpdateInstaller {
     }
 
     /// Nằm trong thư mục đệm cập nhật, mang tên của chính app hoặc [SUCCESSOR_PACKAGE], `versionCode` lớn hơn bản đang chạy,
-    /// người ký duy nhất là chứng thư đã ghim. `null` = từ chối.
+    /// người ký duy nhất là chứng thư ghim cho tên gói đó. `null` = từ chối.
     private fun accepted(context: Context, apk: File): Accepted? {
         if (apk.parentFile != File(context.cacheDir, "update").canonicalFile) return null
         val pm = context.packageManager
@@ -229,7 +232,7 @@ object UpdateInstaller {
         }
     }
 
-    /// Người ký duy nhất là chứng thư đã ghim? `null` = không đọc được người ký nào.
+    /// Người ký duy nhất là chứng thư ghim cho tên gói của [info]? `null` = không đọc được người ký nào.
     /// Một số bản Android trả `signingInfo` rỗng cho tệp APK chưa cài - khi đó đọc `signatures`.
     private fun signedByPinned(info: PackageInfo): Boolean? {
         @Suppress("DEPRECATION")
@@ -238,7 +241,8 @@ object UpdateInstaller {
             ?: info.signatures?.takeIf { it.isNotEmpty() }
             ?: return null
         val signer = signers.singleOrNull() ?: return false
-        return hex(MessageDigest.getInstance("SHA-256").digest(signer.toByteArray())) == PINNED_CERT_SHA256
+        val pinned = if (info.packageName == SUCCESSOR_PACKAGE) SUCCESSOR_CERT_SHA256 else PINNED_CERT_SHA256
+        return hex(MessageDigest.getInstance("SHA-256").digest(signer.toByteArray())) == pinned
     }
 
     internal fun versionCode(info: PackageInfo): Long {

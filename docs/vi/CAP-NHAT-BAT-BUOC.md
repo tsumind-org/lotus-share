@@ -49,10 +49,13 @@ Chỉ tác động ứng dụng tới 26.12.2502 và CLI. Ứng dụng mới hơ
 
 1. Tăng số build trong `app/pubspec.yaml` (mỗi bản phát hành một số mới, không dùng lại).
 2. Gắn nhãn, chờ bản phát hành Publish xong (`docs/vi/PHAT-HANH.md`).
+   **Ngay sau Publish**, chạy tay workflow Website deploy trên `main` (`gh workflow run website-deploy.yml --ref main`), CHƯA sửa hai tệp phiên bản:
+   ứng dụng sau 26.12.2502 đã bị khoá theo bản kê chung, còn trang Tải về lấy bản mới nhất lúc dựng website; không dựng lại thì
+   người dùng AppImage, tar.gz, ZIP bị khoá mà trang vẫn đưa bản cũ.
 3. Sửa `website/public/phien-ban-v2.json`: `phienBan` + `moiNhat` = bản vừa phát hành, thêm số build đó vào ĐẦU `ganDay`
    (bỏ mục thứ 11); nâng `toiThieu` nếu cần (mục 2, cần chủ dự án duyệt). Build website kiểm `toiThieu <= moiNhat <=
    số build pubspec` và khuôn `ganDay`. Sửa `phien-ban.json` theo: cùng `phienBan`, `moiNhat` (và `toiThieu` khi > 26111901) nhân 10.
-4. Deploy website **sau** khi bản phát hành đã công khai và Scoop + `pkg.tsumind.com` đã có bản mới -
+4. Gộp hai tệp phiên bản (website tự deploy) **sau** khi bản phát hành đã công khai và Scoop + `pkg.tsumind.com` đã có bản mới -
    `moiNhat` khoá mọi bản cũ ngay, nâng sớm là khoá người dùng khi kênh của họ chưa có bản để cài.
 5. Bản kê chung do `kenh-phat-hanh.yml` tự nâng: `github` ngay khi bấm Publish, `scoop` khi bucket đã có bản. Từ lúc đó ứng dụng sau 26.12.2502 bị
    khoá, nên chỉ bấm Publish khi tệp trong bản nháp đã thử xong.

@@ -31,6 +31,7 @@ class _Env {
   Completer<RsSignedManifest?>? pendingRefresh;
   var refreshes = 0;
   Object? progress;
+  var asking = false;
   var pending = 0;
   var saveFails = false;
   var loadFails = false;
@@ -38,12 +39,21 @@ class _Env {
   var badgeFails = false;
   final locks = <String>[];
   final badges = <UpdateBadgeLevel>[];
+
+  /// Bản kê kênh App Store: có bản mới nhưng chưa dưới `min`.
+  var mustUpdate = true;
+  DateTime? lastReminder;
+  var reminderSaveFails = false;
+  Completer<void>? openReminder;
+  Completer<void>? savingReminder;
+  final reminders = <String>[];
   DateTime clock = DateTime(2026, 12, 25, 8);
 
   late final gate = UpdateGate(
     loadCached: () => loadFails ? throw StateError('sai kiểu') : stored,
     save: (m) async => saveFails ? throw StateError('đĩa đầy') : stored = m,
-    evaluate: (m) => m.body == 'hong' ? null : RsVersionStatus(latest: m.body, behind: m.body == _current ? 0 : 1),
+    evaluate: (m) =>
+        m.body == 'hong' ? null : RsVersionStatus(latest: m.body, behind: m.body == _current ? 0 : 1, mustUpdate: mustUpdate && m.body != _current),
     refresh: (_) {
       refreshes++;
       return pendingRefresh?.future ?? Future.value(server);
@@ -58,6 +68,16 @@ class _Env {
     onLock: (latest) async {
       shown = latest;
       locks.add(latest.value);
+    },
+    onRemind: (latest) async {
+      reminders.add(latest);
+      await openReminder?.future;
+    },
+    canRemind: () => progress == null && !asking,
+    loadLastReminder: () => lastReminder,
+    saveLastReminder: (at) async {
+      await savingReminder?.future;
+      reminderSaveFails ? throw StateError('đĩa đầy') : lastReminder = at;
     },
     transferProgress: () => progress,
     now: () => clock,
@@ -235,6 +255,149 @@ void main() {
     expect(env.locks, [_newer]);
   });
 
+  group('iPhone (APP_INTEGRITY 2.2.2)', () {
+    setUp(() => env.mustUpdate = false);
+
+    testWidgets('có bản mới, chưa dưới min hoặc bản kê không có min ⇒ nhắc, không khoá', (tester) async {
+      env.server = _manifest(_newer);
+      await env.gate.start();
+      expect(env.reminders, [_newer]);
+      expect(env.gate.isLocked, isFalse);
+      expect(env.locks, isEmpty);
+      expect(env.badges, [UpdateBadgeLevel.warning]);
+      env.gate.dispose();
+    });
+
+    testWidgets('dưới min ⇒ khoá, không nhắc', (tester) async {
+      env
+        ..mustUpdate = true
+        ..server = _manifest(_newer);
+      await env.gate.start();
+      expect(env.locks, [_newer]);
+      expect(env.reminders, isEmpty);
+    });
+
+    testWidgets('đang là bản mới nhất ⇒ không nhắc', (tester) async {
+      env.server = _manifest(_current);
+      await env.gate.start();
+      expect(env.reminders, isEmpty);
+      env.gate.dispose();
+    });
+
+    testWidgets('tối đa một lần mỗi ngày, kể cả khi mở lại app', (tester) async {
+      env.server = _manifest(_newer);
+      await env.gate.start();
+      env.gate.dispose();
+      final reopened = _Env()
+        ..mustUpdate = false
+        ..stored = env.stored
+        ..server = env.server
+        ..lastReminder = env.lastReminder
+        ..clock = env.clock.add(const Duration(hours: 23));
+      await reopened.gate.start();
+      expect(reopened.reminders, isEmpty);
+      reopened.clock = reopened.clock.add(const Duration(hours: 1));
+      await reopened.gate.onShown();
+      expect(reopened.reminders, [_newer]);
+      reopened.gate.dispose();
+    });
+
+    testWidgets('lời nhắc chưa đóng ⇒ không nhắc chồng, vẫn kiểm và khoá được', (tester) async {
+      env
+        ..openReminder = Completer()
+        ..server = _manifest(_newer);
+      await env.gate.start();
+      env.clock = env.clock.add(const Duration(days: 2));
+      await env.gate.onTick();
+      expect(env.reminders, hasLength(1));
+      expect(env.refreshes, 2);
+      env
+        ..mustUpdate = true
+        ..clock = env.clock.add(const Duration(days: 1));
+      await env.gate.onTick();
+      expect(env.locks, [_newer]);
+    });
+
+    testWidgets('đang truyền tệp ⇒ chờ xong mới nhắc', (tester) async {
+      env
+        ..progress = 1
+        ..server = _manifest(_newer);
+      await env.gate.start();
+      expect(env.reminders, isEmpty);
+      env.progress = null;
+      await env.gate.onTick();
+      expect(env.reminders, [_newer]);
+      env.gate.dispose();
+    });
+
+    testWidgets('đang hỏi nhận tệp ⇒ chờ xong mới nhắc', (tester) async {
+      env
+        ..asking = true
+        ..server = _manifest(_newer);
+      await env.gate.start();
+      expect(env.reminders, isEmpty);
+      env.asking = false;
+      await env.gate.onShown();
+      expect(env.reminders, [_newer]);
+      env.gate.dispose();
+    });
+
+    testWidgets('khoá trong lúc đang ghi mốc nhắc ⇒ không nhắc chồng lên modal khoá', (tester) async {
+      for (final saveFails in [false, true]) {
+        final e = _Env()
+          ..mustUpdate = false
+          ..reminderSaveFails = saveFails
+          ..savingReminder = Completer()
+          ..stored = _manifest(_newer);
+        final starting = e.gate.start();
+        await tester.pump();
+        e
+          ..mustUpdate = true
+          ..server = _manifest(_newer);
+        await e.gate.check();
+        expect(e.locks, [_newer]);
+        e.savingReminder!.complete();
+        await starting;
+        expect(e.reminders, isEmpty);
+      }
+    });
+
+    testWidgets('không ghi được mốc nhắc ⇒ chỉ nhắc một lần trong lần mở này', (tester) async {
+      env
+        ..reminderSaveFails = true
+        ..server = _manifest(_newer);
+      await env.gate.start();
+      await env.gate.onTick();
+      expect(env.reminders, hasLength(1));
+      env.gate.dispose();
+    });
+
+    testWidgets('hộp nhắc đóng được, có nút Cập nhật', (tester) async {
+      await tester.runAsync(() => LocaleSettings.setLocale(AppLocale.vi));
+      await tester.pumpWidget(
+        TranslationProvider(
+          child: MaterialApp(
+            navigatorKey: Routerino.navigatorKey,
+            home: const Scaffold(body: Text('trang chủ')),
+          ),
+        ),
+      );
+      unawaited(
+        showDialog<void>(
+          context: Routerino.navigatorKey.currentContext!,
+          builder: (_) => const UpdateReminderDialog(current: _current, latest: _newer),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(t.lotus.updateAvailable.title(latest: _newer)), findsOneWidget);
+      expect(find.text(t.lotus.updateAvailable.update), findsOneWidget);
+      await tester.tap(find.text(t.lotus.updateAvailable.later));
+      await tester.pumpAndSettle();
+      expect(find.text('trang chủ'), findsOneWidget);
+      expect(find.byType(UpdateReminderDialog), findsNothing);
+    });
+  });
+
   test('dấu tiến độ: chỉ tính phiên đang gửi, đổi khi tệp có byte mới', () {
     final files = FileTransferNotifier();
     expect(transferProgressOf([('a', SessionStatus.waiting), ('b', SessionStatus.finished)], files), isNull);
@@ -262,11 +425,15 @@ void main() {
     final gate = UpdateGate(
       loadCached: () => null,
       save: (_) async {},
-      evaluate: (m) => RsVersionStatus(latest: m.body, behind: 1),
+      evaluate: (m) => RsVersionStatus(latest: m.body, behind: 1, mustUpdate: true),
       refresh: (_) async => _manifest(_newer),
       onBadge: (_) async {},
       transferProgress: () => null,
       onPendingLock: () {},
+      onRemind: (_) async => fail('không được nhắc'),
+      canRemind: () => true,
+      loadLastReminder: () => null,
+      saveLastReminder: (_) async {},
       onLock: (latest) => showPersistentDialog(
         (_) => UpdateDialog(current: _current, latest: latest.value, channel: UpdateChannel.manual, createFlow: null),
       ),

@@ -303,7 +303,7 @@
     "title": "Thông tin về Lotus Share",
     "description": [
       "Lotus Share là ứng dụng miễn phí, mã nguồn mở giúp bạn chia sẻ tập tin và tin nhắn một cách an toàn với các thiết bị ở gần qua mạng nội bộ, không cần kết nối Internet.",
-      "Ứng dụng có cho Android, iOS, macOS, Windows và Linux. Mọi tùy chọn tải về có ở trang chủ chính thức."
+      "Ứng dụng có cho cả máy tính và điện thoại. Mọi tùy chọn tải về có ở trang chủ chính thức."
     ],
     "author": "Tác giả",
     "contributors": "Người đóng góp",
@@ -601,10 +601,16 @@
       "warning": "Có phiên bản mới - cần cập nhật",
       "critical": "Đã cũ nhiều phiên bản - cần cập nhật ngay"
     },
+    "localNetworkIos": {
+      "denied": "iPhone đang chặn Lotus Share kết nối trong Wi-Fi nên không tìm thấy thiết bị và không gửi, nhận được tệp. Hãy mở Cài đặt, bật Mạng cục bộ cho Lotus Share rồi quay lại đây.",
+      "symptom": "iPhone không tìm thấy thiết bị nào và cũng không gửi, nhận được tệp.",
+      "solution": "Có thể quyền Mạng cục bộ đang tắt. Mở Cài đặt, bật Mạng cục bộ cho Lotus Share rồi quay lại đây. Nếu quyền đã bật mà vẫn lỗi, hãy tắt rồi bật lại, hoặc khởi động lại iPhone.",
+      "openSettings": "Mở Cài đặt"
+    },
     "updateAvailable": {
       "title": "Đã có Lotus Share {latest}",
       "body": "Bạn đang dùng phiên bản {current}. Bản mới có sửa lỗi và cải tiến.",
-      "download": "Tải bản mới",
+      "update": "Cập nhật",
       "later": "Để sau"
     },
     "updateFlow": {

@@ -55,7 +55,7 @@ void main() {
     final cases = {
       'https://tsumind.com/apps?app=x': 'https://tsumind.com/apps?app=x',
       'HTTPS://TSUMIND.COM/': 'https://tsumind.com/',
-      'https://lotus.tsumind.com/tai-ve/': 'https://lotus.tsumind.com/tai-ve/',
+      'https://lotus.tsumind.com/download/': 'https://lotus.tsumind.com/download/',
       'https://tsumind.com:443/': 'https://tsumind.com/',
       'https://tsumind.com/a%20b': 'https://tsumind.com/a%20b',
     };
@@ -79,6 +79,13 @@ void main() {
       expect(receivedLink(url), isNull, reason: url);
     }
     expect(receivedLink('xem https://example.com/'), isNull);
+  });
+
+  test('trang App Store: chỉ dựng từ mã số', () {
+    expect(appStoreLink(id: '123456789').toString(), 'https://apps.apple.com/app/id123456789');
+    for (final id in ['', ' 1', '1/../x', '1?x=y', 'id1', '１２']) {
+      expect(appStoreLink(id: id), isNull, reason: id);
+    }
   });
 
   test('nhật ký chỉ có scheme + host', () {

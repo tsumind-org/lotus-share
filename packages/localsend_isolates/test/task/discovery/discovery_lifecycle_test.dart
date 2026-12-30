@@ -18,15 +18,17 @@ final _api = _Api();
 void main() {
   setUpAll(() => RustLib.initMock(api: _api));
 
+  late RefenaContainer container;
   late DiscoveryService service;
 
   setUp(() {
     _api.reset();
-    service = RefenaContainer(
+    container = RefenaContainer(
       overrides: [
         syncProvider.overrideWithNotifier((ref) => SyncService(initial: _syncState())),
       ],
-    ).read(discoveryProvider);
+    );
+    service = container.read(discoveryProvider);
   });
 
   test('đang chạy thì dừng: đóng cổng, kết thúc luồng thiết bị', () async {
@@ -121,8 +123,102 @@ void main() {
     expect(_api.started, isEmpty);
   });
 
+  void sync(SyncState Function(SyncState) update) =>
+      container.redux(syncProvider).dispatch(UpdateSyncStateAction(update(container.read(syncProvider))));
+
+  Future<void> stopThenStart(SyncState Function(SyncState) change) async {
+    unawaited(service.startListener().drain<void>());
+    await pumpEventQueue();
+    sync((s) => s.copyWith(serverRunning: false));
+    sync(change);
+    await pumpEventQueue();
+    expect(_api.started, hasLength(1), reason: 'máy chủ còn dừng thì chưa áp dụng');
+    sync((s) => s.copyWith(serverRunning: true));
+    await pumpEventQueue();
+  }
+
+  test('dừng máy chủ, đổi tên và cổng, bắt đầu lại ⇒ quảng bá tên và cổng mới', () async {
+    await stopThenStart((s) => s.copyWith(alias: 'tên mới', port: 53677));
+    expect(_api.started, hasLength(2));
+    expect(_api.started.first.stopped, isTrue);
+    expect(_api.started.last.args[#alias], 'tên mới');
+    expect(_api.started.last.args[#port], 53677);
+    await service.stopListener();
+  });
+
+  test('dừng máy chủ, chặn một mạng, bắt đầu lại ⇒ áp dụng danh sách mới', () async {
+    await stopThenStart((s) => s.copyWith(networkBlacklist: ['192.168.1.*']));
+    expect(_api.started.last.args[#networkBlacklist], ['192.168.1.*']);
+    await service.stopListener();
+  });
+
+  test('dừng máy chủ, đổi loại máy, bắt đầu lại ⇒ quảng bá loại máy mới', () async {
+    await stopThenStart(
+      (s) => s.copyWith(
+        deviceInfo: DeviceInfoResult(deviceType: DeviceType.server, deviceModel: 'X', androidSdkInt: null),
+      ),
+    );
+    expect(_api.started.last.args[#deviceModel], 'X');
+    await service.stopListener();
+  });
+
+  test('cấu hình sai làm khởi động lỗi, sửa đúng rồi bắt đầu lại ⇒ khám phá chạy lại', () async {
+    await stopThenStart((s) => s);
+    sync((s) => s.copyWith(serverRunning: false));
+    _api.failStart = true;
+    sync((s) => s.copyWith(multicastGroup: 'sai', serverRunning: true));
+    await pumpEventQueue();
+    expect(_api.started, hasLength(1));
+    _api.failStart = false;
+    sync((s) => s.copyWith(serverRunning: false));
+    sync((s) => s.copyWith(multicastGroup: '224.0.0.169', serverRunning: true));
+    await pumpEventQueue();
+    expect(_api.started, hasLength(2));
+    expect(_api.started.last.args[#group], '224.0.0.169');
+    expect(_api.started.last.stopped, isFalse);
+    await service.stopListener();
+  });
+
+  test('đổi cấu hình trong lúc khám phá đang khởi động ⇒ khởi động lại với cấu hình mới', () async {
+    final gate = _api.startGate = Completer<void>();
+    unawaited(service.startListener().drain<void>());
+    await pumpEventQueue();
+    sync((s) => s.copyWith(serverRunning: false));
+    sync((s) => s.copyWith(alias: 'tên mới', serverRunning: true));
+    gate.complete();
+    await pumpEventQueue();
+    expect(_api.started, hasLength(2));
+    expect(_api.started.first.stopped, isTrue);
+    expect(_api.started.first.calls, isEmpty);
+    expect(_api.started.last.args[#alias], 'tên mới');
+    expect(_api.started.last.stopped, isFalse);
+    await service.stopListener();
+  });
+
+  test('máy chủ bật lên trong lúc khám phá đang khởi động ⇒ vẫn trả lời thông báo', () async {
+    sync((s) => s.copyWith(serverRunning: false));
+    final gate = _api.answerGate = Completer<void>();
+    unawaited(service.startListener().drain<void>());
+    await pumpEventQueue();
+    sync((s) => s.copyWith(serverRunning: true));
+    gate.complete();
+    await pumpEventQueue();
+    expect(_api.started.single.answering, isTrue);
+    sync((s) => s.copyWith(serverRunning: false));
+    await pumpEventQueue();
+    expect(_api.started.single.answering, isFalse);
+    await service.stopListener();
+  });
+
+  test('dừng rồi bắt đầu lại mà không đổi gì ⇒ giữ nguyên bản đang chạy', () async {
+    await stopThenStart((s) => s);
+    expect(_api.started, hasLength(1));
+    expect(_api.started.single.stopped, isFalse);
+    await service.stopListener();
+  });
+
   test('khám phá không khởi động được ⇒ lượt quét bỏ cuộc sau hạn chờ', () async {
-    final container = RefenaContainer(
+    container = RefenaContainer(
       overrides: [syncProvider.overrideWithNotifier((ref) => SyncService(initial: _syncState()))],
     );
     service = DiscoveryService(container, readyTimeout: const Duration(milliseconds: 20));
@@ -149,31 +245,37 @@ SyncState _syncState() => SyncState(
 class _Api implements RustLibApi {
   final started = <_Discovery>[];
   Completer<void>? startGate;
+  Completer<void>? answerGate;
   var failStart = false;
 
   void reset() {
     started.clear();
     startGate = null;
+    answerGate = null;
     failStart = false;
   }
 
-  Future<RsDiscovery> _start() async {
+  Future<RsDiscovery> _start(Map<Symbol, dynamic> args) async {
     await startGate?.future;
     if (failStart) {
       throw StateError('không mở được cổng');
     }
-    final discovery = _Discovery();
+    final discovery = _Discovery(args);
     started.add(discovery);
     return discovery;
   }
 
   @override
   dynamic noSuchMethod(Invocation invocation) =>
-      invocation.memberName == #crateApiDiscoveryStartDiscovery ? _start() : super.noSuchMethod(invocation);
+      invocation.memberName == #crateApiDiscoveryStartDiscovery ? _start(invocation.namedArguments) : super.noSuchMethod(invocation);
 }
 
 class _Discovery implements RsDiscovery {
+  _Discovery(this.args);
+
+  final Map<Symbol, dynamic> args;
   final calls = <String>[];
+  var answering = true;
   final _devices = StreamController<RsStoredDevice>();
   bool get stopped => _devices.isClosed;
 
@@ -182,6 +284,12 @@ class _Discovery implements RsDiscovery {
 
   @override
   Future<void> announce() async => calls.add('announce');
+
+  @override
+  Future<void> setAnswerAnnouncements({required bool answer}) async {
+    await _api.answerGate?.future;
+    answering = answer;
+  }
 
   @override
   Future<void> discoverStaged({

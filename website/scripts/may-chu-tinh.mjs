@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, extname, join, normalize, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DUONG_CU } from './duong-cu.mjs';
 
 export const dist = join(dirname(fileURLToPath(import.meta.url)), '../dist');
 /** @type {Record<string, string>} */
@@ -47,6 +48,12 @@ export async function moMayChu() {
   const chung = headerChung();
   const server = createServer((req, res) => {
     let path = decodeURIComponent(new URL(req.url ?? '/', 'http://127.0.0.1').pathname);
+    const cu = DUONG_CU.find(([d]) => path === d || path === `${d}/`);
+    if (cu) {   // như _redirects của Cloudflare: giữ chuỗi truy vấn
+      res.writeHead(301, { ...chung, location: cu[1] + new URL(req.url ?? '/', 'http://127.0.0.1').search });
+      res.end();
+      return;
+    }
     if (path.endsWith('/')) path += 'index.html';
     const file = normalize(join(dist, path));
     // Đọc thẳng rồi bắt lỗi (không kiểm tồn tại trước: tránh TOCTOU); chặn vượt ra ngoài dist/

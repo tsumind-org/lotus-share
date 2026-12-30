@@ -28,12 +28,14 @@ import 'package:localsend_app/provider/tv_provider.dart';
 import 'package:localsend_app/provider/version_provider.dart';
 import 'package:localsend_app/provider/window_dimensions_provider.dart';
 import 'package:localsend_app/util/i18n.dart';
+import 'package:localsend_app/util/local_network_guard.dart';
 import 'package:localsend_app/util/native/autostart_helper.dart';
 import 'package:localsend_app/util/native/cache_helper.dart';
 import 'package:localsend_app/util/native/channel/android_channel.dart';
 import 'package:localsend_app/util/native/context_menu_helper.dart';
 import 'package:localsend_app/util/native/cross_file_converters.dart';
 import 'package:localsend_app/util/native/device_info_helper.dart';
+import 'package:localsend_app/util/native/ios_channel.dart';
 import 'package:localsend_app/util/native/macos_channel.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
 import 'package:localsend_app/util/native/tray_helper.dart';
@@ -260,6 +262,24 @@ Future<void> postInit(BuildContext context, Ref ref, bool appStart) async {
     _logger.warning('Starting discovery listener failed', e);
   }
 
+  if (appStart && checkPlatform([TargetPlatform.iOS])) {
+    // Không chờ: việc dò quyền mất tới 2 giây.
+    LocalNetworkGuard(
+      isDenied: isLocalNetworkDeniedIOS,
+      onDenied: () async {
+        _logger.warning('Local network permission denied.');
+        if (ref.read(appLockProvider)) {
+          return; // không đè lên modal khoá
+        }
+        final context = Routerino.navigatorKey.currentContext;
+        if (context != null && context.mounted) {
+          await context.pushBottomSheet(() => const LocalNetworkDialog());
+        }
+      },
+      onAllowed: () => ref.global.dispatchAsync(NetworkChangedAction(localIps: ref.read(localIpProvider).localIps, rebind: false)),
+    ).start(); // ignore: unawaited_futures
+  }
+
   // lotus-share (LS1-B): đổi mạng => bind lại multicast, bỏ thiết bị mạng cũ, quét mạng mới (không cần mở lại app).
   ref.notifier(localIpProvider).onNetworkChanged = (_, next) {
     unawaited(ref.global.dispatchAsync(NetworkChangedAction(localIps: next)));
@@ -364,6 +384,10 @@ class _HandleShareIntentAction extends AsyncGlobalAction {
     if (ref.read(appLockProvider)) {
       return;
     }
+    // lotus-share: the application may have been in the background for hours; the send tab only scans when it is opened
+    // for the first time with an empty list, so the wanted device would stay missing until a manual refresh.
+    dispatchAsync(StartSmartScan()); // ignore: unawaited_futures
+
     final message = payload.content;
     if (message != null && message.trim().isNotEmpty) {
       ref.redux(selectedSendingFilesProvider).dispatch(AddMessageAction(message: message));

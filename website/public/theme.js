@@ -91,6 +91,96 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ganNut);
   else ganNut();
 
+  // Nhận diện thiết bị cho nút tải (Phase WEB1, phiếu HD-0290), dùng chung cho trang chủ và /download/. Chạy trong <head> nên CSS chọn đúng
+  // khối ngay khung hình đầu. Kết quả chỉ nằm ở thuộc tính data-thiet-bi của <html>: không lưu, không gửi đi đâu.
+  // Không chắc thì trả 'khong-ro' để trang hiện thẻ chọn, không đoán.
+  function nhanDien() {
+    var ua = navigator.userAgent;
+    var cham = navigator.maxTouchPoints || 0;
+    if (/Windows Phone|Tizen|SMART-TV|SmartTV|Web0S|PlayStation|Xbox|Nintendo/i.test(ua)) return 'khong-ro';
+    if (/iPhone|iPod|iPad/.test(ua)) return 'iphone';
+    if (/Macintosh/.test(ua)) return cham > 1 ? 'iphone' : 'mac';   // iPad báo mình là máy Mac nhưng có cảm ứng đa điểm
+    if (/Android/.test(ua)) return 'android';
+    if (/CrOS/.test(ua)) return 'khac';
+    var win = ua.match(/Windows NT (\d+)/);
+    if (win) return Number(win[1]) < 10 ? 'khac' : /ARM64|aarch64/i.test(ua) ? 'windows-arm' : 'windows';
+    if (/Linux/.test(ua)) {
+      var chinhLaTay = false;
+      try { chinhLaTay = window.matchMedia('(pointer: coarse)').matches; } catch (e) { chinhLaTay = false; }
+      if (chinhLaTay) return 'khong-ro';   // điện thoại Android bật "Trang web cho máy tính" cũng báo Linux
+      if (/aarch64|arm64/i.test(ua)) return 'linux-arm';
+      return /x86_64|amd64/i.test(ua) ? 'linux' : 'khong-ro';
+    }
+    return 'khong-ro';
+  }
+  var daTuChon = false;
+  /** @param {string} may */
+  function datThietBi(may) {
+    // Bản phát hành không có gói ARM riêng: Windows 11 trên ARM chạy được bộ cài thường; Linux trên ARM thì không.
+    var thieu = document.readyState !== 'loading' && document.getElementById('may') && !document.getElementById('tai-' + may);
+    if (thieu && may === 'windows-arm') may = 'windows';
+    else if (thieu && may === 'linux-arm') may = 'khac';
+    goc.setAttribute('data-thiet-bi', may);
+  }
+  // Máy đang mở trang (data-may-that) khác khối đang xem (data-thiet-bi, đổi khi bấm thẻ chọn).
+  var mayThat = nhanDien();
+  /** @param {string} may */
+  function datMayThat(may) {
+    mayThat = may;
+    goc.setAttribute('data-may-that', may);
+    if (!daTuChon) datThietBi(may);
+  }
+  datMayThat(mayThat);
+  if (/Zalo|FBAN|FBAV|FB_IAB|Instagram|Messenger|TikTok|musical_ly|Bytedance/i.test(navigator.userAgent)) goc.setAttribute('data-trong-app', '');
+  // Trình duyệt nhân Chromium giấu chip ARM trong userAgent; hỏi thêm rồi mới đổi khối.
+  (function () {
+    var may = mayThat;
+    var uaData = /** @type {any} */ (navigator).userAgentData;
+    if ((may !== 'windows' && may !== 'linux') || !uaData || !uaData.getHighEntropyValues) return;
+    try {
+      uaData.getHighEntropyValues(['architecture', 'bitness']).then(function (/** @type {{architecture?: string, bitness?: string}} */ v) {
+        if (v.architecture !== 'arm') return;
+        datMayThat(may === 'linux' && v.bitness !== '64' ? 'khong-ro' : may + '-arm');   // không có gói Linux ARM 32-bit
+      }, function () {});
+    } catch (e) { /* tiện ích chống theo dõi thay hàm này: giữ kết quả từ userAgent */ }
+  })();
+
+  // Trang Tải về: thẻ chọn máy (#tai-<máy>) đổi khối; liên kết neo tới nội dung trong mục đóng thì mở mục đó.
+  function theoNeo() {
+    var neo = '';
+    try { neo = decodeURIComponent(window.location.hash.slice(1)); } catch (e) { return; }
+    if (!neo && daTuChon) {   // bấm Back về trang chưa chọn thẻ
+      daTuChon = false;
+      datThietBi(mayThat);
+    }
+    var dich = neo ? document.getElementById(neo) : null;
+    if (!dich) return;
+    if (dich.hasAttribute('data-may')) {
+      daTuChon = true;
+      datThietBi(dich.getAttribute('data-may') || 'khong-ro');
+    }
+    /** @type {HTMLElement | null} */
+    var cha = dich;
+    while (cha) {
+      if (cha instanceof HTMLDetailsElement) cha.open = true;
+      cha = cha.parentElement;
+    }
+    dich.scrollIntoView();
+  }
+  function ganTaiVe() {
+    if (!document.getElementById('may')) return;
+    datThietBi(goc.getAttribute('data-thiet-bi') || 'khong-ro');
+    theoNeo();
+    window.addEventListener('hashchange', theoNeo);
+    // Bấm lại đúng liên kết đang ở thanh địa chỉ thì không có hashchange.
+    document.addEventListener('click', function (e) {
+      var a = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+      if (a && a.getAttribute('href') === window.location.hash) theoNeo();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ganTaiVe);
+  else ganTaiVe();
+
   // Nút "Chép" ở khối "Cài bằng lệnh": gắn ở đây vì theme.js là script DUY NHẤT của site.
   function ganNutChep() {
     Array.prototype.slice.call(document.querySelectorAll('[data-chep]')).forEach(function (n) {

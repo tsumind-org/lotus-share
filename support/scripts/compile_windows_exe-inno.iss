@@ -15,7 +15,7 @@
 #define MyAppName "Lotus Share"
 ; CI dựng bộ cài phiên bản khác để thử chống hạ cấp: iscc /DMyAppVersion=...
 #ifndef MyAppVersion
-#define MyAppVersion "26.12.2502"
+#define MyAppVersion "26.12.2701"
 #endif
 #define MyAppPublisher "TsuMIND"
 #define MyAppURL "https://lotus.tsumind.com"
@@ -37,7 +37,7 @@ VersionInfoVersion={#MyAppVersion}.0
 AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
-AppUpdatesURL={#MyAppURL}/tai-ve/
+AppUpdatesURL={#MyAppURL}/download/
 ; lotus-share: cài theo người dùng, không UAC (INSTALL_LOCATIONS.md mục 2-3, ADR-0004 CN2): chương trình ở
 ; %LOCALAPPDATA%\Programs\TsuMIND\Lotus Share, lối tắt trong nhóm Start Menu TsuMIND. Bản cũ cài theo máy
 ; ({commonpf}\Lotus Share) hoặc theo người dùng ở {userpf}\Lotus Share được chuyển ở [Code] (một lần hỏi quyền quản trị).

@@ -45,7 +45,8 @@ fn ban_cu_thay_yeu_cau_cap_nhat() {
         eval(&m, "windows"),
         Some(Status {
             latest: NEW.into(),
-            behind: 1
+            behind: 1,
+            must_update: true
         })
     );
     assert_eq!(
@@ -106,6 +107,43 @@ fn chot_chan_theo_kenh_va_nen_tang() {
     let at = |ch| evaluate_with(&m, &pinned(), NOW, ch, "windows", CUR);
     assert_eq!(at("play").unwrap().behind, 1);
     assert_eq!(at("scoop"), None, "kênh chưa có mục ⇒ không biết");
+}
+
+#[test]
+fn app_store_chi_khoa_khi_duoi_min() {
+    let at = |ch: &str, entry: Value| {
+        let m = signed(&json!({
+            "v": 1, "issued_at": NOW, "expires_at": NOW + DAY,
+            "products": {"lotus-share": {"channels": {ch: entry}}}
+        }));
+        evaluate_with(&m, &pinned(), NOW, ch, "ios", CUR).map(|s| (s.behind, s.must_update))
+    };
+    let store = |entry| at("appstore", entry);
+    assert_eq!(store(json!({"latest": NEW})), Some((1, false)));
+    assert_eq!(store(json!({"latest": NEW, "min": CUR})), Some((1, false)));
+    assert_eq!(
+        store(json!({"latest": NEW, "min": "26.12.2801"})),
+        Some((1, true))
+    );
+    assert_eq!(store(json!({"latest": NEW, "min": NEW})), Some((1, true)));
+    assert_eq!(store(json!({"latest": CUR, "min": CUR})), Some((0, false)));
+    // `min` hỏng hoặc cao hơn `latest`: không khoá.
+    for min in [json!(5), json!("x"), json!("99.1.0101"), json!(null)] {
+        assert_eq!(
+            store(json!({"latest": NEW, "min": min})),
+            Some((1, false)),
+            "{min}"
+        );
+    }
+    assert_eq!(
+        store(json!({"latest": NEW, "platforms": {"ios": {"latest": NEW, "min": NEW}}})),
+        Some((1, true))
+    );
+    // Kênh khác không đọc `min`: có bản mới là khoá.
+    assert_eq!(
+        at("github", json!({"latest": NEW, "min": CUR})),
+        Some((1, true))
+    );
 }
 
 #[test]

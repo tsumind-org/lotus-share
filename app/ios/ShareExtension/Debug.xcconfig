@@ -1,0 +1,3 @@
+// Lấy số phiên bản của app; App Store đòi phần mở rộng cùng phiên bản với app.
+#include? "../Pods/Target Support Files/Pods-ShareExtension/Pods-ShareExtension.debug.xcconfig"
+#include "../Flutter/Generated.xcconfig"

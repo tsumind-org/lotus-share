@@ -303,7 +303,7 @@
     "title": "About Lotus Share",
     "description": [
       "Lotus Share is a free, open-source app that allows you to securely share files and messages with nearby devices over your local network without needing an internet connection.",
-      "This app is available on Android, iOS, macOS, Windows and Linux. You can find all download options on the official homepage."
+      "This app is available for computers and phones. You can find all download options on the official homepage."
     ],
     "author": "Author",
     "contributors": "Contributors",
@@ -594,10 +594,16 @@
       "warning": "Update available - please update",
       "critical": "Several versions behind - update now"
     },
+    "localNetworkIos": {
+      "denied": "iPhone is blocking Lotus Share on your Wi-Fi, so it cannot find devices or send and receive files. Open Settings, turn on Local Network for Lotus Share, then come back here.",
+      "symptom": "iPhone cannot find any device and cannot send or receive files.",
+      "solution": "Local Network access may be turned off. Open Settings, turn on Local Network for Lotus Share, then come back here. If it is already on, turn it off and on again, or restart your iPhone.",
+      "openSettings": "Open Settings"
+    },
     "updateAvailable": {
       "title": "Lotus Share {latest} is available",
       "body": "You are using version {current}. The new version includes fixes and improvements.",
-      "download": "Download",
+      "update": "Update",
       "later": "Later"
     },
     "updateFlow": {

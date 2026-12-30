@@ -1,6 +1,7 @@
 ---
 import Trang from '../layouts/Trang.astro';
 import CanhSen from '../components/CanhSen.astro';
+import NutTai from '../components/NutTai.astro';
 import { banMoiNhat, SITE } from '../lib/noi-dung';
 // Sinh lúc build bởi scripts/cai-bang-lenh.mjs từ catalog chính thức của các kho gói.
 import caiBangLenh from '../data/cai-bang-lenh.json';
@@ -59,7 +60,7 @@ const jsonLd = {
   license: 'https://www.apache.org/licenses/LICENSE-2.0',
   isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
-  downloadUrl: `${SITE}/tai-ve/`,
+  downloadUrl: `${SITE}/download/`,
   ...(ban ? { softwareVersion: ban.phienBan } : {}),
   image: `${SITE}/og-image.png`,
   publisher: { '@type': 'Organization', name: 'TsuMIND', url: 'https://tsumind.com' },
@@ -76,10 +77,12 @@ const jsonLd = {
         <h1>Gửi tệp giữa các thiết bị, <span class="chu-tim">không cần Internet</span></h1>
         <p class="mo-dau__phu">Lotus Share chuyển ảnh, video, tài liệu và tin nhắn giữa điện thoại, máy tính bảng và máy tính trong cùng mạng Wi-Fi. Mã hóa, không tài khoản, không qua đám mây, giao diện tiếng Việt.</p>
         <div class="mo-dau__nut">
-          <a class="nut nut--chinh" href="/tai-ve/">Tải Lotus Share</a>
-          <a class="nut nut--phu" href="/huong-dan/">Xem hướng dẫn</a>
+          <NutTai />
+          <a class="nut nut--phu" href="/docs/">Xem hướng dẫn</a>
         </div>
         <p class="mo-dau__ghi-chu">Windows · Android · Linux · miễn phí · giấy phép Apache 2.0</p>
+        <p class="mo-dau__ghi-chu khi-may khi-may--iphone">Chưa có bản cho iPhone, iPad.</p>
+        <p class="mo-dau__ghi-chu khi-may khi-may--mac">Chưa có bản cho máy Mac.</p>
       </div>
       <figure class="anh-app">
         <!-- Ảnh chụp thật màn hình Nhận (bản Linux), một ảnh cho mỗi chế độ (~30 KB mỗi ảnh). Không lazy cho ảnh Sáng: lazy làm
@@ -119,7 +122,7 @@ const jsonLd = {
   <section class="muc" aria-labelledby="nen-tang">
     <div class="khung">
       <h2 id="nen-tang">Có trên Windows, Android, Linux</h2>
-      <p class="muc__dan">Tải bộ cài từ <a href="/tai-ve/">trang Tải về</a> (kèm mã SHA-256), hoặc cài bằng lệnh để tự cập nhật về sau.</p>
+      <p class="muc__dan">Tải bộ cài từ <a href="/download/">trang Tải về</a> (kèm mã SHA-256), hoặc cài bằng lệnh để tự cập nhật về sau.</p>
       <ul class="nen-tang">
         {nenTang.map((x) => (
           <li class:list={['nen-tang__muc', !x.co && 'nen-tang__muc--dung']}>
@@ -139,8 +142,8 @@ const jsonLd = {
         </div>
       ))}
       <div class="mo-dau__nut">
-        <a class="nut nut--chinh" href="/tai-ve/">Tải Lotus Share</a>
-        <a class="nut nut--phu" href="/tai-ve/#cai-bang-lenh">Mọi cách cài bằng lệnh</a>
+        <NutTai />
+        <a class="nut nut--phu" href="/download/#cai-bang-lenh">Mọi cách cài bằng lệnh</a>
       </div>
     </div>
   </section>
@@ -148,7 +151,7 @@ const jsonLd = {
   <section class="muc" aria-labelledby="bao-mat">
     <div class="khung">
       <h2 id="bao-mat">Riêng tư và an toàn</h2>
-      <p class="muc__dan">Mô hình mối đe dọa và từng lớp phòng thủ ở trang <a href="/bao-mat/kien-truc/">Kiến trúc bảo mật</a>.</p>
+      <p class="muc__dan">Mô hình mối đe dọa và từng lớp phòng thủ ở trang <a href="/security/architecture/">Kiến trúc bảo mật</a>.</p>
       <ul class="the-luoi">
         {baoMat.map((x) => <li class="the"><h3>{x.t}</h3><p>{x.d}</p></li>)}
       </ul>
@@ -174,7 +177,7 @@ const jsonLd = {
       <h2 id="nguon-goc">Mã nguồn mở</h2>
       <p class="muc__dan">Lotus Share là phần mềm mã nguồn mở theo giấy phép Apache 2.0. Mọi bản phát hành được build tự động từ mã nguồn, ký SHA256SUMS bằng Sigstore và kèm chứng thực nguồn gốc SLSA.</p>
       <div class="mo-dau__nut">
-        <a class="nut nut--phu" href="/ban-quyen/">Bản quyền</a>
+        <a class="nut nut--phu" href="/license/">Bản quyền</a>
       </div>
     </div>
   </section>

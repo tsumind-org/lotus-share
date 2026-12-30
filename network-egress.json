@@ -12,7 +12,8 @@
   "allow_open_in_browser": [
     "lotus.tsumind.com",
     "tsumind.com",
-    "www.apple.com"
+    "www.apple.com",
+    "apps.apple.com"
   ],
   "exceptions": [],
   "os_components": [],

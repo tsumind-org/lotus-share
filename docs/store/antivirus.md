@@ -3,6 +3,26 @@
 Chuẩn: `.standards/docs/DISTRIBUTION_TRUST.md` mục 3 và 3.1 (nộp trong 48 giờ kể từ khi phát hiện; Release giữ ở nháp tới khi
 gỡ cờ hoặc chủ dự án chấp nhận). Lần trước: `logs/handover/20261118-02_bao-nham-virustotal-26111801.md`.
 
+## 0. Bản 26.12.2701 (quét 27/12/2026; phát hành 30/12/2026, chủ dự án chấp nhận cờ APEX 1/74)
+
+| Tệp | SHA-256 | Engine (nhãn) |
+| --- | --- | --- |
+| `lotus-share_26.12.2701_windows-x64-setup.exe` | `273f4c20729bc6f99d611213f5599e547af5d6abf32dec43bb54396c743411ed` | APEX (`Malicious`) - 1/74 |
+
+21 tệp còn lại: 0 cờ, đọc lại từng tệp ngày 30/12/2026 (run 52642823823). VirusTotal phân tích 21 tệp này lúc 01:00-01:56 ngày 27/12/2026 và bộ cài x64 lúc 01:38
+ngày 30/12/2026 (giờ Việt Nam). Lần quét lúc phát hành dùng workflow cũ có thể ghi nhầm tệp có cờ là sạch (phiếu HD-0322) nên chỉ dùng kết quả đọc lại này.
+
+DeepInstinct và Cylance, từng gắn cờ bộ cài 26.12.2502, không gắn cờ bản này. Nhãn của APEX là nhãn chung, không tên họ mã độc: nhiều khả
+năng là báo nhầm. Đã nộp cho SecureAge ngày 30/12/2026.
+
+| Engine | Tệp | Ngày nộp | Mã hồ sơ | Ngày gỡ |
+| --- | --- | --- | --- | --- |
+| SecureAge (APEX) | bộ cài Windows x64 | 30/12/2026 | trang báo đã nhận, không cấp mã | |
+
+Đo lại từ ngày 02/01/2027 bằng workflow **Đo lại VirusTotal** (`virustotal-do-lai.yml`, nhập 1-40 SHA-256; chỉ nhập một mã khi cần phân tích lại): hãng gỡ thì ghi ngày, chưa gỡ thì nộp lại.
+
+Phân tích lại ngày 30/12/2026 (giờ Việt Nam, trong ngày nộp): bộ cài 26.12.2701 còn 1 cờ APEX (run 52586904988); bộ cài 26.12.2502 còn 2 cờ, APEX đã gỡ (run 52586897769).
+
 ## 1. Bản 26.12.2502 (quét và đọc tên engine 25/12/2026)
 
 | Tệp | SHA-256 | Engine (nhãn) |
@@ -19,9 +39,9 @@ bộ cài. Bản `.zip` Windows chứa cùng ứng dụng: 0 cờ.
 
 | Engine | Tệp | Ngày nộp | Mã hồ sơ | Ngày gỡ |
 | --- | --- | --- | --- | --- |
-| SecureAge (APEX) | bộ cài Windows x64 | 25/12/2026 | trang báo đã nhận, không cấp mã | |
-| Deep Instinct | bộ cài Windows x64 | 25/12/2026 | email, không có mã | |
-| Arctic Wolf (Cylance) | bộ cài Windows x64 | 25/12/2026 | email, không có mã | |
+| SecureAge (APEX) | bộ cài Windows x64 | 25/12/2026 | trang báo đã nhận, không cấp mã | đã gỡ, đo 30/12/2026 |
+| Deep Instinct | bộ cài Windows x64 | 25/12/2026 | email, không có mã | chưa gỡ (đo 30/12/2026) |
+| Arctic Wolf (Cylance) | bộ cài Windows x64 | 25/12/2026 | email, không có mã | chưa gỡ (đo 30/12/2026) |
 
 ## 1b. Bản 26.12.2501 (KHÔNG phát hành, KHÔNG nộp; giữ để đối chiếu)
 
@@ -38,15 +58,16 @@ gắn cờ bộ cài Windows.
 họ mã độc, và đã gắn cờ bộ cài x64 của 26.11.1901 theo cùng kiểu. Bản Linux x64 dựng từ cùng mã nguồn không bị gắn cờ. Điểm mới so với
 các lần trước là Microsoft gắn cờ tệp Linux ARM64, nên cần nộp cho Microsoft.
 
-## 2. Nơi nộp (chủ dự án gửi, vì cần tài khoản hoặc email)
+## 2. Nơi nộp (chỉ gửi cho hãng đang gắn cờ)
 
 - Microsoft: <https://www.microsoft.com/en-us/wdsi/filesubmission>, chọn **Software developer**, mỗi tệp một lượt, chọn báo nhầm
   ("incorrectly detected").
-- SecureAge (APEX): biểu mẫu "Report False Positive" ở <https://www.secureage.com/contact-us>.
+- SecureAge (APEX): <https://uav.secureage.com/falsepositive/index.php>, không cần tài khoản, mỗi lượt một tệp tối đa 30 MB. Mô tả không dùng dấu nháy (trang ghép
+  thẳng chuỗi vào HTML). Agent nộp được bằng Chromium khi chủ dự án đã đồng ý gửi.
 - Deep Instinct: email `vt-fps-requests@deepinstinct.com`.
 - Arctic Wolf (Cylance): email `virustotal@arcticwolf.com`.
 
-Khi Release còn ở nháp, hãng không mở được link tải: đính kèm chính tệp đó.
+Khi Release còn ở nháp, hãng không mở được link tải: đính kèm chính tệp đó. Gmail chặn đính kèm `.exe`, nên hãng chỉ nhận thư thì nộp sau khi Publish.
 
 ## 3. Nội dung nộp (tiếng Anh, thay phần trong ngoặc nhọn theo bảng mục 1)
 

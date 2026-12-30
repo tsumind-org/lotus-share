@@ -72,6 +72,11 @@ cho tới khi có Apple Developer Program:
 
 1. **Google Play là kênh chính.** Phát hành **AAB**, bật **Play App Signing**, khoá upload giữ ngoài repo (bí mật CI).
    `targetSdkVersion` theo mức Play yêu cầu tại thời điểm nộp (đo lại mỗi lần - Play nâng mức hằng năm).
+   **App mới có BA khoá ký** (từ `v13.161.2`, đọc 26/12/2026 ở
+   [trang trợ giúp của Google](https://support.google.com/googleplay/android-developer/answer/9842756)): Google mặc định bật chữ ký lai, hai khoá cho máy Android 17 trở lên,
+   một khoá cho máy đời cũ, và chỉ sinh khoá sau khi nhận gói đầu. App tự kiểm chữ ký, `assetlinks.json` và mọi dịch vụ đăng ký vân tay `MUST` khai **đủ**
+   vân tay ở khối "Khoá ký ứng dụng" của Play Console; thiếu một khoá là khoá app của người dùng. Chưa có vân tay thì bản Play để trống danh sách, không
+   điền khoá upload. Thứ tự làm mẫu: `app-la-ban`, `docs/store/huong-dan-play-console.md` mục B2.
 2. **Xác minh nhà phát triển Android:** từ 30/09/2026 thiết bị được chứng nhận ở Brazil, Indonesia, Singapore, Thái Lan
    chỉ cài app của nhà phát triển đã đăng ký; mở rộng toàn cầu dự kiến 2027. Mọi package name của TsuMIND - kể cả app chỉ
    phát hành APK ngoài Play - `MUST` được đăng ký trong Play Console / Android Developer Console cùng chứng chỉ ký của
@@ -149,7 +154,7 @@ là của cùng chủ dự án (rủi ro RK-07), mỗi sản phẩm có khoá k�
    `type: tsumind-key-continuity`): tên cũ/mới, repo cũ/mới, ngày hiệu lực, câu tuyên bố, và MỌI khoá ký công khai
    đang dùng (`minisign` - updater Tauri, `ed25519` - khoá thô, `ecdsa-p256` - updater .NET ghim SubjectPublicKeyInfo P-256, XD-0045, `openpgp` - kho gói) kèm vân tay, `changed: false`.
 2. Tệp được ký bằng **chính từng khoá** nó liệt kê (chữ ký tách `<ma>.json.<id-khoá>.sig`), chạy trong CI với
-   Environment `production` (chủ dự án duyệt) hoặc do chủ dự án ký bằng khoá ngoại tuyến. Agent `MUST NOT` chạm khoá riêng.
+   Environment `release` (chủ dự án duyệt, ADR-0063) hoặc do chủ dự án ký bằng khoá ngoại tuyến. Agent `MUST NOT` chạm khoá riêng.
 3. Công bố tại `https://tsumind.com/.well-known/tsumind/key-continuity/` (tên cũ `tsudev.com` chuyển hướng 301 giữ đường
    dẫn - đăng song song G7) và tóm tắt vân tay + lệnh kiểm trên `/security` (phiếu `WEB` tới repo website chính).
 4. Cổng: `scripts/kiem-lien-tuc-khoa.py <tệp>` thoát 0 (khuôn, vân tay tính lại, không hai khoá trùng vân tay, mọi khoá phải ký
@@ -189,7 +194,7 @@ là của cùng chủ dự án (rủi ro RK-07), mỗi sản phẩm có khoá k�
 - Workflow phát hành `SHOULD` gửi mọi tệp lên **VirusTotal** (API miễn phí, bí mật `VT_API_KEY`), chờ kết quả, ghi link
   báo cáo vào Release notes. Có engine gắn cờ ⇒ Release giữ ở **nháp**, mở phiếu báo nhầm.
 
-**Gỡ báo nhầm (người làm: agent soạn, 👤 nộp nếu cần tài khoản):**
+**Gỡ báo nhầm (người làm: agent soạn và nộp, 👤 đăng nhập nếu cần tài khoản):**
 
 | Bên | Nơi nộp |
 | --- | --- |
@@ -239,12 +244,12 @@ Bổ sung cho [`SECURITY_BASELINE.md`](SECURITY_BASELINE.md), áp cho mọi app/
 ## 5. Hồ sơ phải đăng ký
 
 Mọi hồ sơ dưới đây có biểu mẫu trên web: agent đề xuất và chạy phiên điền biểu mẫu theo
-[`STORE_SUBMISSION.md`](STORE_SUBMISSION.md) (👤 chỉ đăng nhập và bấm gửi).
+[`STORE_SUBMISSION.md`](STORE_SUBMISSION.md) (👤 chỉ đăng nhập, agent gửi theo mục 3.2).
 
 | Hồ sơ | Phạm vi | Ai làm | Chi phí | Ghi chú |
 | --- | --- | --- | --- | --- |
 | Microsoft Partner Center (Store, tài khoản cá nhân) | mọi app Windows | 👤 đăng ký, agent soạn mô tả/ảnh | 0 đồng | Xếp hạng tuổi IARC + URL chính sách quyền riêng tư |
-| winget-pkgs (PR theo từng bản) | app Windows | agent (komac/wingetcreate trong CI) | 0 đồng | Cần `WINGET_TOKEN` (👤 tạo) |
+| winget-pkgs (PR theo từng bản) | app Windows | agent (komac/wingetcreate, trong CI hoặc từ máy) | 0 đồng | Token trong CI chỉ để ở Environment `packages`, không ở secret cấp repo (LO-0053) |
 | SignPath Foundation | tệp Windows tải trực tiếp | 👤 | 0 đồng | Trang chính sách ký mã công khai; chứng thư có phí (Certum...) không áp dụng - nguyên tắc chi phí 0 (`CERTIFICATION.md` mục 1 điểm 5) |
 | Google Play Console + xác minh nhà phát triển | mọi app Android, mọi package name | 👤 (đã có tài khoản) | đã trả | An toàn dữ liệu, IARC, đối tượng, quyền truy cập app |
 | Apple Developer Program | macOS (notarize) + iOS (App Store) | 👤 | 99 USD/năm | **Đầu 2027** - một tài khoản cho cả hai nền tảng |
