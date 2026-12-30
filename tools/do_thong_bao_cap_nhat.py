@@ -2,11 +2,19 @@
 
 Chỉ chạy trên máy ảo. Đặt APK đối chứng ở `t/cu.apk` và APK debug của bản cần thử ở `t/sua.apk`, `adb` trong PATH.
 """
-import subprocess, time
-def adb(*a):
+import subprocess
+import time
+
+
+def adb(*a: str) -> str:
     r = subprocess.run(["adb", *a], capture_output=True, text=True, timeout=180)
     return r.stdout + r.stderr
-def sh(l): return adb("shell", l)
+
+
+def sh(lenh: str) -> str:
+    return adb("shell", lenh)
+
+
 N = 8
 adb("root"); time.sleep(3); adb("wait-for-device")
 for ten, tep, CU in (("da-phat-hanh", "t/cu.apk", "com.tsudev.lotusshare"), ("ban-sua", "t/sua.apk", "com.tsumind.lotusshare.debug")):
