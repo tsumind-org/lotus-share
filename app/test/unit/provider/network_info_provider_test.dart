@@ -2,6 +2,21 @@ import 'package:localsend_app/provider/local_ip_provider.dart';
 import 'package:test/test.dart';
 
 void main() {
+  group('allowedWifiIp', () {
+    test('mạng Wi-Fi bị chặn ⇒ không ghép lại, kể cả khi không còn mạng nào', () {
+      expect(allowedWifiIp('192.168.110.63', ['192.168.77.1'], filtered: true), null);
+      expect(allowedWifiIp('192.168.110.63', [], filtered: true), null);
+    });
+
+    test('mạng Wi-Fi được phép ⇒ giữ', () {
+      expect(allowedWifiIp('192.168.110.63', ['192.168.110.63'], filtered: true), '192.168.110.63');
+    });
+
+    test('không đặt bộ lọc ⇒ giữ dù danh sách card mạng trống', () {
+      expect(allowedWifiIp('192.168.110.63', [], filtered: false), '192.168.110.63');
+    });
+  });
+
   group('rankIpAddresses', () {
     test('should only sort list if no primary', () {
       expect(rankIpAddresses(['123.456', '222.1', '321.222'], null), ['123.456', '321.222', '222.1']);

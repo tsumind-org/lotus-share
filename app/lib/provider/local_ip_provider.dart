@@ -135,9 +135,19 @@ Future<List<String>> _getIp({
         for (final a in interface.addresses) a.address,
   };
 
-  final addresses = rankIpAddresses(nativeResult, ip, virtualIps: virtualIps);
+  final addresses = rankIpAddresses(
+    nativeResult,
+    allowedWifiIp(ip, nativeResult, filtered: whitelist != null || blacklist != null),
+    virtualIps: virtualIps,
+  );
   _logger.info('Network state: $addresses');
   return addresses;
+}
+
+/// lotus-share: the Wi-Fi address comes from another library that knows nothing about the network filter. With a filter
+/// set, only the filtered list decides; otherwise a blocked network would be shown and scanned anyway.
+String? allowedWifiIp(String? wifiIp, List<String> nativeResult, {required bool filtered}) {
+  return filtered && !nativeResult.contains(wifiIp) ? null : wifiIp;
 }
 
 List<String> rankIpAddresses(List<String> nativeResult, String? thirdPartyResult, {Set<String> virtualIps = const {}}) {
