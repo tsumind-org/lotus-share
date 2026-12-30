@@ -1,0 +1,128 @@
+name: Tạm - thử Android B
+on:
+  push:
+    branches: [tam/thu-android-b]
+permissions:
+  contents: read
+  actions: read
+env:
+  GH_TOKEN: ${{ github.token }}
+  R: tsumind-org/lotus-share
+jobs:
+  dung:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      run: ${{ steps.co.outputs.run }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Có số run ở tam-run-id thì dùng lại APK đã dựng, chỉ chạy lại kịch bản thử.
+      - id: co
+        run: |
+          r="$(cat tam-run-id 2>/dev/null || true)"
+          echo "run=${r:-$GITHUB_RUN_ID}" >> "$GITHUB_OUTPUT"
+          echo "dung=$([ -z "$r" ] && echo 1 || echo 0)" >> "$GITHUB_OUTPUT"
+      - name: Dựng APK bằng khoá tạm (bản cũ từ thẻ v26.12.2701, bản mới từ main)
+        if: steps.co.outputs.dung == '1'
+        run: |
+          set -euo pipefail
+          umask 077
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          git clone -q --depth 1 -b 3.50.3 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = 493b58a7f990b9f69491a0116208c713946ece77
+          export PATH="$RUNNER_TEMP/flutter/bin:$PATH"
+          flutter config --no-analytics > /dev/null
+          moi="$PWD"; cu="$RUNNER_TEMP/cu"
+          git clone -q --depth 1 -b v26.12.2701 "https://github.com/$R.git" "$cu"
+          pw="$(openssl rand -hex 16)"
+          for k in cu moi la; do
+            "$JAVA_HOME/bin/keytool" -genkeypair -keystore "$RUNNER_TEMP/$k.jks" -storepass "$pw" -keypass "$pw" \
+              -alias thu -keyalg RSA -keysize 2048 -validity 30 -dname "CN=$k"
+          done
+          cert() { "$JAVA_HOME/bin/keytool" -exportcert -keystore "$RUNNER_TEMP/$1.jks" -storepass "$pw" -alias thu | sha256sum | cut -d' ' -f1; }
+          c_cu="$(cert cu)"; c_moi="$(cert moi)"
+          openssl genpkey -algorithm ed25519 -out "$RUNNER_TEMP/up.pem"
+          pub="$(openssl pkey -in "$RUNNER_TEMP/up.pem" -pubout -outform DER | tail -c 32 | od -An -tx1 | tr -d ' \n')"
+          bt="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 | sort -V | tail -1)"
+          mkdir -p t
+          dung() { # cây mã, khoá, tên, phiên bản, số build
+            cd "$1/app"
+            sed -i "s/^version: .*/version: $4+$5/" pubspec.yaml
+            printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=thu\nstoreFile=%s\n' "$pw" "$pw" "$RUNNER_TEMP/$2.jks" > android/key.properties
+            flutter build apk --release --split-per-abi --target-platform android-x64
+            cp build/app/outputs/flutter-apk/app-x86_64-release.apk "$moi/t/$3.apk"
+            "$bt/aapt2" dump badging "$moi/t/$3.apk" > badging.txt
+            sed -n 1p badging.txt
+            cd "$moi"
+          }
+          for cay in "$cu" "$moi"; do
+            cd "$cay"
+            sh support/scripts/remove_proprietary_dependencies.sh
+            python3 -I "$moi/tam_va.py" "$c_cu" "$c_moi" "$pub"
+            cd app
+            flutter pub get > /dev/null
+          done
+          cd "$moi"
+          dung "$cu" cu A 26.12.2601 26122601
+          dung "$moi" moi N 26.12.2601 26122601
+          dung "$moi" moi B 26.12.2701 26122701
+          for k in A B; do
+            cp "t/$k.apk" "t/$k-la.apk"
+            "$bt/apksigner" sign --ks "$RUNNER_TEMP/la.jks" --ks-pass "pass:$pw" "t/$k-la.apk"
+          done
+          rm -f t/*.idsig
+          echo '{"dich":[{"platform":"android","arch":"x64","asset":"lotus-share_{v}_android-x64.apk","bat_buoc":true}]}' > "$RUNNER_TEMP/dich.json"
+          for k in B B-la; do
+            mkdir -p "t/kho-$k/v26.12.2701"
+            cp "t/$k.apk" "t/kho-$k/v26.12.2701/lotus-share_26.12.2701_android-x64.apk"
+            LOTUS_UPDATER_KEY="$(cat "$RUNNER_TEMP/up.pem")" python3 -I tools/ky_mo_ta_goi.py --dist "t/kho-$k/v26.12.2701" --version 26.12.2701 \
+              --dich "$RUNNER_TEMP/dich.json" --jwks jwks-thu.json
+          done
+          rm -f "$RUNNER_TEMP/cu.jks" "$RUNNER_TEMP/moi.jks" "$RUNNER_TEMP/la.jks" "$RUNNER_TEMP/up.pem" app/android/key.properties "$cu/app/android/key.properties"
+          chmod -R a+rX t; find t -type f -exec ls -l {} +
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: steps.co.outputs.dung == '1'
+        with: { name: apk, path: t/, retention-days: 3 }
+  thu:
+    needs: dung
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [34, 36]
+        nhom: [chuyen-doi, go-ban-cu, goi-la, cap-nhat-ke]
+    env:
+      API: ${{ matrix.api }}
+      NHOM: ${{ matrix.nhom }}
+      ANDROID_AVD_HOME: /home/runner/.android/avd
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: gh run download "${{ needs.dung.outputs.run }}" -R "$R" -n apk -D t && find t -type f -exec sha256sum {} +
+      - name: Dựng máy ảo
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          mkdir -p "$ANDROID_AVD_HOME"
+          B="$ANDROID_HOME/cmdline-tools/latest/bin"
+          I="system-images;android-$API;google_apis;x86_64"
+          (yes || true) | "$B/sdkmanager" --install emulator platform-tools "$I" > /dev/null
+          echo no | "$B/avdmanager" create avd -n thu -k "$I" -d pixel_6 --force
+          nohup "$ANDROID_HOME/emulator/emulator" -avd thu -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 > emu.log 2>&1 &
+          timeout 400 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+      - name: Chạy các ca thử
+        run: |
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          python3 -I tam_android.py
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: anh-${{ matrix.api }}-${{ matrix.nhom }}
+          path: |
+            anh/
+            emu.log
+          retention-days: 3
