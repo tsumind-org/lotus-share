@@ -1,4 +1,4 @@
-# Đo lại một tệp đã có trên VirusTotal và ghi TÊN engine gắn cờ, để nộp báo nhầm (docs/store/antivirus.md mục 2). Chỉ đọc kết quả theo
+# Đo lại một hay nhiều tệp đã có trên VirusTotal và ghi TÊN engine gắn cờ, để nộp báo nhầm (docs/store/antivirus.md mục 2). Chỉ đọc kết quả theo
 # SHA-256 (tuỳ chọn yêu cầu VirusTotal phân tích lại); không tải tệp lên, không đổi Release.
 name: Đo lại VirusTotal
 
@@ -6,11 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       sha256:
-        description: SHA-256 của tệp (64 ký tự hex)
+        description: SHA-256 của tệp (64 ký tự hex); nhiều tệp thì cách nhau bởi dấu cách, tối đa 40
         required: true
         type: string
       phan_tich_lai:
-        description: Yêu cầu VirusTotal phân tích lại trước khi đọc
+        description: Yêu cầu VirusTotal phân tích lại trước khi đọc (chỉ khi nhập một tệp)
         type: boolean
         default: false
 
@@ -23,7 +23,7 @@ jobs:
   do-lai:
     name: Đọc kết quả VirusTotal
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - name: Đọc kết quả theo SHA-256
         env:
@@ -32,13 +32,18 @@ jobs:
           PHAN_TICH_LAI: ${{ inputs.phan_tich_lai }}
         run: |
           set -euo pipefail
-          [[ "$SHA" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::SHA-256 không hợp lệ (cần 64 ký tự hex chữ thường)."; exit 1; }
+          read -ra ds <<<"${SHA//$'\n'/ }"   # xuống dòng cũng là dấu ngăn, không được bỏ sót phần sau
+          (( ${#ds[@]} >= 1 && ${#ds[@]} <= 40 )) || { echo "::error::Cần từ 1 đến 40 SHA-256."; exit 1; }
+          for s in "${ds[@]}"; do
+            [[ "$s" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::SHA-256 không hợp lệ (cần 64 ký tự hex chữ thường)."; exit 1; }
+          done
+          [[ "$PHAN_TICH_LAI" != "true" || ${#ds[@]} -eq 1 ]] || { echo "::error::Phân tích lại chỉ nhận một tệp mỗi lượt."; exit 1; }
           [[ -n "$VT_API_KEY" ]] || { echo "::error::Thiếu secret VT_API_KEY."; exit 1; }
           API=https://www.virustotal.com/api/v3
           # Khoá đi qua stdin (-H @-), không nằm trên dòng lệnh. Bản miễn phí giới hạn 4 lượt/phút.
           vt() { curl -sS --fail --proto '=https' --max-time 60 --retry 4 --retry-delay 20 -H @- "$@" <<<"x-apikey: $VT_API_KEY"; }
           if [[ "$PHAN_TICH_LAI" == "true" ]]; then
-            id=$(vt -X POST "$API/files/$SHA/analyse" | jq -er '.data.id')
+            id=$(vt -X POST "$API/files/${ds[0]}/analyse" | jq -er '.data.id')
             han=$(( $(date +%s) + 720 ))
             while :; do
               tt=$(vt "$API/analyses/$id" | jq -er '.data.attributes.status')   # lệnh riêng: lỗi curl/jq dừng job ngay
@@ -47,18 +52,30 @@ jobs:
               sleep 30
             done
           fi
-          vt "$API/files/$SHA" > "$RUNNER_TEMP/kq.json"
-          jq -er '
-            def sach: tostring | gsub("[^A-Za-z0-9 ._:!/()-]"; "_");
-            .data.attributes as $a
-            | "SHA-256: \(.data.id)",
-              "Phân tích lúc: \($a.last_analysis_date | todate)",
-              "Tổng: \($a.last_analysis_stats | tojson)",
-              "",
-              "| Engine | Loại | Nhận diện |",
-              "| --- | --- | --- |",
-              ($a.last_analysis_results | to_entries
-                | map(select(.value.category == "malicious" or .value.category == "suspicious"))
-                | sort_by(.key) | .[]
-                | "| \(.key | sach) | \(.value.category) | \(.value.result // "-" | sach) |")
-          ' "$RUNNER_TEMP/kq.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          loi=0
+          for s in "${ds[@]}"; do
+            (( ${#ds[@]} == 1 )) || sleep 16
+            # Không đọc được (chưa quét, quá tải, số đếm rỗng) thì ghi rõ và báo đỏ ở cuối, không coi là sạch.
+            if ! vt "$API/files/$s" > "$RUNNER_TEMP/kq.json"; then
+              echo "::error::Không đọc được kết quả của $s (chưa quét hoặc lỗi API)."; loi=1; continue
+            fi
+            jq -er '
+              def sach: tostring | gsub("[^A-Za-z0-9 ._:!/()-]"; "_");
+              .data.attributes as $a
+              | if ($a.last_analysis_stats // {} | (.malicious // 0) + (.suspicious // 0) + (.undetected // 0) + (.harmless // 0)) == 0
+                then error("không engine nào có kết luận") else . end
+              | "SHA-256: \(.data.id)",
+                "Phân tích lúc: \($a.last_analysis_date | todate)",
+                "Tổng: \($a.last_analysis_stats | tojson)",
+                "",
+                "| Engine | Loại | Nhận diện |",
+                "| --- | --- | --- |",
+                ($a.last_analysis_results | to_entries
+                  | map(select(.value.category == "malicious" or .value.category == "suspicious"))
+                  | sort_by(.key) | .[]
+                  | "| \(.key | sach) | \(.value.category) | \(.value.result // "-" | sach) |"),
+                ""
+            ' "$RUNNER_TEMP/kq.json" | tee -a "$GITHUB_STEP_SUMMARY" \
+              || { echo "::error::Kết quả của $s không đọc được."; loi=1; }
+          done
+          exit "$loi"
