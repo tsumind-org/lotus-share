@@ -1,7 +1,59 @@
 import 'package:localsend_app/provider/local_ip_provider.dart';
+import 'package:localsend_isolates/util/network_interfaces.dart';
 import 'package:test/test.dart';
 
 void main() {
+  group('allowedWifiIp', () {
+    const wifi = '192.168.110.63';
+    String? check(List<List<String>> interfaces, {List<String>? whitelist, List<String>? blacklist}) => allowedWifiIp(
+      wifi,
+      interfaces,
+      ignored: (a) => isNetworkIgnoredRaw(networkWhitelist: whitelist, networkBlacklist: blacklist, interface: a),
+    );
+
+    test('mạng Wi-Fi bị chặn ⇒ không ghép lại, kể cả khi danh sách card mạng không có nó', () {
+      expect(
+        check(
+          [
+            [wifi],
+            ['10.0.0.2'],
+          ],
+          blacklist: ['192.168.110.*'],
+        ),
+        null,
+      );
+      expect(check([], blacklist: ['192.168.110.*']), null);
+      expect(check([], whitelist: ['10.0.0.*']), null);
+    });
+
+    test('card Wi-Fi bị chặn qua địa chỉ khác của nó ⇒ không ghép lại', () {
+      expect(
+        check(
+          [
+            [wifi, 'fe80::1'],
+          ],
+          blacklist: ['fe80::1'],
+        ),
+        null,
+      );
+    });
+
+    test('mạng Wi-Fi được phép ⇒ giữ, kể cả khi danh sách card mạng không có nó', () {
+      expect(
+        check(
+          [
+            [wifi],
+          ],
+          whitelist: ['192.168.110.*'],
+        ),
+        wifi,
+      );
+      expect(check([], whitelist: ['192.168.110.*']), wifi);
+      expect(check([], blacklist: ['10.0.0.*']), wifi);
+      expect(check([]), wifi);
+    });
+  });
+
   group('rankIpAddresses', () {
     test('should only sort list if no primary', () {
       expect(rankIpAddresses(['123.456', '222.1', '321.222'], null), ['123.456', '321.222', '222.1']);
