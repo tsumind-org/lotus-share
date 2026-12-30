@@ -31,11 +31,11 @@ import tempfile
 from pathlib import Path
 
 PRODUCT = "lotus-share"
-PACKAGE = "com.tsudev.lotusshare"
+PACKAGE = "com.tsumind.lotusshare"
 BUILD_TOOLS = "37.0.0"
 APKSIGNER_JAR_SHA256 = "2defad215d7ff52968a409cde528cdaef7918b115e276b8e3378ca7a178e4180"
-# Alias nằm TRONG keystore thật (tạo 10/11/2026) - giữ nguyên, đổi là hỏng ký APK.
-KEY_ALIAS = "tsudev-lotus"
+# Alias nằm TRONG keystore thật (tạo 26/12/2026, ADR-0008) - giữ nguyên, đổi là hỏng ký APK.
+KEY_ALIAS = "lotus-share"
 # Hậu tố tên tệp => mã ABI trong versionCode (app/android/app/build.gradle).
 ABI = {"universal": 0, "x64": 1, "armv7": 2, "arm64": 3}
 SECRET_ENV = ("ANDROID_KEYSTORE_BASE64", "ANDROID_KEYSTORE_PASSWORD")

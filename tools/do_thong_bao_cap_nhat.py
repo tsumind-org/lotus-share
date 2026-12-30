@@ -9,7 +9,7 @@ def adb(*a):
 def sh(l): return adb("shell", l)
 N = 8
 adb("root"); time.sleep(3); adb("wait-for-device")
-for ten, tep, CU in (("da-phat-hanh", "t/cu.apk", "com.tsudev.lotusshare"), ("ban-sua", "t/sua.apk", "com.tsudev.lotusshare.debug")):
+for ten, tep, CU in (("da-phat-hanh", "t/cu.apk", "com.tsudev.lotusshare"), ("ban-sua", "t/sua.apk", "com.tsumind.lotusshare.debug")):
     print(ten, adb("install", tep).strip()[-80:])
     sh(f"pm grant {CU} android.permission.POST_NOTIFICATIONS")
     vc = sh(f"dumpsys package {CU} | grep -m1 versionCode").split("versionCode=")[1].split()[0]

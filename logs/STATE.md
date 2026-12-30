@@ -62,18 +62,19 @@
       máy ảo Android 14 và 16 bằng `tools/do_thong_bao_cap_nhat.py`. MÔ PHỎNG, kịch bản chủ động huỷ ngay sau khi hiện (run 52764423069): bản sửa còn 48/48, 2701 còn 0/45 (loại 3
       lượt lệnh huỷ không kịp chạy). Đo tự nhiên (run 52763015446): 72/72 so với 69/72, 3 lượt thiếu là chưa gửi, không phải bị huỷ ⇒ CHƯA quan sát được bản sửa cứu một lượt bị hệ điều hành huỷ thật.
       Hai lỗi đã biết trong 2701, sửa ở #272 cho bản kế: Dừng → đổi tên/cổng → Bắt đầu vẫn quảng bá tên và cổng cũ; mạng Wi-Fi đã chặn vẫn bị quét.
-- [ ] **Việc còn sau 26.12.2701**: 👤 chạy `./tools/day-khoa-ky-android.sh` (khoá mới CHƯA nạp vào `release`), rồi #254 kèm Android B (PLAN TM7b). CHƯA thử: bản dựng có #272
+- [ ] **Việc còn sau 26.12.2701**: khoá Android mới đã nạp vào `release` 30/12 (vân tay khớp). Tiếp: gộp #254 kèm Android B, rồi phát hành bản kế (#272, #278, #254): ghi chú phát hành
+      dặn máy chưa qua 26.12.2701 xuất dữ liệu trước; 👤 duyệt một lần ở `release`; giữ `phien-ban-v2.json` ở 26.12.2701 (PLAN TM7b). CHƯA thử: bản dựng có #272
       trên Windows thật, tự nhận ra đổi Wi-Fi khi không bấm gì, điện thoại thật. winget-pkgs#507314 còn mở. Lưu ý: lệnh `--watch` dài có thể dừng sớm với kết quả trống.
 - [ ] **Khoá ký Android mới (ADR-0008, chủ dự án duyệt 26/12)**. Đã tạo khoá 26/12; #255 đã gộp (app ghim khoá theo tên gói); bản cầu nối là 26.12.2701.
       Thử máy ảo Android 14 + 16 với hai khoá: các ca của ứng dụng đạt (run 51964802617, 51968797102; kịch bản ở commit `d27e2731`; hộp thoại xin quyền
       có thể mất hơn 40 giây trên máy ảo, kịch bản chờ 60 giây). Bản sao mã hoá
-      `lotus-share-khoa-android-2026.age` ở OneDrive chủ dự án, thư mục `Lotus Share` (đang đầy, nên thêm bản thứ hai). Thứ tự: phát hành bản cầu nối (ký khoá cũ qua `ky-android`) → 👤 `tools/day-khoa-ky-android.sh` → gộp #254 kèm Android B (việc cần đổi: PLAN TM7b) và phát hành → 👤 xoá `ky-android`. MUST NOT gộp #254 hay xoá `ky-android` trước bản cầu nối.
+      `lotus-share-khoa-android-2026.age` ở OneDrive chủ dự án, thư mục `Lotus Share` (đang đầy, nên thêm bản thứ hai). Thứ tự: phát hành bản cầu nối (ký khoá cũ qua `ky-android`) → nạp khoá vào `release` (xong 30/12) → gộp #254 kèm Android B (việc cần đổi: PLAN TM7b) và phát hành → 👤 xoá `ky-android`. MUST NOT gộp #254 hay xoá `ky-android` trước bản cầu nối.
 - [ ] BẢN KẾ (chủ dự án giao 25/12, phiếu HD-0278 gửi phiên điều phối): mỗi bản chỉ duyệt MỘT lần ở `release`. Job Android dựng APK chưa ký, không khai Environment;
       một job ký `environment: release` chạy sau mọi job dựng: `apksigner` ký APK rồi `ky_mo_ta_goi.py` ký mô tả gói, mỗi secret chỉ vào đúng bước. Không gộp
       thẳng `ky-android` khi khoá còn ở job dựng (Gradle/pub thấy được cả khoá updater). Mã xong ở PR nháp #254; thứ tự theo mục Khoá ký
       Android mới ở trên. Không làm khi còn bản nháp chờ Publish.
-- [ ] Rà opus #254 (có từ trước PR): ở `publish`, artifact của job khác có thể đè tệp không phải APK (vd. bộ cài Windows) vì gộp chung `dist`. Cập nhật một chạm từ chối do
-      lệch mã băm, người tải tay thì không được bảo vệ. Hướng: mỗi artifact chỉ được chứa đúng tên tệp của nó, hoặc đối chiếu SHA-256 với `_update-*.json`.
+- [x] Rà opus #254 (có từ trước PR): ở `publish`, artifact của job khác có thể đè tệp không phải APK (vd. bộ cài Windows) vì gộp chung `dist`. Cập nhật một chạm từ chối do
+      lệch mã băm, người tải tay thì không được bảo vệ. Sửa 30/12 trong #254: `tools/gop_goi.py` chỉ nhận đúng tên tệp của từng artifact và đối chiếu cỡ, SHA-256 với mô tả đã ký.
 - [x] BẢN KẾ (thử Android máy ảo 25/12): lượt dò đầu sau khi khởi động đôi lúc không thấy gì (run 51771407712, 51772703636). Sửa 26/12: lượt quét tới
       trước khi khám phá khởi động xong bị bỏ qua, nhất là khi chia sẻ tệp mở thẳng tab Gửi; quét ngay sau đổi mạng thì chạy trên bản đang đóng, mất
       kết quả. Nay lượt quét chờ tối đa 10 giây (`discovery.dart`). Còn: đo lặp lại trên máy ảo ở bản phát hành kế.

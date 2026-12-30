@@ -47,6 +47,12 @@ Future<bool> openSuccessorAndroid() async => await _methodChannel.invokeMethod<b
 /// Trang thông tin ứng dụng của Android, nơi có nút Gỡ cài đặt.
 Future<bool> openOwnAppDetailsAndroid() async => await _methodChannel.invokeMethod<bool>('openOwnAppDetails') ?? false;
 
+/// Bản mang tên gói cũ còn trên máy (ADR-0004 mục 2.10); chỉ đúng ở ứng dụng mang tên mới.
+Future<bool> isPredecessorInstalledAndroid() async => await _methodChannel.invokeMethod<bool>('isPredecessorInstalled') ?? false;
+
+/// Trang thông tin ứng dụng của bản cũ, nơi có nút Gỡ cài đặt.
+Future<bool> openPredecessorDetailsAndroid() async => await _methodChannel.invokeMethod<bool>('openPredecessorDetails') ?? false;
+
 /// Giao gói đã kiểm (đường dẫn và SHA-256 lấy từ `RsUpdateEvent.ready`) cho `PackageInstaller` (ADR-0004 mục 2.6).
 Future<AndroidInstallResult> installUpdateAndroid({required String path, required String sha256}) async {
   try {

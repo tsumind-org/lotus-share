@@ -6,7 +6,7 @@
 
 | Nền tảng | Định danh | Ghi chú |
 | --- | --- | --- |
-| Android | `applicationId` `com.tsudev.lotusshare` | `namespace` Kotlin giữ `org.localsend.localsend_app` (nội bộ, gộp upstream dễ) |
+| Android | `applicationId` `com.tsumind.lotusshare` (tới 26.12.2701: `com.tsudev.lotusshare`, khoá ký khác) | `namespace` Kotlin giữ `org.localsend.localsend_app` (nội bộ, gộp upstream dễ) |
 | iOS / macOS | bundle `com.tsudev.lotusshare`, nhóm ứng dụng `group.com.tsudev.lotusshare` | `DEVELOPMENT_TEAM` để trống tới khi có tài khoản Apple Developer |
 | Windows | `lotus_share.exe`, bộ cài Inno `AppId` `{21D09887-EE8E-478B-B43F-BD492DE6EFE3}` | Không bao giờ dùng lại AppId của LocalSend: bộ cài sẽ ghi đè/gỡ LocalSend |
 | Linux | ứng dụng GTK `com.tsudev.lotusshare`, tệp chạy `lotus_share`, gói `lotus-share` | AppImage tự cập nhật từ `gh-releases-zsync|tsumind-org|lotus-share` |
@@ -61,6 +61,8 @@ gói đã dựng xong. Job dựng không thấy khoá nào; job ký không cài 
 
 - `tools/ky_apk.py` kiểm bốn APK chưa ký (tên gói, `versionCode`, căn lề), ký, rồi kiểm lược đồ v2 và chứng thư trùng `ANDROID_CERT_SHA256`.
   `publish` kiểm lại chữ ký cả bốn APK trước khi băm và phát hành.
+- `tools/gop_goi.py` gom gói của các job: mỗi artifact chỉ được mang đúng tên tệp khai trong `GOI`, thừa hay thiếu đều dừng; gói có mô tả đã ký thì đối
+  chiếu cỡ và SHA-256. Thêm nền tảng hay đổi tên gói thì sửa `GOI` cùng lúc (`tools/test_gop_goi.py` chặn lệch với workflow).
   `apksigner` ghim phiên bản + SHA-256; ảnh máy chạy bỏ bản đó thì nâng cả hai hằng số trong tệp.
 - `tools/ky_mo_ta_goi.py` ghi `lotus-share_<ver>_update-<nền tảng>-<kiến trúc>.json` + `.sig` cho mọi gói ở `data/updater/dich.json`
   (thiếu gói bắt buộc ⇒ dừng; khoá công khai suy ra từ secret phải trùng `data/updater/jwks.json`). App/CLI chỉ cài qua cập nhật một chạm
@@ -80,16 +82,16 @@ amd64), phụ thuộc Python ghim hash ở `support/build/appimage/requirements-
 | --- | --- | --- |
 | Khóa ký APK cũ, `com.tsudev.lotusshare` | CHỈ còn ở secret của Environment `ky-android` (chỉ `main` + thẻ `v*`): ký được, không tải về hay nạp lại được. Tệp gốc không còn trên máy `dell`, chưa tìm ra bản sao (ADR-0008) | MUST NOT xoá Environment này trước khi ứng dụng tên mới chạy ổn |
 | Khóa ký APK mới, `com.tsumind.lotusshare` (RSA 4096, PKCS12, hạn 30 năm) | `~/.config/lotus-share/keys/android-release-2026.p12`; mật khẩu ở NƠI KHÁC: `~/.config/tsumind/lotus-share-android-2026.env` (đều 0600, NGOÀI repo). Sao lưu mã hoá: OneDrive của chủ dự án, khôi phục theo ADR-0008 mục 3 | Chủ dự án: mất khóa = người dùng phải gỡ ứng dụng để cài bản sau |
-| Bản khóa mới cho CI | Secret `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` của Environment `release` | Nạp bằng `tools/day-khoa-ky-android.sh` trước khi gộp #254 (kiểm vân tay chứng thư trước khi nạp; mật khẩu qua stdin, không qua argv) |
+| Bản khóa mới cho CI | Secret `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` của Environment `release` | Đã nạp 30/12/2026 bằng `tools/day-khoa-ky-android.sh` (kiểm vân tay chứng thư trước khi nạp; mật khẩu qua stdin, không qua argv) |
 | Dấu vân tay chứng thư APK | Ghim trong workflow (`ANDROID_CERT_SHA256`) | Secret bị tráo thì phát hành dừng |
 | Ký `SHA256SUMS.txt` | Sigstore keyless (OIDC của GitHub Actions) | Không có khóa nào để lộ |
 | Khoá updater Ed25519 `lotus-share-updater-2026` (ký mô tả gói) | Secret `LOTUS_UPDATER_KEY` của Environment `release` (chỉ thẻ `v*`, người duyệt bắt buộc); khoá công khai `data/updater/jwks.json`, ghim `packages/core/src/update/keys.rs` | Chủ dự án; không sao lưu - mất ⇒ xoay bằng bản ghim hai khoá (ADR-0004 mục 6) |
 | Authenticode (Windows), Developer ID (macOS) | Chưa có | Việc mở trong `logs/STATE.md` |
 
-SHA-256 chứng thư APK `com.tsumind.lotusshare` (chưa phát hành):
+SHA-256 chứng thư APK `com.tsumind.lotusshare` (các bản sau 26.12.2701, ghim ở `ANDROID_CERT_SHA256`):
 `cbc4239d29c0f27b31576e58ea978b60ae63784cd18fb89123542af7b4c0f01c`
 
-SHA-256 chứng thư APK `com.tsudev.lotusshare`:
+SHA-256 chứng thư APK `com.tsudev.lotusshare` (tới 26.12.2701):
 `ad1be603b39b0c211c3ac4c4f890e1c85509209807a029380738089399be1f45`
 
 ## 4. Người dùng kiểm chứng tệp tải về

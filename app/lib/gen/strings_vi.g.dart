@@ -872,6 +872,8 @@ class _Translations$lotus$vi extends Translations$lotus$en {
   @override
   late final _Translations$lotus$updateFlow$vi updateFlow = _Translations$lotus$updateFlow$vi._(_root);
   @override
+  late final _Translations$lotus$oldApp$vi oldApp = _Translations$lotus$oldApp$vi._(_root);
+  @override
   late final _Translations$lotus$unofficial$vi unofficial = _Translations$lotus$unofficial$vi._(_root);
   @override
   late final _Translations$lotus$backup$vi backup = _Translations$lotus$backup$vi._(_root);
@@ -1744,6 +1746,26 @@ class _Translations$lotus$updateFlow$vi extends Translations$lotus$updateFlow$en
   String get newAppOpen => 'Mở bản mới';
   @override
   String get newAppRemoveOld => 'Gỡ bản cũ';
+}
+
+// Path: lotus.oldApp
+class _Translations$lotus$oldApp$vi extends Translations$lotus$oldApp$en {
+  _Translations$lotus$oldApp$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+  final TranslationsVi _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Bản Lotus Share cũ còn trên máy';
+  @override
+  String get body =>
+      'Bản cũ không nhận cập nhật nữa. Nếu chưa chuyển thiết bị yêu thích và cài đặt sang đây: mở bản cũ và xuất dữ liệu ra tệp, rồi bấm Nhập dữ liệu ở đây. Gỡ bản cũ sẽ xoá hẳn dữ liệu chưa xuất.';
+  @override
+  String get later => 'Để sau';
+  @override
+  String get import => 'Nhập dữ liệu';
+  @override
+  String get remove => 'Gỡ bản cũ';
 }
 
 // Path: lotus.unofficial

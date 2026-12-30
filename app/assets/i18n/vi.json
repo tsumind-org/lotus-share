@@ -642,6 +642,13 @@
       "newAppOpen": "Mở bản mới",
       "newAppRemoveOld": "Gỡ bản cũ"
     },
+    "oldApp": {
+      "title": "Bản Lotus Share cũ còn trên máy",
+      "body": "Bản cũ không nhận cập nhật nữa. Nếu chưa chuyển thiết bị yêu thích và cài đặt sang đây: mở bản cũ và xuất dữ liệu ra tệp, rồi bấm Nhập dữ liệu ở đây. Gỡ bản cũ sẽ xoá hẳn dữ liệu chưa xuất.",
+      "later": "Để sau",
+      "import": "Nhập dữ liệu",
+      "remove": "Gỡ bản cũ"
+    },
     "unofficial": {
       "title": "Phiên bản không chính thức",
       "body": "Ứng dụng này đã bị sửa đổi hoặc không được tải từ nguồn chính thức nên không thể kết nối với hệ thống TsuMIND. Hãy tải bản chính thức tại tsumind.com.",

@@ -16,7 +16,7 @@ dụng mới nên dùng được khoá riêng ngay từ bản đầu.
 1. Khoá mới do chủ dự án tạo trên máy `dell` 26/12/2026 (script dùng một lần, còn trong lịch sử git ở `7ce9814b`). Bản sao mã hoá
    (`age`, mật khẩu do chủ dự án giữ) cất ở OneDrive của chủ dự án, thư mục `Lotus Share`; bản tải về lại khớp mã băm 26/12.
    Chủ dự án chọn làm tiếp với MỘT bản sao ngoài máy; nên thêm bản thứ hai (OneDrive đang báo đầy). Nạp khoá vào Environment
-   `release` bằng `tools/day-khoa-ky-android.sh`, chỉ cần trước bước 3. Vân tay chứng thư:
+   `release` bằng `tools/day-khoa-ky-android.sh`: đã nạp 30/12/2026, vân tay khớp. Vân tay chứng thư:
    `cbc4239d29c0f27b31576e58ea978b60ae63784cd18fb89123542af7b4c0f01c`.
 2. **Bản cầu nối** `com.tsudev.lotusshare`: bản cuối ký bằng khoá cũ qua Environment `ky-android`, dựng từ `main` TRƯỚC khi gộp PR #254. App ghim
    chứng thư theo tên gói: tên cũ chỉ nhận khoá cũ, tên mới chỉ nhận khoá mới.

@@ -43,13 +43,13 @@ void main() {
     expect(src, contains('SharedPreferencesFile(filePath: _windowsFile)'));
   });
 
-  test('Android: bản cầu nối giữ tên gói cũ và chỉ nhận thêm đúng một tên gói mới', () {
-    // Đổi `applicationId` (TM7b Android B) CHỈ sau khi bản cầu nối đã phát hành: bản cũ hơn từ chối APK mang tên gói khác.
-    expect(File('android/app/build.gradle').readAsStringSync(), contains('applicationId "com.tsudev.lotusshare"'));
-    expect(
-      File('android/app/src/main/kotlin/org/localsend/localsend_app/UpdateInstaller.kt').readAsStringSync(),
-      contains('SUCCESSOR_PACKAGE = "com.tsumind.lotusshare"'),
-    );
+  test('Android: đã đổi sang tên gói mới (đổi nữa = mất dữ liệu), bản cũ chỉ còn để nhắc gỡ', () {
+    // Đổi 30/12/2026 (TM7b Android B), sau bản cầu nối 26.12.2701.
+    expect(File('android/app/build.gradle').readAsStringSync(), contains('applicationId "com.tsumind.lotusshare"'));
+    final kotlin = File('android/app/src/main/kotlin/org/localsend/localsend_app/UpdateInstaller.kt').readAsStringSync();
+    expect(kotlin, contains('SUCCESSOR_PACKAGE = "com.tsumind.lotusshare"'));
+    expect(kotlin, contains('PREDECESSOR_PACKAGE = "com.tsudev.lotusshare"'));
+    expect(File('../tools/ky_apk.py').readAsStringSync(), contains('PACKAGE = "com.tsumind.lotusshare"'));
   });
 
   test('Linux APPLICATION_ID và macOS bundle ID giữ nguyên (đổi = mất dữ liệu)', () {

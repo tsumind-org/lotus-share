@@ -33,7 +33,7 @@ const _malformed = [
   'file:///C:/Windows/System32/calc.exe',
   'data:text/html,x',
   'ms-msdt:/id',
-  'market://details?id=com.tsudev.lotusshare',
+  'market://details?id=com.tsumind.lotusshare',
   '',
 ];
 
@@ -45,7 +45,7 @@ const _outside = [
   'https://github.com/tsumind-org/lotus-share',
   'https://github.com/tsumind-org/../khac/x',
   'https://github.com.evil.vn/tsumind-org/',
-  'https://play.google.com/store/apps/details?id=com.tsudev.lotusshare',
+  'https://play.google.com/store/apps/details?id=com.tsumind.lotusshare',
   'https://example.com/?next=https://tsumind.com/',
   'https://192.168.1.1:8443/',
 ];

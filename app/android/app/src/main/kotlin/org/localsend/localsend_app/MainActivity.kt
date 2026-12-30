@@ -214,6 +214,10 @@ class MainActivity : FlutterActivity() {
                     }.isSuccess,
                 )
 
+                "isPredecessorInstalled" -> result.success(UpdateInstaller.predecessorInstalled(this))
+
+                "openPredecessorDetails" -> result.success(UpdateInstaller.openPredecessorDetails(this))
+
                 "installUpdate" -> {
                     val path = call.argument<String>("path")
                     val sha256 = call.argument<String>("sha256")

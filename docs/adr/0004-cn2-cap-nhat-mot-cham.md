@@ -96,7 +96,7 @@ lại. Test nâng cấp từ cài đặt thật của 26.11.1901 (6.3). Bộ đ�
 
 Chọn APK theo `Build.SUPPORTED_ABIS[0]` (arm64-v8a ⇒ `arm64`, armeabi-v7a ⇒ `armv7`, x86_64 ⇒ `x64`). Sau luồng 2.3, lớp Kotlin kiểm
 lần nữa bằng `PackageManager.getPackageArchiveInfo(..., GET_SIGNING_CERTIFICATES)`: `packageName` = của chính app, `versionCode` > bản
-đang chạy, SHA-256 chứng thư ký trùng vân tay ghim (cùng giá trị `ANDROID_CERT_SHA256` của workflow - test chặn lệch); rồi mới ghi vào
+đang chạy, SHA-256 chứng thư ký trùng vân tay ghim của tên gói đó (tên đang phát hành: cùng giá trị `ANDROID_CERT_SHA256` của workflow - test chặn lệch); rồi mới ghi vào
 phiên `PackageInstaller` (luồng ghi, không cần FileProvider), tính lại SHA-256 trên chính luồng ghi vào phiên - lệch băm đã kiểm ⇒
 `abandon` (chống tráo tệp giữa lúc kiểm và lúc ghi) - rồi `commit`. Android bắt buộc một màn xác nhận của hệ điều hành (giới hạn
 được phép). Cầu nối đổi `applicationId` nhận thêm một tên gói mới: mục 2.10. Bản Google Play (khi nộp, DP-0010) dùng In-App
@@ -158,6 +158,8 @@ Android coi tên gói khác là ứng dụng khác: không cài đè, không đ�
   đã cài đúng chứng thư thì vào thẳng bước này.
 - **Không chuyển thẳng dữ liệu giữa hai ứng dụng** (ContentProvider giữ bằng quyền `signature`): tiện hơn, nhưng mở một đường đọc khoá TLS và PIN của
   bản cũ chỉ để dùng một lần. Đổi lại, bản mới có danh tính mới, nên thiết bị khác đã lưu máy này phải thêm lại; modal nói rõ điều đó.
+- **Bản B nhắc một lần** (`old_app_dialog.dart`): còn thấy gói cũ đúng chứng thư cũ thì hiện hộp thoại bỏ qua được, có Nhập dữ liệu (trang Sao lưu) và Gỡ
+  bản cũ (trang thông tin ứng dụng của Android). Không hiện khi đang khoá hoặc đang truyền tệp; lần mở sau hiện lại nếu chưa từng nhắc.
 
 ## 3. Hệ quả
 

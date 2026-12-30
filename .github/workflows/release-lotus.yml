@@ -32,7 +32,7 @@ env:
   FLUTTER_VERSION: '3.50.3'
   FLUTTER_COMMIT: '493b58a7f990b9f69491a0116208c713946ece77'
   # SHA-256 chứng thư ký APK (keytool -list -v). Đổi khóa ký = đổi dòng này + công bố trên trang Tải về.
-  ANDROID_CERT_SHA256: 'ad1be603b39b0c211c3ac4c4f890e1c85509209807a029380738089399be1f45'
+  ANDROID_CERT_SHA256: 'cbc4239d29c0f27b31576e58ea978b60ae63784cd18fb89123542af7b4c0f01c'
   # Máy chạy ARM64 có thể chưa cài Rust: rustup-init ghim phiên bản + SHA-256 (static.rust-lang.org/rustup/archive).
   RUSTUP_VERSION: '1.29.3'
   RUSTUP_INIT_SHA256_LINUX_ARM64: '9f608c142e0e38a78957d0661ba1dfaf0b6fb37184cfaa4b9a0aa57af6184282'
@@ -427,7 +427,7 @@ jobs:
           export JAVA_HOME="$JAVA_HOME_21_X64"
           ANDROID_KEYSTORE_PASSWORD="$(openssl rand -hex 16)"
           export ANDROID_KEYSTORE_PASSWORD
-          kho=(-keystore "$RUNNER_TEMP/khoa-thu-apk.p12" -storetype PKCS12 -storepass:env ANDROID_KEYSTORE_PASSWORD -alias tsudev-lotus)
+          kho=(-keystore "$RUNNER_TEMP/khoa-thu-apk.p12" -storetype PKCS12 -storepass:env ANDROID_KEYSTORE_PASSWORD -alias lotus-share)
           "$JAVA_HOME/bin/keytool" -genkeypair -keyalg RSA -keysize 2048 -validity 2 -dname CN=khoa-thu "${kho[@]}"
           "$JAVA_HOME/bin/keytool" -exportcert "${kho[@]}" -file "$RUNNER_TEMP/khoa-thu.cer"
           chung_thu="$(sha256sum "$RUNNER_TEMP/khoa-thu.cer" | cut -d' ' -f1)"
@@ -540,6 +540,7 @@ jobs:
           sparse-checkout: |
             tools/ky_apk.py
             tools/ky_mo_ta_goi.py
+            tools/gop_goi.py
             data/updater
             app/pubspec.yaml
           sparse-checkout-cone-mode: false
@@ -561,18 +562,19 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         if: ${{ needs.prepare.outputs.tag == format('v{0}', needs.prepare.outputs.version) }}
         with:
-          path: dist
+          path: goi
           pattern: windows*
-          merge-multiple: true
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         if: ${{ needs.prepare.outputs.tag == format('v{0}', needs.prepare.outputs.version) }}
         with:
-          path: dist
+          path: goi
           pattern: cli-*
-          merge-multiple: true
-      - name: Kiểm lại APK sau khi gộp gói của job khác (không gói nào được đè APK đã ký)
+      - name: Gom gói (mỗi artifact chỉ mang đúng tên tệp của nó), kiểm lại APK
         if: ${{ needs.prepare.outputs.tag == format('v{0}', needs.prepare.outputs.version) }}
-        run: python3 -I tools/ky_apk.py kiem-ky --vao dist
+        run: |
+          set -euo pipefail
+          python3 -I tools/gop_goi.py --vao goi --ra dist --version "$V" --bat-buoc windows cli-ubuntu-22.04 cli-windows-2025
+          python3 -I tools/ky_apk.py kiem-ky --vao dist
       - name: Ký mô tả gói (khoá công khai suy ra phải trùng data/updater/jwks.json; kiểm lại từng chữ ký)
         if: ${{ needs.prepare.outputs.tag == format('v{0}', needs.prepare.outputs.version) }}
         env:
@@ -612,14 +614,16 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          path: dist
-          merge-multiple: true
-      # APK chưa ký không bao giờ được băm, chứng thực hay phát hành. Bản build thử (không có thẻ) vì thế không có APK.
-      # Có thẻ: kiểm chữ ký từng APK, vì artifact của mọi job gộp chung một thư mục và có thể đè lên nhau.
-      - name: Bỏ APK chưa ký; có thẻ thì đủ 4 APK ký đúng chứng thư ghim
+          path: goi
+      # Mỗi artifact chỉ được mang đúng tên tệp của nó, và gói phải trùng mô tả đã ký: job dựng này không thay được gói của job khác.
+      # APK chưa ký không được gom nên không bao giờ được băm, chứng thực hay phát hành; bản build thử (không có thẻ) vì thế không có APK.
+      - name: Gom gói; có thẻ thì đủ 4 APK ký đúng chứng thư ghim
         run: |
           set -euo pipefail
-          rm -f dist/*_chua-ky.apk
+          can=(windows linux cli-ubuntu-22.04 cli-windows-2025)
+          if [[ -n "$TAG" ]]; then can+=(android); fi
+          if [[ "$TAG" == "v$V" ]]; then can+=(mo-ta-goi); fi
+          python3 -I tools/gop_goi.py --vao goi --ra dist --version "$V" --bat-buoc "${can[@]}"
           if [[ -n "$TAG" ]]; then
             python3 -I tools/ky_apk.py kiem-ky --vao dist
           elif [[ -n "$(find dist -iname '*.apk')" ]]; then
@@ -678,7 +682,7 @@ jobs:
     if: ${{ always() && needs.publish.result == 'success' && needs.prepare.outputs.tag != '' }}
     permissions:
       contents: write
-    uses: tsumind-org/.github/.github/workflows/virustotal.yml@4c8e4229eb95f0adbb9f0a510e1e2733ed30b97a # main 30/12/2026
+    uses: tsumind-org/.github/.github/workflows/virustotal.yml@f212c03f972438a69f58081ec6ffa16956ce7ecd # main 30/12/2026
     with:
       tag: ${{ needs.prepare.outputs.tag }}
     secrets:
