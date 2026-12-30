@@ -62,7 +62,8 @@
       máy ảo Android 14 và 16 bằng `tools/do_thong_bao_cap_nhat.py`. MÔ PHỎNG, kịch bản chủ động huỷ ngay sau khi hiện (run 52764423069): bản sửa còn 48/48, 2701 còn 0/45 (loại 3
       lượt lệnh huỷ không kịp chạy). Đo tự nhiên (run 52763015446): 72/72 so với 69/72, 3 lượt thiếu là chưa gửi, không phải bị huỷ ⇒ CHƯA quan sát được bản sửa cứu một lượt bị hệ điều hành huỷ thật.
       Hai lỗi đã biết trong 2701, sửa ở #272 cho bản kế: Dừng → đổi tên/cổng → Bắt đầu vẫn quảng bá tên và cổng cũ; mạng Wi-Fi đã chặn vẫn bị quét.
-- [ ] **ĐIỂM DỪNG 30/12/2026 22:25 (chủ dự án khởi động lại máy)**: Android B đã đẩy lên #254 (nháp), worktree `~/worktrees/tsumind-org/lotus-share/android-b`; #279 (mypy) đã gộp.
+- [ ] 31/12/2026: #254 CI xanh trừ iOS (thiếu máy macOS, đã chạy lại); `flutter test` + `test_ky_apk.py` 13/13 đạt; rà opus làn C ĐẠT. Còn: chạy thử `release-lotus.yml` từ nhánh (build thử) để thử `gop_goi` trên artifact thật, rồi gộp.
+- [ ] (lịch sử) **ĐIỂM DỪNG 30/12/2026 22:25 (chủ dự án khởi động lại máy)**: Android B đã đẩy lên #254 (nháp), worktree `~/worktrees/tsumind-org/lotus-share/android-b`; #279 (mypy) đã gộp.
       ĐẠT trên máy: `flutter analyze`, `test_gop_goi.py` 10/10, `test_ky_mo_ta_goi.py` 7/7, mypy, actionlint, i18n, website build. CHƯA CÓ KẾT QUẢ (máy quá tải, hết giờ): `flutter test`, gồm test mới
       `old_app_dialog_test.dart`; `test_ky_apk.py` (cần `JAVA_HOME`, `ANDROID_HOME`). Kotlin chưa biên dịch.
       Tiếp: xem CI #254, sửa nếu đỏ → rà opus làn C (kèm `gop_goi.py`) → bỏ nháp, gộp → phát hành. Dọn: worktree `kieu`, `tam-cap-nhat-windows`; nhánh `fix/kieu-kich-ban-do`, `tam/*`.

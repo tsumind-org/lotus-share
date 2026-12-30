@@ -61,7 +61,7 @@ gói đã dựng xong. Job dựng không thấy khoá nào; job ký không cài 
 
 - `tools/ky_apk.py` kiểm bốn APK chưa ký (tên gói, `versionCode`, căn lề), ký, rồi kiểm lược đồ v2 và chứng thư trùng `ANDROID_CERT_SHA256`.
   `publish` kiểm lại chữ ký cả bốn APK trước khi băm và phát hành.
-- `tools/gop_goi.py` gom gói của các job: mỗi artifact chỉ được mang đúng tên tệp khai trong `GOI`, thừa hay thiếu đều dừng; gói có mô tả đã ký thì đối
+- `tools/gop_goi.py` gom gói của các job: mỗi artifact chỉ được mang đúng tên tệp khai trong `GOI`, thừa hay thiếu đều dừng (một artifact không đè được gói của artifact khác; chưa chống job dựng giả tên artifact của ô ARM tuỳ chọn, xem THREAT_MODEL); gói có mô tả đã ký thì đối
   chiếu cỡ và SHA-256. Thêm nền tảng hay đổi tên gói thì sửa `GOI` cùng lúc (`tools/test_gop_goi.py` chặn lệch với workflow).
   `apksigner` ghim phiên bản + SHA-256; ảnh máy chạy bỏ bản đó thì nâng cả hai hằng số trong tệp.
 - `tools/ky_mo_ta_goi.py` ghi `lotus-share_<ver>_update-<nền tảng>-<kiến trúc>.json` + `.sig` cho mọi gói ở `data/updater/dich.json`
