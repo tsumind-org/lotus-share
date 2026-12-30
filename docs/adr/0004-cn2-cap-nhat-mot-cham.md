@@ -111,7 +111,8 @@ phải đặt `setPendingIntentCreatorBackgroundActivityStartMode(ALLOWED)` (API
 (2) sau khi cài đè, tiến trình mới không có cửa sổ nên `UpdateStatusActivity` bị chặn (`BAL_BLOCK`) - **Android 14+ KHÔNG tự mở lại được** (Android 14 đo 30/12/2026);
 dự phòng: receiver `MY_PACKAGE_REPLACED` hiện thông báo "Đã cập nhật Lotus Share - chạm để mở lại" (cùng luật `Relaunch.shouldRelaunch`,
 đã thấy hiện ở lần đo). Khi cài đè, Android huỷ mọi thông báo của gói, có lúc sau khi receiver đã hiện (Android 14: mất 3/12 lượt, 30/12/2026) ⇒
-receiver kiểm lại sau 1,5, 3,5 và 6 giây, bị huỷ thì hiện lại. Người dùng tắt quyền thông báo (Android 13+) thì chỉ còn mở tay. Đây là giới hạn nền tảng (APP_INTEGRITY.md 2.7.2
+receiver kiểm lại sau 1,5, 3,5 và 6 giây, bị huỷ thì hiện lại (chủ động huỷ ngay sau khi hiện, máy ảo Android 14 và 16: bản sửa còn 48/48 lượt, 26.12.2701 còn 0/45,
+run 52764423069). Người dùng tắt quyền thông báo (Android 13+) thì chỉ còn mở tay. Đây là giới hạn nền tảng (APP_INTEGRITY.md 2.7.2
 cuối bảng); bảng 2.7.2 ghi "được mở activity trong tiến trình bản MỚI" là sai - phiếu gửi bộ quy ước. Chỉ mở màn xác nhận khi nó thuộc ứng dụng hệ thống, bỏ mọi cờ cấp quyền URI. `versionCode` mọi APK = build × 10
 + mã ABI (phổ thông = 0) cho cùng một thang; `releaseBuild` bỏ chữ số cuối trước khi so với `phien-ban.json` ⇒ **số build phát hành luôn đúng 8
 chữ số** (`YYMMDDNN`), đổi khuôn này phải sửa `releaseBuild` cùng lúc.
