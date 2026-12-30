@@ -98,6 +98,8 @@
 - [ ] Điểm thấp từ lượt rà bản kê có chữ ký (opus 26/12): khoá từ bản đệm lúc chưa có mạng thì không tải lại bản kê tới khi mở lại app; đặt lại chứng chỉ ở
       trang gỡ lỗi phải khởi động lại máy chủ + khám phá; test cho `declineNewSessions`, khoá lúc máy chủ đang khởi động, modal dựng lại theo phiên bản.
 - [ ] Bản phát hành kế, thử trên bản release thật: `OnChangedObserver` (đổi danh sách mạng, dừng máy chủ có hiệu lực ngay).
+- [x] CLI `send --to <IP>` báo "Không tìm thấy thiết bị nhận" khi máy nhận trả lời chậm hơn 500 ms (lộ ra ở lượt thử iPhone giả lập của #276).
+      Nay chưa thấy máy thì dò địa chỉ đó thêm một lần, chờ tối đa 5 giây. Đo với máy nhận chậm 0,9 giây: bản cũ trượt, bản mới gửi được.
 - [x] Android: chia sẻ tệp từ ứng dụng khác khi ứng dụng đang mở sẵn thì không tự tìm thấy máy nhận (26.12.2502, 26.12.2701). Nguyên nhân: nhận tệp chia sẻ
       không khởi động lượt quét nào (nhật ký run 52692796023); mở từ trạng thái tắt thì vẫn thấy. Sửa 30/12 (`init.dart`, `scan_facade.dart`): máy ảo API 34
       đạt 4/4, thấy sau 4 giây (run 52719525423, khoá ký tạm).

@@ -139,11 +139,15 @@ impl DiscoveryState {
     /// is not known before they answer. The fingerprint is then read off the
     /// handshake and pinned by connections that transfer data.
     fn unpinned_client(&self) -> Result<LsHttpClientV2, ClientError> {
+        self.unpinned_client_with(self.timeout)
+    }
+
+    fn unpinned_client_with(&self, timeout: Duration) -> Result<LsHttpClientV2, ClientError> {
         LsHttpClientV2::try_new(
             &self.identity.private_key_pem,
             &self.identity.cert_pem,
             None,
-            Some(self.timeout),
+            Some(timeout),
         )
     }
 
@@ -256,6 +260,19 @@ impl DiscoveryHandle {
     ) -> Result<Option<StatefulDevice>, ClientError> {
         let client = self.state.unpinned_client()?;
         self.state.probe(&client, host, port, protocol).await
+    }
+
+    /// lotus-share: [`DiscoveryHandle::discover`] for a single address the user asked for, waiting
+    /// up to `timeout` instead of the short timeout that keeps subnet scans fast.
+    pub async fn discover_patiently(
+        &self,
+        channel: &HttpChannel,
+        timeout: Duration,
+    ) -> Result<Option<StatefulDevice>, ClientError> {
+        let client = self.state.unpinned_client_with(timeout)?;
+        self.state
+            .probe(&client, &channel.host, channel.port, channel.protocol)
+            .await
     }
 
     /// Discovers devices at known addresses, e.g. the favorites, by sending
