@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:localsend_isolates/constants.dart';
 import 'package:localsend_isolates/model/device.dart';
 import 'package:localsend_isolates/rust/api/discovery.dart';
@@ -28,6 +29,9 @@ class DiscoveryService {
   final Duration readyTimeout;
 
   RsDiscovery? _discovery;
+
+  /// lotus-share: the state the current discovery was started with.
+  SyncState? _startedWith;
 
   /// Completed while [_discovery] is set, or for good once stopped.
   Completer<void> _ready = Completer();
@@ -68,6 +72,15 @@ class DiscoveryService {
     _ref.stream(syncProvider).listen((event) {
       if (event.prev.serverRunning != event.next.serverRunning) {
         unawaited(_discovery?.setAnswerAnnouncements(answer: event.next.serverRunning));
+      }
+
+      // lotus-share: settings changed while the server was stopped (alias, port, networks...) apply once it runs again;
+      // without this the device kept announcing its old name and port until the application was started again.
+      final startedWith = _startedWith;
+      if (_discovery != null && startedWith != null && event.next.serverRunning && !event.prev.serverRunning) {
+        if (!_sameDiscoveryConfig(startedWith, event.next)) {
+          restartListener();
+        }
       }
     });
 
@@ -119,6 +132,7 @@ class DiscoveryService {
       }
 
       _discovery = discovery;
+      _startedWith = syncState;
       _ready.complete();
 
       // Tell everyone in the network that I am online.
@@ -293,3 +307,12 @@ class DiscoveryService {
     await discovery.addDevice(device: device.toRsDiscoveredDevice(ip));
   }
 }
+
+bool _sameDiscoveryConfig(SyncState a, SyncState b) =>
+    a.alias == b.alias &&
+    a.port == b.port &&
+    a.protocol == b.protocol &&
+    a.multicastGroup == b.multicastGroup &&
+    a.discoveryTimeout == b.discoveryTimeout &&
+    listEquals(a.networkWhitelist, b.networkWhitelist) &&
+    listEquals(a.networkBlacklist, b.networkBlacklist);
