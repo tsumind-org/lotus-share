@@ -62,6 +62,10 @@
       máy ảo Android 14 và 16 bằng `tools/do_thong_bao_cap_nhat.py`. MÔ PHỎNG, kịch bản chủ động huỷ ngay sau khi hiện (run 52764423069): bản sửa còn 48/48, 2701 còn 0/45 (loại 3
       lượt lệnh huỷ không kịp chạy). Đo tự nhiên (run 52763015446): 72/72 so với 69/72, 3 lượt thiếu là chưa gửi, không phải bị huỷ ⇒ CHƯA quan sát được bản sửa cứu một lượt bị hệ điều hành huỷ thật.
       Hai lỗi đã biết trong 2701, sửa ở #272 cho bản kế: Dừng → đổi tên/cổng → Bắt đầu vẫn quảng bá tên và cổng cũ; mạng Wi-Fi đã chặn vẫn bị quét.
+- [ ] **ĐIỂM DỪNG 30/12/2026 22:25 (chủ dự án khởi động lại máy)**: Android B đã đẩy lên #254 (nháp), worktree `~/worktrees/tsumind-org/lotus-share/android-b`; #279 (mypy) đã gộp.
+      ĐẠT trên máy: `flutter analyze`, `test_gop_goi.py` 10/10, `test_ky_mo_ta_goi.py` 7/7, mypy, actionlint, i18n, website build. CHƯA CÓ KẾT QUẢ (máy quá tải, hết giờ): `flutter test`, gồm test mới
+      `old_app_dialog_test.dart`; `test_ky_apk.py` (cần `JAVA_HOME`, `ANDROID_HOME`). Kotlin chưa biên dịch.
+      Tiếp: xem CI #254, sửa nếu đỏ → rà opus làn C (kèm `gop_goi.py`) → bỏ nháp, gộp → phát hành. Dọn: worktree `kieu`, `tam-cap-nhat-windows`; nhánh `fix/kieu-kich-ban-do`, `tam/*`.
 - [ ] **Việc còn sau 26.12.2701**: khoá Android mới đã nạp vào `release` 30/12 (vân tay khớp). Tiếp: gộp #254 kèm Android B, rồi phát hành bản kế (#272, #278, #254): ghi chú phát hành
       dặn máy chưa qua 26.12.2701 xuất dữ liệu trước; 👤 duyệt một lần ở `release`; giữ `phien-ban-v2.json` ở 26.12.2701 (PLAN TM7b). CHƯA thử: bản dựng có #272
       trên Windows thật, tự nhận ra đổi Wi-Fi khi không bấm gì, điện thoại thật. winget-pkgs#507314 còn mở. Lưu ý: lệnh `--watch` dài có thể dừng sớm với kết quả trống.
