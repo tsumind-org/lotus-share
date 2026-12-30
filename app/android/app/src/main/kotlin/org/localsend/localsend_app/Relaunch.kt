@@ -85,11 +85,12 @@ object Relaunch {
 
     /// Dự phòng khi Android chặn mở màn hình từ nền: thông báo "đã cập nhật, chạm để mở". Cùng luật [shouldRelaunch]; app mở được
     /// bằng đường nào thì [markHandled] cũng gỡ thông báo. Không tự `startActivity` ở đây (từ nền, Android 10+ chặn im lặng).
-    fun notifyIfSelfUpdated(context: Context) {
+    /// Trả về đã gửi thông báo hay chưa.
+    fun notifyIfSelfUpdated(context: Context): Boolean {
         val app = context.applicationContext
-        val state = installState(app) ?: return
-        if (!isPending(app, state)) return
-        val manager = app.getSystemService(NotificationManager::class.java) ?: return
+        val state = installState(app) ?: return false
+        if (!isPending(app, state)) return false
+        val manager = app.getSystemService(NotificationManager::class.java) ?: return false
         val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             manager.createNotificationChannel(
                 NotificationChannel(CHANNEL, app.getString(R.string.update_channel), NotificationManager.IMPORTANCE_HIGH),
@@ -115,9 +116,18 @@ object Relaunch {
                     .setAutoCancel(true)
                     .build(),
             )
+            return true
         } catch (e: Exception) {
             Log.w(TAG, "không hiện được thông báo đã cập nhật: ${e.javaClass.simpleName}")
+            return false
         }
+    }
+
+    /// Hiện lại thông báo bị hệ điều hành huỷ ngay sau khi cài đè ([UpdateReplacedReceiver]); app đã mở thì thôi.
+    fun restoreNotification(context: Context) {
+        val manager = context.applicationContext.getSystemService(NotificationManager::class.java) ?: return
+        val shown = runCatching { manager.activeNotifications.any { it.id == NOTIFICATION_ID } }.getOrDefault(true)
+        if (!shown) notifyIfSelfUpdated(context)
     }
 
     /// Gọi khi `MainActivity` tạo xong: lần cập nhật hiện tại coi như đã mở (kể cả khi người dùng tự bấm biểu tượng).
