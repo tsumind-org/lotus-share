@@ -62,6 +62,11 @@
          bộ cài Windows x64 (`docs/store/antivirus.md` mục 0); đã nộp báo nhầm cho SecureAge 30/12.
       4. 👤 thử nháp trên Windows + Android thật: cập nhật một chạm từ 26.12.2502 (điền `relaunch.device_check` ở `app-integrity.json`), đổi danh sách mạng/cổng/tên,
          tắt bật máy chủ, đổi Wi-Fi, gửi nhận hai chiều, mở lại từ khay. Đạt mới 👤 Publish.
+         Đã thử 30/12 thay chủ dự án (chủ dự án uỷ quyền). Windows thật ĐẠT: gửi nhận hai chiều với 26.12.2502 và CLI, cài đè 26.12.2502 bằng đúng tham số của
+         cập nhật một chạm (tự mở lại, giữ danh tính), dừng/bắt đầu/khởi động lại máy chủ, đổi tên, đổi cổng, nhận ra Wi-Fi mới sau khi bấm Khởi động lại.
+         Android máy ảo API 34 ĐẠT 4/4 (run 52637287188). TRƯỢT hai lỗi, có thể vá ở bản kế, sửa ở #272: Dừng → đổi tên/cổng → Bắt đầu vẫn quảng bá tên và cổng cũ
+         (26.12.2502 cũng có); mạng Wi-Fi đã chặn vẫn hiện và vẫn bị quét. CHƯA thử: cập nhật một chạm thật (cần Publish, nên `device_check` còn trống),
+         tự nhận ra đổi Wi-Fi khi không bấm gì, điện thoại thật. CHƯA Publish: bộ cài còn cờ APEX 1/74, chờ gỡ hoặc 👤 chấp nhận (DISTRIBUTION_TRUST 3.1).
       5. Ngay sau Publish: `gh workflow run website-deploy.yml --ref main`. Khi Scoop + `pkg.tsumind.com` có 2701 mới gộp PR nâng `phien-ban-v2.json` và
          `phien-ban.json`, chụp lại `ban-quyen.json`, gửi phiếu WEB cho website chính.
       6. Sau đó: 👤 chạy `./tools/day-khoa-ky-android.sh` (khoá mới CHƯA nạp vào `release`), rồi #254 kèm Android B (PLAN TM7b).
@@ -93,6 +98,8 @@
 - [ ] Điểm thấp từ lượt rà bản kê có chữ ký (opus 26/12): khoá từ bản đệm lúc chưa có mạng thì không tải lại bản kê tới khi mở lại app; đặt lại chứng chỉ ở
       trang gỡ lỗi phải khởi động lại máy chủ + khám phá; test cho `declineNewSessions`, khoá lúc máy chủ đang khởi động, modal dựng lại theo phiên bản.
 - [ ] Bản phát hành kế, thử trên bản release thật: `OnChangedObserver` (đổi danh sách mạng, dừng máy chủ có hiệu lực ngay).
+- [ ] Android: chia sẻ tệp từ ứng dụng khác thì 75 giây vẫn không tự tìm thấy máy nhận, cả 26.12.2502 và 26.12.2701 (2/2 lần mỗi bản, máy ảo API 34, run 52638576013);
+      gửi thủ công được; mở bằng bộ chọn tệp thì 26.12.2701 thấy sau 4 giây (2/2). #250 chưa giải quyết ca này. Chưa rõ nguyên nhân.
 - [ ] Khoá định kỳ cắt ngang lượt tải qua liên kết web (rà opus 25/12): thêm sự kiện kết thúc lượt tải web từ lõi Rust rồi tính vào `transferProgress`.
 - [ ] CLI còn đọc `phien-ban-v2.json` chưa ký: chuyển sang bản kê chung cùng lúc quyết định CLI có khoá khi có bản mới không (ADR-0004 mục 2.9).
 - [ ] AppImage và tar.gz Linux không kèm `libGLESv2.so.2` (bản 26.11.1901 cũng vậy): máy thiếu gói `libgles2` thì ứng dụng dừng ngay khi mở. Gói APT/RPM

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:collection/collection.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -117,10 +118,10 @@ Future<List<String>> _getIp({
     _logger.warning('Failed to get wifi IP', e);
   }
 
-  final interfaces = await getNetworkInterfaces(
-    whitelist: whitelist,
-    blacklist: blacklist,
-  );
+  final allInterfaces = await getNetworkInterfaces(whitelist: null, blacklist: null);
+  bool ignored(List<String> addresses) => isNetworkIgnoredRaw(networkWhitelist: whitelist, networkBlacklist: blacklist, interface: addresses);
+  List<String> addressesOf(NetworkInterface interface) => interface.addresses.map((a) => a.address).toList();
+  final interfaces = allInterfaces.where((interface) => !ignored(addressesOf(interface))).toList();
   final nativeResult = interfaces
       .map((interface) => interface.addresses.map((a) => a.address).toList())
       .expand((ip) => ip)
@@ -135,9 +136,24 @@ Future<List<String>> _getIp({
         for (final a in interface.addresses) a.address,
   };
 
-  final addresses = rankIpAddresses(nativeResult, ip, virtualIps: virtualIps);
+  final addresses = rankIpAddresses(
+    nativeResult,
+    allowedWifiIp(ip, allInterfaces.map(addressesOf).toList(), ignored: ignored),
+    virtualIps: virtualIps,
+  );
   _logger.info('Network state: $addresses');
   return addresses;
+}
+
+/// lotus-share: the Wi-Fi address comes from another library that knows nothing about the network filter; without this
+/// check a blocked network would be shown and scanned anyway. The filter judges the whole interface; an address missing
+/// from [interfaces] (all of them, unfiltered) is judged by itself.
+String? allowedWifiIp(String? wifiIp, List<List<String>> interfaces, {required bool Function(List<String> addresses) ignored}) {
+  if (wifiIp == null) {
+    return null;
+  }
+  final interface = interfaces.firstWhere((addresses) => addresses.contains(wifiIp), orElse: () => [wifiIp]);
+  return ignored(interface) ? null : wifiIp;
 }
 
 List<String> rankIpAddresses(List<String> nativeResult, String? thirdPartyResult, {Set<String> virtualIps = const {}}) {

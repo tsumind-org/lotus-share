@@ -9,14 +9,17 @@ gỡ cờ hoặc chủ dự án chấp nhận). Lần trước: `logs/handover/2
 | --- | --- | --- |
 | `lotus-share_26.12.2701_windows-x64-setup.exe` | `273f4c20729bc6f99d611213f5599e547af5d6abf32dec43bb54396c743411ed` | APEX (`Malicious`) - 1/74 |
 
-Các tệp khác: 0 cờ. DeepInstinct và Cylance, từng gắn cờ bộ cài 26.12.2502, không gắn cờ bản này. Nhãn của APEX là nhãn chung, không tên họ mã độc: nhiều khả
+21 tệp còn lại: 0 cờ, đọc lại từng tệp ngày 30/12/2026 (run 52642823823). VirusTotal phân tích 21 tệp này lúc 01:00-01:56 ngày 27/12/2026 và bộ cài x64 lúc 01:38
+ngày 30/12/2026 (giờ Việt Nam). Lần quét lúc phát hành dùng workflow cũ có thể ghi nhầm tệp có cờ là sạch (phiếu HD-0322) nên chỉ dùng kết quả đọc lại này.
+
+DeepInstinct và Cylance, từng gắn cờ bộ cài 26.12.2502, không gắn cờ bản này. Nhãn của APEX là nhãn chung, không tên họ mã độc: nhiều khả
 năng là báo nhầm. Đã nộp cho SecureAge ngày 30/12/2026.
 
 | Engine | Tệp | Ngày nộp | Mã hồ sơ | Ngày gỡ |
 | --- | --- | --- | --- | --- |
 | SecureAge (APEX) | bộ cài Windows x64 | 30/12/2026 | trang báo đã nhận, không cấp mã | |
 
-Đo lại từ ngày 02/01/2027 bằng workflow **Đo lại VirusTotal** (`virustotal-do-lai.yml`, nhập SHA-256): hãng gỡ thì ghi ngày, chưa gỡ thì nộp lại.
+Đo lại từ ngày 02/01/2027 bằng workflow **Đo lại VirusTotal** (`virustotal-do-lai.yml`, nhập 1-40 SHA-256; chỉ nhập một mã khi cần phân tích lại): hãng gỡ thì ghi ngày, chưa gỡ thì nộp lại.
 
 Phân tích lại ngày 30/12/2026 (giờ Việt Nam, trong ngày nộp): bộ cài 26.12.2701 còn 1 cờ APEX (run 52586904988); bộ cài 26.12.2502 còn 2 cờ, APEX đã gỡ (run 52586897769).
 

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:localsend_isolates/constants.dart';
 import 'package:localsend_isolates/model/device.dart';
 import 'package:localsend_isolates/rust/api/discovery.dart';
@@ -28,6 +29,9 @@ class DiscoveryService {
   final Duration readyTimeout;
 
   RsDiscovery? _discovery;
+
+  /// lotus-share: the state the current discovery was started with.
+  SyncState? _startedWith;
 
   /// Completed while [_discovery] is set, or for good once stopped.
   Completer<void> _ready = Completer();
@@ -69,10 +73,18 @@ class DiscoveryService {
       if (event.prev.serverRunning != event.next.serverRunning) {
         unawaited(_discovery?.setAnswerAnnouncements(answer: event.next.serverRunning));
       }
+
+      // lotus-share: settings changed while the server was stopped (alias, port, networks...) apply once it runs again;
+      // without this the device kept announcing its old name and port until the application was started again.
+      // Without a running discovery the last start may have failed on a setting that is corrected now: try again.
+      if (event.next.serverRunning && !event.prev.serverRunning && (_discovery == null || _outdated)) {
+        restartListener();
+      }
     });
 
     while (!_stopped) {
       final syncState = _ref.read(syncProvider);
+      _startedWith = syncState;
 
       final RsDiscovery discovery;
       try {
@@ -97,6 +109,9 @@ class DiscoveryService {
         if (_stopped) {
           break;
         }
+        if (_outdated) {
+          continue;
+        }
         // Wait for the next restart request instead of hot-looping
         _retryCompleter = Completer();
         await _retryCompleter.future;
@@ -116,6 +131,12 @@ class DiscoveryService {
         // Stopped while starting: nobody else knows about this instance yet.
         await discovery.stop();
         break;
+      }
+
+      if (_outdated) {
+        // lotus-share: the settings changed while starting, too early for [restartListener] to stop this instance.
+        await discovery.stop();
+        continue;
       }
 
       _discovery = discovery;
@@ -164,6 +185,13 @@ class DiscoveryService {
       _ready.complete();
     }
     await _discovery?.stop();
+  }
+
+  /// lotus-share: the server runs with other settings than the discovery was last started with.
+  bool get _outdated {
+    final startedWith = _startedWith;
+    final current = _ref.read(syncProvider);
+    return startedWith != null && current.serverRunning && !_sameDiscoveryConfig(startedWith, current);
   }
 
   void _clearDiscovery() {
@@ -293,3 +321,15 @@ class DiscoveryService {
     await discovery.addDevice(device: device.toRsDiscoveredDevice(ip));
   }
 }
+
+bool _sameDiscoveryConfig(SyncState a, SyncState b) =>
+    a.alias == b.alias &&
+    a.port == b.port &&
+    a.protocol == b.protocol &&
+    a.multicastGroup == b.multicastGroup &&
+    a.discoveryTimeout == b.discoveryTimeout &&
+    a.deviceInfo.deviceModel == b.deviceInfo.deviceModel &&
+    a.deviceInfo.deviceType == b.deviceInfo.deviceType &&
+    a.securityContext.certificateHash == b.securityContext.certificateHash &&
+    listEquals(a.networkWhitelist, b.networkWhitelist) &&
+    listEquals(a.networkBlacklist, b.networkBlacklist);
