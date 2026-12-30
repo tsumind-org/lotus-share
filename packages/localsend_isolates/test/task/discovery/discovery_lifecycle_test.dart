@@ -152,6 +152,49 @@ void main() {
     await service.stopListener();
   });
 
+  test('dừng máy chủ, đổi loại máy, bắt đầu lại ⇒ quảng bá loại máy mới', () async {
+    await stopThenStart(
+      (s) => s.copyWith(
+        deviceInfo: DeviceInfoResult(deviceType: DeviceType.server, deviceModel: 'X', androidSdkInt: null),
+      ),
+    );
+    expect(_api.started.last.args[#deviceModel], 'X');
+    await service.stopListener();
+  });
+
+  test('cấu hình sai làm khởi động lỗi, sửa đúng rồi bắt đầu lại ⇒ khám phá chạy lại', () async {
+    await stopThenStart((s) => s);
+    sync((s) => s.copyWith(serverRunning: false));
+    _api.failStart = true;
+    sync((s) => s.copyWith(multicastGroup: 'sai', serverRunning: true));
+    await pumpEventQueue();
+    expect(_api.started, hasLength(1));
+    _api.failStart = false;
+    sync((s) => s.copyWith(serverRunning: false));
+    sync((s) => s.copyWith(multicastGroup: '224.0.0.169', serverRunning: true));
+    await pumpEventQueue();
+    expect(_api.started, hasLength(2));
+    expect(_api.started.last.args[#group], '224.0.0.169');
+    expect(_api.started.last.stopped, isFalse);
+    await service.stopListener();
+  });
+
+  test('đổi cấu hình trong lúc khám phá đang khởi động ⇒ khởi động lại với cấu hình mới', () async {
+    final gate = _api.startGate = Completer<void>();
+    unawaited(service.startListener().drain<void>());
+    await pumpEventQueue();
+    sync((s) => s.copyWith(serverRunning: false));
+    sync((s) => s.copyWith(alias: 'tên mới', serverRunning: true));
+    gate.complete();
+    await pumpEventQueue();
+    expect(_api.started, hasLength(2));
+    expect(_api.started.first.stopped, isTrue);
+    expect(_api.started.first.calls, isEmpty);
+    expect(_api.started.last.args[#alias], 'tên mới');
+    expect(_api.started.last.stopped, isFalse);
+    await service.stopListener();
+  });
+
   test('dừng rồi bắt đầu lại mà không đổi gì ⇒ giữ nguyên bản đang chạy', () async {
     await stopThenStart((s) => s);
     expect(_api.started, hasLength(1));

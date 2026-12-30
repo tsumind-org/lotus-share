@@ -76,16 +76,15 @@ class DiscoveryService {
 
       // lotus-share: settings changed while the server was stopped (alias, port, networks...) apply once it runs again;
       // without this the device kept announcing its old name and port until the application was started again.
-      final startedWith = _startedWith;
-      if (_discovery != null && startedWith != null && event.next.serverRunning && !event.prev.serverRunning) {
-        if (!_sameDiscoveryConfig(startedWith, event.next)) {
-          restartListener();
-        }
+      // Without a running discovery the last start may have failed on a setting that is corrected now: try again.
+      if (event.next.serverRunning && !event.prev.serverRunning && (_discovery == null || _outdated)) {
+        restartListener();
       }
     });
 
     while (!_stopped) {
       final syncState = _ref.read(syncProvider);
+      _startedWith = syncState;
 
       final RsDiscovery discovery;
       try {
@@ -110,6 +109,9 @@ class DiscoveryService {
         if (_stopped) {
           break;
         }
+        if (_outdated) {
+          continue;
+        }
         // Wait for the next restart request instead of hot-looping
         _retryCompleter = Completer();
         await _retryCompleter.future;
@@ -131,8 +133,13 @@ class DiscoveryService {
         break;
       }
 
+      if (_outdated) {
+        // lotus-share: the settings changed while starting, too early for [restartListener] to stop this instance.
+        await discovery.stop();
+        continue;
+      }
+
       _discovery = discovery;
-      _startedWith = syncState;
       _ready.complete();
 
       // Tell everyone in the network that I am online.
@@ -178,6 +185,13 @@ class DiscoveryService {
       _ready.complete();
     }
     await _discovery?.stop();
+  }
+
+  /// lotus-share: the server runs with other settings than the discovery was last started with.
+  bool get _outdated {
+    final startedWith = _startedWith;
+    final current = _ref.read(syncProvider);
+    return startedWith != null && current.serverRunning && !_sameDiscoveryConfig(startedWith, current);
   }
 
   void _clearDiscovery() {
@@ -314,5 +328,8 @@ bool _sameDiscoveryConfig(SyncState a, SyncState b) =>
     a.protocol == b.protocol &&
     a.multicastGroup == b.multicastGroup &&
     a.discoveryTimeout == b.discoveryTimeout &&
+    a.deviceInfo.deviceModel == b.deviceInfo.deviceModel &&
+    a.deviceInfo.deviceType == b.deviceInfo.deviceType &&
+    a.securityContext.certificateHash == b.securityContext.certificateHash &&
     listEquals(a.networkWhitelist, b.networkWhitelist) &&
     listEquals(a.networkBlacklist, b.networkBlacklist);
