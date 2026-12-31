@@ -123,6 +123,17 @@ class GopGoi(unittest.TestCase):
         for d in json.loads((ROOT / "data/updater/dich.json").read_text(encoding="utf-8"))["dich"]:
             self.assertIn(d["asset"], names)
 
+    def test_nhan_mo_ta_cua_moi_dich(self) -> None:
+        """Mọi đích ở `data/updater/dich.json` (kể cả `cli-*`) sinh mô tả mà bước gom nhận."""
+        for d in json.loads((ROOT / "data/updater/dich.json").read_text(encoding="utf-8"))["dich"]:
+            asset = d["asset"].replace("{v}", V)
+            pkg = next(self.src.glob(f"*/{asset}"))
+            data = pkg.read_bytes()
+            name = f"lotus-share_{V}_update-{d['platform']}-{d['arch']}.json"
+            self.put(g.MO_TA, name, json.dumps({"asset": asset, "size": len(data), "sha256": hashlib.sha256(data).hexdigest()}).encode())
+            self.put(g.MO_TA, f"{name}.sig")
+        self.run_it(g.MO_TA)
+
     def test_mau_tai_luon_khop_nhieu_artifact(self) -> None:
         """`download-artifact` khớp đúng một artifact thì bỏ thư mục mang tên artifact, `gop_goi` coi tệp là artifact lạ."""
         text = (ROOT / ".github/workflows/release-lotus.yml").read_text(encoding="utf-8")

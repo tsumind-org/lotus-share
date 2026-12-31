@@ -60,7 +60,7 @@ def check_names(artifact: Path, version: str) -> None:
             raise Loi(f"artifact {artifact.name}: {p.name} không phải tệp thường")
         got.add(p.name)
     if artifact.name == MO_TA:
-        pattern = re.compile(rf"{PRODUCT}_{re.escape(version)}_update-[a-z0-9]+-[a-z0-9]+\.json")
+        pattern = re.compile(rf"{PRODUCT}_{re.escape(version)}_update-(?:cli-)?[a-z0-9]+-[a-z0-9]+\.json")
         descriptors = {n for n in got if pattern.fullmatch(n)}
         want = descriptors | {f"{n}.sig" for n in descriptors}
         if not descriptors:
