@@ -559,16 +559,12 @@ jobs:
           path: dist/*
           if-no-files-found: error
       # Từ đây chỉ thẻ chính thức `v<ver>`: thẻ beta/rc không ký mô tả gói (cùng `version` mà khác SHA với bản chính thức).
+      # MỘT bước, mẫu luôn khớp nhiều artifact: khớp đúng một thì action giải nén thẳng vào `path`, không tạo thư mục mang tên artifact.
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         if: ${{ needs.prepare.outputs.tag == format('v{0}', needs.prepare.outputs.version) }}
         with:
           path: goi
-          pattern: windows*
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        if: ${{ needs.prepare.outputs.tag == format('v{0}', needs.prepare.outputs.version) }}
-        with:
-          path: goi
-          pattern: cli-*
+          pattern: '{windows,windows-arm64,cli-*}'
       - name: Gom gói (mỗi artifact chỉ mang đúng tên tệp của nó), kiểm lại APK
         if: ${{ needs.prepare.outputs.tag == format('v{0}', needs.prepare.outputs.version) }}
         run: |

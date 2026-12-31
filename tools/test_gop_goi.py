@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import contextlib
+import fnmatch
 import hashlib
 import io
 import json
@@ -121,6 +122,28 @@ class GopGoi(unittest.TestCase):
         names = {n for v in g.GOI.values() for n in v}
         for d in json.loads((ROOT / "data/updater/dich.json").read_text(encoding="utf-8"))["dich"]:
             self.assertIn(d["asset"], names)
+
+    def test_nhan_mo_ta_cua_moi_dich(self) -> None:
+        """Mọi đích ở `data/updater/dich.json` (kể cả `cli-*`) sinh mô tả mà bước gom nhận."""
+        for d in json.loads((ROOT / "data/updater/dich.json").read_text(encoding="utf-8"))["dich"]:
+            asset = d["asset"].replace("{v}", V)
+            pkg = next(self.src.glob(f"*/{asset}"))
+            data = pkg.read_bytes()
+            name = f"lotus-share_{V}_update-{d['platform']}-{d['arch']}.json"
+            self.put(g.MO_TA, name, json.dumps({"asset": asset, "size": len(data), "sha256": hashlib.sha256(data).hexdigest()}).encode())
+            self.put(g.MO_TA, f"{name}.sig")
+        self.run_it(g.MO_TA)
+
+    def test_mau_tai_luon_khop_nhieu_artifact(self) -> None:
+        """`download-artifact` khớp đúng một artifact thì bỏ thư mục mang tên artifact, `gop_goi` coi tệp là artifact lạ."""
+        text = (ROOT / ".github/workflows/release-lotus.yml").read_text(encoding="utf-8")
+        patterns = re.findall(r"^ +pattern: *(.+)$", text, re.M)
+        self.assertTrue(patterns)
+        always = [n for n in g.GOI if n not in ("windows-arm64", "linux-arm64", "cli-windows-11-arm")]
+        for p in patterns:
+            globs = p.strip("'\"").strip("{}").split(",")
+            hit = [n for n in always if any(fnmatch.fnmatchcase(n, x) for x in globs)]
+            self.assertGreater(len(hit), 1, f"mẫu {p} chỉ khớp {hit}")
 
 
 if __name__ == "__main__":

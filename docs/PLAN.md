@@ -116,7 +116,7 @@ Nghiệm thu: website build + a11y + theme 0 lỗi; `check-hosts.sh lotus` đạ
       bản cũ, gói giả trùng tên ký khoá lạ, chưa cho phép nguồn cài, cập nhật thường cùng tên gói. Sửa một lỗi: Thử lại đưa màn cài cũ của Android lên
       (#253). Thấp, để sau: hỏi lại khi bấm Gỡ bản cũ mà chưa xuất dữ liệu
 - [ ] Android B - đổi `applicationId` `com.tsumind.lotusshare` (khoá ký MỚI, ADR-0008). Đã gộp 31/12/2026 (#254); đã thử nâng từ 26.12.2701 trên máy ảo Android 14 + 16
-      (STATE) và viết ghi chú phát hành; còn: phát hành 26.12.3101. Đã đổi: `ANDROID_CERT_SHA256`;
+      (STATE) và viết ghi chú phát hành; còn: phát hành 26.12.3102. Đã đổi: `ANDROID_CERT_SHA256`;
       `PACKAGE` + `KEY_ALIAS` ở `tools/ky_apk.py` và alias bước ký thử (`lotus-share`); giữ `tools/day-khoa-ky-android.sh` của #255; `dinh_danh_cai_dat_test.dart`;
       chú thích ở `UpdateInstaller.kt`, `app-integrity.json`; `/tai-ve/` (hai vân tay, tên gói, dặn xuất dữ liệu); `PHAT-HANH.md`, `ARCHITECTURE.md`, ADR-0004 mục 2.6;
       app mới thấy gói cũ ⇒ nhắc một lần nhập Sao lưu + gỡ bản cũ; ghi chú phát hành + trang Tải về dặn máy chưa qua bản cầu nối xuất dữ liệu trước
