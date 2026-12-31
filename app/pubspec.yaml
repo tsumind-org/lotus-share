@@ -4,7 +4,7 @@ homepage: https://lotus.tsumind.com/
 publish_to: "none"
 resolution: workspace
 
-version: 26.12.3101+26123101
+version: 26.12.3102+26123102
 
 environment:
   flutter: ^3.47.0

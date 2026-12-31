@@ -1,6 +1,6 @@
 # Nhật ký thay đổi - Lotus Share
 
-## 26.12.3101 - 31/12/2026
+## 26.12.3102 - 31/12/2026
 
 - **Android: ứng dụng mới, cài cạnh ứng dụng cũ**. Android không tự chuyển dữ liệu giữa hai ứng dụng.
   - Đang dùng 26.12.2701: làm theo hướng dẫn hiện trong ứng dụng, gồm xuất dữ liệu, cài bản mới, mở bản mới rồi gỡ bản cũ.
