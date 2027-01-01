@@ -302,7 +302,7 @@
   "aboutPage": {
     "title": "Thông tin về Lotus Share",
     "description": [
-      "Lotus Share là ứng dụng miễn phí, mã nguồn mở giúp bạn chia sẻ tập tin và tin nhắn một cách an toàn với các thiết bị ở gần qua mạng nội bộ, không cần kết nối Internet.",
+      "Lotus Share là ứng dụng giúp bạn chia sẻ tập tin và tin nhắn một cách an toàn với các thiết bị ở gần qua mạng nội bộ, không cần kết nối Internet.",
       "Ứng dụng có cho cả máy tính và điện thoại. Mọi tùy chọn tải về có ở trang chủ chính thức."
     ],
     "author": "Tác giả",
@@ -656,7 +656,7 @@
       "export": "Xuất dữ liệu"
     },
     "backup": {
-      "title": "Sao lưu ra tệp (miễn phí)",
+      "title": "Sao lưu ra tệp",
       "description": "Lưu thiết bị yêu thích và các cài đặt không gắn với máy này vào một tệp JSON do bạn tự giữ, hoặc khôi phục từ tệp đó. Tên thiết bị, khóa, mã PIN, thư mục lưu và lịch sử nhận không bao giờ có trong tệp. Không có gì được gửi lên internet.",
       "export": "Xuất ra tệp",
       "import": "Nhập từ tệp",

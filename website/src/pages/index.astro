@@ -21,7 +21,7 @@ const tinhNang: { t: string; d: string; co?: 'lon' | 'rong' | 'ngang'; nen?: str
   { t: 'Thiết bị yêu thích', d: 'Lưu máy hay dùng để gửi nhanh; chế độ Lưu nhanh chỉ tự nhận từ máy yêu thích.' },
   { t: 'Dòng lệnh', d: 'Công cụ dòng lệnh cho máy chủ không giao diện và script tự động hóa, dùng chung lõi giao thức.' },
   { t: 'Tiếng Việt mặc định', co: 'rong', d: 'Giao diện tiếng Việt đầy đủ ngay lần mở đầu, tên thiết bị ngẫu nhiên kiểu "Xoài Thông Minh".' },
-  { t: 'Miễn phí, không quảng cáo', co: 'ngang', d: 'Mã nguồn mở theo giấy phép Apache 2.0, không theo dõi, không thu thập dữ liệu.' },
+  { t: 'Không theo dõi', co: 'ngang', d: 'Không theo dõi, không thu thập dữ liệu. Phát hành theo giấy phép Apache 2.0.' },
 ];
 const baoMat = [
   { t: 'Dữ liệu không rời mạng nội bộ', d: 'Không máy chủ trung gian, không đám mây. Tính năng cần máy chủ ngoài (WebRTC) đang tắt trong mã nguồn.' },
@@ -43,8 +43,7 @@ const hoiDap: { h: string; d: string }[] = [
   { h: 'Hai máy không thấy nhau thì làm sao?', d: 'Kiểm tra hai máy cùng mạng, tường lửa cho phép Lotus Share (cổng 53420), và mạng không bật cách ly thiết bị (thường gặp ở Wi-Fi khách). Vẫn không thấy thì nhập địa chỉ IP của máy kia. Chi tiết ở trang Tải về, mục Không thấy thiết bị.' },
   { h: 'Gửi được cho máy chưa cài ứng dụng không?', d: 'Được. Bật Chia sẻ qua liên kết, máy kia mở liên kết trong trình duyệt (cùng mạng) để tải về; có thể đặt mã PIN.' },
   { h: 'Có giới hạn dung lượng không?', d: 'Không giới hạn dung lượng hay số tệp. Tốc độ phụ thuộc mạng Wi-Fi hoặc LAN của bạn.' },
-  { h: 'Lotus Share có thu thập dữ liệu không?', d: 'Không. Không tài khoản, không thống kê sử dụng, không quảng cáo. Danh sách đủ các kết nối mạng ở trang Quyền riêng tư.' },
-  { h: 'Có mất phí không?', d: 'Không. Lotus Share miễn phí, mã nguồn mở theo giấy phép Apache 2.0, không bản trả phí.' },
+  { h: 'Lotus Share có thu thập dữ liệu không?', d: 'Không. Không tài khoản, không thống kê sử dụng. Danh sách đủ các kết nối mạng ở trang Quyền riêng tư.' },
 ];
 // JSON-LD SoftwareApplication (PRODUCT_POLICY 5.1 điểm 5, CERTIFICATION 2.2): <script type="application/ld+json"> là dữ liệu,
 // trình duyệt không chạy nên CSP script-src 'self' không chặn; check-dist.mjs chỉ cho phép đúng loại này ngoài /theme.js.
@@ -58,8 +57,6 @@ const jsonLd = {
   operatingSystem: 'Windows 10, Windows 11, Android 7.0+, Linux',
   inLanguage: 'vi',
   license: 'https://www.apache.org/licenses/LICENSE-2.0',
-  isAccessibleForFree: true,
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
   downloadUrl: `${SITE}/download/`,
   ...(ban ? { softwareVersion: ban.phienBan } : {}),
   image: `${SITE}/og-image.png`,
@@ -80,7 +77,7 @@ const jsonLd = {
           <NutTai />
           <a class="nut nut--phu" href="/docs/">Xem hướng dẫn</a>
         </div>
-        <p class="mo-dau__ghi-chu">Windows · Android · Linux · miễn phí · giấy phép Apache 2.0</p>
+        <p class="mo-dau__ghi-chu">Windows · Android · Linux · giấy phép Apache 2.0</p>
         <p class="mo-dau__ghi-chu khi-may khi-may--iphone">Chưa có bản cho iPhone, iPad.</p>
         <p class="mo-dau__ghi-chu khi-may khi-may--mac">Chưa có bản cho máy Mac.</p>
       </div>
@@ -174,8 +171,8 @@ const jsonLd = {
 
   <section class="muc" aria-labelledby="nguon-goc">
     <div class="khung">
-      <h2 id="nguon-goc">Mã nguồn mở</h2>
-      <p class="muc__dan">Lotus Share là phần mềm mã nguồn mở theo giấy phép Apache 2.0. Mọi bản phát hành được build tự động từ mã nguồn, ký SHA256SUMS bằng Sigstore và kèm chứng thực nguồn gốc SLSA.</p>
+      <h2 id="nguon-goc">Giấy phép và nguồn gốc</h2>
+      <p class="muc__dan">Lotus Share phát hành theo giấy phép Apache 2.0. Mọi bản phát hành được build tự động từ mã nguồn, ký SHA256SUMS bằng Sigstore và kèm chứng thực nguồn gốc SLSA.</p>
       <div class="mo-dau__nut">
         <a class="nut nut--phu" href="/license/">Bản quyền</a>
       </div>

@@ -1,5 +1,5 @@
 name: localsend_app
-description: An open source cross-platform alternative to AirDrop
+description: Share files and messages between devices on the same local network
 homepage: https://lotus.tsumind.com/
 publish_to: "none"
 resolution: workspace

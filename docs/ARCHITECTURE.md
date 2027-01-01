@@ -96,7 +96,7 @@ Ba loại thư mục thật theo mã hiện tại (chương trình thay được
   `CanhSen.astro`) phía sau. Không chuyển động; JavaScript chỉ đổi nhãn nút tải theo thiết bị.
 - **Thứ tự khối trang chủ**: hero → "Ba bước là xong" (dải 3 bước đánh số ngang) → Tính năng (lưới bento) → Nền tảng (dải
   trạng thái 5 cột ngăn hairline + lệnh Scoop có nút Chép) → Riêng tư và an toàn → Câu hỏi thường gặp (`<details>` gốc, không
-  JS) → Mã nguồn mở → chân trang (khối "Thuộc hệ sinh thái TsuMIND", pháp lý).
+  JS) → Giấy phép và nguồn gốc → chân trang (khối "Thuộc hệ sinh thái TsuMIND", pháp lý).
 - **Điểm nhấn riêng**: dải "Ba bước" (sản phẩm dùng ngay, không tài khoản); tên thiết bị tiếng Việt ("Sen Hồng Nhanh
   Nhẹn") trong ảnh chụp; trang `/download/` hiện một nút tải đúng thiết bị
   đang mở (nhận diện ở `website/public/theme.js`, chỉ trong trình duyệt; kiểm bằng `npm run check:thiet-bi`), bảng SHA-256 và lệnh cài nằm trong mục đóng sẵn; tiêu đề Quicksand + bo góc tròn

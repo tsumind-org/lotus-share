@@ -519,7 +519,7 @@ class _Translations$aboutPage$uz extends Translations$aboutPage$en {
   String get title => 'Lotus Share haqida';
   @override
   List<String> get description => [
-    'Lotus Share - bu bepul, ochiq manbali ilova boʻlib, u internet ulanishisiz mahalliy tarmoq orqali yaqin atrofdagi qurilmalar bilan fayllar va xabarlarni xavfsiz ulashish imkonini beradi.',
+    'Lotus Share - bu ilova boʻlib, u internet ulanishisiz mahalliy tarmoq orqali yaqin atrofdagi qurilmalar bilan fayllar va xabarlarni xavfsiz ulashish imkonini beradi.',
     'Ushbu ilova Android, iOS, macOS, Windows va Linuxda mavjud. Barcha yuklab olish variantlarini rasmiy sahifada topishingiz mumkin.',
   ];
   @override

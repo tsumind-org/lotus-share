@@ -1,4 +1,4 @@
-// lotus-share: "Sao lưu ra tệp (miễn phí)" - ADR-0001 mục 2. Mọi thứ ở cục bộ, không gửi gì lên mạng.
+// lotus-share: "Sao lưu ra tệp" - ADR-0001 mục 2. Mọi thứ ở cục bộ, không gửi gì lên mạng.
 import 'dart:convert';
 import 'dart:io';
 

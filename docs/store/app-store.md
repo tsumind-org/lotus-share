@@ -33,11 +33,11 @@ Lotus Share gửi tệp và tin nhắn giữa các thiết bị trong cùng mạ
 - Tự tìm thấy thiết bị ở gần; có thể nhập địa chỉ IP khi mạng chặn tìm kiếm.
 - Kết nối giữa hai thiết bị được mã hóa; có thể đặt mã PIN cho người gửi.
 - Giao diện sáng hoặc tối theo máy.
-- Không quảng cáo, không theo dõi, không thu thập dữ liệu.
+- Không theo dõi, không thu thập dữ liệu.
 
 Hai thiết bị phải ở cùng mạng Wi-Fi và cùng mở Lotus Share.
 
-Lotus Share là phần mềm mã nguồn mở (Apache 2.0) của TsuMIND.
+Lotus Share là phần mềm của TsuMIND, giấy phép Apache 2.0.
 ```
 
 **Từ khóa (tối đa 100, phẩy không cách):** `gửi tệp,chia sẻ tệp,wifi,lan,truyền ảnh,chuyển ảnh,gửi video,không internet,máy tính,nội bộ`
@@ -101,7 +101,7 @@ giới hạn, không nội dung do người dùng tạo công khai - tệp chỉ
 
 - Đăng nhập: không cần tài khoản.
 - Ghi chú (en): `Lotus Share transfers files directly between devices on the same local network. To test, install Lotus
-  Share on a second device (free on Windows/Linux/Android at https://lotus.tsumind.com/download/), connect both to
+  Share on a second device (available for Windows/Linux/Android at https://lotus.tsumind.com/download/), connect both to
   the same Wi-Fi, open the app on both: devices appear automatically (multicast networking entitlement granted for
   com.tsudev.lotusshare). If discovery is blocked on your network, add the other device manually by its IP address (shown on its Receive tab).`
 - Liên hệ: 👤 điền họ tên, số điện thoại, email lúc nộp (không ghi vào repo công khai).

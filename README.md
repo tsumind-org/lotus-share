@@ -12,7 +12,7 @@ account, no relay server. On first launch it follows the system language and lig
 languages are included.
 
 A product of [TsuMIND](https://tsumind.com), independent since 2.0 (own protocol, configuration and identifiers). It is
-built on Apache-2.0 open-source code; the original copyright notices are kept in [LICENSE](LICENSE) and [NOTICE](NOTICE).
+built on Apache-2.0 licensed code; the original copyright notices are kept in [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 - Website: <https://lotus.tsumind.com>
 - Downloads: <https://lotus.tsumind.com/download/> or [GitHub Releases](https://github.com/tsumind-org/lotus-share/releases/latest)

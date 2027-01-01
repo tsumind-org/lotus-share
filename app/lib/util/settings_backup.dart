@@ -8,7 +8,7 @@ import 'package:localsend_app/model/persistence/color_mode.dart';
 import 'package:localsend_app/model/persistence/favorite_device.dart';
 import 'package:localsend_app/model/send_mode.dart';
 
-// lotus-share: "Sao lưu ra tệp (miễn phí)" - ADR-0001 mục 2 (PRODUCT_POLICY 7.1 N2: quyền mang dữ liệu đi).
+// lotus-share: "Sao lưu ra tệp" - ADR-0001 mục 2 (PRODUCT_POLICY 7.1 N2: quyền mang dữ liệu đi).
 // Chỉ gồm thiết bị yêu thích + cài đặt KHÔNG gắn máy. Không bao giờ có: khóa riêng/chứng thư TLS, mã PIN nhận, lịch sử
 // nhận, bí danh thiết bị, cổng, thư mục lưu, danh sách mạng, kiểu thiết bị, vị trí cửa sổ; cũng KHÔNG có "lưu nhanh"
 // (tự nhận tệp): tệp do người khác soạn có thể thêm vân tay lạ vào yêu thích rồi bật tự nhận từ yêu thích.

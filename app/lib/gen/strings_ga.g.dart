@@ -462,7 +462,7 @@ class _Translations$aboutPage$ga extends Translations$aboutPage$en {
   String get title => 'Maidir le Lotus Share';
   @override
   List<String> get description => [
-    'Is aip foinse oscailte saor in aisce é Lotus Share a ligeann duit comhaid agus teachtaireachtaí a roinnt go slán le gléasanna in aice láimhe thar do líonra áitiúil gan nasc idirlín a bheith ag teastáil.',
+    'Is aip é Lotus Share a ligeann duit comhaid agus teachtaireachtaí a roinnt go slán le gléasanna in aice láimhe thar do líonra áitiúil gan nasc idirlín a bheith ag teastáil.',
     'Tá an aip seo ar fáil ar Android, iOS, macOS, Windows agus Linux. Is féidir leat na roghanna íoslódála go léir a fháil ar an leathanach baile oifigiúil.',
   ];
   @override

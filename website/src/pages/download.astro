@@ -69,7 +69,7 @@ const qrVe = qr.data.flatMap((hang, y) => hang.map((den, x) => (den ? `M${x} ${y
                 <h2 id={`ten-${k.may}`}>Lotus Share cho {k.ten}</h2>
                 <p>{k.hop}.</p>
                 <a class="nut nut--chinh nut--to" href={k.goi.url}>Tải cho {k.ten}</a>
-                <p class="may__so">Phiên bản {ban.phienBan} · {mb(k.goi.kichThuoc)} · miễn phí</p>
+                <p class="may__so">Phiên bản {ban.phienBan} · {mb(k.goi.kichThuoc)}</p>
                 <ol class="may__buoc">{k.buoc.map((b) => <li set:html={b} />)}</ol>
                 {k.may === 'android' && androidNhe && <p class="may__so">Muốn tải nhẹ hơn? Điện thoại mua trong vài năm gần đây thường dùng được <a href={androidNhe.url}>bản {mb(androidNhe.kichThuoc)}</a>. Không cài được thì quay lại nút trên.</p>}
               </section>
