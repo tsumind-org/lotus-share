@@ -519,7 +519,7 @@ class _Translations$aboutPage$id extends Translations$aboutPage$en {
   String get title => 'Tentang Lotus Share';
   @override
   List<String> get description => [
-    'Lotus Share adalah aplikasi gratis dan bersumber terbuka yang memungkinkan Anda untuk membagikan berkas dan pesan secara aman dengan perangkat lain yang terhubung pada jaringan lokal tanpa memerlukan koneksi internet atau paket data.',
+    'Lotus Share adalah aplikasi yang memungkinkan Anda untuk membagikan berkas dan pesan secara aman dengan perangkat lain yang terhubung pada jaringan lokal tanpa memerlukan koneksi internet atau paket data.',
     'Aplikasi ini tersedia untuk platform Android, iOS, macOS, Windows, dan Linux. Semua pilihan pengunduhan dapat ditemukan di laman situs resmi kami.',
   ];
   @override

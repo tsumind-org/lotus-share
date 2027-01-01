@@ -600,7 +600,7 @@ class Translations$aboutPage$en {
   String get title => 'About Lotus Share';
 
   List<String> get description => [
-    'Lotus Share is a free, open-source app that allows you to securely share files and messages with nearby devices over your local network without needing an internet connection.',
+    'Lotus Share is an app that allows you to securely share files and messages with nearby devices over your local network without needing an internet connection.',
     'This app is available for computers and phones. You can find all download options on the official homepage.',
   ];
 
@@ -2093,8 +2093,8 @@ class Translations$lotus$backup$en {
 
   // Translations
 
-  /// en: 'Back up to a file (free)'
-  String get title => 'Back up to a file (free)';
+  /// en: 'Back up to a file'
+  String get title => 'Back up to a file';
 
   /// en: 'Save your favorite devices and settings that are not tied to this device to a JSON file you keep yourself, or restore them from such a file. Device names, keys, PIN, folders and receive history are never included. Nothing is sent to the internet.'
   String get description =>

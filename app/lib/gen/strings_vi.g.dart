@@ -523,7 +523,7 @@ class _Translations$aboutPage$vi extends Translations$aboutPage$en {
   String get title => 'Thông tin về Lotus Share';
   @override
   List<String> get description => [
-    'Lotus Share là ứng dụng miễn phí, mã nguồn mở giúp bạn chia sẻ tập tin và tin nhắn một cách an toàn với các thiết bị ở gần qua mạng nội bộ, không cần kết nối Internet.',
+    'Lotus Share là ứng dụng giúp bạn chia sẻ tập tin và tin nhắn một cách an toàn với các thiết bị ở gần qua mạng nội bộ, không cần kết nối Internet.',
     'Ứng dụng có cho cả máy tính và điện thoại. Mọi tùy chọn tải về có ở trang chủ chính thức.',
   ];
   @override
@@ -1794,7 +1794,7 @@ class _Translations$lotus$backup$vi extends Translations$lotus$backup$en {
 
   // Translations
   @override
-  String get title => 'Sao lưu ra tệp (miễn phí)';
+  String get title => 'Sao lưu ra tệp';
   @override
   String get description =>
       'Lưu thiết bị yêu thích và các cài đặt không gắn với máy này vào một tệp JSON do bạn tự giữ, hoặc khôi phục từ tệp đó. Tên thiết bị, khóa, mã PIN, thư mục lưu và lịch sử nhận không bao giờ có trong tệp. Không có gì được gửi lên internet.';
