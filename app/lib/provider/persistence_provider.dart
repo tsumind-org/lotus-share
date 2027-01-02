@@ -167,10 +167,12 @@ class PersistenceService {
     }
 
     // Locale configuration upon persistence initialisation to prevent unlocalised Alias generation
-    // lotus-share: chưa chọn hoặc chọn "theo hệ thống" => ngôn ngữ hệ thống (PRODUCT_POLICY mục 1); ngôn ngữ hệ
-    // thống chưa có bản dịch => tiếng Anh (base_locale của slang).
+    // lotus-share: chưa chọn => tiếng Việt, không dò ngôn ngữ hệ thống (PRODUCT_POLICY mục 1); chỉ khi người dùng
+    // chủ động chọn "Theo hệ thống" mới dùng ngôn ngữ hệ thống (chưa có bản dịch => tiếng Anh, base_locale của slang).
     final persistedLocale = prefs.getString(_localeKey);
-    if (persistedLocale == null || persistedLocale == _localeSystemValue) {
+    if (persistedLocale == null) {
+      await LocaleSettings.setLocale(AppLocale.vi);
+    } else if (persistedLocale == _localeSystemValue) {
       await LocaleSettings.useDeviceLocale();
     } else {
       await LocaleSettings.setLocaleRaw(persistedLocale);
@@ -376,8 +378,12 @@ class PersistenceService {
 
   AppLocale? getLocale() {
     final value = _prefs.getString(_localeKey);
-    if (value == null || value == _localeSystemValue) {
-      // lotus-share: chưa chọn = theo hệ thống.
+    if (value == null) {
+      // lotus-share: chưa chọn = tiếng Việt (không dò ngôn ngữ hệ thống).
+      return AppLocale.vi;
+    }
+    if (value == _localeSystemValue) {
+      // lotus-share: người dùng chủ động chọn "Theo hệ thống".
       return null;
     }
     return AppLocale.values.firstWhereOrNull((locale) => locale.languageTag == value);

@@ -25,10 +25,10 @@ void main() {
   });
 
   group('người dùng mới', () {
-    test('chưa lưu lựa chọn => ngôn ngữ và giao diện theo hệ thống', () async {
+    test('chưa lưu lựa chọn => tiếng Việt (không dò hệ thống), giao diện theo hệ thống', () async {
       SharedPreferences.setMockInitialValues({});
       final service = PersistenceService.forTest(await SharedPreferences.getInstance(), isFirstAppStart: true);
-      expect(service.getLocale(), isNull, reason: 'null = theo hệ thống');
+      expect(service.getLocale(), AppLocale.vi, reason: 'chưa chọn = tiếng Việt, dù hệ thống là ngôn ngữ khác');
       expect(service.getTheme(), ThemeMode.system);
     });
 
@@ -43,7 +43,7 @@ void main() {
       SharedPreferences.setMockInitialValues({'ls_locale': 'vi'});
       final service = PersistenceService.forTest(await SharedPreferences.getInstance());
       await service.setLocale(null);
-      expect(service.getLocale(), isNull);
+      expect(service.getLocale(), isNull, reason: 'null = người dùng chọn theo hệ thống');
     });
   });
 
@@ -55,7 +55,7 @@ void main() {
       // Zulu chưa có bản dịch => tiếng Anh.
       (const Locale('zu', 'ZA'), AppLocale.en),
     ]) {
-      testWidgets('hệ thống $system => ${expected.languageTag}', (tester) async {
+      testWidgets('người dùng chọn "Theo hệ thống", hệ thống $system => ${expected.languageTag}', (tester) async {
         tester.platformDispatcher.localeTestValue = system;
         tester.platformDispatcher.localesTestValue = [system];
         addTearDown(tester.platformDispatcher.clearLocaleTestValue);
