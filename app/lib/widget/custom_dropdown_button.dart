@@ -25,6 +25,8 @@ class CustomDropdownButton<T> extends StatelessWidget {
       child: DropdownButton<T>(
         value: value,
         isExpanded: expanded,
+        elevation: 0, // lotus-share: kiểu phẳng (ADR-0074); nền đậm hơn một bậc tách danh sách khỏi trang
+        dropdownColor: Theme.of(context).colorScheme.surfaceContainerHighest,
         padding: const EdgeInsets.symmetric(horizontal: 12),
         underline: Container(),
         borderRadius: Theme.of(context).inputDecorationTheme.borderRadius,
