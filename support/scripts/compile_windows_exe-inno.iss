@@ -48,6 +48,13 @@ OutputDir={#ResultDir}
 OutputBaseFilename=lotus-share-setup
 SetupIconFile={#PayloadDir}\logo.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
+; lotus-share: tên mục gỡ cài đặt chỉ là "Lotus Share" (mặc định Inno thêm " phiên bản x"; phiên bản vẫn ở DisplayVersion).
+UninstallDisplayName={#MyAppName}
+; Bỏ trang "Sẵn sàng cài đặt": các lựa chọn đã nằm ở trang Tác vụ.
+DisableReadyPage=yes
+; Ảnh trình thuật sĩ từ logo Lotus Share (nền trắng, không cắt/méo), sinh bằng support/scripts/sinh-anh-bo-cai.py; nhiều cỡ cho màn HiDPI.
+WizardImageFile=..\brand\lotus-share\bo-cai\wizard-large-164x314.bmp,..\brand\lotus-share\bo-cai\wizard-large-202x386.bmp,..\brand\lotus-share\bo-cai\wizard-large-269x515.bmp,..\brand\lotus-share\bo-cai\wizard-large-336x643.bmp,..\brand\lotus-share\bo-cai\wizard-large-430x824.bmp
+WizardSmallImageFile=..\brand\lotus-share\bo-cai\wizard-small-58x58.bmp,..\brand\lotus-share\bo-cai\wizard-small-77x77.bmp,..\brand\lotus-share\bo-cai\wizard-small-97x97.bmp,..\brand\lotus-share\bo-cai\wizard-small-124x124.bmp
 Compression=lzma
 SolidCompression=yes
 WizardStyle=modern
