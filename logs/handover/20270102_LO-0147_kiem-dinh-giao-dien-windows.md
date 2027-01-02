@@ -54,6 +54,7 @@ nên phần đổi kiểu dáng chờ chuẩn mới, phần lỗi chức năng v
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Kiểm định đo lại**:
+- **Đã làm**: #289 mặc định tiếng Việt, ảnh bộ cài và tên gỡ riêng; #290 bỏ màn giấy phép và thư mục, còn 2 lần bấm.
+- **Còn lại**: chưa nhìn trên Windows thật; màn "Nhận" chưa đổi bố cục và kiểu phẳng.
+- **Ngày**: 02/01/2027
+- **Kiểm định đo lại**: chờ bản phát hành kế.
