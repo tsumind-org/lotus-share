@@ -2,7 +2,6 @@ import 'dart:math' as math;
 
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-import 'package:localsend_app/config/product_tokens.g.dart';
 
 /// Màu nhấn của logo (nguồn: `support/brand/lotus-share/accent.json`, do `tools/prepare_brand.py` đo từ logo).
 const _brandPurple = Color(0xFF7014B0);
@@ -12,7 +11,7 @@ const _brandBlue = Color(0xFF288CE7);
 /// Logo Lotus Share ĐỨNG YÊN, hiệu ứng chuyển động nằm hoàn toàn bên ngoài logo.
 ///
 /// `BRAND_ASSETS.md` mục 8 cấm xoay/đổi màu dấu hiệu ⇒ logo không bao giờ nằm trong `Transform`; chỉ lớp vẽ phía sau
-/// chuyển động: quầng sáng tĩnh, ba vòng sóng lan ra (đang sẵn sàng nhận) và hai cung quỹ đạo màu thương hiệu quay ngược
+/// chuyển động: ba vòng sóng lan ra (đang sẵn sàng nhận) và hai cung quỹ đạo màu thương hiệu quay ngược
 /// chiều nhau. [active] = máy chủ nhận đang chạy; [animate] = được phép chuyển động (cài đặt Hiệu ứng, tab đang mở; app
 /// ở nền thì Flutter tự ngừng khung hình nên ticker cũng ngừng). Hệ điều hành bật giảm chuyển động ⇒ luôn tĩnh (`ACCESSIBILITY.md`).
 class LotusLogoHalo extends StatefulWidget {
@@ -76,7 +75,6 @@ class _LotusLogoHaloState extends State<LotusLogoHalo> with SingleTickerProvider
   @override
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
-    final tokens = dark ? ProductTokens.dark : ProductTokens.light;
     final box = widget.logoSize * (1 + 2 * LotusLogoHalo.marginRatio);
     final moving = _shouldRun(context);
 
@@ -88,20 +86,16 @@ class _LotusLogoHaloState extends State<LotusLogoHalo> with SingleTickerProvider
           Positioned.fill(
             child: IgnorePointer(
               child: ExcludeSemantics(
-                child: CustomPaint(
-                  // Quầng sáng tĩnh: lớp riêng, không nghe controller ⇒ không vẽ lại mỗi khung.
-                  painter: LotusGlowPainter(glow: tokens.glow, active: widget.active, dark: dark),
-                  child: RepaintBoundary(
-                    child: CustomPaint(
-                      painter: LotusHaloPainter(
-                        progress: _controller,
-                        logoSize: widget.logoSize,
-                        active: widget.active,
-                        moving: moving,
-                        dark: dark,
-                      ),
-                      size: Size.infinite,
+                child: RepaintBoundary(
+                  child: CustomPaint(
+                    painter: LotusHaloPainter(
+                      progress: _controller,
+                      logoSize: widget.logoSize,
+                      active: widget.active,
+                      moving: moving,
+                      dark: dark,
                     ),
+                    size: Size.infinite,
                   ),
                 ),
               ),
@@ -115,37 +109,6 @@ class _LotusLogoHaloState extends State<LotusLogoHalo> with SingleTickerProvider
       ),
     );
   }
-}
-
-/// Quầng sáng tĩnh sau logo (đậm hơn khi đang sẵn sàng nhận), màu `glow` của bản sắc.
-class LotusGlowPainter extends CustomPainter {
-  final Color glow;
-  final bool active;
-  final bool dark;
-
-  const LotusGlowPainter({required this.glow, required this.active, required this.dark});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final c = size.center(Offset.zero);
-    final maxR = size.shortestSide / 2;
-    final strength = (active ? 1.0 : 0.45) * (dark ? 1.4 : 2.2);
-    canvas.drawCircle(
-      c,
-      maxR,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [
-            glow.withValues(alpha: glow.a * strength),
-            glow.withValues(alpha: 0),
-          ],
-          stops: const [0.55, 1],
-        ).createShader(Rect.fromCircle(center: c, radius: maxR)),
-    );
-  }
-
-  @override
-  bool shouldRepaint(LotusGlowPainter old) => old.glow != glow || old.active != active || old.dark != dark;
 }
 
 /// Lớp vẽ quanh logo. Đơn vị bán kính [ring] = vòng tròn ngoài của logo (~0,39 cỡ ảnh, đo trên `logo-512.png`).

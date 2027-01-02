@@ -115,7 +115,7 @@ ThemeData getTheme(ColorMode colorMode, Color customColor, Brightness brightness
     outlinedButtonTheme: OutlinedButtonThemeData(style: OutlinedButton.styleFrom(shape: _buttonShape)),
     fontFamily: fontFamily,
   );
-  return theme.copyWith(textTheme: _withDisplayFont(theme.textTheme));
+  return flatTheme(theme.copyWith(textTheme: _withDisplayFont(theme.textTheme)));
 }
 
 Future<void> updateSystemOverlayStyle(BuildContext context) async {
@@ -176,6 +176,42 @@ extension InputDecorationThemeExt on InputDecorationThemeData {
   BorderRadius get borderRadius => _borderRadius;
 }
 
+/// lotus-share: kiểu phẳng hoàn toàn (tsumind-standards ADR-0074) - không bóng; lớp nổi tách khỏi trang bằng viền mảnh.
+/// Gom ở một chỗ để mã của upstream phía trên giữ nguyên.
+@visibleForTesting
+ThemeData flatTheme(ThemeData theme) {
+  final side = BorderSide(color: theme.colorScheme.outlineVariant);
+  final shape = RoundedRectangleBorder(borderRadius: _borderRadius, side: side);
+  const none = WidgetStatePropertyAll<double>(0);
+  return theme.copyWith(
+    appBarTheme: theme.appBarTheme.copyWith(elevation: 0, scrolledUnderElevation: 0),
+    cardTheme: theme.cardTheme.copyWith(elevation: 0),
+    dialogTheme: theme.dialogTheme.copyWith(elevation: 0, shape: shape),
+    popupMenuTheme: theme.popupMenuTheme.copyWith(elevation: 0, shape: shape),
+    menuTheme: MenuThemeData(
+      style: (theme.menuTheme.style ?? const MenuStyle()).copyWith(elevation: none, shape: WidgetStatePropertyAll(shape)),
+    ),
+    bottomSheetTheme: theme.bottomSheetTheme.copyWith(elevation: 0, modalElevation: 0),
+    snackBarTheme: theme.snackBarTheme.copyWith(elevation: 0),
+    navigationBarTheme: theme.navigationBarTheme.copyWith(elevation: 0),
+    navigationRailTheme: theme.navigationRailTheme.copyWith(elevation: 0),
+    chipTheme: theme.chipTheme.copyWith(elevation: 0, pressElevation: 0),
+    floatingActionButtonTheme: theme.floatingActionButtonTheme.copyWith(
+      elevation: 0,
+      focusElevation: 0,
+      hoverElevation: 0,
+      highlightElevation: 0,
+      disabledElevation: 0,
+    ),
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: (theme.elevatedButtonTheme.style ?? const ButtonStyle()).copyWith(elevation: none, side: WidgetStatePropertyAll(side)),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: (theme.filledButtonTheme.style ?? const ButtonStyle()).copyWith(elevation: none),
+    ),
+  );
+}
+
 ColorScheme _determineColorScheme(ColorMode mode, Color customColor, Brightness brightness, DynamicColors? dynamicColors) {
   // lotus-share: màu nhấn của bản sắc `lotus` (tsumind-standards v10.10.0, tím cánh sen hue 320) - Tối #E47DFB, Sáng #A03BB6;
   // đọc từ .standards/tokens/products/lotus.json qua product_tokens.g.dart, không tự khai bảng màu.
@@ -221,31 +257,33 @@ ThemeData _getYaruTheme(Brightness brightness) {
 
   InputDecorationThemeData;
 
-  return baseTheme.copyWith(
-    // same density on all platforms so desktop matches mobile (defaults to compact on desktop)
-    visualDensity: VisualDensity.standard,
-    navigationBarTheme: colorScheme.brightness == Brightness.dark
-        ? NavigationBarThemeData(
-            iconTheme: WidgetStateProperty.all(const IconThemeData(color: Colors.white)),
-          )
-        : null,
-    inputDecorationTheme: InputDecorationTheme(
-      filled: true,
-      fillColor: colorScheme.secondaryContainer,
-      border: colorScheme.brightness == Brightness.light ? lightInputBorder : darkInputBorder,
-      focusedBorder: colorScheme.brightness == Brightness.light ? lightInputBorder : darkInputBorder,
-      enabledBorder: colorScheme.brightness == Brightness.light ? lightInputBorder : darkInputBorder,
-      contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 10),
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        foregroundColor: colorScheme.brightness == Brightness.dark ? Colors.white : null,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+  return flatTheme(
+    baseTheme.copyWith(
+      // same density on all platforms so desktop matches mobile (defaults to compact on desktop)
+      visualDensity: VisualDensity.standard,
+      navigationBarTheme: colorScheme.brightness == Brightness.dark
+          ? NavigationBarThemeData(
+              iconTheme: WidgetStateProperty.all(const IconThemeData(color: Colors.white)),
+            )
+          : null,
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: colorScheme.secondaryContainer,
+        border: colorScheme.brightness == Brightness.light ? lightInputBorder : darkInputBorder,
+        focusedBorder: colorScheme.brightness == Brightness.light ? lightInputBorder : darkInputBorder,
+        enabledBorder: colorScheme.brightness == Brightness.light ? lightInputBorder : darkInputBorder,
+        contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 10),
       ),
-    ),
-    textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          foregroundColor: colorScheme.brightness == Brightness.dark ? Colors.white : null,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        ),
       ),
     ),
   );
