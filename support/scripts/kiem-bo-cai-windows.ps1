@@ -90,10 +90,11 @@ function QuyTacTuongLua([string]$exe) {
   @(Get-NetFirewallApplicationFilter -ErrorAction SilentlyContinue | Where-Object { $_.Program -eq $exe })
 }
 
-Write-Host '== Ca 1: chuyển từ bản cũ cài theo người dùng'
-Chay $OldSetup @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/CURRENTUSER')
+Write-Host '== Ca 1: chuyển từ bản cũ cài theo người dùng, bằng tiếng Anh'
+Chay $OldSetup @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/CURRENTUSER', '/LANG=english')
 $oldExe = Join-Path $OldUserDir 'lotus_share.exe'
 if (-not (Test-Path $oldExe)) { throw "Bản cũ không cài vào $OldUserDir" }
+if ((Get-ItemProperty "HKCU:\$AppKey")."Inno Setup: Language" -ne 'english') { throw 'Bản cũ không ghi ngôn ngữ english' }
 Set-ItemProperty $RunKey -Name 'lotus-share' -Value "`"$oldExe`" --hidden"
 $ws = New-Object -ComObject WScript.Shell
 $s = $ws.CreateShortcut($SendTo); $s.TargetPath = $oldExe; $s.Save()
@@ -104,6 +105,7 @@ Dat (-not (CoNangQuyen $log)) 'không bước nâng quyền (chỉ bản theo ng
 Dat (-not (Test-Path $oldExe)) "bản cũ ở $OldUserDir đã gỡ"
 $k = Get-ItemProperty "HKCU:\$AppKey" -ErrorAction SilentlyContinue
 Dat ($k -and $k.'Inno Setup: App Path' -eq $NewDir) 'khoá gỡ cài đặt HKCU trỏ thư mục mới'
+Dat ($k -and $k.'Inno Setup: Language' -eq 'vietnamese') 'nâng cấp từ bản cài tiếng Anh vẫn dùng tiếng Việt'
 Dat (-not (Test-Path "HKLM:\$AppKey")) 'không có khoá gỡ cài đặt HKLM'
 Dat (Test-Path (Join-Path $Programs 'TsuMIND\Lotus Share.lnk')) 'lối tắt trong nhóm Start Menu TsuMIND'
 Dat (-not (Test-Path (Join-Path $Programs 'Lotus Share.lnk'))) 'không còn lối tắt ở gốc Start Menu'

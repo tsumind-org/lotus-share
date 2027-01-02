@@ -51,9 +51,11 @@ UninstallDisplayIcon={app}\{#MyAppExeName}
 Compression=lzma
 SolidCompression=yes
 WizardStyle=modern
-; lotus-share: luôn chọn sẵn tiếng Việt, vẫn cho đổi ngôn ngữ ở hộp thoại đầu
+; lotus-share: bộ cài luôn tiếng Việt, không hỏi ngôn ngữ; các bản dịch của upstream vẫn chọn được bằng tham số /LANG=
 LanguageDetectionMethod=none
-ShowLanguageDialog=yes
+ShowLanguageDialog=no
+; Mặc định Inno dùng lại ngôn ngữ của lần cài trước: người từng chọn English sẽ nâng cấp bằng tiếng Anh.
+UsePreviousLanguage=no
 ; Sign at compile time: the uninstaller is embedded during compilation, so signing the finished
 ; installer afterwards would leave it unsigned. CI defines the command via "iscc /SMySignTool=...";
 ; deliberately unsigned builds pass /DSkipSignTool.
